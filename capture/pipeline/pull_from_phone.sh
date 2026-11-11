@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stage 1: copy capture sessions off the iPhone over USB-C with Xcode's devicectl (docs/capture-tooling.md §2.7).
+# Stage 1: copy capture sessions off the iPhone over USB-C with Xcode's devicectl (agents/capture-tooling.md §2.7).
 #
 #   DEVICE="<iPhone name>" BUNDLE_ID=<bundle id> capture/pipeline/pull_from_phone.sh W [--only <id>]
 #

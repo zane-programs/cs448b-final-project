@@ -1,6 +1,6 @@
 # AFDCCapture: the iPhone capture app
 
-AFDCCapture records the raw material for a Gaussian-splat scan of a large room. It has two modes. **ARKit mode** saves 4K camera frames, each with the camera's pose, its intrinsics, a LiDAR depth map and a depth-confidence map, and shows a live top-down map of where you have walked. **Dual-lens mode** records the 1× and 0.5× back cameras at the same time as two HEVC movies, plus device motion. In both modes exposure, white balance and focus are locked before recording, so a surface has the same colour in every frame. Each record → stop writes one session folder into the app's Documents directory; the processing pipeline in `capture/pipeline/` reads those folders. The format is specified in `docs/capture-tooling.md` §1 and implemented in `CaptureCore/Sources/CaptureCore/SessionFormat.swift`.
+AFDCCapture records the raw material for a Gaussian-splat scan of a large room. It has two modes. **ARKit mode** saves 4K camera frames, each with the camera's pose, its intrinsics, a LiDAR depth map and a depth-confidence map, and shows a live top-down map of where you have walked. **Dual-lens mode** records the 1× and 0.5× back cameras at the same time as two HEVC movies, plus device motion. In both modes exposure, white balance and focus are locked before recording, so a surface has the same colour in every frame. Each record → stop writes one session folder into the app's Documents directory; the processing pipeline in `capture/pipeline/` reads those folders. The format is specified in `agents/capture-tooling.md` §1 and implemented in `CaptureCore/Sources/CaptureCore/SessionFormat.swift`.
 
 Target device: iPhone 15 Pro Max, iOS 26. Built with Xcode 27.2. No third-party dependencies.
 
@@ -37,7 +37,7 @@ Recording without a lock is possible, but a red banner says so and `session.json
 
 ## On-device checklist
 
-From `docs/capture-tooling.md` §2.8. Tick each step and write down what you saw; the steps marked **report** settle questions the spec could not answer from documentation.
+From `agents/capture-tooling.md` §2.8. Tick each step and write down what you saw; the steps marked **report** settle questions the spec could not answer from documentation.
 
 - [ ] **1. Install and open ARKit mode.** The preview runs. After one short recording, `session.json` shows `video_format` 3840×2160 at 30 and `depth_semantic: sceneDepth`. **Report:** if not, which format the app chose (the counter line shows it, and `events.jsonl` has a `video_format` line with the image size, pixel format and depth size).
       Saw: ___
@@ -117,7 +117,7 @@ The three classes that cross queues (`SessionWriter`, `ARKitRecorder`, `DualLens
 | `CameraPreviews.swift` | The live camera pictures, wrapped for SwiftUI. |
 | `Info.plist` | Camera and motion usage strings, file sharing, the `arkit` device requirement. |
 
-`CaptureModel.swift` and `CameraPreviews.swift`, and in the package `SessionWriter.swift` and `ImageFiles.swift`, are not in the file list of `docs/capture-tooling.md` §2.1. They were split out so that no file has two jobs and so the fixture is written by the same encoders the app uses.
+`CaptureModel.swift` and `CameraPreviews.swift`, and in the package `SessionWriter.swift` and `ImageFiles.swift`, are not in the file list of `agents/capture-tooling.md` §2.1. They were split out so that no file has two jobs and so the fixture is written by the same encoders the app uses.
 
 ### The path of one frame, from `ARSession` to disk
 

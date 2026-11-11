@@ -1,6 +1,6 @@
 // ContentView.swift
 //
-// The one screen (docs/capture-tooling.md §2.5), top to bottom: mode, zone, lock row, warnings,
+// The one screen (agents/capture-tooling.md §2.5), top to bottom: mode, zone, lock row, warnings,
 // trail map (ARKit mode), camera preview, counters, record button.
 //
 // The view holds no logic. It shows what CaptureModel publishes and forwards taps to it.

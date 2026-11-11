@@ -1,4 +1,4 @@
-"""Stanfood against the official menus of the same services, as a report (docs/data-pipeline.md §5).
+"""Stanfood against the official menus of the same services, as a report (agents/data-pipeline.md §5).
 
     uv run pipeline/checks/stanfood_agreement.py      writes build/checks/stanfood_agreement.md
 

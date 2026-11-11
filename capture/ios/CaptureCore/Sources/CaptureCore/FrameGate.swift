@@ -1,6 +1,6 @@
 // FrameGate.swift
 //
-// Which ARKit frames are worth saving (docs/capture-tooling.md §2.2). ARKit delivers 30 frames a
+// Which ARKit frames are worth saving (agents/capture-tooling.md §2.2). ARKit delivers 30 frames a
 // second; a splat needs views that differ from each other and are not motion-blurred. The gate is
 // a pure function of numbers so it can be tested as a table.
 

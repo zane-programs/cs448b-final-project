@@ -1,4 +1,4 @@
-"""Shared helpers for every stage of the pipeline (docs/data-pipeline.md §2).
+"""Shared helpers for every stage of the pipeline (agents/data-pipeline.md §2).
 
 In reading order: where things live, the read-only guard, reading inputs, the vocabulary of
 halls / meals / allergens / diet tags, dish-name keys, academic terms, the table schema and

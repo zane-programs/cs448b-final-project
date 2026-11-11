@@ -1,4 +1,4 @@
-"""Check one run's model output and append it to the diet annotation table (docs/data-pipeline.md §6.9, step 3).
+"""Check one run's model output and append it to the diet annotation table (agents/data-pipeline.md §6.9, step 3).
 
     uv run pipeline/annotate/ingest_model_output.py PASS VERSION RUN      e.g.  ingredient v1 1
 

@@ -1,6 +1,6 @@
 // PoseMath.swift
 //
-// The coordinate conventions of docs/capture-tooling.md §1.4, in one place. The pipeline's
+// The coordinate conventions of agents/capture-tooling.md §1.4, in one place. The pipeline's
 // `poses.py` mirrors this file, and both pass the same test vectors.
 //
 // ARKit world (worldAlignment = .gravity): right-handed, metres, +Y up. The origin is where the

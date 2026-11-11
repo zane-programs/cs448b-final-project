@@ -18,7 +18,7 @@ from pipeline import annotations, build, common, export
 
 PIPELINE = Path(__file__).parents[1]
 
-# The key order of catalog.json, exactly as docs/data-pipeline.md §8.2 prints it.
+# The key order of catalog.json, exactly as agents/data-pipeline.md §8.2 prints it.
 CATALOG_KEYS = ["catalog_version", "snapshot", "provenance_classes", "tables"]
 SNAPSHOT_KEYS = ["id", "inputs_sha256", "reference_sha256", "sources", "annotations", "unified"]
 SOURCE_KEYS = ["source", "tier", "kind", "priority", "files", "bytes", "first_date", "last_date", "rows_ingested",

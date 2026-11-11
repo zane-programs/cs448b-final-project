@@ -1,4 +1,4 @@
-"""Stage 1: read every source's raw files into one common row schema (docs/data-pipeline.md §3.2).
+"""Stage 1: read every source's raw files into one common row schema (agents/data-pipeline.md §3.2).
 
 One module per source. Each reads its files in place, normalizes formats (dates, hall and meal
 labels, allergen codes, diet tags), applies the corrections that known_defects.csv lists for

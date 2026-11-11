@@ -1,6 +1,6 @@
 // DualLensRecorder.swift
 //
-// Dual-lens mode (docs/capture-tooling.md §2.3): the wide (1x) and ultra-wide (0.5x) back cameras
+// Dual-lens mode (agents/capture-tooling.md §2.3): the wide (1x) and ultra-wide (0.5x) back cameras
 // recorded at the same time as two HEVC movies, plus CoreMotion at 100 Hz. No poses.
 //
 // Threads. Two serial queues, each owning part of this class's state:

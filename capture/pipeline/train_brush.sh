@@ -10,7 +10,7 @@
 # floor at y = 0.
 #
 # Environment:
-#   BRUSH    brush-cli binary (default ~/.cargo/bin/brush-cli, installed per docs/capture-tooling.md §3.2)
+#   BRUSH    brush-cli binary (default ~/.cargo/bin/brush-cli, installed per agents/capture-tooling.md §3.2)
 #   MAX_RES  longest image side Brush trains at (default 1920)
 #   GENTLE   non-empty (the justfile's default): a 2 GiB frame cache instead of 6 GiB. Run under `taskpolicy -b` for
 #            background CPU priority. The GPU cannot be throttled, so keep a gentle run small (iters, MAX_RES, splats).
@@ -27,7 +27,7 @@ MAX_RES="${MAX_RES:-1920}"
 BRUSH="${BRUSH:-$HOME/.cargo/bin/brush-cli}"
 BRUSH_COMMIT=1388f74
 
-[[ -x "$BRUSH" ]] || { echo "FAILED: $BRUSH not found; install Brush (docs/capture-tooling.md §3.2)" >&2; exit 1; }
+[[ -x "$BRUSH" ]] || { echo "FAILED: $BRUSH not found; install Brush (agents/capture-tooling.md §3.2)" >&2; exit 1; }
 [[ -f "$W/sparse/0/images.bin" ]] || { echo "FAILED: $W/sparse/0 missing; run align.py first" >&2; exit 1; }
 
 # Brush loads every COLMAP model and .ply it finds under the folder it is given: it would pick the unaligned

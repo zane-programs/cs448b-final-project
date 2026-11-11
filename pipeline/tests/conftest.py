@@ -3,7 +3,7 @@
 fixtures/dining_data/  a tiny data directory in the real layout and file formats. Every dish name
                        is invented; no raw data is in the repository. What each file contains is
                        described next to the tests that rely on it.
-fixtures/reference/    a frozen copy of the seed hall schedule and calendar (docs/data-pipeline.md
+fixtures/reference/    a frozen copy of the seed hall schedule and calendar (agents/data-pipeline.md
                        §4.4), so that the schedule tests check the mechanism and do not change
                        when the curated schedule in pipeline/reference/ is edited.
 

@@ -1,6 +1,6 @@
 # Reference labels for checking the diet annotations
 
-These files are the check set for the automated diet labels (`docs/data-pipeline.md` §6.10): a
+These files are the check set for the automated diet labels (`agents/data-pipeline.md` §6.10): a
 sample of 150 ingredient terms and 60 dishes with no published ingredient list, drawn with a fixed
 seed by `pipeline/annotate/draw_early_samples.py`. More dish strata are added by the diet lane.
 

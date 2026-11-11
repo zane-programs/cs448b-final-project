@@ -1,4 +1,4 @@
-"""Every coordinate conversion in the pipeline lives here and nowhere else (docs/capture-tooling.md §1.4).
+"""Every coordinate conversion in the pipeline lives here and nowhere else (agents/capture-tooling.md §1.4).
 
 Mirrored by capture/ios/CaptureCore/Sources/CaptureCore/PoseMath.swift; both are tested against the §1.4 vectors.
 

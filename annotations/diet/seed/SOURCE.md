@@ -1,7 +1,7 @@
 # Seed database: Open Food Facts taxonomies
 
 `off_terms.csv` is a flat table derived from two taxonomy files of Open Food Facts. The build
-looks ingredient terms up in it by exact name (docs/data-pipeline.md §6.3). It is produced by
+looks ingredient terms up in it by exact name (agents/data-pipeline.md §6.3). It is produced by
 `uv run pipeline/annotate/seed_off.py <commit>`, the only script in this repository that uses
 the network; the build never runs it. The raw taxonomy files are not committed.
 

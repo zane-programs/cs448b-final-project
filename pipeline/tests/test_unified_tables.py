@@ -1,6 +1,6 @@
 """Stages 2-4 on the unchanged fixtures: keys, the one-source-per-service rule, exclusions, dishes.
 
-Spec tests 1, 2, 3, 7 and 8 (docs/data-pipeline.md §9.2), plus the dish table.
+Spec tests 1, 2, 3, 7 and 8 (agents/data-pipeline.md §9.2), plus the dish table.
 """
 import datetime
 

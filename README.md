@@ -118,7 +118,7 @@ and the menu collector. What remains is yours, most important first.
 - [ ] **Test scan of your own room**, right after the checklist, to prove the scanning
   infrastructure end to end before the hall: three short captures, then the pipeline, then the room
   opens in the renderer. Needs no visualization design. Steps and pass criteria:
-  `docs/capture-tooling.md` §5.1; the numbered run is in `capture/pipeline/README.md`.
+  `agents/capture-tooling.md` §5.1; the numbered run is in `capture/pipeline/README.md`.
 - [ ] **FarmShare first login**, needed before the hall scan can be trained: put your SUNet ID in
   `capture/pipeline/farmshare/env.sh`, run `first_login_check.sh` there and paste its output into
   `FACTS.md`, then run `setup_env.sh` (`capture/pipeline/README.md`, "FarmShare").

@@ -1,4 +1,4 @@
-"""Stage 5b: vegetarian and vegan labels (docs/data-pipeline.md §6).
+"""Stage 5b: vegetarian and vegan labels (agents/data-pipeline.md §6).
 
 A label says what the evidence says, and names that evidence. In order of strength the evidence
 is: the ingredient list published with the offering itself; the lists published for the same dish

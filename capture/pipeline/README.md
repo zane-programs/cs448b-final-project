@@ -1,7 +1,7 @@
 # Capture pipeline
 
 Turns phone captures (AFDCCapture sessions, or a Gaussian SplatKing export) into a Gaussian splat the renderer
-loads: `.rad` plus a starter `scene.json`. Spec: `docs/capture-tooling.md` §1 (session format, coordinate
+loads: `.rad` plus a starter `scene.json`. Spec: `agents/capture-tooling.md` §1 (session format, coordinate
 conventions) and §3–§5.
 
 One script per stage. Every Python script is a standalone `uv run` script with its dependencies inline, prints what

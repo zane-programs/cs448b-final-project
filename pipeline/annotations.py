@@ -1,4 +1,4 @@
-"""Stage 5: generic annotation variables (docs/data-pipeline.md §7).
+"""Stage 5: generic annotation variables (agents/data-pipeline.md §7).
 
 An annotation variable is a judgment about dishes that no source publishes: a cuisine, a dish's
 role on the menu, a reviewed merge of two names. Each one lives in versioned, committed files:

@@ -1,4 +1,4 @@
-"""Stage 6: the browser's data files (docs/data-pipeline.md §8).
+"""Stage 6: the browser's data files (agents/data-pipeline.md §8).
 
 Each file in pipeline/tables/ is one browser table: a header saying what a row is and what every
 column means, then one SELECT over the views of common.connect(). Adding a table is adding a

@@ -1,4 +1,4 @@
-"""Stage 5b, diet labels: spec tests 16 to 20 (docs/data-pipeline.md §9.2), on the synthetic fixtures.
+"""Stage 5b, diet labels: spec tests 16 to 20 (agents/data-pipeline.md §9.2), on the synthetic fixtures.
 
 fixtures/annotations/diet/ holds a tiny Open Food Facts seed (14 names), a 30-row ingredient table,
 3 review verdicts and 1 owner decision, written for the invented dishes of fixtures/dining_data/.
