@@ -1,8 +1,8 @@
-// Pure geometry for the ?debug view (src/debug.ts): the outlines it draws, and what the pick tool
+// Pure geometry for the ?debug view (DebugView.ts): the outlines it draws, and what the pick tool
 // copies. No DOM and no scene, so debug-math.test.ts runs it in Node.
 
 import { Matrix4, Quaternion, Vector3 } from "three";
-import type { Quat, Vec2, Vec3 } from "./types";
+import type { Quat, Vec2, Vec3 } from "../scenegraph/Manifest";
 
 /** One side of a polygon, as the centre, length and heading of a <box> laid along it. */
 export interface Edge {

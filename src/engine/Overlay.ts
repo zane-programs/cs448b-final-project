@@ -17,7 +17,7 @@
 import "../styles/overlay.css";
 import { type Selection, select } from "d3";
 import { type Camera, Vector3 } from "three";
-import type { Vec3 } from "../types";
+import type { Vec3 } from "../scenegraph/Manifest";
 
 export type Slot = "top" | "left" | "right" | "bottom";
 const SLOTS: Slot[] = ["top", "left", "right", "bottom"];

@@ -4,7 +4,7 @@
 // Everything happens on the floor plane: a point is [x, z] in world metres (§5.1). Polygons are
 // lists of [x, z] corners; the last corner joins back to the first, and either winding works.
 
-import type { Anchor, NavSpec, Pose, Vec2 } from "./types";
+import type { Anchor, NavSpec, Pose, Vec2 } from "../scenegraph/Manifest";
 
 // ---- Angles
 

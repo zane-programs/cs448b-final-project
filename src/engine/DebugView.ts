@@ -1,6 +1,6 @@
 // The ?debug view and the anchor pick tool (docs/architecture.md §12.1, Lane E).
 //
-// With ?debug, mount() calls installDebug() once the scene has loaded. It draws over the scan, in
+// With ?debug, mount() constructs a DebugView once the scene has loaded. It draws over the scan, in
 // layers that the left panel switches on and off:
 //
 //   anchors     each anchor's axes (x red, y green, z blue), its surface outline (yellow), its id
@@ -14,36 +14,19 @@
 // spot with the axes an anchor placed there would have. The geometry behind both (outlines, the
 // copied numbers) is in debug-math.ts, with its tests.
 //
-// Without ?debug none of this exists: mount() does not call installDebug(), and nothing in this
+// Without ?debug none of this exists: mount() does not construct a DebugView, and nothing in this
 // file runs when it is imported.
 
 import * as d3 from "d3";
-import {
-  type Camera,
-  Group,
-  Matrix3,
-  Mesh,
-  MeshBasicMaterial,
-  type Object3D,
-  Raycaster,
-  type Scene,
-  Vector2,
-} from "three";
+import { Group, Matrix3, Mesh, MeshBasicMaterial, type Object3D, Raycaster, Vector2 } from "three";
+import type { Anchor, Cutout, ModelAsset, NavSpec, Vec3 } from "../scenegraph/Manifest";
+import { loadModel, type SceneAssets } from "../scenegraph/SceneAssets";
+import { SceneDocument } from "../scenegraph/SceneDocument";
+import type { SceneNode, SceneSelection } from "../scenegraph/SceneNode";
 import { type Edge, edgesOf, formatPick, type Pick, pickResult, rectangle } from "./debug-math";
-import { CLICK_SLOP_PX } from "./nav";
-import { createSceneDocument } from "./scene-dom";
-import { loadModel } from "./scene-loader";
-import type {
-  Anchor,
-  Cutout,
-  Exhibit,
-  Nav,
-  Overlay,
-  SceneManifest,
-  SceneNode,
-  SceneSelection,
-  Vec3,
-} from "./types";
+import { CLICK_SLOP_PX, type Navigation } from "./Navigation";
+import type { HtmlSelection, Overlay } from "./Overlay";
+import type { Renderer } from "./Renderer";
 
 const LINE = 0.02; // metres: the thickness of axes and surface outlines
 const FLOOR_LINE = 0.03; // metres: the floor plan's lines, seen from further away
@@ -83,123 +66,214 @@ type LayerKey = (typeof LAYERS)[number]["key"];
 
 // ---- The debug view
 
-export function installDebug(app: {
-  scene: Scene;
-  camera: Camera;
-  canvas: HTMLCanvasElement;
-  manifest: SceneManifest;
-  proxy: Object3D | null;
-  nav: Nav;
-  overlay: Overlay;
-}): Exhibit {
-  const { scene, camera, canvas, manifest, proxy, nav, overlay } = app;
+export class DebugView {
+  private readonly renderer: Renderer;
+  private readonly canvas: HTMLCanvasElement;
+  private readonly nav: Navigation;
+  /** The debug models by id, filled as they arrive; <model src="id"> reads it. */
+  private readonly models = new Map<string, Object3D>();
+  private readonly layers: Record<LayerKey | "pick", SceneSelection>;
+  private readonly readout: d3.Selection<HTMLPreElement, unknown, null, undefined>;
+  private readonly pickNote: d3.Selection<HTMLParagraphElement, unknown, null, undefined>;
+  private readonly pickJson: d3.Selection<HTMLPreElement, unknown, null, undefined>;
 
-  // The debug view has a scene DOM of its own, beside the app's rather than inside it, so that
-  // scene-events.ts never picks a debug mark: an axis must not take the hover from an exhibit.
-  // `models` is filled as the debug models arrive; <model src="id"> reads it.
-  const models = new Map<string, Object3D>();
-  const rootObject = new Group();
-  scene.add(rootObject);
-  const debug = createSceneDocument(rootObject, models).scene;
-  const layers: Record<LayerKey | "pick", SceneSelection> = {
-    anchors: debug.append("group"),
-    cutouts: debug.append("group"),
-    floor: debug.append("group"),
-    proxy: debug.append("group"),
-    models: debug.append("group"),
-    pick: debug.append("group"),
-  };
+  private readonly raycaster = new Raycaster();
+  private pressedAt: { x: number; y: number } | null = null;
+  // The previous pick, so that two clicks measure a distance: the check of a scan's scale against a
+  // tape measure (docs/capture-tooling.md §5.1).
+  private previousPick: Vec3 | null = null;
+
+  // For the readout.
+  private frameMs = 0;
+  private sinceWritten = Number.POSITIVE_INFINITY;
+
+  constructor(parts: {
+    renderer: Renderer;
+    canvas: HTMLCanvasElement;
+    assets: SceneAssets;
+    nav: Navigation;
+    overlay: Overlay;
+  }) {
+    const { renderer, canvas, assets, nav, overlay } = parts;
+    const { manifest } = assets;
+    this.renderer = renderer;
+    this.canvas = canvas;
+    this.nav = nav;
+
+    // The debug view has a scene DOM of its own, beside the app's rather than inside it, so that
+    // ScenePointer.ts never picks a debug mark: an axis must not take the hover from an exhibit.
+    const rootObject = new Group();
+    renderer.scene.add(rootObject);
+    const debug = new SceneDocument(rootObject, this.models).selection;
+    this.layers = {
+      anchors: debug.append("group"),
+      cutouts: debug.append("group"),
+      floor: debug.append("group"),
+      proxy: debug.append("group"),
+      models: debug.append("group"),
+      pick: debug.append("group"),
+    };
+
+    const labels = this.drawAnchors(manifest.anchors, overlay);
+    this.drawCutouts(manifest.cutouts);
+    this.drawFloorPlan(manifest.nav);
+    if (assets.proxy) this.drawProxy(assets.proxy);
+
+    // ---- The panel: a switch per layer, the pose and frame time, and the pick tool's result
+
+    const { layers } = this;
+    const panel = overlay
+      .panel("left")
+      .append("div")
+      .attr("class", "debug-panel")
+      .style("font-size", "13px");
+    panel.append("strong").text("Debug view");
+    const switches = panel.selectAll("label").data(LAYERS).join("label").style("display", "block");
+    switches
+      .append("input")
+      .attr("type", "checkbox")
+      .property("checked", true)
+      .on("change", function (_event, d) {
+        layers[d.key].attr("visible", this.checked);
+        if (d.key === "anchors") {
+          for (const label of labels) label.style("display", this.checked ? "" : "none");
+        }
+      });
+    switches.append("span").text((d) => ` ${d.label}`);
+    this.readout = panel.append("pre").attr("class", "debug-readout");
+    this.pickNote = panel
+      .append("p")
+      .attr("class", "debug-pick-note")
+      .style("margin", "8px 0 0")
+      .text("Click the collision proxy or a debug model to pick a point.");
+    this.pickJson = panel.append("pre").attr("class", "debug-pick");
+    panel
+      .selectAll("pre")
+      .style("margin", "4px 0")
+      .style("font", "12px ui-monospace, monospace")
+      .style("white-space", "pre-wrap")
+      .style("user-select", "text");
+
+    this.loadDebugModels(manifest.models);
+
+    // The pick tool has its own listeners, because ScenePointer.ts reports clicks on scene nodes
+    // only, and the proxy and debug models are not scene nodes of the app.
+    canvas.addEventListener("pointerdown", this.onPointerDown);
+    canvas.addEventListener("pointerup", this.onPointerUp);
+  }
+
+  // ---- Per frame: the readout. Written four times a second, so that it can be read.
+
+  tick(dtSeconds: number): void {
+    this.frameMs += (dtSeconds * 1000 - this.frameMs) * 0.1; // smoothed over about ten frames
+    this.sinceWritten += dtSeconds;
+    if (this.sinceWritten < 0.25) return;
+    this.sinceWritten = 0;
+    // The pose as a scene.json view writes it: metres on the floor, radians.
+    const { x, z, yaw, pitch } = this.nav.pose;
+    const f = (n: number) => n.toFixed(3);
+    this.readout.text(
+      `pose  { "x": ${f(x)}, "z": ${f(z)}, "yaw": ${f(yaw)}, "pitch": ${f(pitch)} }\n` +
+        `frame ${this.frameMs.toFixed(1)} ms`,
+    );
+  }
 
   // ---- Anchors: a group at each anchor's pose, holding its axes and its surface outline
 
-  const anchors = layers.anchors
-    .selectAll<d3.BaseType, Anchor>("group")
-    .data(manifest.anchors, (d) => d.id)
-    .join("group")
-    .attr("position", (d) => d.position)
-    .attr("quaternion", (d) => d.quaternion);
-  drawAxes(anchors);
-  anchors
-    .selectAll<d3.BaseType, Edge>("box.outline")
-    .data((d) => (d.surface ? edgesOf(rectangle(d.surface)) : []))
-    .join("box")
-    .attr("class", "outline")
-    .attr("position", (d) => d.position)
-    .attr("ry", (d) => d.ry)
-    .attr("size", (d) => [d.length + LINE, LINE, LINE]) // + LINE closes the corners
-    .attr("color", COLOUR.surface)
-    .attr("opacity", SEE_THROUGH);
+  /** Returns the id labels, which the panel's anchor switch shows and hides with the layer. */
+  private drawAnchors(manifestAnchors: Anchor[], overlay: Overlay): HtmlSelection[] {
+    const anchors = this.layers.anchors
+      .selectAll<d3.BaseType, Anchor>("group")
+      .data(manifestAnchors, (d) => d.id)
+      .join("group")
+      .attr("position", (d) => d.position)
+      .attr("quaternion", (d) => d.quaternion);
+    drawAxes(anchors);
+    anchors
+      .selectAll<d3.BaseType, Edge>("box.outline")
+      .data((d) => (d.surface ? edgesOf(rectangle(d.surface)) : []))
+      .join("box")
+      .attr("class", "outline")
+      .attr("position", (d) => d.position)
+      .attr("ry", (d) => d.ry)
+      .attr("size", (d) => [d.length + LINE, LINE, LINE]) // + LINE closes the corners
+      .attr("color", COLOUR.surface)
+      .attr("opacity", SEE_THROUGH);
 
-  // Ids are HTML labels in the overlay, which keeps each one over its anchor (§7). Anchors at the
-  // same point (a station and one of its wells, say) share a label rather than overprint. Labels let
-  // clicks through, so that one never covers a point someone wants to pick.
-  const anchorsByPoint = d3.group(manifest.anchors, (anchor) => anchor.position.join(","));
-  const labels = [...anchorsByPoint.values()].map((sharing) => {
-    const label = document.createElement("div");
-    label.textContent = sharing.map((anchor) => anchor.id).join(" · ");
-    const position = sharing[0]?.position ?? null;
-    overlay.label(label, () => position);
-    return label;
-  });
-  d3.selectAll(labels)
-    .style("pointer-events", "none")
-    .style("padding", "1px 4px")
-    .style("border-radius", "3px")
-    .style("background", "rgb(0 0 0 / 0.65)")
-    .style("color", "#fff")
-    .style("font", "11px ui-monospace, monospace")
-    .style("white-space", "nowrap");
+    // Ids are HTML labels in the overlay, which keeps each one over its anchor (§7). Anchors at the
+    // same point (a station and one of its wells, say) share a label rather than overprint. Labels
+    // let clicks through, so that one never covers a point someone wants to pick.
+    const anchorsByPoint = d3.group(manifestAnchors, (anchor) => anchor.position.join(","));
+    return [...anchorsByPoint.values()].map((sharing) => {
+      const position = sharing[0]?.position ?? null;
+      return overlay
+        .label(() => position)
+        .text(sharing.map((anchor) => anchor.id).join(" · "))
+        .style("pointer-events", "none")
+        .style("padding", "1px 4px")
+        .style("border-radius", "3px")
+        .style("background", "rgb(0 0 0 / 0.65)")
+        .style("color", "#fff")
+        .style("font", "11px ui-monospace, monospace")
+        .style("white-space", "nowrap");
+    });
+  }
 
   // ---- Cutouts: a group at each cutout's pose, holding a box or a sphere
 
-  const cutouts = layers.cutouts
-    .selectAll<d3.BaseType, Cutout>("group")
-    .data(manifest.cutouts, (d) => d.id)
-    .join("group")
-    .attr("position", (d) => d.position)
-    .attr("quaternion", (d) => d.quaternion);
-  const cutoutColour = (d: Cutout) => (d.enabled === false ? COLOUR.cutoutDisabled : COLOUR.cutout);
-  cutouts
-    .selectAll<d3.BaseType, Cutout>("box")
-    .data((d) => (d.shape === "box" ? [d] : []))
-    .join("box")
-    .attr("y", (d) => -d.size[1] / 2) // a box stands on y = 0; a cutout is centred on its position
-    .attr("size", (d) => d.size)
-    .attr("color", cutoutColour)
-    .attr("opacity", CUTOUT_OPACITY);
-  cutouts
-    .selectAll<d3.BaseType, Cutout>("sphere")
-    .data((d) => (d.shape === "sphere" ? [d] : []))
-    .join("sphere")
-    .attr("scale", (d) => d.size[0]) // the unit sphere's diameter is 1; size[0] is the diameter
-    .attr("color", cutoutColour)
-    .attr("opacity", CUTOUT_OPACITY);
+  private drawCutouts(manifestCutouts: Cutout[]): void {
+    const cutouts = this.layers.cutouts
+      .selectAll<d3.BaseType, Cutout>("group")
+      .data(manifestCutouts, (d) => d.id)
+      .join("group")
+      .attr("position", (d) => d.position)
+      .attr("quaternion", (d) => d.quaternion);
+    const cutoutColour = (d: Cutout) =>
+      d.enabled === false ? COLOUR.cutoutDisabled : COLOUR.cutout;
+    cutouts
+      .selectAll<d3.BaseType, Cutout>("box")
+      .data((d) => (d.shape === "box" ? [d] : []))
+      .join("box")
+      .attr("y", (d) => -d.size[1] / 2) // a box stands on y = 0; a cutout is centred on its position
+      .attr("size", (d) => d.size)
+      .attr("color", cutoutColour)
+      .attr("opacity", CUTOUT_OPACITY);
+    cutouts
+      .selectAll<d3.BaseType, Cutout>("sphere")
+      .data((d) => (d.shape === "sphere" ? [d] : []))
+      .join("sphere")
+      .attr("scale", (d) => d.size[0]) // the unit sphere's diameter is 1; size[0] is the diameter
+      .attr("color", cutoutColour)
+      .attr("opacity", CUTOUT_OPACITY);
+  }
 
   // ---- Floor plan: one box along each side of each polygon
 
-  const floorEdges = [
-    ...manifest.nav.walkable.flatMap((polygon) =>
-      edgesOf(polygon).map((edge) => ({ ...edge, colour: COLOUR.walkable })),
-    ),
-    ...manifest.nav.obstacles.flatMap((polygon) =>
-      edgesOf(polygon).map((edge) => ({ ...edge, colour: COLOUR.obstacle })),
-    ),
-  ];
-  layers.floor
-    .selectAll<d3.BaseType, Edge & { colour: string }>("box")
-    .data(floorEdges)
-    .join("box")
-    .attr("position", (d) => d.position)
-    .attr("ry", (d) => d.ry)
-    .attr("size", (d) => [d.length + FLOOR_LINE, FLOOR_LINE, FLOOR_LINE])
-    .attr("color", (d) => d.colour)
-    .attr("opacity", SEE_THROUGH);
+  private drawFloorPlan(nav: NavSpec): void {
+    const floorEdges = [
+      ...nav.walkable.flatMap((polygon) =>
+        edgesOf(polygon).map((edge) => ({ ...edge, colour: COLOUR.walkable })),
+      ),
+      ...nav.obstacles.flatMap((polygon) =>
+        edgesOf(polygon).map((edge) => ({ ...edge, colour: COLOUR.obstacle })),
+      ),
+    ];
+    this.layers.floor
+      .selectAll<d3.BaseType, Edge & { colour: string }>("box")
+      .data(floorEdges)
+      .join("box")
+      .attr("position", (d) => d.position)
+      .attr("ry", (d) => d.ry)
+      .attr("size", (d) => [d.length + FLOOR_LINE, FLOOR_LINE, FLOOR_LINE])
+      .attr("color", (d) => d.colour)
+      .attr("opacity", SEE_THROUGH);
+  }
 
   // ---- Collision proxy. It is an arbitrary mesh, which no scene-node primitive can draw, so its
   // wireframe is a plain three.js copy put inside the layer's group. It is drawn over the scan as
-  // the lines are: blended, not writing depth, after the splats (renderOrder 1, as scene-dom.ts).
+  // the lines are: blended, not writing depth, after the splats (renderOrder 1, as SceneNode.ts).
 
-  if (proxy) {
+  private drawProxy(proxy: Object3D): void {
     const wireframe = new MeshBasicMaterial({
       color: COLOUR.proxy,
       wireframe: true,
@@ -214,88 +288,60 @@ export function installDebug(app: {
         object.renderOrder = 1;
       }
     });
-    objectOf(layers.proxy).add(copy);
+    objectOf(this.layers.proxy).add(copy);
   }
-
-  // ---- The panel: a switch per layer, the pose and frame time, and the pick tool's result
-
-  const panel = d3
-    .select(overlay.panel("left"))
-    .append("div")
-    .attr("class", "debug-panel")
-    .style("font-size", "13px");
-  panel.append("strong").text("Debug view");
-  const switches = panel.selectAll("label").data(LAYERS).join("label").style("display", "block");
-  switches
-    .append("input")
-    .attr("type", "checkbox")
-    .property("checked", true)
-    .on("change", function (_event, d) {
-      layers[d.key].attr("visible", this.checked);
-      if (d.key === "anchors") {
-        d3.selectAll(labels).style("display", this.checked ? "" : "none");
-      }
-    });
-  switches.append("span").text((d) => ` ${d.label}`);
-  const readout = panel.append("pre").attr("class", "debug-readout");
-  const pickNote = panel
-    .append("p")
-    .attr("class", "debug-pick-note")
-    .style("margin", "8px 0 0")
-    .text("Click the collision proxy or a debug model to pick a point.");
-  const pickJson = panel.append("pre").attr("class", "debug-pick");
-  panel
-    .selectAll("pre")
-    .style("margin", "4px 0")
-    .style("font", "12px ui-monospace, monospace")
-    .style("white-space", "pre-wrap")
-    .style("user-select", "text");
 
   // ---- Debug models, loaded here and shown at the world origin (§13.1), each as it arrives
 
-  for (const asset of manifest.models.filter((model) => model.debug)) {
-    loadModel(asset.url).then(
-      (object) => {
-        models.set(asset.id, object);
-        layers.models
-          .selectAll<d3.BaseType, string>("model")
-          .data([...models.keys()], (id) => id)
-          .join((enter) => enter.append("model").attr("src", (id) => id));
-      },
-      (error) => pickNote.text(`Could not load the debug model "${asset.id}": ${messageOf(error)}`),
-    );
+  private loadDebugModels(assets: ModelAsset[]): void {
+    for (const asset of assets.filter((model) => model.debug)) {
+      loadModel(asset.url).then(
+        (object) => {
+          this.models.set(asset.id, object);
+          this.layers.models
+            .selectAll<d3.BaseType, string>("model")
+            .data([...this.models.keys()], (id) => id)
+            .join((enter) => enter.append("model").attr("src", (id) => id));
+        },
+        (error) =>
+          this.pickNote.text(`Could not load the debug model "${asset.id}": ${messageOf(error)}`),
+      );
+    }
   }
 
-  // ---- The pick tool. Its own listeners, because scene-events.ts reports clicks on scene nodes
-  // only, and the proxy and debug models are not scene nodes of the app.
+  // ---- The pick tool
 
-  const raycaster = new Raycaster();
-  let pressedAt: { x: number; y: number } | null = null;
-  canvas.addEventListener("pointerdown", (event) => {
-    pressedAt = event.button === 0 ? { x: event.clientX, y: event.clientY } : null;
-  });
-  canvas.addEventListener("pointerup", (event) => {
-    const press = pressedAt;
-    pressedAt = null;
-    // A press that travelled is the end of a look-around drag (nav.ts), not a pick.
+  private readonly onPointerDown = (event: PointerEvent) => {
+    this.pressedAt = event.button === 0 ? { x: event.clientX, y: event.clientY } : null;
+  };
+
+  private readonly onPointerUp = (event: PointerEvent) => {
+    const press = this.pressedAt;
+    this.pressedAt = null;
+    // A press that travelled is the end of a look-around drag (Navigation.ts), not a pick.
     if (!press || Math.hypot(event.clientX - press.x, event.clientY - press.y) >= CLICK_SLOP_PX) {
       return;
     }
-    pick(event);
-  });
+    this.pick(event);
+  };
 
-  function pick(event: PointerEvent) {
-    const box = canvas.getBoundingClientRect();
+  private pick(event: PointerEvent): void {
+    const { camera } = this.renderer;
+    const box = this.canvas.getBoundingClientRect();
     const at = new Vector2(
       ((event.clientX - box.left) / box.width) * 2 - 1,
       1 - ((event.clientY - box.top) / box.height) * 2,
     );
-    raycaster.setFromCamera(at, camera);
+    this.raycaster.setFromCamera(at, camera);
     // Only what is drawn can be picked: a layer switched off is skipped (three.js would not).
-    const targets = [layers.proxy, layers.models].map(objectOf).filter((object) => object.visible);
-    const hit = raycaster.intersectObjects(targets, true)[0];
+    const targets = [this.layers.proxy, this.layers.models]
+      .map(objectOf)
+      .filter((object) => object.visible);
+    const hit = this.raycaster.intersectObjects(targets, true)[0];
     if (!hit?.face) {
-      pickNote.text("Nothing to pick there: only the collision proxy and debug models are picked.");
+      this.pickNote.text(
+        "Nothing to pick there: only the collision proxy and debug models are picked.",
+      );
       return;
     }
     // The face normal is in the hit object's own frame; the normal matrix turns it into the world's.
@@ -303,23 +349,20 @@ export function installDebug(app: {
       .clone()
       .applyNormalMatrix(new Matrix3().getNormalMatrix(hit.object.matrixWorld));
     // A double-sided model can be hit from behind; the normal should face whoever clicked.
-    if (normal.dot(raycaster.ray.direction) > 0) normal.negate();
-    showPick(pickResult(hit.point.toArray(), normal.toArray(), camera.position.toArray()));
+    if (normal.dot(this.raycaster.ray.direction) > 0) normal.negate();
+    this.showPick(pickResult(hit.point.toArray(), normal.toArray(), camera.position.toArray()));
   }
 
-  // The previous pick, so that two clicks measure a distance: the check of a scan's scale against a
-  // tape measure (docs/capture-tooling.md §5.1).
-  let previousPick: Vec3 | null = null;
-
-  function showPick(result: Pick) {
-    const [dx, dy, dz] = result.position.map((value, i) => value - (previousPick?.[i] ?? value));
-    const distance = previousPick ? Math.hypot(dx ?? 0, dy ?? 0, dz ?? 0) : null;
-    previousPick = result.position;
+  private showPick(result: Pick): void {
+    const previous = this.previousPick;
+    const [dx, dy, dz] = result.position.map((value, i) => value - (previous?.[i] ?? value));
+    const distance = previous ? Math.hypot(dx ?? 0, dy ?? 0, dz ?? 0) : null;
+    this.previousPick = result.position;
     const measured =
       distance === null ? "" : ` Distance from the previous pick: ${distance.toFixed(3)} m.`;
 
     // The spot, with the axes an anchor placed there would have.
-    const marker = layers.pick
+    const marker = this.layers.pick
       .selectAll<d3.BaseType, Pick>("group")
       .data([result])
       .join("group")
@@ -335,7 +378,8 @@ export function installDebug(app: {
       .attr("opacity", SEE_THROUGH);
 
     const json = formatPick(result);
-    pickJson.text(json);
+    const { pickNote } = this;
+    this.pickJson.text(json);
     pickNote.text("Copying…");
     // The clipboard needs a secure page (https or localhost) and the browser's consent.
     Promise.resolve()
@@ -350,27 +394,6 @@ export function installDebug(app: {
           pickNote.text(`The browser would not copy it; select the text below instead.${measured}`),
       );
   }
-
-  // ---- Per frame: the readout. Written four times a second, so that it can be read.
-
-  let frameMs = 0;
-  let sinceWritten = Number.POSITIVE_INFINITY;
-  return {
-    update() {}, // nothing here depends on the app state
-    frame(dt) {
-      frameMs += (dt * 1000 - frameMs) * 0.1; // smoothed over about ten frames
-      sinceWritten += dt;
-      if (sinceWritten < 0.25) return;
-      sinceWritten = 0;
-      // The pose as a scene.json view writes it: metres on the floor, radians.
-      const { x, z, yaw, pitch } = nav.pose;
-      const f = (n: number) => n.toFixed(3);
-      readout.text(
-        `pose  { "x": ${f(x)}, "z": ${f(z)}, "yaw": ${f(yaw)}, "pitch": ${f(pitch)} }\n` +
-          `frame ${frameMs.toFixed(1)} ms`,
-      );
-    },
-  };
 }
 
 /** Axes on each of a selection of <group> nodes: what an anchor's frame looks like. */
