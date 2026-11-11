@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "dev",
+  "splats": [
+    {
+      "id": "fireplace",
+      "url": "fireplace.spz",
+      "paged": false,
+      "transform": { "position": [0, 0, 0], "quaternion": [1, 0, 0, 0], "scale": 1 }
+    }
+  ],
+  "splatRender": { "antialiased": true, "maxSh": { "desktop": 2, "phone": 0 } },
+  "cutouts": [],
+  "models": [],
+  "anchors": [],
+  "views": [{ "id": "start", "pose": { "x": 0, "z": 0, "yaw": 0, "pitch": 0 } }],
+  "nav": {
+    "eyeHeight": 1.6,
+    "radius": 0.3,
+    "walkable": [[[-1, -1], [1, -1], [1, 1], [-1, 1]]],
+    "obstacles": [],
+    "spawn": { "x": 0, "z": 0, "yaw": 0, "pitch": 0 }
+  },
+  "capture": {
+    "note": "Spark's public sample https://sparkjs.dev/assets/splats/fireplace.spz (301k splats), fetched by `just assets-pull` (or `pnpm assets:pull`). It is stored in OpenCV convention (+Y down), which the half-turn about X in `transform` undoes. Its licence is not stated: development only, never deployed."
+  }
+}
