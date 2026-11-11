@@ -1,11 +1,11 @@
-// Real d3-transition on scene nodes, on the fake clock (test/d3-clock.ts).
+// Real d3-transition on scene nodes, on the fake clock (tests/helpers/d3-clock.ts).
 
 import * as d3 from "d3";
 import * as THREE from "three";
 import { beforeEach, expect, test, vi } from "vitest";
-import { useD3Clock } from "../test/d3-clock";
-import { createSceneDocument, type SceneNode } from "./scene-dom";
-import type { SceneSelection } from "./types";
+import { SceneDocument } from "../../src/scenegraph/SceneDocument";
+import type { SceneNode, SceneSelection } from "../../src/scenegraph/SceneNode";
+import { useD3Clock } from "../helpers/d3-clock";
 
 const clock = useD3Clock();
 
@@ -17,7 +17,7 @@ interface Row {
 let root: SceneNode;
 let scene: SceneSelection;
 beforeEach(() => {
-  ({ root, scene } = createSceneDocument(new THREE.Group(), new Map()));
+  ({ root, selection: scene } = new SceneDocument(new THREE.Group(), new Map()));
 });
 
 const heights = () => root.children.map((node) => node.object.scale.y);

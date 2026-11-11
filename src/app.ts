@@ -7,20 +7,20 @@
 // lost), a panel with a Reload button: nothing is restored (§9).
 
 import "./styles/base.css";
-import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
 import * as d3 from "d3";
-import { Group, type PerspectiveCamera, type Scene, Vector3, type WebGLRenderer } from "three";
-import { createData } from "./data";
-import { installDebug } from "./debug";
-import { createNav } from "./nav";
-import { createOverlay } from "./overlay";
-import { installReducedMotion } from "./reduced-motion";
-import { createRenderer, pixelAt } from "./renderer";
-import { createSceneDocument } from "./scene-dom";
-import { createScenePointer } from "./scene-events";
-import { loadScene } from "./scene-loader";
+import { Group, Vector3 } from "three";
+import { Data } from "./engine/Data";
+import { DebugView } from "./engine/DebugView";
+import { Navigation } from "./engine/Navigation";
+import { Overlay } from "./engine/Overlay";
+import { Renderer } from "./engine/Renderer";
+import { installReducedMotion } from "./engine/reduced-motion";
+import type { Anchor, Vec3 } from "./scenegraph/Manifest";
+import { SceneAssets } from "./scenegraph/SceneAssets";
+import { SceneDocument } from "./scenegraph/SceneDocument";
+import { ScenePointer } from "./scenegraph/ScenePointer";
 import { createState, initialState } from "./state";
-import type { Anchor, App, Exhibit, ExhibitContext, MountOptions, Nav, State, Vec3 } from "./types";
+import type { App, Exhibit, ExhibitContext, MountOptions, State } from "./types";
 
 export async function mount(container: HTMLElement, options: MountOptions): Promise<App> {
   container.replaceChildren(); // the host page's static "loading" markup, if it has any
@@ -31,37 +31,40 @@ export async function mount(container: HTMLElement, options: MountOptions): Prom
   container.append(canvas);
 
   const state = createState(initialState());
-  const { renderer, scene, camera, resize } = createRenderer(canvas);
-  const overlay = createOverlay(container);
+  const renderer = new Renderer(canvas);
+  const { scene, camera } = renderer;
+  const overlay = new Overlay(container);
   // Loading, "enter" and error panels go in the overlay's top layer, above the labels and panels.
-  const panels = container.querySelector<HTMLElement>(".ov-modal") ?? container;
+  const panels = overlay.modal;
 
   // Size always comes from the container, never from the window.
   let resized = true;
   const observer = new ResizeObserver(() => {
-    resize(container.clientWidth, container.clientHeight);
+    renderer.resize(container.clientWidth, container.clientHeight);
     resized = true;
   });
   observer.observe(container);
 
-  const testHooks = options.test ? createTestHooks(state, canvas, camera, renderer, scene) : null;
+  const testHooks = options.test ? createTestHooks(state, canvas, renderer) : null;
   if (testHooks) Object.assign(window, { __app: testHooks });
 
   // ---- Loading. Everything that can fail while loading happens inside build().
 
   const loading = showPanel(panels, "Loading…");
   async function build() {
-    const loaded = await loadScene(options.sceneUrl, scene, (stage) => loading.setText(stage));
-    const { manifest } = loaded;
+    const assets = await SceneAssets.load(options.sceneUrl, scene, (stage) =>
+      loading.setText(stage),
+    );
+    const { manifest } = assets;
 
     // The scene DOM: real D3 selections operate on this tree. Each node owns one three.js object.
     const rootObject = new Group();
     scene.add(rootObject);
-    const sceneDom = createSceneDocument(rootObject, loaded.models);
+    const sceneDom = new SceneDocument(rootObject, assets.models);
 
     // Anchors become <group> nodes through an ordinary D3 join, so exhibits can write
     // ctx.scene.select("#S03-W2") or ctx.scene.selectAll(".tray_well"); each carries its Anchor.
-    sceneDom.scene
+    sceneDom.selection
       .selectAll<d3.BaseType, Anchor>("group.anchor")
       .data(manifest.anchors, (d) => d.id)
       .join("group")
@@ -70,31 +73,28 @@ export async function mount(container: HTMLElement, options: MountOptions): Prom
       .attr("position", (d) => d.position)
       .attr("quaternion", (d) => d.quaternion);
 
-    const nav = createNav(canvas, camera, manifest, state);
-    const pointer = createScenePointer(canvas, camera, sceneDom.root, loaded.proxy);
+    const nav = new Navigation(canvas, camera, manifest);
+    nav.on("zone", (zone) => state.set({ zone }));
+    nav.on("focus", (focus) => state.set({ focus }));
+    const pointer = new ScenePointer(canvas, camera, sceneDom.root, assets.proxy);
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     installReducedMotion(() => reducedMotion.matches);
 
     const ctx: ExhibitContext = {
-      scene: sceneDom.scene,
+      scene: sceneDom.selection,
       manifest,
       state,
       overlay,
       nav,
-      data: createData(new URL("data/", document.baseURI).href),
-      setCutout: loaded.setCutout,
+      data: new Data(new URL("data/", document.baseURI).href),
+      setCutout: (id, enabled) => assets.setCutout(id, enabled),
     };
     loading.setText("Preparing the exhibits");
     const exhibits: Exhibit[] = [];
     for (const factory of options.exhibits) exhibits.push(await factory(ctx));
 
-    // The debug view runs as one more exhibit, so that frame() keeps its readout current.
-    if (options.debug) {
-      exhibits.push(
-        installDebug({ scene, camera, canvas, manifest, proxy: loaded.proxy, nav, overlay }),
-      );
-    }
-    return { nav, pointer, exhibits };
+    const debug = options.debug ? new DebugView({ renderer, canvas, assets, nav, overlay }) : null;
+    return { nav, pointer, exhibits, debug };
   }
 
   let built: Awaited<ReturnType<typeof build>>;
@@ -103,12 +103,12 @@ export async function mount(container: HTMLElement, options: MountOptions): Prom
   } catch (error) {
     loading.remove();
     observer.disconnect();
-    renderer.dispose();
+    renderer.webgl.dispose();
     state.set({ phase: "error" });
     showPanel(panels, "The scene could not be loaded.", { detail: messageOf(error) });
     throw error;
   }
-  const { nav, pointer, exhibits } = built;
+  const { nav, pointer, exhibits, debug } = built;
   if (testHooks) testHooks.nav = nav;
 
   // ---- The frame loop
@@ -124,7 +124,7 @@ export async function mount(container: HTMLElement, options: MountOptions): Prom
     const dt = Math.min(nowMs - lastMs, 100) / 1000;
     lastMs = nowMs;
 
-    nav.update(dt); // input → pose → camera; may set zone / focus
+    nav.update(dt); // input → pose → camera; may announce zone / focus
     pointer.update(); // pick; dispatch pointerenter / pointerleave
 
     let change = state.takeChange(); // null if nothing changed since last frame
@@ -134,11 +134,12 @@ export async function mount(container: HTMLElement, options: MountOptions): Prom
     }
     if (change) for (const exhibit of exhibits) exhibit.update(change.state, change.prev);
     for (const exhibit of exhibits) exhibit.frame?.(dt);
+    debug?.tick(dt); // the debug view's readout
 
     // Why: d3 ticks its transitions on its own schedule. Flushing here makes every transition,
     // on scene nodes and on SVG alike, current for this frame before we draw it.
     d3.timerFlush();
-    renderer.render(scene, camera);
+    renderer.render();
     overlay.update(camera); // move world-anchored labels
   }
 
@@ -195,13 +196,7 @@ export async function mount(container: HTMLElement, options: MountOptions): Prom
       pointer.dispose();
       nav.dispose();
       overlay.dispose();
-      scene.traverse((object) => {
-        if (object instanceof SplatMesh || object instanceof SparkRenderer) object.dispose();
-      });
       renderer.dispose();
-      // Browsers allow only a few live WebGL contexts per page; give this one back now rather
-      // than whenever the garbage collector gets to it.
-      renderer.forceContextLoss();
       canvas.remove();
       container.classList.remove("app-container");
     },
@@ -238,17 +233,12 @@ function messageOf(error: unknown): string {
 
 export type TestHooks = ReturnType<typeof createTestHooks>;
 
-function createTestHooks(
-  state: State,
-  canvas: HTMLCanvasElement,
-  camera: PerspectiveCamera,
-  renderer: WebGLRenderer,
-  scene: Scene,
-) {
+function createTestHooks(state: State, canvas: HTMLCanvasElement, renderer: Renderer) {
+  const { camera } = renderer;
   return {
     state,
     /** Set once the scene has loaded. */
-    nav: null as Nav | null,
+    nav: null as Navigation | null,
     /** Where a world point appears, in CSS pixels from the viewport's top left: for page.mouse. */
     project(point: Vec3): { x: number; y: number } {
       const ndc = new Vector3(...point).project(camera);
@@ -259,6 +249,6 @@ function createTestHooks(
       };
     },
     /** The colour drawn at a world point, [r, g, b]. */
-    pixelAt: (point: Vec3) => pixelAt(renderer, scene, camera, point),
+    pixelAt: (point: Vec3) => renderer.pixelAt(point),
   };
 }

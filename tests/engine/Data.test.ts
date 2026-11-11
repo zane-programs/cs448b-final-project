@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "vitest";
-import { createData } from "./data";
+import { Data } from "../../src/engine/Data";
 
 // What the pipeline's generated data-types.ts would say about the fixture tables.
 interface CoverageRow {
@@ -17,12 +17,12 @@ interface FixtureTables {
   file_missing: CoverageRow;
 }
 
-const baseUrl = new URL("../test/fixtures/data/", import.meta.url).href;
+const baseUrl = new URL("../fixtures/data/", import.meta.url).href;
 
 /** Reads fixtures from disk and records every URL asked for. */
 function fixtureData() {
   const fetched: string[] = [];
-  const data = createData<FixtureTables>(baseUrl, async (url) => {
+  const data = new Data<FixtureTables>(baseUrl, async (url) => {
     fetched.push(url.slice(baseUrl.length));
     return JSON.parse(await readFile(new URL(url), "utf8"));
   });

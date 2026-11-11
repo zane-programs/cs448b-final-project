@@ -8,7 +8,7 @@
   "files": {
     "includes": [
       "src/**",
-      "test/**",
+      "tests/**",
       "e2e/**",
       "scripts/**",
       "public/scenes/**/*.json",
@@ -16,7 +16,7 @@
       "*.ts",
       "*.json",
       "!src/engine/data-types.ts",
-      "!test/fixtures"
+      "!tests/fixtures"
     ]
   },
   "formatter": {

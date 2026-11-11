@@ -34,11 +34,7 @@ export function placeholderBars(ctx: ExhibitContext): Exhibit {
   // 3D: a group on an anchor. Local +Y is the anchor's surface normal.
   const bars = ctx.scene.select("#warmer-1").append("group").attr("class", "bars");
   // 2D: an ordinary SVG chart in a screen panel.
-  const svg = d3
-    .select(ctx.overlay.panel("right"))
-    .append("svg")
-    .attr("width", 240)
-    .attr("height", 160);
+  const svg = ctx.overlay.panel("right").append("svg").attr("width", 240).attr("height", 160);
 
   function drawData(rows: Row[]) {
     bars

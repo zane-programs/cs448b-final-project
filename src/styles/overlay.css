@@ -126,7 +126,7 @@
   }
 }
 
-/* Text that only screen readers announce, e.g. a chart's description (see overlay.ts). */
+/* Text that only screen readers announce, e.g. a chart's description (see Overlay.ts). */
 .ov-sr-only {
   position: absolute;
   width: 1px;

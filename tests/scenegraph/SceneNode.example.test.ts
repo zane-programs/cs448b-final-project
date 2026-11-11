@@ -2,15 +2,15 @@
 // codebase. `tsc --noEmit`, which is part of `pnpm check`, compiles this file.
 //
 // Everything between the two rulers is the §3.9 listing as printed, less its `export` (Biome
-// forbids exports from test files). Its imports are the ones below, with "../types" spelled
-// "./types" because this file is not in src/exhibits/. The listing is not run here, because its
-// SVG half needs a browser DOM; what its scene half does is run by scene-dom.test.ts and
-// scene-dom-transitions.test.ts.
+// forbids exports from test files), and with `ctx.overlay.panel()` used as the d3 selection it now
+// returns. Its imports are the ones below, with "../types" spelled "../../src/types" because this
+// file is not in src/exhibits/. The listing is not run here, because its SVG half needs a browser
+// DOM; what its scene half does is run by SceneNode.test.ts and SceneNode.transitions.test.ts.
 
 import * as d3 from "d3";
 import { expectTypeOf, test } from "vitest";
-import type { createSceneDocument } from "./scene-dom";
-import type { Exhibit, ExhibitContext, ExhibitFactory, FilterValue } from "./types";
+import type { SceneDocument } from "../../src/scenegraph/SceneDocument";
+import type { Exhibit, ExhibitContext, ExhibitFactory, FilterValue } from "../../src/types";
 
 /** The one thing §3.9 leaves out. */
 function makePlaceholderRows(seed: FilterValue | undefined): Row[] {
@@ -36,7 +36,7 @@ function placeholderBars(ctx: ExhibitContext): Exhibit {
   // 3D: a group on an anchor. Local +Y is the anchor's surface normal.
   const bars = ctx.scene.select("#warmer-1").append("group").attr("class", "bars");
   // 2D: an ordinary SVG chart in a screen panel.
-  const svg = d3.select(ctx.overlay.panel("right")).append("svg")
+  const svg = ctx.overlay.panel("right").append("svg")
     .attr("width", 240).attr("height", 160);
 
   function drawData(rows: Row[]) {
@@ -81,9 +81,7 @@ function placeholderBars(ctx: ExhibitContext): Exhibit {
 }
 // ------------------------------------------------------------------------------------------ §3.9
 
-test("the §3.9 placeholder is an exhibit, and ctx.scene is what createSceneDocument returns", () => {
+test("the §3.9 placeholder is an exhibit, and ctx.scene is a SceneDocument's selection", () => {
   expectTypeOf(placeholderBars).toExtend<ExhibitFactory>();
-  expectTypeOf<ReturnType<typeof createSceneDocument>["scene"]>().toEqualTypeOf<
-    ExhibitContext["scene"]
-  >();
+  expectTypeOf<SceneDocument["selection"]>().toEqualTypeOf<ExhibitContext["scene"]>();
 });

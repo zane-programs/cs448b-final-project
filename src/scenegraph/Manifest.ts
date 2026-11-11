@@ -1,14 +1,128 @@
-// scene.json validation (docs/architecture.md §5.2).
+// scene.json: its types and its validation (docs/architecture.md §5.2).
 //
-// types.ts is the definition of SceneManifest. The valibot schema here must produce something
-// assignable to it; parseManifest returns the parsed value as a SceneManifest, so the compiler
-// checks that the two agree.
+// The types below are the definition of SceneManifest. The valibot schema after them must produce
+// something assignable to it; parseManifest returns the parsed value as a SceneManifest, so the
+// compiler checks that the two agree.
 //
 // This file is also run directly by Node (scripts/validate-scene.ts), so keep it to erasable
 // TypeScript and to one runtime import, valibot. No DOM, no three.js, no other src/ file.
 
 import * as v from "valibot";
-import type { SceneManifest } from "./types";
+
+// ---- What scene.json holds (docs/architecture.md §13.1)
+
+export type Vec2 = readonly [number, number];
+export type Vec3 = readonly [number, number, number];
+/** x, y, z, w */
+export type Quat = readonly [number, number, number, number];
+
+export interface Pose {
+  /** World metres on the floor plane. */
+  x: number;
+  z: number;
+  /** Radians about +Y. 0 looks along -Z; positive turns left. */
+  yaw: number;
+  /** Radians. Positive looks up. Clamped to ±60°. */
+  pitch: number;
+}
+
+export interface Transform {
+  position: Vec3;
+  quaternion: Quat;
+  scale: number;
+}
+
+export interface SceneManifest {
+  version: 1;
+  id: string;
+  /** If present, asset URLs resolve against this instead of the manifest URL. */
+  assetBase?: string;
+  /** May be empty. */
+  splats: SplatAsset[];
+  splatRender: {
+    antialiased: boolean;
+    maxSh: { desktop: 0 | 1 | 2 | 3; phone: 0 | 1 | 2 | 3 };
+  };
+  cutouts: Cutout[];
+  models: ModelAsset[];
+  anchors: Anchor[];
+  views: View[];
+  nav: NavSpec;
+  /** Capture provenance. Not interpreted. */
+  capture?: Record<string, unknown>;
+}
+
+export interface SplatAsset {
+  id: string;
+  /** .rad when `paged`; otherwise .spz, .ply or .sog. */
+  url: string;
+  /** true only for a .rad built by Spark's build-lod. */
+  paged: boolean;
+  /** Default identity. The real scan omits it: the frame is baked into the file. */
+  transform?: Transform;
+}
+
+export interface Cutout {
+  id: string;
+  shape: "box" | "sphere";
+  /** Centre, world metres. */
+  position: Vec3;
+  quaternion: Quat;
+  /** Box: full extents along local x, y, z. Sphere: size[0] is the diameter. */
+  size: Vec3;
+  /** Metres. Default 0.02. */
+  softEdge?: number;
+  /** Default true. */
+  enabled?: boolean;
+}
+
+export interface ModelAsset {
+  /** Used by `<model src="id">`. */
+  id: string;
+  url: string;
+  /** Load only with ?debug, and show it at the world origin. */
+  debug?: boolean;
+}
+
+export interface Anchor {
+  /** Stable id shared with the data, e.g. "S03-W2". Becomes the scene node's id. */
+  id: string;
+  /** Open set: "tray_well", "station", "screen", ... Becomes a class on the scene node. */
+  type: string;
+  station?: string;
+  label?: string;
+  /** Attach point, world metres. */
+  position: Vec3;
+  /** Local +Y = surface normal, +Z = toward the diner, +X = the diner's right. */
+  quaternion: Quat;
+  /** Usable extent along local X (width) and local Z (depth), centred on `position`. */
+  surface?: { width: number; depth: number };
+  /** Presence inside this radius (metres, on the floor) sets Navigation's zone. */
+  trigger?: { radius: number };
+  /** Not interpreted. */
+  meta?: Record<string, unknown>;
+}
+
+export interface View {
+  id: string;
+  label?: string;
+  pose: Pose;
+}
+
+export interface NavSpec {
+  eyeHeight: number;
+  /** Player collision radius, metres. */
+  radius: number;
+  /** Outer boundaries as [x, z] lists. */
+  walkable: Vec2[][];
+  /** Holes as [x, z] lists. */
+  obstacles: Vec2[][];
+  spawn: Pose;
+  /** collision.glb: pick occlusion and debug picking. Never rendered outside ?debug. */
+  proxy?: string;
+}
+
+// ---- The schema
 
 const positive = v.pipe(v.number(), v.gtValue(0));
 const vec2 = v.strictTuple([v.number(), v.number()]);

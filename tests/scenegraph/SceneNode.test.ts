@@ -1,11 +1,12 @@
 // Real d3-selection on scene nodes: structure, selectors, attributes and the calls that must fail.
-// Transitions are in scene-dom-transitions.test.ts.
+// Transitions are in SceneNode.transitions.test.ts.
 
 import type * as d3 from "d3";
 import * as THREE from "three";
 import { beforeEach, describe, expect, test } from "vitest";
-import { createSceneDocument, type SceneNode } from "./scene-dom";
-import type { Anchor, SceneSelection } from "./types";
+import type { Anchor } from "../../src/scenegraph/Manifest";
+import { SceneDocument } from "../../src/scenegraph/SceneDocument";
+import type { SceneNode, SceneSelection } from "../../src/scenegraph/SceneNode";
 
 interface Row {
   id: string;
@@ -17,7 +18,10 @@ const warmerModel = new THREE.Group().add(new THREE.Mesh());
 let root: SceneNode;
 let scene: SceneSelection;
 beforeEach(() => {
-  ({ root, scene } = createSceneDocument(new THREE.Group(), new Map([["warmer", warmerModel]])));
+  ({ root, selection: scene } = new SceneDocument(
+    new THREE.Group(),
+    new Map([["warmer", warmerModel]]),
+  ));
 });
 
 /** The ids of a node's children, in document order. */

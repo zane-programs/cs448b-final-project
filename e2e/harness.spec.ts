@@ -7,7 +7,7 @@
 // would be either too short or slow; polling stops as soon as the picture is there.
 
 import { expect, type Page, test } from "@playwright/test";
-import type { Vec3 } from "../src/types";
+import type { Vec3 } from "../src/scenegraph/Manifest";
 import type { Harness } from "./harness/harness";
 
 declare global {
