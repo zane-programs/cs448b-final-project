@@ -54,13 +54,14 @@ fi
 
 echo "read $STAGE -> images, masks, sparse/0 of $W"
 echo "running: ${cmd[*]}"
-"${cmd[@]}" 2>&1 | tee "$W/train/brush.log"
+# brush-cli logs "Eval iter N: PSNR x, ssim y" and "Refine iter N, M splats." only at info level.
+RUST_LOG="${RUST_LOG:-info}" "${cmd[@]}" 2>&1 | tee "$W/train/brush.log"
 
 PLY="$OUT/splat_${ITERS}.ply"
 [[ -f "$PLY" ]] || { echo "FAILED: Brush did not write $PLY (see $W/train/brush.log)" >&2; exit 1; }
 cp "$PLY" "$W/splat/master.ply"
 SPLATS="$(LC_ALL=C grep -a -m1 '^element vertex' "$PLY" | awk '{print $3}')"
-PSNR="$(LC_ALL=C grep -aio 'psnr[^0-9]*[0-9.]*' "$W/train/brush.log" | tail -1 | grep -o '[0-9.]*$' || true)"
+PSNR="$(LC_ALL=C grep -ao 'Eval iter [0-9]*: PSNR [0-9.]*' "$W/train/brush.log" | tail -1 | awk '{print $NF}' || true)"
 mkdir -p "$W/reports"
 printf '{\n  "trainer": "brush@%s",\n  "iters": %s,\n  "max_splats": %s,\n  "max_resolution": %s,\n  "splats": %s,\n  "eval_psnr": %s\n}\n' \
   "$BRUSH_COMMIT" "$ITERS" "$MAX_SPLATS" "$MAX_RES" "$SPLATS" "${PSNR:-null}" > "$W/reports/train.json"

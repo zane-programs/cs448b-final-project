@@ -72,7 +72,9 @@ the efficiency cores only):
 - `train_brush.sh` uses a 2 GiB frame cache instead of 6 GiB. macOS cannot throttle the GPU, so a gentle training
   run must also be small: `GENTLE=1 MAX_RES=800 taskpolicy -b capture/pipeline/train_brush.sh W 2000 200000`.
   Run full-size training when the machine is free (`just fast=1 capture-train W`), or on FarmShare.
-- Without `just`: `GENTLE=1 taskpolicy -b uv run capture/pipeline/sfm.py --work W`. Several times slower.
+- Without `just`: `GENTLE=1 taskpolicy -b uv run capture/pipeline/sfm.py --work W`.
+- Gentle is much slower: on the M1 Pro, SIFT on 14 frames of 1920 px took about 20 minutes gently (about 90 s a
+  frame). For the test room's few hundred frames, run `just fast=1 capture-sfm W` when the machine is free.
 
 ## FarmShare (hall-scale training)
 
