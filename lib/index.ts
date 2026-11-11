@@ -6,6 +6,7 @@
 // This file is the whole public surface. Anything it does not export is internal. lib/README.md
 // describes each name; agents/d3-scene.md is the design.
 
+export { type Block, type Explainer, explainer } from "./markdown/explainer";
 export { mount } from "./mount";
 export type { Anchor, Pose, SceneManifest, Vec2, Vec3, View } from "./render/Manifest";
 export { type HtmlSelection, Scene, type SceneClass } from "./Scene";

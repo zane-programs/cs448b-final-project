@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
+import { markdown } from "./lib/markdown/vite";
 
 const lib = fileURLToPath(new URL("./lib", import.meta.url));
 
@@ -7,6 +8,8 @@ export default defineConfig({
   // Relative asset paths, so the built site works from any folder on any static host.
   base: "./",
   build: { target: "es2023" },
+  // Lets a scene import a Markdown explainer: import intro from "./intro.md".
+  plugins: [markdown()],
   resolve: {
     // The project imports the library by name, as it would an installed package:
     //   import * as d3s from "d3-scene";                          lib/index.ts
