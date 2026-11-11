@@ -1,6 +1,6 @@
 ## Lorem ipsum
 
-*Placeholder text.* Dolor sit amet, consectetur adipiscing elit. There are **{{count}}** made-up
+_Placeholder text._ Dolor sit amet, consectetur adipiscing elit. There are **{{count}}** made-up
 rows on the counter, and you are {{place}}.
 
 Hover [row a](#a) or [row b](#b) to find it in the room, or walk to [the counter](#counter).

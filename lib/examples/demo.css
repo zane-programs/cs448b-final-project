@@ -107,3 +107,39 @@
     transition: none;
   }
 }
+
+/* The explainer (demo-explainer.md) and its Back and Next buttons. */
+.demo-explainer h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+.demo-explainer p {
+  margin: 0 0 0.6rem;
+}
+.demo-explainer a {
+  color: #9cc7ff;
+}
+.demo-explainer a:focus-visible {
+  outline: 2px solid var(--d3s-focus);
+  outline-offset: 2px;
+}
+.demo-explainer figure {
+  margin: 0 0 0.6rem;
+}
+.demo-explainer figcaption {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.demo-dots {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.demo-steps {
+  display: flex;
+  gap: 0.5rem;
+}
+.demo-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

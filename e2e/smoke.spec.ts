@@ -173,6 +173,40 @@ test("an <html> node is real HTML, placed where its 3D position projects", async
   await expect(caption).toHaveText(/^a: \d+$/);
 });
 
+test("a Markdown explainer fills its values, draws its D3 block and reports its links", async ({
+  page,
+}) => {
+  await openTestScene(page);
+  await enter(page);
+  const explainer = page.locator(".demo-explainer");
+
+  // {{count}} comes from the datum the scene binds, and follows it.
+  await expect(explainer.locator('[data-value="count"]')).toHaveText("5");
+  await page.getByRole("button", { name: "New numbers" }).click();
+  await expect(explainer.locator('[data-value="count"]')).toHaveText("3");
+
+  // The fence became a figure, with its caption, and the block drew one dot per row into it.
+  const figure = explainer.locator('figure[data-block="demoDots"]');
+  await expect(figure.locator("figcaption")).toHaveText(/drawn by a D3 block/);
+  await expect(figure.locator("circle")).toHaveCount(3);
+
+  // Hovering a link to "#b" highlights row b everywhere, the chart included.
+  await explainer.getByRole("link", { name: "row b" }).hover();
+  await expect(page.locator(".demo-bar-chart rect").nth(1)).toHaveAttribute("fill", "white");
+
+  // Clicking a link to a view named in scene.json walks the camera there: nearer the counter.
+  const z = () => page.evaluate(() => window.__scene?.walk.pose().z ?? Number.NaN);
+  const before = await z();
+  await explainer.getByRole("link", { name: "the counter" }).click();
+  await expect.poll(z).toBeLessThan(before - 1);
+
+  // The second section replaces the first, and is the only one a screen reader is given.
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(explainer.getByRole("heading", { name: "Sed do eiusmod" })).toBeVisible();
+  await expect(explainer.getByRole("heading", { name: "Lorem ipsum" })).toBeHidden();
+  await expect(explainer.locator('[data-value="step"]')).toHaveText("2");
+});
+
 test("4. without WebGL 2 a message shows instead of the scene", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { value: () => null });

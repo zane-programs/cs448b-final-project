@@ -69,8 +69,7 @@ function readImport(fence: Fence): void {
   const { text, start } = fence.body;
   const match = IMPORT.exec(text);
   if (!match) {
-    fence.problem =
-      'a d3 fence holds one import, for example: import { myBlock } from "./blocks"';
+    fence.problem = 'a d3 fence holds one import, for example: import { myBlock } from "./blocks"';
     return;
   }
   const [, list = "", , path = ""] = match;

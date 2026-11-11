@@ -90,7 +90,9 @@ export function explainer(sections: string[], blocks: Record<string, Block>) {
           const name = this.dataset.block ?? "";
           const block = blocks[name];
           if (!block) throw new Error(`the explainer has no block called "${name}"`);
-          d3.select(this).datum(datum).call(block, ...args);
+          d3.select(this)
+            .datum(datum)
+            .call(block, ...args);
         });
     });
   }

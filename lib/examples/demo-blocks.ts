@@ -28,7 +28,10 @@ export function demoDots(
     .join((enter) => enter.insert("svg", ":first-child").attr("class", "demo-dots"))
     .attr("viewBox", `0 0 ${WIDTH} ${HEIGHT}`)
     .attr("role", "img")
-    .attr("aria-label", `${rows.length} made-up values, from ${rows.map((d) => formatValue(d.value)).join(", ")}`)
+    .attr(
+      "aria-label",
+      `${rows.length} made-up values, from ${rows.map((d) => formatValue(d.value)).join(", ")}`,
+    )
     .selectAll<SVGCircleElement, DemoMark>("circle")
     .data(rows, (d) => d.id)
     .join("circle")
