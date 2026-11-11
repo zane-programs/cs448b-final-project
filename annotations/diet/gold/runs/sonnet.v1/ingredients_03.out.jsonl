@@ -1,0 +1,50 @@
+{"term": "dehydrated potato", "justification": "Dried potato.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "banana", "justification": "A fruit.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "radish", "justification": "A vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "lamb", "justification": "Lamb is red meat other than beef or pork.", "is_ingredient": true, "contains": ["other_red_meat"], "may_contain": [], "unsure": false}
+{"term": "deli meats", "justification": "Sliced meats whose species the term does not give.", "is_ingredient": true, "contains": ["meat_unspecified"], "may_contain": [], "unsure": false}
+{"term": "scallions/ green onions", "justification": "An allium vegetable, here inside an allergen-free note's list but still a plant.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "(assorted) breads", "justification": "Breads in a sandwich-bar list; breads can include milk or egg and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "unsure": false}
+{"term": "summer squash", "justification": "A vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "red bell peppers", "justification": "A vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "sodium carbonate", "justification": "A mineral leavening salt.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "vegan yogurt", "justification": "Vegan marks a plant-based yogurt.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chef's choice grilled vegan option", "justification": "A menu placeholder, not an ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "red 3", "justification": "A synthetic dye.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "salsa roja", "justification": "A red chili and tomato salsa, plant based.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "pea", "justification": "A legume.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "sodium tripolyphosphate", "justification": "A mineral phosphate salt.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "and any similar wild varieties", "justification": "A fragment of an allergen-free note, not an ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "catfish", "justification": "Catfish is a finfish.", "is_ingredient": true, "contains": ["fish"], "may_contain": [], "unsure": false}
+{"term": "organic expeller pressed palm fruit oil", "justification": "A vegetable oil.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "overnight oats", "justification": "Oats soaked in liquid; in this allergen-free list the liquid is the alternative milk, so nothing animal is named.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "butternut squash", "justification": "A vegetable; the name only sounds dairy.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "diced potatoes", "justification": "Cut potatoes.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chow mein noodles", "justification": "Chow mein noodles are often egg noodles but the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["egg"], "unsure": false}
+{"term": "soy oil", "justification": "A vegetable oil.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "rice milk", "justification": "A plant milk.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "vegan pesto sauce", "justification": "Vegan marks a pesto without cheese.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "seasonal vegetables", "justification": "Vegetables.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "tomato puree", "justification": "Pureed tomato.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "or sunflower oil", "justification": "A fragment split from a list of oil options; nothing animal either way.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "ancho chipotle powder", "justification": "A ground chili spice.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "shallots", "justification": "An allium vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "salt and pepper", "justification": "Seasonings.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "baked chicken", "justification": "A prepared item named for its meat.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "unsure": false}
+{"term": "natural flavors", "justification": "Natural flavours count as nothing animal under the policy defaults.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chili guajillo", "justification": "A dried chili pepper.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chicken soup base", "justification": "A soup base named for chicken.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "unsure": false}
+{"term": "tomato sauce", "justification": "A tomato sauce, plant based.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "whole grains", "justification": "Grains.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "banana leaves", "justification": "Plant leaves used for wrapping.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "seed bars", "justification": "Seed bars are often bound with honey and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["honey"], "unsure": false}
+{"term": "white corn", "justification": "A grain.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "this includes garlic", "justification": "A fragment of an allergen-free note, not an ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "canola/olive oil blend", "justification": "Vegetable oils.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chicken fat", "justification": "Chicken fat is poultry by name.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "unsure": false}
+{"term": "plantains", "justification": "A fruit.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "flame-roasted corn", "justification": "Roasted corn.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "green chilis", "justification": "Chili peppers.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "and olive oils", "justification": "A fragment of an oil list; nothing animal.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "assorted meat and vegetarian pizzas", "justification": "An assortment that by name includes meat pizzas (species unknown) which normally carry cheese, but which is served varies.", "is_ingredient": true, "contains": [], "may_contain": ["meat_unspecified", "dairy"], "unsure": false}
+{"term": "mochi bites", "justification": "Small rice cakes, plant based as named.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}

@@ -1,0 +1,445 @@
+{
+ "schema_version": 1,
+ "date": "2026-11-02",
+ "weekday": "Monday",
+ "source": "https://rdeapps.stanford.edu/dininghallmenu/",
+ "n_items": 9,
+ "halls": {
+  "Arrillaga": {
+   "name": "Arrillaga Family Dining Commons",
+   "meals": {
+    "Breakfast": {
+     "status": "ok",
+     "header": "2026-11-02 | Breakfast at Arrillaga",
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 2,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "ok",
+       "n_items": 3,
+       "fingerprint": "07f3965f0000",
+       "raw": "raw/2026-11-02/Arrillaga__Breakfast__c2026-11-01.html.gz"
+      },
+      {
+       "collected_on": "2026-11-02",
+       "status": "ok",
+       "n_items": 4,
+       "fingerprint": "48b200980000",
+       "raw": "raw/2026-11-02/Arrillaga__Breakfast__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": [
+      {
+       "order": 0,
+       "name": "Copper Kettle Oatmeal",
+       "item_id": "901001",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "steel cut oats, water, salt",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 1,
+       "name": "Sunrise Scramble",
+       "item_id": "901002",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "eggs, butter, chives, salt",
+       "allergens": [
+        "EGG",
+        "MILK"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": true,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 2,
+       "name": "Seasonal Fruit",
+       "item_id": "901003",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 3,
+       "name": "Buttermilk Griddle Cakes",
+       "item_id": "901004",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "wheat flour, buttermilk, eggs, sugar, baking powder",
+       "allergens": [
+        "EGG",
+        "MILK",
+        "WHEAT"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": true,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      }
+     ]
+    },
+    "Brunch": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-02/Arrillaga__Brunch__c2026-11-01.html.gz"
+      },
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-02/Arrillaga__Brunch__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Lunch": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 1,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "ok",
+       "n_items": 5,
+       "fingerprint": "9309674c0000",
+       "raw": "raw/2026-11-02/Arrillaga__Lunch__c2026-11-01.html.gz"
+      },
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-02/Arrillaga__Lunch__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Dinner": {
+     "status": "ok",
+     "header": "2026-11-02 | Dinner at Arrillaga",
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 1,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "ok",
+       "n_items": 4,
+       "fingerprint": "160e9d650000",
+       "raw": "raw/2026-11-02/Arrillaga__Dinner__c2026-11-01.html.gz"
+      },
+      {
+       "collected_on": "2026-11-02",
+       "status": "ok",
+       "n_items": 4,
+       "fingerprint": "160e9d650000",
+       "raw": "raw/2026-11-02/Arrillaga__Dinner__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": [
+      {
+       "order": 0,
+       "name": "Smoky Pork Bao",
+       "item_id": "902005",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "pork shoulder, bao bun (wheat flour, water, yeast, sugar), hoisin sauce, scallions",
+       "allergens": [
+        "SOY",
+        "WHEAT"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": false,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 1,
+       "name": "Ember Beef Stew *NOT HALAL*",
+       "item_id": "902008",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "beef, red wine, potatoes, carrots, beef stock",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 2,
+       "name": "Composed Garden Salad",
+       "item_id": "902014",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 3,
+       "name": "Jade Fried Rice",
+       "item_id": "902012",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "jasmine rice, peas, eggs, soy sauce, sesame oil",
+       "allergens": [
+        "EGG",
+        "SESAME",
+        "SOY",
+        "WHEAT"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": true,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      }
+     ]
+    }
+   }
+  },
+  "FlorenceMoore": {
+   "name": "Florence Moore Dining",
+   "meals": {
+    "Breakfast": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-02/FlorenceMoore__Breakfast__c2026-11-01.html.gz"
+      },
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-02/FlorenceMoore__Breakfast__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Brunch": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-02/FlorenceMoore__Brunch__c2026-11-01.html.gz"
+      },
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-02/FlorenceMoore__Brunch__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Lunch": {
+     "status": "ok",
+     "header": "2026-11-02 | Lunch at FlorenceMoore",
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 1,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "ok",
+       "n_items": 1,
+       "fingerprint": "b4b7c8f80000",
+       "raw": "raw/2026-11-02/FlorenceMoore__Lunch__c2026-11-01.html.gz"
+      },
+      {
+       "collected_on": "2026-11-02",
+       "status": "ok",
+       "n_items": 1,
+       "fingerprint": "b4b7c8f80000",
+       "raw": "raw/2026-11-02/FlorenceMoore__Lunch__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": [
+      {
+       "order": 0,
+       "name": "Dining Hall Closed",
+       "item_id": "",
+       "item_id_kind": "named",
+       "description": "",
+       "ingredients": "",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": false,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      }
+     ]
+    },
+    "Dinner": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-02/FlorenceMoore__Dinner__c2026-11-01.html.gz"
+      },
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-02/FlorenceMoore__Dinner__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    }
+   }
+  }
+ }
+}

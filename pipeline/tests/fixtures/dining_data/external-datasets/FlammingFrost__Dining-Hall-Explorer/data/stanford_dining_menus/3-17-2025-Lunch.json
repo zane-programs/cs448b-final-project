@@ -1,0 +1,96 @@
+{
+ "Arrillaga Family Dining Commons": [],
+ "Branner Dining": [
+  {
+   "dish_name": "Toastie Station (Branner)",
+   "ingredients": "gluten-free bread, vegan cheese, tomato",
+   "allergens": "",
+   "trace_allergens": "",
+   "dietary_icons": [
+    "Vegan",
+    "Gluten Free"
+   ]
+  },
+  {
+   "dish_name": "Moonlight Lentil Stew",
+   "ingredients": "brown lentils, onions, carrots, mystery spice blend, vegetable broth",
+   "allergens": "",
+   "trace_allergens": "",
+   "dietary_icons": [
+    "Vegan",
+    "Gluten Free",
+    "Halal"
+   ]
+  },
+  {
+   "dish_name": "Jade Fried Rice",
+   "ingredients": "jasmine rice, peas, eggs, soy sauce, sesame oil",
+   "allergens": "EGG, SESAME, SOY, WHEAT",
+   "trace_allergens": "",
+   "dietary_icons": [
+    "Vegetarian",
+    "Halal"
+   ]
+  },
+  {
+   "dish_name": "Hearthstone Cheese Pizza",
+   "ingredients": "pizza dough (wheat flour, water, yeast), mozzarella cheese, tomato sauce",
+   "allergens": "MILK, WHEAT",
+   "trace_allergens": "",
+   "dietary_icons": [
+    "Vegetarian",
+    "Halal"
+   ]
+  }
+ ],
+ "EVGR Dining": [],
+ "Florence Moore Dining": [],
+ "Gerhard Casper Dining": [],
+ "Lakeside Dining": [],
+ "Ricker Dining": [],
+ "Stern Dining": [
+  {
+   "dish_name": "Garden Minestrone",
+   "ingredients": "vegetable broth, tomatoes, white beans, ditalini pasta",
+   "allergens": "WHEAT",
+   "trace_allergens": "",
+   "dietary_icons": [
+    "Vegetarian"
+   ]
+  },
+  {
+   "dish_name": "Crispy Sesame Tofu",
+   "ingredients": "tofu, sesame seeds, cornstarch, canola oil, tamari",
+   "allergens": "SESAME, SOY",
+   "trace_allergens": "COCONUT, EGG, FISH, PEANUTS, SESAME, SHELLFISH, SOY, TREENUTS",
+   "dietary_icons": [
+    "Vegan",
+    "Gluten Free",
+    "Halal"
+   ]
+  },
+  {
+   "dish_name": "Composed Garden Salad",
+   "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+   "allergens": "",
+   "trace_allergens": "",
+   "dietary_icons": [
+    "Vegan",
+    "Gluten Free",
+    "Halal"
+   ]
+  },
+  {
+   "dish_name": "Buttered Sweet Corn",
+   "ingredients": "corn, butter, salt",
+   "allergens": "MILK",
+   "trace_allergens": "",
+   "dietary_icons": [
+    "Vegetarian",
+    "Gluten Free",
+    "Halal"
+   ]
+  }
+ ],
+ "Wilbur Dining": []
+}

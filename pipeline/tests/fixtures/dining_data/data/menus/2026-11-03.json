@@ -1,0 +1,364 @@
+{
+ "schema_version": 1,
+ "date": "2026-11-03",
+ "weekday": "Tuesday",
+ "source": "https://rdeapps.stanford.edu/dininghallmenu/",
+ "n_items": 8,
+ "halls": {
+  "Arrillaga": {
+   "name": "Arrillaga Family Dining Commons",
+   "meals": {
+    "Breakfast": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-03/Arrillaga__Breakfast__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Brunch": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-03/Arrillaga__Brunch__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Lunch": {
+     "status": "ok",
+     "header": "2026-11-03 | Lunch at Arrillaga",
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 1,
+     "captures": [
+      {
+       "collected_on": "2026-11-02",
+       "status": "ok",
+       "n_items": 4,
+       "fingerprint": "8a12560d0000",
+       "raw": "raw/2026-11-03/Arrillaga__Lunch__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": [
+      {
+       "order": 0,
+       "name": "Moonlight Lentil Stew",
+       "item_id": "902006",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "brown lentils, onions, carrots, mystery spice blend, vegetable broth",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 1,
+       "name": "Jade Fried Rice",
+       "item_id": "902012",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "jasmine rice, peas, eggs, soy sauce, sesame oil",
+       "allergens": [
+        "EGG",
+        "SESAME",
+        "SOY",
+        "WHEAT"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": true,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 2,
+       "name": "Composed Garden Salad",
+       "item_id": "902014",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 3,
+       "name": "Penne Pomodoro",
+       "item_id": "902007",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "penne pasta (gluten-free), tomato sauce (tomatoes, garlic, basil), contains 2% or less of: salt",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      }
+     ]
+    },
+    "Dinner": {
+     "status": "ok",
+     "header": "2026-11-03 | Dinner at Arrillaga",
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 1,
+     "captures": [
+      {
+       "collected_on": "2026-11-02",
+       "status": "ok",
+       "n_items": 4,
+       "fingerprint": "160e9d650000",
+       "raw": "raw/2026-11-03/Arrillaga__Dinner__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": [
+      {
+       "order": 0,
+       "name": "Citrus Salmon",
+       "item_id": "902016",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "salmon, orange zest, olive oil, dill",
+       "allergens": [
+        "FISH"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 1,
+       "name": "Buttered Sweet Corn",
+       "item_id": "902002",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "corn, butter, salt",
+       "allergens": [
+        "MILK"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": true,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 2,
+       "name": "Garden Minestrone",
+       "item_id": "902004",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "vegetable broth, tomatoes, white beans, ditalini pasta, parmesan cheese",
+       "allergens": [
+        "MILK",
+        "WHEAT"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": true,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 3,
+       "name": "Crispy Sesame Tofu",
+       "item_id": "902013",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "tofu, sesame seeds, cornstarch, canola oil, tamari",
+       "allergens": [
+        "SESAME",
+        "SOY"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      }
+     ]
+    }
+   }
+  },
+  "FlorenceMoore": {
+   "name": "Florence Moore Dining",
+   "meals": {
+    "Breakfast": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-03/FlorenceMoore__Breakfast__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Brunch": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-03/FlorenceMoore__Brunch__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Lunch": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-03/FlorenceMoore__Lunch__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Dinner": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-02",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-02",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-03/FlorenceMoore__Dinner__c2026-11-02.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    }
+   }
+  }
+ }
+}

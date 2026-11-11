@@ -1,0 +1,103 @@
+# Stanford dining halls, walked through
+
+An interactive data visualization of Stanford dining hall menus, set inside a navigable 3D scan
+(a Gaussian splat) of Arrillaga Family Dining Commons. Data-driven 3D marks and ordinary 2D charts
+are both written as D3, and they stay in step as you walk around. Final project for Stanford
+CS 448B (Data Visualization), Fall 2026.
+
+## Run it
+
+Needs Node 24 and pnpm 10 for the web app, and [uv](https://docs.astral.sh/uv/) for the Python
+tools. Everything can be run through [`just`](https://just.systems) (`brew install just`), a small
+command runner: type `just` in the repository to list every shortcut. `just` is a convenience and
+never a requirement. Each shortcut wraps one ordinary command, shown beside it below and readable
+in the single [`justfile`](justfile).
+
+```sh
+just install    # pnpm install --frozen-lockfile
+just dev        # pnpm dev        local dev server
+just check      # pnpm check      lint, type-check, unit tests, production build
+```
+
+### Commands
+
+| Shortcut | What it runs | What it does |
+|---|---|---|
+| **Web app** | | |
+| `just install` | `pnpm install --frozen-lockfile` | Install dependencies |
+| `just dev` | `pnpm dev` | Run the site locally with live reload |
+| `just check` | `pnpm check` | Lint, type-check, unit tests, production build |
+| `just test` | `pnpm test` | Unit tests only |
+| `just e2e` | `pnpm e2e` | Browser tests on the real GPU (headless Chromium; first run `pnpm exec playwright install chromium`) |
+| `just build` | `pnpm build` | Production build into `dist/` |
+| `just preview` | `pnpm preview` | Serve the production build locally |
+| `just format` | `pnpm format` | Auto-format and apply safe lint fixes |
+| **Scenes** | | |
+| `just validate-scene PATH` | `pnpm validate-scene PATH` | Check a `scene.json` against the schema |
+| `just assets-pull` | `pnpm assets:pull` | Download the development scan files |
+| `just make-test-scene` | `node scripts/make-test-scene.mjs` | Regenerate the small synthetic scene the tests use |
+| `just build-rad INPUT` | `scripts/build-rad.sh INPUT` | Convert a trained splat into a streamable `.rad` |
+| **Data** | | |
+| `just data-build` | `uv run pipeline/build.py` | Rebuild the unified dining tables into `build/` (reads the raw data, never writes it) |
+| `just data-test` | `uv run pytest pipeline/tests` | Pipeline tests on small committed fixtures |
+| `just data-compare` | `uv run pipeline/checks/compare_to_old.py` | Regression report against the old pipeline's table |
+| **Labelling** | | |
+| `just label-ingredients` | `uv run pipeline/annotate/label_app/server.py ingredients` | Review proposed labels for ingredient terms: agree or correct |
+| `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` | Review proposed vegetarian / vegan labels for dishes |
+| `just label-conflicts` | `uv run pipeline/annotate/label_app/server.py conflicts` | Rule on label conflicts |
+| `just label-demo TASK` | the same, on made-up sample items | Try the review page |
+| **iOS capture app** ([`capture/ios/README.md`](capture/ios/README.md)) | | |
+| `just ios-test` | `swift test --package-path capture/ios/CaptureCore` | Unit tests for the capture app's camera-free code |
+| `just ios-build` | `xcodebuild -project capture/ios/AFDCCapture.xcodeproj -scheme AFDCCapture -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build` | Compile the app for a device, unsigned |
+| `just ios-open` | `open capture/ios/AFDCCapture.xcodeproj` | Open the app in Xcode |
+
+More shortcuts (data export and diet labels, capture processing, the menu collector) are added to
+this table as those parts land. The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
+
+**Background priority.** On macOS the heavy shortcuts (builds, tests, and later splat training and
+data rebuilds) run at background priority, so the machine stays usable while they work. Add
+`fast=1` to run at normal priority: `just fast=1 check`. On other systems this does nothing.
+
+## Read it
+
+Start with [`docs/architecture.md`](docs/architecture.md), §1 "How to read this codebase". In short:
+`src/main.ts` is the entry point, the frame loop is one function in `src/app.ts`, D3 chains turn into
+three.js objects in `src/scene-dom.ts`, and the visualization itself lives in `src/exhibits/`.
+
+## Repository map
+
+| Path | What |
+|---|---|
+| `src/` | The web app (TypeScript, D3, three.js, Spark) |
+| `public/scenes/` | Scene manifests (`scene.json`); the large scan files are hosted outside git |
+| `public/data/` | Data tables for the browser, written by the pipeline |
+| `pipeline/` | The data pipeline: raw menu sources → unified tables → `public/data/` |
+| `capture/` | The capture app and the processing pipeline that turns a scan into a scene |
+| `eda/` | Exploratory analysis scripts |
+| `scripts/` | Small command-line tools (`validate-scene`, `build-rad.sh`, `assets:pull`) |
+| `docs/` | Specs and research: architecture, data pipeline, capture tooling |
+| `justfile` | The one list of command shortcuts (see "Commands" above) |
+
+## Before submission (Zane's to-do)
+
+- [ ] **Go back through the reference labels yourself.** The check set for the diet labels
+  (150 ingredient terms, 60 dishes) is currently Claude Sonnet's labels, accepted provisionally
+  and wholesale on 2026-11-10. Run `just label-ingredients` and `just label-dishes`: each item shows
+  Sonnet's label; `A` agrees, or set the right label and add a reason. It resumes where you stop.
+  Start with the 11 terms where your own hand label and Sonnet's differ
+  (`annotations/diet/gold/ingredient_gold.v1.disagreements.csv`). Until this is done, any accuracy
+  figure in the write-up must be described as agreement with Sonnet's labels, apart from the 52
+  terms you labelled by hand. Details: `annotations/diet/gold/README.md`.
+- [ ] Complete the "Credits and AI use" section below.
+
+## Credits and AI use
+
+Placeholder; to be completed before submission.
+
+- **Data.** Menu data comes from Stanford R&DE Dining's published menus and from community
+  archives of them, including Stanfood (https://stanfood.live) by Alexander Yue, used with
+  permission. The full source list and per-source credit lines are generated into
+  `public/data/catalog.json`.
+- **Libraries.** D3, three.js, Spark (Gaussian splat renderer by World Labs).
+- **AI use.** AI coding assistants (Claude) were used in researching, specifying and writing this
+  project. A fuller statement of what was AI-assisted will go here.

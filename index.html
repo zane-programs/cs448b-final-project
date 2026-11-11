@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stanford dining halls</title>
+    <style>
+      /* Full-viewport host page. The app itself only ever sizes to its container (#app). */
+      html, body { height: 100%; margin: 0; background: #111; color: #eee; font-family: system-ui, sans-serif; }
+      #app { position: relative; width: 100%; height: 100%; }
+      /* Shown until the script replaces it, so a slow connection does not see a blank page. */
+      .preboot { margin: 0; position: absolute; inset: 0; display: grid; place-items: center; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <p class="preboot" role="status">Loading…</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

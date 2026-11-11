@@ -1,0 +1,40 @@
+Ingredient,Dish,Meal,Date,Index,Vegetarian,Vegan,Gluten-Free
+brown lentils,Moonlight Lentil Stew,lunch,2024-11-02,0,False,True,True
+onions,Moonlight Lentil Stew,lunch,2024-11-02,0,False,True,True
+carrots,Moonlight Lentil Stew,lunch,2024-11-02,0,False,True,True
+tofu,Crispy Sesame Tofu,dinner,2024-11-02,1,False,True,True
+sesame seeds,Crispy Sesame Tofu,dinner,2024-11-02,1,False,True,True
+romaine,Composed Garden Salad,dinner,2024-11-03,3,False,True,True
+tofu,Crispy Sesame Tofu,lunch,2024-11-05,1,False,True,True
+romaine,Composed Garden Salad,dinner,2024-11-05,3,False,True,True
+chicken thigh,Harbor Chicken Skewers,dinner,2024-11-02,1,False,False,True
+garlic,Harbor Chicken Skewers,dinner,2024-11-02,1,False,False,True
+corn,Buttered Sweet Corn,dinner,2024-11-03,2,True,False,True
+butter,Buttered Sweet Corn,dinner,2024-11-03,2,True,False,True
+salt,Buttered Sweet Corn,dinner,2024-11-03,2,True,False,True
+corn,Buttered Sweet Corn,dinner,2024-11-03,2,True,False,True
+butter,Buttered Sweet Corn,dinner,2024-11-03,2,True,False,True
+salt,Buttered Sweet Corn,dinner,2024-11-03,2,True,False,True
+brown lentils,Moonlight Lentil Stew,lunch,2024-11-05,0,False,True,True
+onions,Moonlight Lentil Stew,lunch,2024-11-05,0,False,True,True
+pizza dough (wheat flour,Hearthstone Cheese Pizza,dinner,2024-11-05,2,True,False,False
+salmon,Citrus Salmon,lunch,2024-11-02,5,False,False,True
+orange zest,Citrus Salmon,lunch,2024-11-02,5,False,False,True
+vegetable broth,Garden Minestrone,dinner,2024-11-03,0,True,False,False
+tomatoes,Garden Minestrone,dinner,2024-11-03,0,True,False,False
+white beans,Garden Minestrone,dinner,2024-11-03,0,True,False,False
+jasmine rice,Jade Fried Rice,dinner,2024-11-04,4,True,False,False
+chicken thigh,Harbor Chicken Skewers,dinner,2024-11-05,0,False,False,True
+romaine,Composed Garden Salad,lunch,2024-11-02,3,False,True,True
+cucumber,Composed Garden Salad,lunch,2024-11-02,3,False,True,True
+pizza dough (wheat flour,Hearthstone Cheese Pizza,dinner,2024-11-02,6,True,False,False
+water,Hearthstone Cheese Pizza,dinner,2024-11-02,6,True,False,False
+vegetable broth,Garden Minestrone,dinner,2024-11-04,0,True,False,False
+salmon,Citrus Salmon,lunch,2024-11-05,4,False,False,True
+jasmine rice,Jade Fried Rice,lunch,2024-11-02,2,True,False,False
+peas,Jade Fried Rice,lunch,2024-11-02,2,True,False,False
+eggs,Jade Fried Rice,lunch,2024-11-02,2,True,False,False
+corn,Buttered Sweet Corn,dinner,2024-11-02,4,True,False,True
+butter,Buttered Sweet Corn,dinner,2024-11-02,4,True,False,True
+,Golden Keftedes,dinner,2024-11-03,5,False,False,False
+penne pasta (gluten-free),Penne Pomodoro,lunch,2024-11-05,3,False,True,True

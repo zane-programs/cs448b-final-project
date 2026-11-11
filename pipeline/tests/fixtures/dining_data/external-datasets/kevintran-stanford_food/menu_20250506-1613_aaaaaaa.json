@@ -1,0 +1,146 @@
+{
+ "5/6/2025 - Tuesday": {
+  "Lunch": {
+   "participating_halls_count": 5,
+   "available_everywhere": [
+    {
+     "name": "Penne Pomodoro",
+     "ingredients": "penne pasta (gluten-free), tomato sauce (tomatoes, garlic, basil), contains 2% or less of: salt",
+     "allergens": "None",
+     "trace_allergens": "None mentioned",
+     "dietary_info": {
+      "gluten_free": true,
+      "vegetarian": false,
+      "vegan": false,
+      "halal": false
+     }
+    },
+    {
+     "name": "Composed Garden Salad",
+     "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+     "allergens": "None",
+     "trace_allergens": "None mentioned",
+     "dietary_info": {
+      "gluten_free": true,
+      "vegetarian": false,
+      "vegan": false,
+      "halal": false
+     }
+    },
+    {
+     "name": "Moonlight Lentil Stew",
+     "ingredients": "brown lentils, onions, carrots, mystery spice blend, vegetable broth",
+     "allergens": "None",
+     "trace_allergens": "None mentioned",
+     "dietary_info": {
+      "gluten_free": true,
+      "vegetarian": false,
+      "vegan": false,
+      "halal": false
+     }
+    }
+   ],
+   "exclusive_by_hall": {
+    "Arrillaga Family Dining Commons": [
+     {
+      "name": "Harbor Chicken Skewers",
+      "ingredients": "chicken thigh, garlic, lemon juice, olive oil, salt",
+      "allergens": "None",
+      "trace_allergens": "COCONUT, EGG, FISH, PEANUTS, SESAME, SHELLFISH, SOY, TREENUTS",
+      "dietary_info": {
+       "gluten_free": true,
+       "vegetarian": false,
+       "vegan": false,
+       "halal": false
+      }
+     }
+    ],
+    "Stern Dining": [
+     {
+      "name": "Jade Fried Rice",
+      "ingredients": "jasmine rice, peas, eggs, soy sauce, sesame oil",
+      "allergens": "EGG, SESAME, SOY, WHEAT",
+      "trace_allergens": "None mentioned",
+      "dietary_info": {
+       "gluten_free": false,
+       "vegetarian": false,
+       "vegan": false,
+       "halal": false
+      }
+     }
+    ]
+   },
+   "partially_shared": [
+    {
+     "details": {
+      "name": "Crispy Sesame Tofu",
+      "ingredients": "tofu, sesame seeds, cornstarch, canola oil, tamari",
+      "allergens": "SESAME, SOY",
+      "trace_allergens": "None mentioned",
+      "dietary_info": {
+       "gluten_free": true,
+       "vegetarian": false,
+       "vegan": false,
+       "halal": false
+      }
+     },
+     "served_at": [
+      "Branner Dining",
+      "Lakeside Dining",
+      "Wilbur Dining"
+     ]
+    }
+   ]
+  }
+ },
+ "5/7/2025 - Wednesday": {
+  "Lunch": {
+   "participating_halls_count": 2,
+   "available_everywhere": [
+    {
+     "name": "Ember Beef Stew *NOT HALAL*",
+     "ingredients": "beef, red wine, potatoes, carrots, beef stock",
+     "allergens": "None",
+     "trace_allergens": "None mentioned",
+     "dietary_info": {
+      "gluten_free": true,
+      "vegetarian": false,
+      "vegan": false,
+      "halal": false
+     }
+    }
+   ],
+   "exclusive_by_hall": {
+    "Arrillaga Family Dining Commons": [
+     {
+      "name": "Citrus Salmon",
+      "ingredients": "salmon, orange zest, olive oil, dill",
+      "allergens": "FISH",
+      "trace_allergens": "None mentioned",
+      "dietary_info": {
+       "gluten_free": true,
+       "vegetarian": false,
+       "vegan": false,
+       "halal": false
+      }
+     }
+    ],
+    "Stern Dining": [
+     {
+      "name": "Smoky Pork Bao",
+      "ingredients": "pork shoulder, bao bun (wheat flour, water, yeast, sugar), hoisin sauce, scallions",
+      "allergens": "SOY, WHEAT",
+      "trace_allergens": "None mentioned",
+      "dietary_info": {
+       "gluten_free": false,
+       "vegetarian": false,
+       "vegan": false,
+       "halal": false
+      }
+     }
+    ]
+   },
+   "partially_shared": []
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "arrillaga",
+  "splats": [],
+  "splatRender": { "antialiased": true, "maxSh": { "desktop": 2, "phone": 0 } },
+  "cutouts": [],
+  "models": [],
+  "anchors": [],
+  "views": [{ "id": "entrance", "pose": { "x": 0, "z": 6, "yaw": 0, "pitch": 0 } }],
+  "nav": {
+    "eyeHeight": 1.6,
+    "radius": 0.3,
+    "walkable": [[[-25, -17], [25, -17], [25, 17], [-25, 17]]],
+    "obstacles": [],
+    "spawn": { "x": 0, "z": 6, "yaw": 0, "pitch": 0 }
+  },
+  "capture": {
+    "note": "Placeholder until the capture lane delivers the scan: no splats yet, and the walkable area is only the hall's rough footprint. The real file adds assetBase (the R2 folder), the .rad files, cutouts, anchors and the collision proxy."
+  }
+}

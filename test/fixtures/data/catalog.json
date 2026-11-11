@@ -1,0 +1,93 @@
+{
+  "catalog_version": 1,
+  "snapshot": {
+    "id": "fixture00000",
+    "inputs_sha256": "",
+    "reference_sha256": "",
+    "sources": [
+      {
+        "source": "fixture",
+        "tier": 1,
+        "kind": "test",
+        "priority": 1,
+        "files": 0,
+        "bytes": 0,
+        "first_date": "2025-09-01",
+        "last_date": "2025-11-30",
+        "rows_ingested": 0,
+        "rows_in_unified": 0,
+        "name": "Test fixture",
+        "author": null,
+        "url": null,
+        "attribution": "Test fixture, not real data"
+      }
+    ],
+    "annotations": [],
+    "unified": {
+      "offerings": 0,
+      "services": 0,
+      "dishes": 0,
+      "first_date": "2025-09-01",
+      "last_date": "2025-11-30",
+      "defects_applied": {}
+    }
+  },
+  "provenance_classes": {
+    "observed": "Read from a source.",
+    "derived": "Computed from observed fields.",
+    "inferred": "Estimated by a rule or model.",
+    "annotated": "Added by hand."
+  },
+  "tables": {
+    "coverage_columns": {
+      "file": "coverage_columns.json",
+      "sha256": "",
+      "bytes": 0,
+      "grain": "month x hall",
+      "scope": "test fixture; same rows as coverage_rows, stored as columns",
+      "shape": "columns",
+      "row_count": 3,
+      "first_date": "2025-09",
+      "last_date": "2025-11",
+      "columns": [
+        { "name": "month", "type": "string", "nullable": false, "provenance": "derived", "description": "Calendar month, YYYY-MM." },
+        { "name": "hall", "type": "string", "nullable": false, "provenance": "observed", "description": "Dining hall." },
+        { "name": "n_services", "type": "number", "nullable": false, "provenance": "derived", "description": "Services with a menu." },
+        { "name": "open", "type": "boolean", "nullable": false, "provenance": "annotated", "description": "Whether the hall was open." },
+        { "name": "sources", "type": "string[]", "nullable": false, "provenance": "observed", "description": "Sources with rows that month." },
+        { "name": "note", "type": "string", "nullable": true, "provenance": "annotated", "description": "Free-text remark." }
+      ]
+    },
+    "coverage_rows": {
+      "file": "coverage_rows.json",
+      "sha256": "",
+      "bytes": 0,
+      "grain": "month x hall",
+      "scope": "test fixture; same rows as coverage_columns, stored as rows",
+      "shape": "rows",
+      "row_count": 3,
+      "first_date": "2025-09",
+      "last_date": "2025-11",
+      "columns": [
+        { "name": "month", "type": "string", "nullable": false, "provenance": "derived", "description": "Calendar month, YYYY-MM." },
+        { "name": "hall", "type": "string", "nullable": false, "provenance": "observed", "description": "Dining hall." },
+        { "name": "n_services", "type": "number", "nullable": false, "provenance": "derived", "description": "Services with a menu." },
+        { "name": "open", "type": "boolean", "nullable": false, "provenance": "annotated", "description": "Whether the hall was open." },
+        { "name": "sources", "type": "string[]", "nullable": false, "provenance": "observed", "description": "Sources with rows that month." },
+        { "name": "note", "type": "string", "nullable": true, "provenance": "annotated", "description": "Free-text remark." }
+      ]
+    },
+    "file_missing": {
+      "file": "file_missing.json",
+      "sha256": "",
+      "bytes": 0,
+      "grain": "none",
+      "scope": "test fixture; listed here, but no file exists",
+      "shape": "rows",
+      "row_count": 0,
+      "first_date": null,
+      "last_date": null,
+      "columns": []
+    }
+  }
+}

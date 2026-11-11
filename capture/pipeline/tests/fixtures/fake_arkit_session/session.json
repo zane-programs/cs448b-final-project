@@ -1,0 +1,66 @@
+{
+  "app_version" : "1.0 (1)",
+  "arkit" : {
+    "depth_semantic" : "sceneDepth",
+    "gating" : {
+      "max_angular_deg_s" : 45,
+      "max_speed_m_s" : 0.8,
+      "min_interval_s" : 0.2,
+      "min_rotation_deg" : 7,
+      "min_translation_m" : 0.15
+    },
+    "image" : {
+      "format" : "jpeg",
+      "quality" : 0.9
+    },
+    "video_format" : {
+      "fps" : 30,
+      "height" : 270,
+      "width" : 480
+    },
+    "video_hdr" : false,
+    "world_alignment" : "gravity",
+    "world_id" : "6F1C0E0A-0000-4000-8000-000000000001"
+  },
+  "camera_lock" : {
+    "wide" : {
+      "exposure_duration_s" : 0.008333,
+      "geometric_distortion_correction" : true,
+      "iso" : 640,
+      "lens_position" : 0.82,
+      "wb_gains" : [
+        2.01,
+        1,
+        1.73
+      ],
+      "wb_temperature_k" : 3600,
+      "wb_tint" : 0
+    }
+  },
+  "counts" : {
+    "dropped_queue" : 0,
+    "frames_kept" : 3,
+    "frames_seen" : 46,
+    "skipped_motion" : 0,
+    "skipped_tracking" : 0
+  },
+  "device" : {
+    "model" : "iPhone16,2",
+    "system_version" : "26.0"
+  },
+  "dual_lens" : null,
+  "ended_at_utc" : "2026-11-12T06:14:05Z",
+  "mode" : "arkit",
+  "note" : "SYNTHETIC fixture written by CaptureCore's FakeARKitSessionTests, not a real capture. Scene in the ARKit world: wall = plane z=-3, floor = plane y=-1.4, red disc of radius 0.3 on the wall centred at (0.5, -0.4, -3). Depth is distance along the view axis; depth pixel (i, j) looks along the ray of K scaled by (depth_w / w, depth_h / h).",
+  "schema_version" : 1,
+  "session_id" : "20261112T061403Z_fixture_arkit",
+  "started_at_utc" : "2026-11-12T06:14:03Z",
+  "stop_reason" : "user",
+  "warnings" : {
+    "low_light_s" : 0,
+    "settings_drift_events" : 0,
+    "thermal_max" : "nominal",
+    "too_fast_s" : 0
+  },
+  "zone" : "fixture"
+}

@@ -94,7 +94,7 @@ All times are in seconds on the **host clock**, which is the same timebase as `A
   },
   "dual_lens": {                         // null in ARKit mode
     "streams": [ { "lens": "wide", "file": "video_wide.mov", "width": 1920, "height": 1440, "fps": 30,
-                   "codec": "hevc", "bitrate_bps": 25000000 },
+                   "codec": "hevc", "bitrate_bps": 25000000, "complete": true },
                  { "lens": "ultrawide", … } ],
     "multicam_formats": { "wide": ["1920x1440@30", …], "ultrawide": [ … ] },   // everything isMultiCamSupported
     "hardware_cost": 0.71, "system_pressure_cost": 0.55,
@@ -104,6 +104,16 @@ All times are in seconds on the **host clock**, which is the same timebase as `A
   "warnings": { "too_fast_s": 0.0, "low_light_s": 0.0, "settings_drift_events": 0, "thermal_max": "nominal" }
 }
 ```
+
+**Details fixed by the app as built** (implemented in `capture/ios/CaptureCore/Sources/CaptureCore/SessionFormat.swift`; the pipeline reads these):
+
+- `dual_lens.streams[].complete` is `false` when that movie's writer failed (for example the app was sent to the background mid-recording): the `.mov` then holds only its finished 10-second fragments, and its frame CSV may list frames the movie lacks. The pipeline must not trust that CSV's tail. A stream that recorded no frames is left out of `streams` and its file deleted.
+- Absent values are an explicit `null`, not a missing key: `arkit` / `dual_lens`, `ended_at_utc` and `stop_reason` in a session that was not closed, and a frame's `depth`, `confidence`, `exif_exposure_s`, `exif_iso`. `camera_lock` is `{}` when the cameras were not locked.
+- CSV files have one header row with the column names of §1.1. `events.jsonl` lines are `{"t", "event", "detail"}`; events from before the recording started come first, so their `t` can precede the first frame.
+- `counts` in dual-lens mode cover both lenses together. `frames_kept` always equals the number of lines in `frames.jsonl` (ARKit) or data rows in the two frame CSVs (dual-lens). `dropped_queue` counts writer-queue stalls, once each, not frames.
+- `tracking` is `normal`, `not_available`, or `limited:` plus `initializing`, `excessive_motion`, `insufficient_features` or `relocalizing`.
+- `motion.csv`: `gx,gy,gz` is rotation rate in rad/s; `ax,ay,az` is gravity plus user acceleration, in g.
+- Depth is distance along the view axis. The fixture assumes the depth map covers the same field of view as the image (intrinsics scaled by `depth_w / w` and `depth_h / h`); whether that holds for the 16:9 4K format is settled on the device (checklist step 5).
 
 ### 1.3 `frames.jsonl` (ARKit mode, one line per kept frame)
 
