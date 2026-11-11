@@ -88,8 +88,11 @@ export async function mount(container: HTMLElement, options: MountOptions): Prom
     const exhibits: Exhibit[] = [];
     for (const factory of options.exhibits) exhibits.push(await factory(ctx));
 
+    // The debug view runs as one more exhibit, so that frame() keeps its readout current.
     if (options.debug) {
-      installDebug({ scene, root: sceneDom.root, manifest, proxy: loaded.proxy, nav, overlay });
+      exhibits.push(
+        installDebug({ scene, camera, canvas, manifest, proxy: loaded.proxy, nav, overlay }),
+      );
     }
     return { nav, pointer, exhibits };
   }
