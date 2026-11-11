@@ -145,8 +145,17 @@ against opaque depth and blended over what is behind them, but never write depth
 "Phone" means `matchMedia("(pointer: coarse)")` matches. It changes only the two values above.
 There is no tier system.
 
-Loading: `.rad` → `new SplatMesh({ url, paged: true })`; anything else (the dev sample) →
-`new SplatMesh({ url, lod: true })`. Await `initialized`.
+Loading: `.rad` → `new SplatMesh({ url, paged: true })`; anything else (the test and dev scenes
+only) → `new SplatMesh({ url })`, drawn whole with no levels of detail. Await `initialized`, which
+means the file's data is ready, not that anything is on screen yet; for a paged file it resolves
+before any byte is fetched, so the loader also awaits the `.rad` header (`mesh.paged.getRadMeta()`)
+to turn a wrong URL into an error.
+
+Why not `lod: true` for non-paged files (found by Lane A on Spark 2.4.0): about one load in four,
+a level-of-detail update that arrives before the first one was drawn is dropped
+(`SparkRenderer.updateLodIndices`), and the view stays on the coarsest level, one grey blob over
+everything, until the camera moves. Paged `.rad` files take a different path and are not affected,
+and the real scan ships as paged `.rad`.
 
 Cutouts: one `SplatEdit({ rgbaBlendMode: MULTIPLY, softEdge })` per cutout holding one
 `SplatEditSdf({ type: BOX | SPHERE, opacity: 0 })`, added to the three.js scene. For a box,
@@ -447,7 +456,7 @@ src/
   scene-dom.ts       SceneNode, SceneDocument: the virtual DOM that D3 drives
   scene-events.ts    picking; pointer events on scene nodes
   reduced-motion.ts  the one place transition durations are zeroed
-  renderer.ts        WebGLRenderer, Spark, camera, resize, context loss
+  renderer.ts        WebGLRenderer, Spark, camera, resize (context loss is handled in app.ts)
   scene-loader.ts    scene.json → splats, cutouts, models, proxy
   manifest.ts        scene.json validation (valibot schema)
   nav.ts             input, movement, zone and focus, flyTo
@@ -771,8 +780,9 @@ These are checked by hand with `?debug`, not by tests.
   button then starts the experience.
 - **WebGL context lost:** stop the loop and show a message with a "Reload" button. Nothing is
   restored.
-- **No WebGL2:** `main.ts` tests `getContext("webgl2")` first and shows a static panel (text, a
-  poster image, a link to the video). There is no 2D-only version.
+- **No WebGL2:** `main.ts` tests `getContext("webgl2")` first and shows a static panel. It is text
+  only for now; the poster image and the link to the video are added when those exist. There is no
+  2D-only version.
 - **Reduced motion:** §3.6.
 - **Mobile** means recent iPhones: touch navigation (§6), the responsive overlay (§7), Spark's iOS
   budget. Nothing broader is promised or tested.
@@ -847,8 +857,15 @@ No assertion depends on wall-clock time or machine load. No test restates the im
 3. With ↑ held, `clock.runFor(1000)` moves the pose forward and sets `state.zone`.
 4. With `getContext` stubbed to return `null`, the fallback panel is visible.
 
-`window.__app` (`state`, `nav`, a `project` helper) exists only when `mount` is given
-`{ test: true }`.
+`window.__app` (`state`, `nav`, a `project` helper, and `pixelAt`, the colour drawn at a world
+point) exists only when `mount` is given `{ test: true }`. `nav` is null until the scene has loaded.
+
+The tests need the full Chromium build (`channel: "chromium"`; install with
+`pnpm exec playwright install chromium`): Playwright's default headless shell renders WebGL in
+software, where a splat scene never finishes drawing. A machine with no GPU falls back to software
+rendering too, so these tests are run locally, not in CI. Two Playwright projects: `smoke` runs
+against the production build, `dev` (the renderer harness and the two-instances-on-one-page test,
+pages the production build does not contain) against the dev server.
 
 **Deliberately not tested:** screenshots, frame rate, Spark's internals, how any chart looks, real
 phones and the real scan (a manual checklist before each review).

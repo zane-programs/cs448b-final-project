@@ -71,6 +71,11 @@ validate-scene PATH:
 assets-pull:
     pnpm assets:pull
 
+# Regenerate the small synthetic scene the tests use (public/scenes/test/)
+[group('scenes')]
+make-test-scene:
+    node scripts/make-test-scene.mjs
+
 # Convert a trained splat (.ply or .spz) into a streamable .rad file next to it
 [group('scenes')]
 build-rad INPUT *FLAGS:

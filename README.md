@@ -28,13 +28,14 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just dev` | `pnpm dev` | Run the site locally with live reload |
 | `just check` | `pnpm check` | Lint, type-check, unit tests, production build |
 | `just test` | `pnpm test` | Unit tests only |
-| `just e2e` | `pnpm e2e` | Browser smoke tests (headless Chromium) |
+| `just e2e` | `pnpm e2e` | Browser tests on the real GPU (headless Chromium; first run `pnpm exec playwright install chromium`) |
 | `just build` | `pnpm build` | Production build into `dist/` |
 | `just preview` | `pnpm preview` | Serve the production build locally |
 | `just format` | `pnpm format` | Auto-format and apply safe lint fixes |
 | **Scenes** | | |
 | `just validate-scene PATH` | `pnpm validate-scene PATH` | Check a `scene.json` against the schema |
 | `just assets-pull` | `pnpm assets:pull` | Download the development scan files |
+| `just make-test-scene` | `node scripts/make-test-scene.mjs` | Regenerate the small synthetic scene the tests use |
 | `just build-rad INPUT` | `scripts/build-rad.sh INPUT` | Convert a trained splat into a streamable `.rad` |
 | **Data** | | |
 | `just data-build` | `uv run pipeline/build.py` | Rebuild the unified dining tables into `build/` (reads the raw data, never writes it) |
