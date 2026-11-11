@@ -1,6 +1,13 @@
 period,start,end,label,basis,evidence
-summer,2022-06-16,2022-09-14,Summer 2022,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"
-summer,2023-06-16,2023-09-14,Summer 2023,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"
-summer,2024-06-16,2024-09-14,Summer 2024,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"
-summer,2025-06-16,2025-09-14,Summer 2025,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"
-summer,2026-06-16,2026-09-14,Summer 2026,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"
+summer,2022-06-09,2022-09-22,Summer 2022,documented,"Most halls closed for the summer after dinner on 2022-06-08 and fall service began Friday 2022-09-23 (report §3, §6) (docs/research/04-hall-schedules.md)"
+summer,2023-06-15,2023-09-14,Summer 2023,approximation,"Halls other than Arrillaga and Lakeside closed on 2023-06-14 (report §3). No fall-2023 opening notice was found, so the end is the fixed term boundary common.term() uses (docs/research/04-hall-schedules.md)"
+summer,2024-06-13,2024-09-14,Summer 2024,documented,Halls closed for summer quarter after dinner on 2024-06-12 (report §3). The days before fall opening are the separate window that follows (docs/research/04-hall-schedules.md)
+break,2024-09-15,2024-09-19,Fall 2024 opening,documented,Halls opened for breakfast on 2024-09-20; menus for the days before it are pre-opening (report §6) (docs/research/04-hall-schedules.md)
+break,2024-11-23,2024-11-29,Thanksgiving 2024,menu_cadence,No 2024 Thanksgiving notice was found; seven halls have no menus from 2024-11-23 (report §6) (docs/research/04-hall-schedules.md)
+break,2024-12-11,2025-01-05,Winter break 2024-25,documented,R&DE Winter Holiday Closure 2024 notice: the first hall (Branner) closed after dinner on 2024-12-10 and the last reopened on 2025-01-06 (report §6). The researched table has rows for Branner only (docs/research/04-hall-schedules.md)
+summer,2025-06-12,2025-09-14,Summer 2025,approximation,"The first halls closed for the summer after dinner on 2025-06-11 (report §3). The fall-2025 opening is not documented (menus start 2025-09-20), so the end is the fixed term boundary common.term() uses (docs/research/04-hall-schedules.md)"
+break,2025-11-22,2025-11-28,Thanksgiving 2025,documented,R&DE Thanksgiving 2025 notice: halls other than Arrillaga and Lakeside closed after dinner on Friday 2025-11-21 and reopened from Saturday 2025-11-29 (report §6) (docs/research/04-hall-schedules.md)
+break,2025-12-11,2026-01-02,Winter break 2025-26,documented,R&DE Winter 2025 notice: the first halls closed on 2025-12-10 and service resumed with brunch on Saturday 2026-01-03 (report §6) (docs/research/04-hall-schedules.md)
+break,2026-03-21,2026-03-27,Spring break 2026,documented,R&DE Spring Break 2026 notice: halls other than Arrillaga and Lakeside closed after dinner on Friday 2026-03-20 and reopened from Saturday 2026-03-28 (report §6) (docs/research/04-hall-schedules.md)
+summer,2026-06-11,2026-09-14,Summer 2026,documented,The first halls closed for the summer after dinner on 2026-06-10 (report §3). The days before fall opening are the separate window that follows (docs/research/04-hall-schedules.md)
+break,2026-09-15,2026-09-17,Fall 2026 opening,documented,Fall hours began Friday 2026-09-18; menus for the days before it are pre-opening or move-in (report §6) (docs/research/04-hall-schedules.md)
