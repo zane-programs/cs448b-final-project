@@ -1,0 +1,7 @@
+key,value,options,meaning
+cheese_is_vegetarian,yes,yes|no|unknown,"Cheeses count as vegetarian although some use animal rennet. no: a list with a cheese term is not vegetarian; unknown: its vegetarian label is unknown. Confirmed by the owner, 2026-11-10"
+refined_sugar_is_vegan,yes,yes|no|unknown,"Cane or unspecified sugar counts as vegan although some is refined with bone char. no / unknown: a list with such a term is not vegan / has an unknown vegan label (vegetarian is unaffected). Confirmed by the owner, 2026-11-10"
+natural_flavor_is_vegan,yes,yes|no|unknown,"Natural flavors count as vegan (and so as vegetarian). no / unknown: a list with a natural_flavor term is not vegan / has an unknown vegan label. Confirmed by the owner, 2026-11-10"
+mono_diglycerides_is_vegan,yes,yes|no|unknown,"Mono- and diglycerides count as vegan. no / unknown: as for natural flavors. Confirmed by the owner, 2026-11-10"
+other_additive_is_vegan,yes,yes|no|unknown,"Additives whose source can be animal (L-cysteine, vitamin D3, lactic acid, stearates) count as vegan. no / unknown: as for natural flavors. Confirmed by the owner, 2026-11-10"
+honey_is_vegan,no,yes|no|unknown,"Honey is not vegan: a list with a honey term is not vegan. yes: honey is ignored for vegan; unknown: a list with honey has an unknown vegan label. Confirmed by the owner, 2026-11-10"

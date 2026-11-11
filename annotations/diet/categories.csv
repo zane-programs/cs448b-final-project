@@ -1,0 +1,12 @@
+category,kind,definition
+beef,meat,"cattle meat, veal, tallow, beef stock or base"
+pork,meat,"pig meat, ham, bacon, lard, pork stock"
+other_red_meat,meat,"lamb, mutton, goat, game"
+meat_unspecified,meat,"meat whose species the term does not give (sausage, meatballs, deli meats, meat stock)"
+poultry,meat,"chicken, turkey, duck, their fat, stock or base"
+fish,meat,"finfish and products made from them (anchovy, fish sauce, bonito, Worcestershire sauce)"
+shellfish,meat,crustaceans and molluscs and products made from them
+other_animal,meat,"animal-derived, none of the above: gelatin, collagen, carmine, animal rennet, shellac, isinglass, unspecified animal fat"
+dairy,animal product,milk and anything made from it
+egg,animal product,"eggs and foods defined by them (mayonnaise, aioli, egg noodles)"
+honey,animal product,honey and other bee products
