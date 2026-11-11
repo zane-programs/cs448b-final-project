@@ -1,0 +1,55 @@
+{
+  "name": "vscode-d3-scene",
+  "displayName": "d3 fences for d3-scene explainers",
+  "description": "Completion, error underlines, go-to-definition and TypeScript highlighting inside d3 fences of Markdown explainers.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "cs448b",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "files": [
+    "dist/extension.js",
+    "syntaxes"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "markdown.d3.codeblock",
+        "path": "./syntaxes/d3-fence.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.d3.typescript": "typescript"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "bundle": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js",
+    "package": "tsc --noEmit -p . && pnpm run bundle && vsce package --no-dependencies --skip-license --allow-missing-repository --out vscode-d3-scene.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/vscode": "1.100.0",
+    "@vscode/vsce": "4.1.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "@vscode/vsce-sign",
+      "esbuild"
+    ]
+  }
+}

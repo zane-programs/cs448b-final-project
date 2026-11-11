@@ -22,8 +22,12 @@ const meshesIn = (selection: { node(): unknown }) => {
   });
   return meshes;
 };
-const colourOf = (mesh: THREE.Mesh | undefined) =>
-  (mesh?.material as THREE.MeshBasicMaterial).color.getHexString();
+/** The one material of a mesh that must exist. */
+function materialOf(mesh: THREE.Mesh | undefined): THREE.MeshBasicMaterial {
+  if (!mesh) throw new Error("the node has no mesh");
+  return mesh.material as THREE.MeshBasicMaterial;
+}
+const colourOf = (mesh: THREE.Mesh | undefined) => materialOf(mesh).color.getHexString();
 
 /** A model of two red meshes, as a .glb with two parts would load. */
 function twoPartModel(): THREE.Group {
@@ -158,9 +162,9 @@ describe("shading", () => {
   test("swaps the kind of material and keeps the node's fill and opacity", () => {
     const box = scene.append("box").attr("fill", "red").attr("opacity", 0.5).attr("shading", "lit");
     const [mesh] = meshesIn(box);
-    expect(mesh?.material).toBeInstanceOf(THREE.MeshStandardMaterial);
+    expect(materialOf(mesh)).toBeInstanceOf(THREE.MeshStandardMaterial);
     expect(colourOf(mesh)).toBe("ff0000");
-    expect((mesh?.material as THREE.Material).opacity).toBe(0.5);
+    expect(materialOf(mesh).opacity).toBe(0.5);
 
     box.attr("shading", "toon");
     expect(meshesIn(box)[0]?.material).toBeInstanceOf(THREE.MeshToonMaterial);
