@@ -1,0 +1,176 @@
+{
+ "status": "success",
+ "value": {
+  "favorites": [],
+  "foods": {
+   "fx0018chia": {
+    "allergens": [],
+    "name": "Midnight Chia Pudding",
+    "photo": null
+   },
+   "fx0009min": {
+    "allergens": [
+     "WHEAT",
+     "vegetarian"
+    ],
+    "name": "Garden Minestrone",
+    "photo": null
+   },
+   "fx0019grain": {
+    "allergens": [],
+    "name": "Craveable Grain Bowl",
+    "photo": null
+   },
+   "fx0020noodle": {
+    "allergens": [
+     "SOY",
+     "WHEAT"
+    ],
+    "name": "Lantern Noodle Soup",
+    "photo": null
+   },
+   "fx0008pud": {
+    "allergens": [
+     "MILK"
+    ],
+    "name": "Vanilla Cloud Pudding",
+    "photo": null
+   },
+   "fx0001oat": {
+    "allergens": [
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Copper Kettle Oatmeal",
+    "photo": "https://fixture-not-a-real-host.convex.cloud/api/storage/fx0001oat"
+   },
+   "fx0002scr": {
+    "allergens": [
+     "EGG",
+     "MILK",
+     "vegetarian",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Sunrise Scramble",
+    "photo": null
+   },
+   "fx0003fruit": {
+    "allergens": [
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Seasonal Fruit",
+    "photo": null
+   },
+   "fx0004pan": {
+    "allergens": [
+     "EGG",
+     "MILK",
+     "WHEAT",
+     "vegetarian"
+    ],
+    "name": "Buttermilk Griddle Cakes",
+    "photo": null
+   },
+   "fx0017toast": {
+    "allergens": [
+     "MILK",
+     "WHEAT"
+    ],
+    "name": "Toastie Station",
+    "photo": null
+   },
+   "fx0007sal": {
+    "allergens": [
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Composed Garden Salad",
+    "photo": null
+   },
+   "fx0010rice": {
+    "allergens": [
+     "EGG",
+     "SESAME",
+     "SOY",
+     "WHEAT",
+     "vegetarian",
+     "halal"
+    ],
+    "name": "Jade Fried Rice",
+    "photo": null
+   }
+  },
+  "rows": [
+   [
+    "fx0018chia",
+    "evgr",
+    "breakfast"
+   ],
+   [
+    "fx0009min",
+    "stern",
+    "lunch"
+   ],
+   [
+    "fx0019grain",
+    "stern",
+    "lunch"
+   ],
+   [
+    "fx0020noodle",
+    "stern",
+    "lunch"
+   ],
+   [
+    "fx0008pud",
+    "stern",
+    "lunch"
+   ],
+   [
+    "fx0001oat",
+    "branner",
+    "breakfast"
+   ],
+   [
+    "fx0002scr",
+    "branner",
+    "breakfast"
+   ],
+   [
+    "fx0003fruit",
+    "branner",
+    "breakfast"
+   ],
+   [
+    "fx0004pan",
+    "branner",
+    "breakfast"
+   ],
+   [
+    "fx0017toast",
+    "florence moore (conferences only)",
+    "lunch"
+   ],
+   [
+    "fx0007sal",
+    "florence moore (conferences only)",
+    "lunch"
+   ],
+   [
+    "fx0010rice",
+    "florence moore (conferences only)",
+    "lunch"
+   ],
+   [
+    "fx0019grain",
+    "florence moore (conferences only)",
+    "lunch"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "status": "success",
+ "value": {
+  "favorites": [],
+  "foods": {
+   "fx0001oat": {
+    "allergens": [
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Copper Kettle Oatmeal",
+    "photo": "https://fixture-not-a-real-host.convex.cloud/api/storage/fx0001oat"
+   },
+   "fx0002scr": {
+    "allergens": [
+     "EGG",
+     "MILK",
+     "vegetarian",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Sunrise Scramble",
+    "photo": null
+   },
+   "fx0003fruit": {
+    "allergens": [
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Seasonal Fruit",
+    "photo": null
+   },
+   "fx0004pan": {
+    "allergens": [
+     "EGG",
+     "MILK",
+     "WHEAT",
+     "vegetarian"
+    ],
+    "name": "Buttermilk Griddle Cakes",
+    "photo": null
+   },
+   "fx0005chk": {
+    "allergens": [
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Harbor Chicken Skewers",
+    "photo": null
+   },
+   "fx0006piz": {
+    "allergens": [
+     "MILK",
+     "WHEAT",
+     "vegetarian",
+     "halal"
+    ],
+    "name": "Hearthstone Cheese Pizza",
+    "photo": "https://fixture-not-a-real-host.convex.cloud/api/storage/fx0006piz"
+   },
+   "fx0007sal": {
+    "allergens": [
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Composed Garden Salad",
+    "photo": null
+   },
+   "fx0008pud": {
+    "allergens": [
+     "MILK"
+    ],
+    "name": "Vanilla Cloud Pudding",
+    "photo": null
+   },
+   "fx0009min": {
+    "allergens": [
+     "WHEAT",
+     "vegetarian"
+    ],
+    "name": "Garden Minestrone",
+    "photo": null
+   },
+   "fx0010rice": {
+    "allergens": [
+     "EGG",
+     "SESAME",
+     "SOY",
+     "WHEAT",
+     "vegetarian",
+     "halal"
+    ],
+    "name": "Jade Fried Rice",
+    "photo": null
+   },
+   "fx0011tofu": {
+    "allergens": [
+     "SESAME",
+     "SOY",
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Crispy Sesame Tofu",
+    "photo": null
+   },
+   "fx0012soup": {
+    "allergens": [],
+    "name": "Chef’s Choice Soup",
+    "photo": null
+   },
+   "fx0013fish": {
+    "allergens": [
+     "FISH",
+     "gluten-free"
+    ],
+    "name": "Citrus Salmon",
+    "photo": null
+   },
+   "fx0014corn": {
+    "allergens": [
+     "MILK",
+     "vegetarian",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Buttered Sweet Corn",
+    "photo": null
+   },
+   "fx0015len": {
+    "allergens": [
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Moonlight Lentil Stew",
+    "photo": null
+   },
+   "fx0016pas": {
+    "allergens": [
+     "vegan",
+     "gluten-free"
+    ],
+    "name": "Penne Pomodoro",
+    "photo": null
+   },
+   "fx0017toast": {
+    "allergens": [
+     "MILK",
+     "WHEAT"
+    ],
+    "name": "Toastie Station",
+    "photo": null
+   }
+  },
+  "rows": [
+   [
+    "fx0001oat",
+    "arrillaga",
+    "breakfast"
+   ],
+   [
+    "fx0001oat",
+    "arrillaga",
+    "breakfast"
+   ],
+   [
+    "fx0002scr",
+    "arrillaga",
+    "breakfast"
+   ],
+   [
+    "fx0003fruit",
+    "arrillaga",
+    "breakfast"
+   ],
+   [
+    "fx0004pan",
+    "arrillaga",
+    "breakfast"
+   ],
+   [
+    "fx0005chk",
+    "arrillaga",
+    "dinner"
+   ],
+   [
+    "fx0006piz",
+    "arrillaga",
+    "dinner"
+   ],
+   [
+    "fx0007sal",
+    "arrillaga",
+    "dinner"
+   ],
+   [
+    "fx0008pud",
+    "arrillaga",
+    "dinner"
+   ],
+   [
+    "fx0009min",
+    "stern",
+    "lunch"
+   ],
+   [
+    "fx0010rice",
+    "stern",
+    "lunch"
+   ],
+   [
+    "fx0011tofu",
+    "stern",
+    "lunch"
+   ],
+   [
+    "fx0012soup",
+    "stern",
+    "lunch"
+   ],
+   [
+    "fx0013fish",
+    "casper",
+    "dinner"
+   ],
+   [
+    "fx0014corn",
+    "casper",
+    "dinner"
+   ],
+   [
+    "fx0015len",
+    "casper",
+    "dinner"
+   ],
+   [
+    "fx0016pas",
+    "casper",
+    "dinner"
+   ],
+   [
+    "fx0017toast",
+    "flomo",
+    "lunch"
+   ],
+   [
+    "fx0007sal",
+    "flomo",
+    "lunch"
+   ],
+   [
+    "fx0010rice",
+    "flomo",
+    "lunch"
+   ],
+   [
+    "fx0003fruit",
+    "flomo",
+    "lunch"
+   ]
+  ]
+ }
+}

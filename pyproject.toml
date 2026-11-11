@@ -1,0 +1,27 @@
+# One Python environment for pipeline/ (the data build) and eda/ (analysis scripts).
+#   uv run pipeline/build.py        build the unified tables from the raw data directory
+#   uv run pytest pipeline/tests    invariant tests on the committed fixtures (no raw data needed)
+[project]
+name = "stanford-dining-pipeline"
+version = "0.1.0"
+description = "Builds the unified Stanford dining-hall menu tables and the browser's data files"
+requires-python = ">=3.12"
+# Everything pipeline/ imports. Exact versions are pinned by uv.lock (docs/data-pipeline.md §2.3).
+dependencies = ["duckdb>=1.1", "pyarrow>=17"]
+
+[dependency-groups]
+# Installed by default by `uv run`: the test runner, and the libraries only eda/ uses.
+dev = ["pytest>=8", "pandas>=2.2", "matplotlib>=3.9", "numpy>=2", "brotli>=1.1"]
+
+# The project is installed into the environment in editable mode, so every script and test can
+# write `from pipeline import common` whichever directory it is started from.
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["pipeline/tests"]
+addopts = "-q"
