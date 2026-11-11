@@ -8,7 +8,7 @@
     uv run capture/pipeline/align.py --work W                  # after editing frame.json
     uv run capture/pipeline/align.py --work W --arkit-only CLIP  # fallback when SfM failed for a clip
 
-Steps (docs/capture-tooling.md §3.3, "align.py in detail"):
+Steps (agents/capture-tooling.md §3.3, "align.py in detail"):
 1. Pair SfM camera centres with ARKit camera centres by image name, per ARKit world (world_id).
 2. Per world, a robust Sim(3) SfM -> ARKit world (pycolmap.estimate_sim3d_robust, 0.10 m inlier threshold).
 3. Reference world = most inliers. Report each world's scale relative to it (metric consistency) and the angle

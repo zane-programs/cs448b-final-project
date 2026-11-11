@@ -8,15 +8,15 @@
   "files": {
     "includes": [
       "src/**",
-      "test/**",
+      "tests/**",
       "e2e/**",
       "scripts/**",
       "public/scenes/**/*.json",
       "index.html",
       "*.ts",
       "*.json",
-      "!src/data-types.ts",
-      "!test/fixtures"
+      "!src/engine/data-types.ts",
+      "!tests/fixtures"
     ]
   },
   "formatter": {

@@ -1,4 +1,4 @@
-"""Stage 2: one menu per service (docs/data-pipeline.md §4.3).
+"""Stage 2: one menu per service (agents/data-pipeline.md §4.3).
 
 A service is one date x hall x meal. Several sources can list the same service; this stage
 keeps the whole menu of exactly one of them, the one with the lowest priority number in

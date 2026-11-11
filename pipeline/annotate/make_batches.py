@@ -1,4 +1,4 @@
-"""Turn a worklist into numbered batch files for one model pass (docs/data-pipeline.md §6.9, step 2).
+"""Turn a worklist into numbered batch files for one model pass (agents/data-pipeline.md §6.9, step 2).
 
     uv run pipeline/annotate/make_batches.py ingredient             run 1: every term on the worklist
     uv run pipeline/annotate/make_batches.py dish_review            run 1: every dish on the worklist

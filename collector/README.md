@@ -61,7 +61,7 @@ just collect-pull      # collector/pull_collected.sh
 just data-build        # uv run pipeline/build.py
 ```
 
-`pull_collected.sh` fetches `collected-data` from `origin` into `origin/collected-data` and unpacks its files into `collected/` at the top of the checkout, replacing what was there. The branch you are on is not touched. The pipeline reads `collected/` when it exists (`DINING_COLLECTED_DIR` points it elsewhere) and is unchanged when it does not. How it merges the two archives, slot by slot for the official site and day by day for Stanfood, is in `docs/data-pipeline.md` §3.1.
+`pull_collected.sh` fetches `collected-data` from `origin` into `origin/collected-data` and unpacks its files into `collected/` at the top of the checkout, replacing what was there. The branch you are on is not touched. The pipeline reads `collected/` when it exists (`DINING_COLLECTED_DIR` points it elsewhere) and is unchanged when it does not. How it merges the two archives, slot by slot for the official site and day by day for Stanfood, is in `agents/data-pipeline.md` §3.1.
 
 ## Backfilling Stanfood
 

@@ -1,27 +1,29 @@
-// Browser smoke tests of the whole app (docs/architecture.md §11): index.html from the production
-// build, mounted with ?test so that window.__app exists. The test scene and the placeholder
-// exhibit (src/exhibits/placeholder.ts) supply known things to look at: five bars on the anchor
-// "warmer-1", a blue back wall, and a "line" trigger 2.5 m around the counter.
+// Browser tests of the whole site: index.html from the production build, opened with ?test so that
+// window.__page exists. The test scene and the demo scene (src/scenes/DemoScene.ts) supply known
+// things to look at: five bars on the anchor "warmer-1", a blue back wall, and a "line" trigger
+// 2.5 m around the counter.
 //
 // The page's clock is Playwright's fake one, installed before the page loads, because d3-timer
-// captures the clock when it loads (§3.6). It runs at real speed until a test pauses it.
-// Every pixel check polls: Spark draws nothing until a worker has sorted the splats.
+// captures the clock when it loads (agents/web-app-spec.md §3.6). It runs at real speed until a
+// test pauses it. Every pixel check polls: Spark draws nothing until a worker has sorted the splats.
 
 import { existsSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
-import type { TestHooks } from "../src/app";
-import type { Vec3 } from "../src/types";
+import type { SceneView } from "../src/engine/SceneView";
+import type { Vec3 } from "../src/scenegraph/Manifest";
+import type { DemoScene } from "../src/scenes/DemoScene";
 
 declare global {
   interface Window {
-    __app?: TestHooks;
+    /** main.ts sets this with ?test. In these tests the page is a HallPage showing a demo scene. */
+    __page?: { view: SceneView & { scene: DemoScene | null } };
   }
 }
 
 type Rgb = [number, number, number];
 
 const WALL: Vec3 = [-3, 2.5, -4];
-// Bar "a", the leftmost of the placeholder's five: warmer-1 is at (-1.2, 0.9, -3) and bar a stands
+// Bar "a", the leftmost of the demo's five: warmer-1 is at (-1.2, 0.9, -3) and bar a stands
 // 0.36 m to its left. Every bar is at least 0.24 m tall, so 0.1 m up is inside it.
 const BAR_A: Vec3 = [-1.56, 1.0, -3];
 const BAR_A_COLOUR: Rgb = [0x4e, 0x79, 0xa7]; // d3.schemeTableau10[0], the colour of its group
@@ -37,19 +39,19 @@ test.beforeEach(async ({ page }) => {
 async function open(page: Page, query: string) {
   await page.goto(`./?${query}&test`);
   await expect
-    .poll(() => page.evaluate(() => window.__app?.state.get().phase ?? "loading"))
+    .poll(() => page.evaluate(() => window.__page?.view.phase ?? "loading"))
     .not.toBe("loading");
 }
 
 async function openTestScene(page: Page) {
   await open(page, "scene=test");
-  const phase = await page.evaluate(() => window.__app?.state.get().phase);
+  const phase = await page.evaluate(() => window.__page?.view.phase);
   // If loading failed, the error panel says why; show it in the test's failure message.
-  expect(phase, await page.locator(".app-panel").allInnerTexts().then(String)).toBe("ready");
+  expect(phase, await page.locator(".scene-panel").allInnerTexts().then(String)).toBe("ready");
 }
 
 function pixel(page: Page, point: Vec3): Promise<Rgb> {
-  return page.evaluate((p) => window.__app?.pixelAt(p) ?? [0, 0, 0], point);
+  return page.evaluate((p) => window.__page?.view.pixelAt(p) ?? [0, 0, 0], point);
 }
 
 async function enter(page: Page) {
@@ -67,24 +69,24 @@ test("2. a real click on a bar selects it", async ({ page }) => {
   await enter(page);
   await expect.poll(async () => near(await pixel(page, BAR_A), BAR_A_COLOUR)).toBe(true);
 
-  const at = await page.evaluate((p) => window.__app?.project(p), BAR_A);
-  if (!at) throw new Error("no window.__app");
+  const at = await page.evaluate((p) => window.__page?.view.project(p), BAR_A);
+  if (!at) throw new Error("no window.__page");
   // Press and release in one place: 5 px of travel would make it a drag, which looks around.
   await page.mouse.move(at.x, at.y);
   await page.mouse.down();
   await page.mouse.up();
-  await expect
-    .poll(() => page.evaluate(() => window.__app?.state.get().selection))
-    .toEqual({ layer: "bars", key: "a" });
+  await expect.poll(() => page.evaluate(() => window.__page?.view.scene?.selected)).toBe("a");
 
   // The same press, dragged 100 px to the left, turns the view to the left and selects nothing.
-  await page.evaluate(() => window.__app?.state.set({ selection: null }));
-  const yaw = await page.evaluate(() => window.__app?.nav?.pose.yaw ?? Number.NaN);
+  await page.evaluate(() => window.__page?.view.scene?.select("a")); // the same id again clears it
+  const yaw = await page.evaluate(() => window.__page?.view.scene?.nav.pose.yaw ?? Number.NaN);
   await page.mouse.down();
   await page.mouse.move(at.x - 100, at.y, { steps: 10 });
   await page.mouse.up();
-  await expect.poll(() => page.evaluate(() => window.__app?.nav?.pose.yaw)).toBeGreaterThan(yaw);
-  expect(await page.evaluate(() => window.__app?.state.get().selection)).toBeNull();
+  await expect
+    .poll(() => page.evaluate(() => window.__page?.view.scene?.nav.pose.yaw))
+    .toBeGreaterThan(yaw);
+  expect(await page.evaluate(() => window.__page?.view.scene?.selected)).toBeNull();
 });
 
 test("3. holding the up arrow for one second walks forward into the zone", async ({ page }) => {
@@ -92,9 +94,9 @@ test("3. holding the up arrow for one second walks forward into the zone", async
   await enter(page); // the page fills the viewport, so "enter" focuses the canvas
   await expect(page.locator("canvas")).toBeFocused();
 
-  const pose = () => page.evaluate(() => ({ ...window.__app?.nav?.pose }));
+  const pose = () => page.evaluate(() => ({ ...window.__page?.view.scene?.nav.pose }));
   const before = await pose();
-  expect(await page.evaluate(() => window.__app?.state.get().zone)).toBeNull();
+  expect(await page.evaluate(() => window.__page?.view.scene?.nav.zone)).toBeNull();
 
   // From here on the page's time moves only when the test moves it.
   await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
@@ -106,7 +108,47 @@ test("3. holding the up arrow for one second walks forward into the zone", async
   // Spawn faces -Z (yaw 0): forward is -Z. Walking speed is 1.6 m/s.
   expect(after.x).toBeCloseTo(before.x ?? Number.NaN, 6);
   expect(after.z).toBeLessThan((before.z ?? 0) - 1);
-  expect(await page.evaluate(() => window.__app?.state.get().zone)).toBe("line");
+  expect(await page.evaluate(() => window.__page?.view.scene?.nav.zone)).toBe("line");
+  // The scene shows the zone as a line of text in its free layer, outside every panel.
+  await expect(page.locator(".demo-banner")).toHaveText("You are at: Placeholder serving line");
+});
+
+test("after a click on a button in a panel, the arrow keys still walk", async ({ page }) => {
+  await openTestScene(page);
+  await enter(page);
+  await expect(page.locator("canvas")).toBeFocused();
+
+  await page.getByRole("button", { name: "New numbers" }).click();
+  await expect(page.locator(".scene-view .demo-bar-chart rect")).toHaveCount(3);
+  await expect(page.locator("canvas")).toBeFocused();
+
+  const z = () => page.evaluate(() => window.__page?.view.scene?.nav.pose.z ?? Number.NaN);
+  const before = await z();
+  await page.keyboard.down("ArrowUp");
+  await expect.poll(z).toBeLessThan(before - 0.2);
+  await page.keyboard.up("ArrowUp");
+});
+
+test("the list in the left panel is drawn from the same rows and scrolls by itself", async ({
+  page,
+}) => {
+  await openTestScene(page);
+  await enter(page);
+  const rows = page.locator(".demo-row");
+  await expect(rows).toHaveCount(5);
+  // Five rows are more than the pane shows at once.
+  const list = page.locator(".demo-row-list");
+  expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  await list.hover();
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+
+  // Hovering a row of the list highlights the same row of the chart.
+  await rows.nth(4).hover();
+  await expect(page.locator(".scene-view .demo-bar-chart rect").nth(4)).toHaveAttribute(
+    "fill",
+    "white",
+  );
 });
 
 test("4. without WebGL 2 the fallback panel shows instead of the scene", async ({ page }) => {
@@ -118,12 +160,18 @@ test("4. without WebGL 2 the fallback panel shows instead of the scene", async (
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 
-// ---- Lane A's failure modes (§9), beyond the four smoke tests of §11
+// ---- Failure modes (agents/web-app-spec.md §9)
 
-test("a scene that does not exist shows an error panel naming its URL", async ({ page }) => {
-  await open(page, "scene=missing");
-  expect(await page.evaluate(() => window.__app?.state.get().phase)).toBe("error");
-  await expect(page.locator(".app-panel")).toContainText("scenes/missing/scene.json");
+test("a scene.json that fails to load shows an error panel naming its URL", async ({ page }) => {
+  await page.route("**/scenes/test/scene.json", (route) => route.fulfill({ status: 404 }));
+  await open(page, "scene=test");
+  expect(await page.evaluate(() => window.__page?.view.phase)).toBe("error");
+  await expect(page.locator(".scene-panel")).toContainText("scenes/test/scene.json");
+});
+
+test("a scene name that main.ts does not list says so on the page", async ({ page }) => {
+  await page.goto("./?scene=missing");
+  await expect(page.getByText('No scene is called "missing"')).toBeVisible();
 });
 
 test("a lost WebGL context stops the scene and offers a reload", async ({ page }) => {
@@ -139,12 +187,12 @@ test("a lost WebGL context stops the scene and offers a reload", async ({ page }
 test("the dev scene loads (needs `just assets-pull` before the build)", async ({ page }) => {
   test.skip(!existsSync("public/scenes/dev/fireplace.spz"), "run `just assets-pull` first");
   await open(page, "scene=dev");
-  expect(await page.evaluate(() => window.__app?.state.get().phase)).toBe("ready");
-  // The spawn view looks at the fire, which is bright yellow.
+  expect(await page.evaluate(() => window.__page?.view.phase)).toBe("ready");
+  // The spawn view looks down at the demo bars with the fire behind them; the fire is bright yellow.
   await expect.poll(async () => (await pixel(page, [0.3, 0.8, -1.6]))[0]).toBeGreaterThan(150);
 });
 
-// ---- The ?debug view and the anchor pick tool (Lane E, src/debug.ts)
+// ---- The ?debug view and the anchor pick tool (src/engine/DebugView.ts)
 //
 // Known places in the test scene (public/scenes/test/scene.json, scripts/make-test-scene.mjs):
 // the anchor "warmer-2" sits on the counter at (0, 0.9, -3); the debug model "calibration" is a
@@ -162,14 +210,14 @@ const isWalkableCyan = ([r, g, b]: Rgb) => g > r + 100 && b > r + 100;
 
 async function openDebugView(page: Page) {
   await open(page, "scene=test&debug");
-  expect(await page.evaluate(() => window.__app?.state.get().phase)).toBe("ready");
+  expect(await page.evaluate(() => window.__page?.view.phase)).toBe("ready");
   await enter(page);
 }
 
 /** A real press and release, in one place, at the point's projected position. */
 async function clickAt(page: Page, point: Vec3) {
-  const at = await page.evaluate((p) => window.__app?.project(p), point);
-  if (!at) throw new Error("no window.__app");
+  const at = await page.evaluate((p) => window.__page?.view.project(p), point);
+  if (!at) throw new Error("no window.__page");
   await page.mouse.move(at.x, at.y);
   await page.mouse.down();
   await page.mouse.up();
@@ -193,7 +241,9 @@ test("?debug draws anchors, debug models and the floor plan where scene.json put
   await expect.poll(async () => isAxisGreen(await pixel(page, WARMER_2_Y_AXIS))).toBe(true);
 
   // The floor near the walkable area's back side is just below the view from the spawn point.
-  await page.evaluate(() => window.__app?.nav?.flyTo({ x: 0, z: -1, yaw: 0, pitch: -1 }, 0));
+  await page.evaluate(() =>
+    window.__page?.view.scene?.nav.flyTo({ x: 0, z: -1, yaw: 0, pitch: -1 }, 0),
+  );
   await expect.poll(async () => isWalkableCyan(await pixel(page, WALKABLE_BACK))).toBe(true);
 });
 
@@ -231,7 +281,9 @@ test("a click on the proxy or a debug model copies its position and normal", asy
   await page.mouse.down();
   await page.mouse.move(at.x + 100, at.y, { steps: 10 });
   await page.mouse.up();
-  await expect.poll(() => page.evaluate(() => window.__app?.nav?.pose.yaw)).toBeLessThan(0);
+  await expect
+    .poll(() => page.evaluate(() => window.__page?.view.scene?.nav.pose.yaw))
+    .toBeLessThan(0);
   expect(await pickText(page)).toBe(before);
 });
 

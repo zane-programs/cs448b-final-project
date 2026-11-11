@@ -2,7 +2,7 @@
 
 Lane: 3D Capture Research · Written 2026-11-10 · Revised 2026-11-10 (second and third passes) · Status: research and recommendation only; nothing has been built.
 
-**Third pass: owner decisions that supersede parts of this report.** The build spec is now **`docs/capture-tooling.md`**; where the two differ, that document wins.
+**Third pass: owner decisions that supersede parts of this report.** The build spec is now **`agents/capture-tooling.md`**; where the two differ, that document wins.
 
 - **We build our own capture app (`AFDCCapture`)** with an ARKit mode (1× frames + pose + LiDAR depth, locked settings, live trail map) and a dual-lens video mode. **SplatKing is the backup**, and the pipeline ingests its export.
 - **FarmShare uses the owner's known-good conventions:** login `rice.stanford.edu`, transfer via `dtn.farmshare.stanford.edu`, scratch `/farmshare/user_data/$USER`, venv + `module load python/3.13.5` / `cuda`, `#SBATCH --partition=gpu --gres=gpu:1 --mem=64G --cpus-per-task=8 --time=48:00:00`. **No containers.** COLMAP comes from `pycolmap` / `pycolmap-cuda12` 4.2.1 wheels.
@@ -10,7 +10,7 @@ Lane: 3D Capture Research · Written 2026-11-10 · Revised 2026-11-10 (second an
 - **Masks** come from Apple Vision on the Mac (`personmask`). gsplat needs a ~15-line dataset patch, because the trainer already applies `data["mask"]`. The masked-loss patch described in §2.3 below is superseded.
 - **Before the hall is shot,** the whole Mac pipeline is proven on a test room, including an AFDCCapture-vs-SplatKing comparison.
 
-**Second pass.** This revision reconciles the report with the renderer spec, `docs/architecture.md` (§0, §1, §4, §12.1, §13). Where the two documents overlap, **the spec owns the runtime contract**: `scene.json`, the anchor frame, `.rad` delivery and runtime cutouts. This report owns how the content gets made. Changes in this pass:
+**Second pass.** This revision reconciles the report with the renderer spec, `agents/web-app-spec.md` (§0, §1, §4, §12.1, §13). Where the two documents overlap, **the spec owns the runtime contract**: `scene.json`, the anchor frame, `.rad` delivery and runtime cutouts. This report owns how the content gets made. Changes in this pass:
 
 - The owner chose **whole-hall scope** (serving area plus all seating zones).
 - Delivery is now `.rad` built by Spark's `build-lod`, with runtime cutouts and one `scene.json`.
@@ -30,7 +30,7 @@ Conventions: **[verified]** means I checked a primary source (repo, source code,
 
 ### Primary plan: shoot it yourself, solve it on FarmShare, check it on the Mac, deliver one `.rad`
 
-1. **Capture app (third pass): our own `AFDCCapture`** (spec: `docs/capture-tooling.md`), with **Gaussian SplatKing as the backup**. The text below describes SplatKing, which remains the backup. It is free; the Pro tier is a one-time in-app purchase. ([App Store v1.6.2, 2026-11-02, verified](https://apps.apple.com/app/id6759175085); [Radiance Fields on 1.0.2](https://radiancefields.com/splatking-1.0.2-native-colmap-export-from-lidar-a-redesigned-capture-interface-and-expanded-manual-controls).)
+1. **Capture app (third pass): our own `AFDCCapture`** (spec: `agents/capture-tooling.md`), with **Gaussian SplatKing as the backup**. The text below describes SplatKing, which remains the backup. It is free; the Pro tier is a one-time in-app purchase. ([App Store v1.6.2, 2026-11-02, verified](https://apps.apple.com/app/id6759175085); [Radiance Fields on 1.0.2](https://radiancefields.com/splatking-1.0.2-native-colmap-export-from-lidar-a-redesigned-capture-interface-and-expanded-manual-controls).)
    - It locks ISO, shutter, white balance and focus, and enforces a minimum shutter speed.
    - It records the **0.5× and 1× lenses simultaneously**.
    - Its **LiDAR mode writes a COLMAP model on-device from ARKit poses** and refines those poses with on-device bundle adjustment.
@@ -145,7 +145,7 @@ Scale of the job: AFDC is a two-storey building of about 26,000–31,000 ft² wi
 
 ### 1.2 Would a custom ARKit capture app beat these?
 
-**Superseded (third pass): the owner chose to build one**, `AFDCCapture` (`docs/capture-tooling.md` §2), for the extra control and data. The original assessment follows. SplatKing and Splatcatcher already ship the important pieces:
+**Superseded (third pass): the owner chose to build one**, `AFDCCapture` (`agents/capture-tooling.md` §2), for the extra control and data. The original assessment follows. SplatKing and Splatcatcher already ship the important pieces:
 
 - ARKit-posed RGB plus LiDAR points, written as COLMAP;
 - locked exposure, white balance and focus;
@@ -270,7 +270,7 @@ Whole-hall scope means diners and staff will appear in the late-night-counter an
 
 ### 2.4 FarmShare one-time setup (environment recipe + Slurm sketch)
 
-**Superseded (third pass)** by `docs/capture-tooling.md` §4. That section uses the owner's venv + module conventions, `/farmshare/user_data/$USER` and `rice.stanford.edu`, with no containers; Apptainer is a fallback only if the gsplat CUDA build fails. The container sketch below is kept for reference only.
+**Superseded (third pass)** by `agents/capture-tooling.md` §4. That section uses the owner's venv + module conventions, `/farmshare/user_data/$USER` and `rice.stanford.edu`, with no containers; Apptainer is a fallback only if the gsplat CUDA build fails. The container sketch below is kept for reference only.
 
 ```bash
 # --- once, from an interactive CPU job ---
@@ -766,7 +766,7 @@ My twelve questions are answered in **architecture.md §13.2**, and I have adopt
 
 ## Sources (primary unless marked)
 
-- Renderer spec: `docs/architecture.md` (§0, §1, §4, §12.1, §13)
+- Renderer spec: `agents/web-app-spec.md` (§0, §1, §4, §12.1, §13)
 - Spark v2.4.0 source: `rust/spark-lib/src/rad.rs`, `rust/build-lod/src/main.rs` at https://github.com/sparkjsdev/spark/tree/v2.4.0 · docs https://sparkjs.dev/docs/lod-getting-started/ , https://sparkjs.dev/docs/performance/ , https://sparkjs.dev/docs/spark-renderer/
 - `.rad` size measurements: `scratchpad/capture-research/radtest/` (inputs, logs, outputs) and `scratchpad/capture-research/scripts/spz2ply.py`
 - COLMAP releases and FAQ: https://github.com/colmap/colmap/releases · https://github.com/colmap/colmap/blob/main/doc/faq.rst · GLOMAP: https://github.com/colmap/glomap

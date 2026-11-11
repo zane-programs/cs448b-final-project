@@ -1,4 +1,4 @@
-// The cross-lane contract test (docs/capture-tooling.md §2.8, item 3).
+// The cross-lane contract test (agents/capture-tooling.md §2.8, item 3).
 //
 // A simulated 1.5 s walk through a synthetic room is pushed through the same code the app uses
 // (MotionEstimator -> FrameGate -> ImageFiles -> SessionWriter). The resulting session folder is

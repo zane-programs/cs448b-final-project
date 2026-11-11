@@ -1,0 +1,93 @@
+/* The demo article (pages/DemoArticle.ts) and the scroll steps (elements/ScrollSteps.ts).
+   Plumbing, not a look: the colours and type are neutral defaults, meant to be replaced. */
+
+.article-page {
+  background: #111;
+  color: #eee;
+  font:
+    1.05rem / 1.6 Georgia,
+    serif;
+}
+
+.article-page article {
+  padding: 4rem 0 6rem;
+}
+
+/* Text and figures sit in one narrow column; the scrolling section below uses the full width. */
+.article-page h1,
+.article-page figure,
+.article-note,
+.article-prose {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.article-page h1 {
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+.article-note,
+.article-page figcaption {
+  color: #aaa;
+  font:
+    0.85rem / 1.4 system-ui,
+    sans-serif;
+}
+
+.article-page figure {
+  margin-block: 2.5rem;
+}
+
+/* A 3D view that stays in the window while the steps scroll over it.
+
+     .scrolly             as tall as the column of steps
+       .scrolly-view      sticky: fills the window for as long as .scrolly is on screen
+       .scroll-steps      pulled up by one window height, so it lies over the view
+
+   The steps let clicks and drags through to the view everywhere except on a step itself. */
+.scrolly {
+  position: relative;
+  margin-block: 3rem;
+}
+
+.scrolly-view {
+  position: sticky;
+  top: 0;
+  height: 100svh; /* svh, not vh: on phones, the window without the browser's sliding toolbars */
+}
+
+.scroll-steps {
+  position: relative;
+  margin-top: -100svh;
+  padding-bottom: 50vh;
+  pointer-events: none;
+}
+
+.scroll-step {
+  box-sizing: border-box;
+  width: min(22rem, 80vw);
+  margin: 0 0 75vh 5vw;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid transparent;
+  background: rgb(16 16 16 / 0.85);
+  opacity: 0.55;
+  pointer-events: auto;
+  transition: opacity 200ms;
+}
+
+.scroll-step:first-child {
+  margin-top: 60vh;
+}
+
+.scroll-step.active {
+  border-left-color: #eee;
+  opacity: 1;
+}
+
+/* A step holds HTML, so it can carry emphasis, links or an image. */
+.scroll-step strong {
+  font-family: system-ui, sans-serif;
+}

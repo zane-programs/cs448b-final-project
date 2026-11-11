@@ -1,7 +1,7 @@
 // ImageEncoding.swift
 //
 // Everything that touches a CVPixelBuffer: copying ARKit's buffers out of the ARFrame, turning
-// them into the files of docs/capture-tooling.md §1.1, and the sharpness score.
+// them into the files of agents/capture-tooling.md §1.1, and the sharpness score.
 //
 // The pixel-free half of the job (millimetre conversion, PNG and JPEG file encoding) is in
 // CaptureCore's ImageFiles.swift, where it is unit-tested.

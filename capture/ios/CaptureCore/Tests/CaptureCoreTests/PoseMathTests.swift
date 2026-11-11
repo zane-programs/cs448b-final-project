@@ -10,7 +10,7 @@ private func close(_ a: Double, _ b: Double, tolerance: Double = 1e-9) -> Bool {
 
 @Suite struct PoseMathTests {
 
-    // MARK: docs/capture-tooling.md §1.4 test vectors (the same table is in the pipeline's test_poses.py)
+    // MARK: agents/capture-tooling.md §1.4 test vectors (the same table is in the pipeline's test_poses.py)
 
     @Test func specProjectionVectors() {
         let K = Intrinsics(fx: 1000, fy: 1000, cx: 960, cy: 540)   // a 1920x1080 image

@@ -71,7 +71,7 @@ private func keys(_ object: Any?) -> Set<String> {
     }
 
     @Test func sessionKeysAreExactlyThoseOfTheSpec() throws {
-        // The key lists below are copied from docs/capture-tooling.md §1.2, not from the Swift code.
+        // The key lists below are copied from agents/capture-tooling.md §1.2, not from the Swift code.
         let arkit = try jsonObject(SessionJSON.data(for: exampleARKitSession()))
         #expect(keys(arkit) == ["schema_version", "session_id", "mode", "zone", "note", "app_version", "device",
                                 "started_at_utc", "ended_at_utc", "stop_reason", "camera_lock", "arkit", "dual_lens",
@@ -205,7 +205,7 @@ private func keys(_ object: Any?) -> Set<String> {
         #expect(!text.contains("\\/"), "paths are written with plain slashes")
 
         let object = try jsonObject(line)
-        // Copied from docs/capture-tooling.md §1.3.
+        // Copied from agents/capture-tooling.md §1.3.
         #expect(keys(object) == ["i", "t", "image", "depth", "confidence", "w", "h", "K", "T_world_cam", "tracking",
                                  "exposure_s", "iso", "lens_position", "wb_gains", "exif_exposure_s", "exif_iso",
                                  "speed_m_s", "angular_deg_s", "sharpness"])

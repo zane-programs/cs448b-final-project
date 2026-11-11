@@ -1,6 +1,6 @@
 // TrailMapView.swift
 //
-// The top-down trail map of docs/capture-tooling.md §2.5: where the camera has been in the current
+// The top-down trail map of agents/capture-tooling.md §2.5: where the camera has been in the current
 // ARKit world, and where frames were kept. It exists so that gaps in coverage can be seen on site.
 //
 // Map convention: the ARKit world seen from above. World +X is to the right and world +Z is DOWN

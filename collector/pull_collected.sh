@@ -29,4 +29,4 @@ commit=$(git log -1 --format='%h, %cd' --date=format:'%Y-%m-%d %H:%M' origin/col
 official=$(find collected/official/menus -name '*.json' 2>/dev/null | wc -l | tr -d ' ')
 stanfood=$(find collected/stanfood/raw -name '*.json' 2>/dev/null | wc -l | tr -d ' ')
 echo "collected/ = origin/collected-data ($commit): $official official day files, $stanfood Stanfood day files."
-echo "The next data build reads them (docs/data-pipeline.md §3.1)."
+echo "The next data build reads them (agents/data-pipeline.md §3.1)."

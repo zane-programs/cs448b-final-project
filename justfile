@@ -98,12 +98,12 @@ data-test:
 data-compare:
     {{ gentle }} uv run pipeline/checks/compare_to_old.py
 
-# Rewrite public/data/ and src/data-types.ts from build/ (stage 6 alone)
+# Rewrite public/data/ and src/engine/data-types.ts from build/ (stage 6 alone)
 [group('data')]
 data-export:
     {{ gentle }} uv run pipeline/export.py
 
-# Fail if public/data/ or src/data-types.ts differ from what build/ produces
+# Fail if public/data/ or src/engine/data-types.ts differ from what build/ produces
 [group('data')]
 data-check:
     {{ gentle }} uv run pipeline/build.py --check

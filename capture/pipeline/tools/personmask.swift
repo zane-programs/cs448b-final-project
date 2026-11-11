@@ -12,7 +12,7 @@
 //
 // Method: by default only frames where Vision finds a body box or a face are masked (see personMask). The mask is
 // VNGeneratePersonInstanceMaskRequest's, or, if it finds no person, VNGeneratePersonSegmentationRequest's with
-// .accurate quality (docs/capture-tooling.md §3.3 stage 5). Method "none" = no person found.
+// .accurate quality (agents/capture-tooling.md §3.3 stage 5). Method "none" = no person found.
 
 import CoreImage
 import Foundation

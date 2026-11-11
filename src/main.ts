@@ -1,46 +1,46 @@
-// Entry point. This is the only file that reads the page URL; everything else takes plain options,
-// so the app can be mounted into any element, more than once per page (docs/architecture.md §4.4).
+// Entry point. This is the only file that reads the page's address; it chooses a Page, constructs
+// it on the #app element, and builds it.
 //
-//   ?scene=<id>   which public/scenes/<id>/scene.json to load (default: test)
-//   ?debug        the debug view
-//   ?test         window.__app, for the browser smoke tests
+//   ?scene=<name>   the hall page showing one of SCENES (default: test)
+//   ?page=article   the demo article instead
+//   ?debug          on a hall page: the debug view over the scene
+//   ?test           expose the page as window.__page, for the browser tests
 
-import "./base.css";
-import { mount } from "./app";
-import { placeholderBars } from "./exhibits/placeholder";
+import { DemoArticle } from "./pages/DemoArticle";
+import { HallPage } from "./pages/HallPage";
+import type { Page } from "./pages/Page";
+import { Arrillaga } from "./scenes/Arrillaga";
+import { DemoFireplace } from "./scenes/DemoFireplace";
+import { DemoRoom } from "./scenes/DemoRoom";
+import type { SceneClass } from "./scenes/Scene";
 
-const container = document.querySelector<HTMLElement>("#app");
+/** The scenes a hall page can show, by the name in the address. */
+const SCENES: Record<string, SceneClass> = {
+  test: DemoRoom,
+  dev: DemoFireplace,
+  arrillaga: Arrillaga,
+};
+
+const root = document.querySelector<HTMLElement>("#app");
+if (!root) throw new Error("index.html has no #app element");
 const params = new URLSearchParams(location.search);
 
-if (container && !hasWebGL2()) {
-  showNoWebGL2(container);
-} else if (container) {
-  mount(container, {
-    sceneUrl: `./scenes/${params.get("scene") ?? "test"}/scene.json`,
-    exhibits: [placeholderBars],
-    autofocus: true,
-    debug: params.has("debug"),
-    test: params.has("test"),
-  }).catch((error) => console.error(error)); // mount has already shown the error in the page
+const page = choosePage(root);
+if (page) {
+  if (params.has("test")) Object.assign(window, { __page: page });
+  // A page that fails to build has already said why on the page itself; this is for the console.
+  Promise.resolve(page.build()).catch((error: unknown) => console.error(error));
 }
 
-function hasWebGL2(): boolean {
-  try {
-    return document.createElement("canvas").getContext("webgl2") !== null;
-  } catch {
-    return false;
+function choosePage(root: HTMLElement): Page | null {
+  if (params.get("page") === "article") return new DemoArticle(root);
+
+  const name = params.get("scene") ?? "test";
+  const SceneClass = SCENES[name];
+  if (!SceneClass) {
+    const known = Object.keys(SCENES).join(", ");
+    root.textContent = `No scene is called "${name}". The address can name one of: ${known}.`;
+    return null;
   }
-}
-
-// There is no 2D-only version of the site (§9): say so, plainly, in place of the scene.
-function showNoWebGL2(container: HTMLElement) {
-  const panel = document.createElement("div");
-  panel.className = "app-panel";
-  const message = document.createElement("p");
-  message.textContent =
-    "This site draws a 3D scan of a dining hall with WebGL 2, which this browser does not " +
-    "provide. A recent Chrome, Edge, Firefox or Safari on a computer or a recent iPhone will show it.";
-  panel.append(message);
-  container.replaceChildren(panel);
-  container.classList.add("app-container");
+  return new HallPage(root, SceneClass, { debug: params.has("debug") });
 }

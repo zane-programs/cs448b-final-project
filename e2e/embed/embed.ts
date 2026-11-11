@@ -1,17 +1,17 @@
-// A development-only page with two instances of the app in 600 × 400 boxes on a scrolling page,
-// for e2e/embed.spec.ts (§4.4: mount into any container; two instances on one page).
+// A development-only page with two 3D views in 600 × 400 boxes on a scrolling page, for
+// e2e/embed.spec.ts: a view goes into any box, and two can share a page.
 //
 //   just dev (or pnpm dev), then open http://localhost:5173/e2e/embed/
 
-import { mount } from "../../src/app";
-import { placeholderBars } from "../../src/exhibits/placeholder";
-import type { App } from "../../src/types";
+import { select } from "d3";
+import { SceneView } from "../../src/engine/SceneView";
+import { DemoScene } from "../../src/scenes/DemoScene";
 
-const apps: App[] = await Promise.all(
-  ["#left", "#right"].map((selector) => {
-    const container = document.querySelector<HTMLElement>(selector);
-    if (!container) throw new Error(`no ${selector} element`);
-    return mount(container, { sceneUrl: "/scenes/test/scene.json", exhibits: [placeholderBars] });
-  }),
-);
-Object.assign(window, { __apps: apps });
+/** The demo scene, with its scene.json named from the site's root: this page is two folders down. */
+class EmbeddedRoom extends DemoScene {
+  static readonly manifestUrl = "/scenes/test/scene.json";
+}
+
+const views = ["#left", "#right"].map((selector) => new SceneView(select(selector)));
+Object.assign(window, { __views: views });
+await Promise.all(views.map((view) => view.show(EmbeddedRoom)));

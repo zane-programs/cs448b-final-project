@@ -1,11 +1,12 @@
 import { defineConfig } from "@playwright/test";
 
-// Browser tests (docs/architecture.md §11), in two projects:
+// Browser tests (agents/web-app-spec.md §11), in two projects:
 //
-//   smoke     e2e/smoke.spec.ts: the whole app, mounted by index.html, from the production build.
+//   smoke     the site as index.html serves it, from the production build: e2e/smoke.spec.ts (the
+//             hall page) and e2e/article.spec.ts (the demo article).
 //   dev       pages the production build does not contain, so they use the dev server:
 //             e2e/harness.spec.ts, the renderer and scene loader alone (e2e/harness/), and
-//             e2e/embed.spec.ts, two instances on a scrolling page (e2e/embed/).
+//             e2e/embed.spec.ts, two views on a scrolling page (e2e/embed/).
 //
 // Each project has its own server on a fixed port. strictPort and reuseExistingServer: false make
 // a busy port an error, never a silent test of some other checkout's server.
@@ -30,7 +31,7 @@ export default defineConfig({
   projects: [
     {
       name: "smoke",
-      testMatch: "smoke.spec.ts",
+      testMatch: ["smoke.spec.ts", "article.spec.ts"],
       use: { baseURL: `http://localhost:${SMOKE_PORT}/` },
     },
     {

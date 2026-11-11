@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-# Training frames have this long edge in pixels (docs/capture-tooling.md §3.1). Never upscaled.
+# Training frames have this long edge in pixels (agents/capture-tooling.md §3.1). Never upscaled.
 LONG_EDGE = 1920
 
 

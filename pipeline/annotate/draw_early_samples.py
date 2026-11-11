@@ -3,7 +3,7 @@
 # dependencies = ["duckdb"]
 # ///
 # SEED = 20261110
-"""Draw the parts of the owner's hand-label sample (docs/data-pipeline.md §6.10) that need no model output.
+"""Draw the parts of the owner's hand-label sample (agents/data-pipeline.md §6.10) that need no model output.
 
     uv run pipeline/annotate/draw_early_samples.py --off-dir DIR [--data-dir DIR] [--force]
 

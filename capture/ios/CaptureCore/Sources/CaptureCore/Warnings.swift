@@ -1,6 +1,6 @@
 // Warnings.swift
 //
-// The warning banners of docs/capture-tooling.md §2.5 as pure rules: numbers in, warnings out.
+// The warning banners of agents/capture-tooling.md §2.5 as pure rules: numbers in, warnings out.
 // The app samples the numbers (speed from ARKit poses, ISO from the camera, free disk space,
 // thermal state) a few times a second and feeds them to a `WarningTracker`.
 

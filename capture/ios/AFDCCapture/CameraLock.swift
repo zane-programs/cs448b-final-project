@@ -1,6 +1,6 @@
 // CameraLock.swift
 //
-// Locks exposure, white balance and focus on one AVCaptureDevice (docs/capture-tooling.md §2.4).
+// Locks exposure, white balance and focus on one AVCaptureDevice (agents/capture-tooling.md §2.4).
 // Both modes use it: ARKit mode on the device ARKit exposes through
 // `configurableCaptureDeviceForPrimaryCamera`, dual-lens mode on each of its two cameras.
 //

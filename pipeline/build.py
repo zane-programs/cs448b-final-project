@@ -1,4 +1,4 @@
-"""Build everything: run the stages in order (docs/data-pipeline.md §2.2).
+"""Build everything: run the stages in order (agents/data-pipeline.md §2.2).
 
     uv run pipeline/build.py             all stages
     uv run pipeline/build.py --from 3    start at stage 3, reusing the files stages 1-2 wrote

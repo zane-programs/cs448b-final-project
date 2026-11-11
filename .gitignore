@@ -17,7 +17,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# Data pipeline build outputs (rebuilt from the raw data directory; see docs/data-pipeline.md)
+# Data pipeline build outputs (rebuilt from the raw data directory; see agents/data-pipeline.md)
 /build/
 /collected/
 
@@ -31,7 +31,7 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 
-# Scene binaries are hosted outside git (see docs/architecture.md)
+# Scene binaries are hosted outside git (see agents/web-app-spec.md §10)
 *.rad
 *.spz
 *.ply

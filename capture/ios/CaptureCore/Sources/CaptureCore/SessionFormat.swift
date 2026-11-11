@@ -1,6 +1,6 @@
 // SessionFormat.swift
 //
-// The on-disk session format of docs/capture-tooling.md §1: `session.json` (§1.2), one line of
+// The on-disk session format of agents/capture-tooling.md §1: `session.json` (§1.2), one line of
 // `frames.jsonl` (§1.3), one line of `events.jsonl`, the CSV rows, and the file names (§1.1).
 //
 // This file is the contract with the processing pipeline. Every JSON key is spelled out in a

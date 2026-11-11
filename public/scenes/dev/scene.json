@@ -12,16 +12,25 @@
   "splatRender": { "antialiased": true, "maxSh": { "desktop": 2, "phone": 0 } },
   "cutouts": [],
   "models": [],
-  "anchors": [],
-  "views": [{ "id": "start", "pose": { "x": 0, "z": 0.5, "yaw": -0.35, "pitch": 0 } }],
+  "anchors": [
+    {
+      "id": "warmer-1",
+      "type": "tray_well",
+      "label": "Placeholder: on the floor, left of the fire",
+      "position": [-0.45, 0, -0.9],
+      "quaternion": [0, 0, 0, 1],
+      "surface": { "width": 0.9, "depth": 0.3 }
+    }
+  ],
+  "views": [{ "id": "start", "pose": { "x": 0, "z": 1.15, "yaw": -0.15, "pitch": -0.5 } }],
   "nav": {
     "eyeHeight": 1.6,
     "radius": 0.3,
     "walkable": [[[-1.5, -1], [1.5, -1], [1.5, 1.5], [-1.5, 1.5]]],
     "obstacles": [],
-    "spawn": { "x": 0, "z": 0.5, "yaw": -0.35, "pitch": 0 }
+    "spawn": { "x": 0, "z": 1.15, "yaw": -0.15, "pitch": -0.5 }
   },
   "capture": {
-    "note": "Spark's public sample https://sparkjs.dev/assets/splats/fireplace.spz (301k splats), fetched by `just assets-pull` (or `pnpm assets:pull`). It is stored in OpenCV convention (+Y down), which the half-turn about X in `transform` undoes; the translation then puts the floor (measured: the densest layer of splat centres, at y = -0.7 before it) at y = 0 and the rug at the origin. The walkable square is the open floor around the rug, judged by eye. Its licence is not stated: development only, never deployed."
+    "note": "Spark's public sample https://sparkjs.dev/assets/splats/fireplace.spz (301k splats), fetched by `just assets-pull` (or `pnpm assets:pull`). It is stored in OpenCV convention (+Y down), which the half-turn about X in `transform` undoes; the translation then puts the floor (measured: the densest layer of splat centres, at y = -0.7 before it) at y = 0 and the rug at the origin. The walkable square is the open floor around the rug, judged by eye, as is the anchor 'warmer-1' (a spot on the floor at the rug's far edge for the demo bars); the spawn looks down at it with the fire behind. Its licence is not stated: development only, never deployed."
   }
 }

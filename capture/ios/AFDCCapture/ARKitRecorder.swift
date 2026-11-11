@@ -1,6 +1,6 @@
 // ARKitRecorder.swift
 //
-// ARKit mode (docs/capture-tooling.md §2.2): runs the ARSession, picks the video format, and for
+// ARKit mode (agents/capture-tooling.md §2.2): runs the ARSession, picks the video format, and for
 // every frame decides whether to keep it and hands kept frames to the SessionWriter.
 //
 // Threads. ARKit calls the delegate methods on `queue` (a serial queue we give it). All of this

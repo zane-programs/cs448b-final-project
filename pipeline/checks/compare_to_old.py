@@ -1,4 +1,4 @@
-"""Regression report: the new unified tables against the old pipeline's table (docs/data-pipeline.md §9.1).
+"""Regression report: the new unified tables against the old pipeline's table (agents/data-pipeline.md §9.1).
 
     uv run pipeline/checks/compare_to_old.py      writes build/checks/compare_to_old.md
 

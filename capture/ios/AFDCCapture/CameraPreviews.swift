@@ -1,6 +1,6 @@
 // CameraPreviews.swift
 //
-// The live camera pictures on the screen (docs/capture-tooling.md §2.5), wrapped for SwiftUI.
+// The live camera pictures on the screen (agents/capture-tooling.md §2.5), wrapped for SwiftUI.
 // Neither view owns a camera: each only displays what a recorder's session is already producing.
 
 import ARKit

@@ -2,7 +2,7 @@
 
 The scripts query the tables the pipeline built in build/ (run `uv run pipeline/build.py` first),
 mostly the `menu` view: one row per offering (a dish listed at one date x hall x meal) with the
-facts of its service and its dish (docs/data-pipeline.md §4.7). They never write to the data
+facts of its service and its dish (agents/data-pipeline.md §4.7). They never write to the data
 directory; figures and CSVs go to out_dir(), which is build/eda/ unless EDA_OUT_DIR says otherwise.
 
     uv run eda/02_coverage.py

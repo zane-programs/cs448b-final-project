@@ -1,5 +1,5 @@
-// The renderer and scene loader on a real GPU, through the dev-only page e2e/harness/ (no mount(),
-// no scene DOM, no navigation). The camera stands at the test scene's spawn, (0, 1.6, 0.5), looking
+// The renderer and scene loader on a real GPU, through the dev-only page e2e/harness/ (no
+// SceneView, no scene nodes, no navigation). The camera stands at the test scene's spawn, (0, 1.6, 0.5), looking
 // along -Z at the counter and the back wall; scripts/make-test-scene.mjs says where each surface is.
 //
 // Why every pixel check polls: Spark draws nothing until a worker has sorted the splats by depth,
@@ -7,7 +7,7 @@
 // would be either too short or slow; polling stops as soon as the picture is there.
 
 import { expect, type Page, test } from "@playwright/test";
-import type { Vec3 } from "../src/types";
+import type { Vec3 } from "../src/scenegraph/Manifest";
 import type { Harness } from "./harness/harness";
 
 declare global {

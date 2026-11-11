@@ -2,7 +2,7 @@
 
 The Action writes the same file formats as the laptop's collector and the Stanfood mirror, so the
 two adapters read both. These tests add a few of the Action's files to the fixture workspace and
-check which archive each service is read from (docs/data-pipeline.md §3.1). Without collected/
+check which archive each service is read from (agents/data-pipeline.md §3.1). Without collected/
 every other test in this folder runs exactly as before.
 """
 import datetime

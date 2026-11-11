@@ -54,7 +54,17 @@
     }
   ],
   "views": [
-    { "id": "start", "label": "Start", "pose": { "x": 0, "z": 0.5, "yaw": 0, "pitch": 0 } }
+    { "id": "start", "label": "Start", "pose": { "x": 0, "z": 0.5, "yaw": 0, "pitch": 0 } },
+    {
+      "id": "counter",
+      "label": "At the counter, facing warmer 1",
+      "pose": { "x": -1.2, "z": -1.4, "yaw": 0, "pitch": -0.25 }
+    },
+    {
+      "id": "side",
+      "label": "From the right, looking along the counter",
+      "pose": { "x": 1.8, "z": -1.6, "yaw": 1.13, "pitch": -0.2 }
+    }
   ],
   "nav": {
     "eyeHeight": 1.6,

@@ -1,6 +1,6 @@
 // ImageFiles.swift
 //
-// Turns raw pixel values into the image files of docs/capture-tooling.md §1.1:
+// Turns raw pixel values into the image files of agents/capture-tooling.md §1.1:
 //   depth/NNNNNN.png       16-bit grayscale PNG, millimetres, 0 = no data
 //   confidence/NNNNNN.png  8-bit grayscale PNG, values 0 / 1 / 2 (ARConfidenceLevel low / medium / high)
 //   images/NNNNNN.jpg      JPEG

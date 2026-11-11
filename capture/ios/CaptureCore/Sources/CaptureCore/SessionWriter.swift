@@ -1,6 +1,6 @@
 // SessionWriter.swift
 //
-// Writes one session folder (docs/capture-tooling.md §1.1) and is the "writer queue" of §2.6:
+// Writes one session folder (agents/capture-tooling.md §1.1) and is the "writer queue" of §2.6:
 // one serial DispatchQueue per session does all image encoding and all file I/O, so the camera
 // callbacks never wait for the disk.
 //

@@ -6,7 +6,7 @@ name = "stanford-dining-pipeline"
 version = "0.1.0"
 description = "Builds the unified Stanford dining-hall menu tables and the browser's data files"
 requires-python = ">=3.12"
-# Everything pipeline/ imports. Exact versions are pinned by uv.lock (docs/data-pipeline.md §2.3).
+# Everything pipeline/ imports. Exact versions are pinned by uv.lock (agents/data-pipeline.md §2.3).
 dependencies = ["duckdb>=1.1", "pyarrow>=17"]
 
 [dependency-groups]

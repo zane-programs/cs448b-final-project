@@ -6,6 +6,7 @@ export default defineConfig({
   build: { target: "es2023" },
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts", "test/**/*.test.ts"],
+    // src/ only while src/state.test.ts is there.
+    include: ["tests/**/*.test.ts", "src/**/*.test.ts"],
   },
 });

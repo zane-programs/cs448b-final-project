@@ -1,6 +1,6 @@
 // ExposureMath.swift
 //
-// The arithmetic behind the Lock button (docs/capture-tooling.md §2.4).
+// The arithmetic behind the Lock button (agents/capture-tooling.md §2.4).
 //
 // Image brightness is proportional to (shutter time x ISO) at a fixed aperture, and iPhone lenses
 // have fixed apertures. So to change the shutter time without changing brightness, scale the ISO
