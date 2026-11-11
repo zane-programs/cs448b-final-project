@@ -4,7 +4,7 @@
 // something assignable to it; parseManifest returns the parsed value as a SceneManifest, so the
 // compiler checks that the two agree.
 //
-// This file is also run directly by Node (scripts/validate-scene.ts), so keep it to erasable
+// This file is also run directly by Node (tools/scripts/validate-scene.ts), so keep it to erasable
 // TypeScript and to one runtime import, valibot. No DOM, no three.js, no other src/ file.
 
 import * as v from "valibot";

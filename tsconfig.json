@@ -18,5 +18,5 @@
       "d3-scene/*": ["./lib/*"]
     }
   },
-  "include": ["lib", "src", "tests", "e2e", "scripts", "vite.config.ts", "playwright.config.ts"]
+  "include": ["lib", "src", "tests", "e2e", "tools/scripts", "vite.config.ts", "playwright.config.ts"]
 }

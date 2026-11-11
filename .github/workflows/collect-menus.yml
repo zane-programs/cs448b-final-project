@@ -1,5 +1,5 @@
 # Collects the dining-hall menus three times a day and commits them to the collected-data branch
-# (never to main). What it collects and how to use the files: collector/README.md.
+# (never to main). What it collects and how to use the files: tools/collector/README.md.
 # Scheduled runs happen only from the repository's default branch, so this file must be on main.
 name: Collect menus
 
@@ -75,7 +75,7 @@ jobs:
         run: |
           args=(--out store/official --summary "$RUNNER_TEMP/official.json")
           if [ "$TODAY_ONLY" = true ]; then args+=(--only-date "$(date +%F)"); fi
-          uv run main/collector/collect_official.py "${args[@]}"
+          uv run main/tools/collector/collect_official.py "${args[@]}"
 
       - name: Collect Stanfood
         id: stanfood
@@ -85,7 +85,7 @@ jobs:
         run: |
           args=(--out store/stanfood --summary "$RUNNER_TEMP/stanfood.json")
           if [ -n "$FROM" ]; then args+=(--from "$FROM"); fi
-          uv run main/collector/collect_stanfood.py "${args[@]}"
+          uv run main/tools/collector/collect_stanfood.py "${args[@]}"
 
       - name: Log the run, commit and push
         working-directory: store

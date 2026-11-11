@@ -14,8 +14,8 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "e2e": "playwright test --pass-with-no-tests",
-    "assets:pull": "node scripts/assets-pull.mjs",
-    "validate-scene": "node scripts/validate-scene.ts",
+    "assets:pull": "node tools/scripts/assets-pull.mjs",
+    "validate-scene": "node tools/scripts/validate-scene.ts",
     "deploy": "vite build && wrangler pages deploy dist"
   },
   "dependencies": {

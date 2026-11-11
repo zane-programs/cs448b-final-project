@@ -35,39 +35,39 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | **Scenes** | | |
 | `just validate-scene PATH` | `pnpm validate-scene PATH` | Check a `scene.json` against the schema |
 | `just assets-pull` | `pnpm assets:pull` | Download the development scan files |
-| `just make-test-scene` | `node scripts/make-test-scene.mjs` | Regenerate the small synthetic scene the tests use |
-| `just build-rad INPUT` | `scripts/build-rad.sh INPUT` | Convert a trained splat into a streamable `.rad` |
+| `just make-test-scene` | `node tools/scripts/make-test-scene.mjs` | Regenerate the small synthetic scene the tests use |
+| `just build-rad INPUT` | `tools/scripts/build-rad.sh INPUT` | Convert a trained splat into a streamable `.rad` |
 | **Data** | | |
-| `just data-build` | `uv run pipeline/build.py` | Rebuild the unified dining tables into `build/` (reads the raw data, never writes it) |
-| `just data-test` | `uv run pytest pipeline/tests` | Pipeline tests on small committed fixtures |
-| `just data-compare` | `uv run pipeline/checks/compare_to_old.py` | Regression report against the old pipeline's table |
-| `just data-export` | `uv run pipeline/export.py` | Rewrite `public/data/` and `src/engine/data-types.ts` from `build/` |
-| `just data-check` | `uv run pipeline/build.py --check` | Fail if the committed data files differ from what `build/` produces |
-| `just data-agreement` | `uv run pipeline/checks/stanfood_agreement.py` | Report: Stanfood against the official menus of the same services |
-| `just diet-checks` | `uv run pipeline/checks/diet_checks.py` | Report: the diet labels against the reference labels, into `build/checks/diet.md` |
-| `just eda SCRIPT` | `uv run eda/SCRIPT` | Run one exploratory analysis script against the built tables |
-| **Menu collector** ([`collector/README.md`](collector/README.md); runs three times a day as a GitHub Action) | | |
-| `just collect-official --out DIR` | `uv run collector/collect_official.py --out DIR` | Collect the official menus once, by hand |
-| `just collect-stanfood --out DIR` | `uv run collector/collect_stanfood.py --out DIR` | Fetch Stanfood for today (or `--from DATE`) |
-| `just collect-pull` | `collector/pull_collected.sh` | Copy what the Action collected into `collected/` for the pipeline |
-| `just collect-test` | `uv run --with requests --with beautifulsoup4 python -m pytest collector/tests` | Collector tests on saved pages |
+| `just data-build` | `uv run tools/pipeline/build.py` | Rebuild the unified dining tables into `data/build/` (reads the raw data, never writes it) |
+| `just data-test` | `uv run pytest tools/pipeline/tests` | Pipeline tests on small committed fixtures |
+| `just data-compare` | `uv run tools/pipeline/checks/compare_to_old.py` | Regression report against the old pipeline's table |
+| `just data-export` | `uv run tools/pipeline/export.py` | Rewrite `public/data/` and `src/engine/data-types.ts` from `data/build/` |
+| `just data-check` | `uv run tools/pipeline/build.py --check` | Fail if the committed data files differ from what `data/build/` produces |
+| `just data-agreement` | `uv run tools/pipeline/checks/stanfood_agreement.py` | Report: Stanfood against the official menus of the same services |
+| `just diet-checks` | `uv run tools/pipeline/checks/diet_checks.py` | Report: the diet labels against the reference labels, into `data/build/checks/diet.md` |
+| `just eda SCRIPT` | `uv run tools/eda/SCRIPT` | Run one exploratory analysis script against the built tables |
+| **Menu collector** ([`tools/collector/README.md`](tools/collector/README.md); runs three times a day as a GitHub Action) | | |
+| `just collect-official --out DIR` | `uv run tools/collector/collect_official.py --out DIR` | Collect the official menus once, by hand |
+| `just collect-stanfood --out DIR` | `uv run tools/collector/collect_stanfood.py --out DIR` | Fetch Stanfood for today (or `--from DATE`) |
+| `just collect-pull` | `tools/collector/pull_collected.sh` | Copy what the Action collected into `data/collected/` for the pipeline |
+| `just collect-test` | `uv run --with requests --with beautifulsoup4 python -m pytest tools/collector/tests` | Collector tests on saved pages |
 | **Labelling** | | |
-| `just label-ingredients` | `uv run pipeline/annotate/label_app/server.py ingredients` | Review proposed labels for ingredient terms: agree or correct |
-| `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` | Review proposed vegetarian / vegan labels for dishes |
-| `just diet-batches PASS` | `uv run pipeline/annotate/make_batches.py PASS` | Turn a diet worklist into batch files for a model pass |
-| `just diet-ingest PASS VERSION RUN` | `uv run pipeline/annotate/ingest_model_output.py PASS VERSION RUN` | Check a run's model output and add it to the diet table |
-| `just label-conflicts` | `uv run pipeline/annotate/label_app/server.py conflicts` | Rule on label conflicts |
+| `just label-ingredients` | `uv run tools/pipeline/annotate/label_app/server.py ingredients` | Review proposed labels for ingredient terms: agree or correct |
+| `just label-dishes` | `uv run tools/pipeline/annotate/label_app/server.py dishes` | Review proposed vegetarian / vegan labels for dishes |
+| `just diet-batches PASS` | `uv run tools/pipeline/annotate/make_batches.py PASS` | Turn a diet worklist into batch files for a model pass |
+| `just diet-ingest PASS VERSION RUN` | `uv run tools/pipeline/annotate/ingest_model_output.py PASS VERSION RUN` | Check a run's model output and add it to the diet table |
+| `just label-conflicts` | `uv run tools/pipeline/annotate/label_app/server.py conflicts` | Rule on label conflicts |
 | `just label-demo TASK` | the same, on made-up sample items | Try the review page |
-| **iOS capture app** ([`capture/ios/README.md`](capture/ios/README.md)) | | |
-| `just ios-test` | `swift test --package-path capture/ios/CaptureCore` | Unit tests for the capture app's camera-free code |
-| `just ios-build` | `xcodebuild -project capture/ios/AFDCCapture.xcodeproj -scheme AFDCCapture -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build` | Compile the app for a device, unsigned |
-| `just ios-open` | `open capture/ios/AFDCCapture.xcodeproj` | Open the app in Xcode |
+| **iOS capture app** ([`tools/capture/ios/README.md`](tools/capture/ios/README.md)) | | |
+| `just ios-test` | `swift test --package-path tools/capture/ios/CaptureCore` | Unit tests for the capture app's camera-free code |
+| `just ios-build` | `xcodebuild -project tools/capture/ios/AFDCCapture.xcodeproj -scheme AFDCCapture -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build` | Compile the app for a device, unsigned |
+| `just ios-open` | `open tools/capture/ios/AFDCCapture.xcodeproj` | Open the app in Xcode |
 
-| **Capture pipeline** (one shortcut per stage, `capture-pull` to `capture-publish`; the full table with each raw command is in [`capture/pipeline/README.md`](capture/pipeline/README.md)) | | |
-| `just capture-masks W` | `uv run capture/pipeline/mask_people.py --work W` | Mask people in the frames and write review sheets; nothing uploads until `--reviewed` |
-| `just capture-test` | `uv run --with pytest pytest capture/pipeline/tests` | Capture pipeline tests |
-| `just farmshare-upload W PROJECT` | `capture/pipeline/farmshare/upload.sh W PROJECT` | Copy a reviewed work folder to FarmShare |
- The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
+| **Capture pipeline** (one shortcut per stage, `capture-pull` to `capture-publish`; the full table with each raw command is in [`tools/capture/pipeline/README.md`](tools/capture/pipeline/README.md)) | | |
+| `just capture-masks W` | `uv run tools/capture/pipeline/mask_people.py --work W` | Mask people in the frames and write review sheets; nothing uploads until `--reviewed` |
+| `just capture-test` | `uv run --with pytest pytest tools/capture/pipeline/tests` | Capture pipeline tests |
+| `just farmshare-upload W PROJECT` | `tools/capture/pipeline/farmshare/upload.sh W PROJECT` | Copy a reviewed work folder to FarmShare |
+ The data pipeline is described in [`tools/pipeline/README.md`](tools/pipeline/README.md).
 
 **Background priority.** On macOS the heavy shortcuts (builds, tests, and later splat training and
 data rebuilds) run at background priority, so the machine stays usable while they work. Add
@@ -97,11 +97,11 @@ composes elements (`src/elements/`), each of which is one D3 join; the frame loo
 | `tests/`, `e2e/` | Unit tests (same folders as `src/`) and browser tests |
 | `public/scenes/` | Scene manifests (`scene.json`); the large scan files are hosted outside git |
 | `public/data/` | Data tables for the browser, written by the pipeline |
-| `pipeline/` | The data pipeline: raw menu sources → unified tables → `public/data/` |
-| `collector/` | The menu collector that runs as a GitHub Action, and the script that pulls what it collected |
-| `capture/` | The capture app and the processing pipeline that turns a scan into a scene |
-| `eda/` | Exploratory analysis scripts |
-| `scripts/` | Small command-line tools (`validate-scene`, `build-rad.sh`, `assets:pull`) |
+| `tools/pipeline/` | The data pipeline: raw menu sources → unified tables → `public/data/` |
+| `tools/collector/` | The menu collector that runs as a GitHub Action, and the script that pulls what it collected |
+| `tools/capture/` | The capture app and the processing pipeline that turns a scan into a scene |
+| `tools/eda/` | Exploratory analysis scripts |
+| `tools/scripts/` | Small command-line tools (`validate-scene`, `build-rad.sh`, `assets:pull`) |
 | `docs/` | For people: how the web app is put together, and the research reports |
 | `agents/` | For coding agents: the build specs for the web app, the data pipeline and the capture tooling |
 | `CLAUDE.md` (`AGENTS.md`) | The short brief coding agents read first |
@@ -114,21 +114,21 @@ and the menu collector. What remains is yours, most important first.
 
 - [ ] **Design the visualization.** The single most important part, and nobody else's: what to
   show, the argument, and why. The engine draws whatever you design; on the data side a view needs
-  one table file in `pipeline/tables/` (`pipeline/README.md`). To see the engine working today,
+  one table file in `tools/pipeline/tables/` (`tools/pipeline/README.md`). To see the engine working today,
   see "Try it" below.
 - [ ] **Phone evening** (planned for 11–12 November, to be picked up in a new session): sign the
   capture app (`just ios-open`: set your team and replace the placeholder bundle identifier), then
-  run the 12-step on-device checklist in [`capture/ios/README.md`](capture/ios/README.md) and
+  run the 12-step on-device checklist in [`tools/capture/ios/README.md`](tools/capture/ios/README.md) and
   write down what you see at each step.
 - [ ] **Test scan of your own room**, right after the checklist, to prove the scanning
   infrastructure end to end before the hall: three short captures, then the pipeline, then the room
   opens in the renderer. Needs no visualization design. Steps and pass criteria:
-  `agents/capture-tooling.md` §5.1; the numbered run is in `capture/pipeline/README.md`.
+  `agents/capture-tooling.md` §5.1; the numbered run is in `tools/capture/pipeline/README.md`.
 - [ ] **FarmShare first login**, needed before the hall scan can be trained: put your SUNet ID in
-  `capture/pipeline/farmshare/env.sh`, run `first_login_check.sh` there and paste its output into
-  `FACTS.md`, then run `setup_env.sh` (`capture/pipeline/README.md`, "FarmShare").
+  `tools/capture/pipeline/farmshare/env.sh`, run `first_login_check.sh` there and paste its output into
+  `FACTS.md`, then run `setup_env.sh` (`tools/capture/pipeline/README.md`, "FarmShare").
 - [ ] **Cloudflare R2**, needed before the hall scene can be published: create an R2 bucket and an
-  S3 API token, and an `rclone` remote named `r2` with those keys (`capture/pipeline/publish.sh`).
+  S3 API token, and an `rclone` remote named `r2` with those keys (`tools/capture/pipeline/publish.sh`).
 - [ ] **Filming permission.** Stanford policy requires advance written permission to film in a
   dining hall; ask R&DE before the hall capture (`docs/research/02-3d-capture.md` §4).
 - [ ] **Rule on the diet label conflicts**, as soon as you can: `just label-conflicts` walks the
@@ -163,9 +163,9 @@ All of it is placeholder content that shows the medium working, not a design.
   and wholesale on 2026-11-10. Run `just label-ingredients` and `just label-dishes`: each item shows
   Sonnet's label; `A` agrees, or set the right label and add a reason. It resumes where you stop.
   Start with the 11 terms where your own hand label and Sonnet's differ
-  (`annotations/diet/gold/ingredient_gold.v1.disagreements.csv`). Until this is done, any accuracy
+  (`data/annotations/diet/gold/ingredient_gold.v1.disagreements.csv`). Until this is done, any accuracy
   figure in the write-up must be described as agreement with Sonnet's labels, apart from the 52
-  terms you labelled by hand. Details: `annotations/diet/gold/README.md`.
+  terms you labelled by hand. Details: `data/annotations/diet/gold/README.md`.
 - [ ] Complete the "Credits and AI use" section below.
 
 ## Credits and AI use
