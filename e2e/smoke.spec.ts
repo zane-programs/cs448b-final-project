@@ -143,3 +143,102 @@ test("the dev scene loads (needs `just assets-pull` before the build)", async ({
   // The spawn view looks at the fire, which is bright yellow.
   await expect.poll(async () => (await pixel(page, [0.3, 0.8, -1.6]))[0]).toBeGreaterThan(150);
 });
+
+// ---- The ?debug view and the anchor pick tool (Lane E, src/debug.ts)
+//
+// Known places in the test scene (public/scenes/test/scene.json, scripts/make-test-scene.mjs):
+// the anchor "warmer-2" sits on the counter at (0, 0.9, -3); the debug model "calibration" is a
+// magenta block on the counter, x -0.7…-0.5, y 0.9…1.1, z -3.1…-2.9; the collision proxy's counter
+// top is at y = 0.9; the walkable polygon's back side runs along z = -2.2.
+
+const WARMER_2_Y_AXIS: Vec3 = [0, 1.05, -3]; // halfway up the anchor's green +Y axis
+const CALIBRATION_FRONT: Vec3 = [-0.6, 1, -2.9]; // the middle of the block's front face
+const COUNTER_TOP: Vec3 = [0.6, 0.9, -2.8]; // on the proxy, between two anchors
+const WALKABLE_BACK: Vec3 = [0, 0.015, -2.2]; // inside the floor-plan line along that side
+
+const isAxisGreen = ([r, g, b]: Rgb) => g > r + 60 && g > b + 60;
+const isCalibration = ([r, g, b]: Rgb) => r > 200 && g < 40 && b > 200;
+const isWalkableCyan = ([r, g, b]: Rgb) => g > r + 100 && b > r + 100;
+
+async function openDebugView(page: Page) {
+  await open(page, "scene=test&debug");
+  expect(await page.evaluate(() => window.__app?.state.get().phase)).toBe("ready");
+  await enter(page);
+}
+
+/** A real press and release, in one place, at the point's projected position. */
+async function clickAt(page: Page, point: Vec3) {
+  const at = await page.evaluate((p) => window.__app?.project(p), point);
+  if (!at) throw new Error("no window.__app");
+  await page.mouse.move(at.x, at.y);
+  await page.mouse.down();
+  await page.mouse.up();
+  return at;
+}
+
+const pickText = async (page: Page) => (await page.locator(".debug-pick").textContent()) ?? "";
+
+test("?debug draws anchors, debug models and the floor plan where scene.json puts them", async ({
+  page,
+}) => {
+  await openDebugView(page);
+  await expect.poll(async () => isAxisGreen(await pixel(page, WARMER_2_Y_AXIS))).toBe(true);
+  await expect.poll(async () => isCalibration(await pixel(page, CALIBRATION_FRONT))).toBe(true);
+
+  // The panel switches a layer off and on.
+  const anchors = page.getByLabel("Anchors: axes, surfaces, ids");
+  await anchors.uncheck();
+  await expect.poll(async () => isAxisGreen(await pixel(page, WARMER_2_Y_AXIS))).toBe(false);
+  await anchors.check();
+  await expect.poll(async () => isAxisGreen(await pixel(page, WARMER_2_Y_AXIS))).toBe(true);
+
+  // The floor near the walkable area's back side is just below the view from the spawn point.
+  await page.evaluate(() => window.__app?.nav?.flyTo({ x: 0, z: -1, yaw: 0, pitch: -1 }, 0));
+  await expect.poll(async () => isWalkableCyan(await pixel(page, WALKABLE_BACK))).toBe(true);
+});
+
+test("a click on the proxy or a debug model copies its position and normal", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await openDebugView(page);
+  // Once the block is drawn, its model has loaded and can be picked.
+  await expect.poll(async () => isCalibration(await pixel(page, CALIBRATION_FRONT))).toBe(true);
+
+  const expectPick = async (position: Vec3, normal: Vec3) => {
+    const pick = JSON.parse(await pickText(page));
+    const [x, y, z] = pick.position;
+    expect(Math.hypot(x - position[0], y - position[1], z - position[2])).toBeLessThan(0.01);
+    expect(pick.normal).toEqual(normal);
+  };
+
+  // The proxy's counter top faces up.
+  await clickAt(page, COUNTER_TOP);
+  await expect.poll(() => pickText(page)).toContain('"position"');
+  await expectPick(COUNTER_TOP, [0, 1, 0]);
+  await expect(page.locator(".debug-pick-note")).toContainText("Copied to the clipboard");
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toBe(await pickText(page));
+
+  // The debug model's front face looks back toward the spawn point, along +Z.
+  const at = await clickAt(page, CALIBRATION_FRONT);
+  await expect.poll(async () => JSON.parse(await pickText(page)).normal).toEqual([0, 0, 1]);
+  await expectPick(CALIBRATION_FRONT, [0, 0, 1]);
+
+  // A press dragged 100 px to the right turns the view and picks nothing.
+  const before = await pickText(page);
+  await page.mouse.down();
+  await page.mouse.move(at.x + 100, at.y, { steps: 10 });
+  await page.mouse.up();
+  await expect.poll(() => page.evaluate(() => window.__app?.nav?.pose.yaw)).toBeLessThan(0);
+  expect(await pickText(page)).toBe(before);
+});
+
+test("without ?debug the debug view does not exist", async ({ page }) => {
+  await openTestScene(page);
+  await expect.poll(async () => isWallBlue(await pixel(page, WALL))).toBe(true);
+  await expect(page.locator(".debug-panel")).toHaveCount(0);
+  expect(isAxisGreen(await pixel(page, WARMER_2_Y_AXIS))).toBe(false);
+  expect(isCalibration(await pixel(page, CALIBRATION_FRONT))).toBe(false);
+});
