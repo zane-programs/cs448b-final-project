@@ -86,3 +86,8 @@
   border-left-color: #eee;
   opacity: 1;
 }
+
+/* A step holds HTML, so it can carry emphasis, links or an image. */
+.scroll-step strong {
+  font-family: system-ui, sans-serif;
+}

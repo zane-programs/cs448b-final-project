@@ -73,6 +73,8 @@ export class SceneView {
   private lastMs = 0;
   private rafId = 0;
   private stopped = false; // for good: the context was lost, or dispose() was called
+  /** True while a control inside this view holds the keyboard that the canvas had. */
+  private keyboardLent = false;
 
   constructor(parent: AnySelection, options: SceneViewOptions = {}) {
     this.options = options;
@@ -86,6 +88,8 @@ export class SceneView {
       .attr("tabindex", 0) // focusable: input is only taken while the canvas has focus
       .node() as HTMLCanvasElement;
     this.overlay = new Overlay(this.root.node() as HTMLElement);
+    this.canvas.addEventListener("focusout", this.onCanvasFocusOut, this.listening);
+    this.root.on("click", this.onClickInView);
 
     // Size always comes from the view's own box, never from the window. The observer only notes
     // the new size; frame() applies it, so the canvas is never resized in the middle of a frame.
@@ -226,6 +230,27 @@ export class SceneView {
     d3.timerFlush();
     renderer.render();
     this.overlay.update(renderer.camera); // move the labels that follow points in the room
+  };
+
+  // A click on a button in a panel takes the keyboard from the canvas, and walking with it. These
+  // two hand it back once the click has been dealt with. Only a click made with a pointer counts
+  // (someone tabbing through the controls keeps their place), and only if the canvas had the
+  // keyboard just before, so that a view nobody has entered does not take the page's keys.
+  private readonly onCanvasFocusOut = (event: FocusEvent): void => {
+    const to = event.relatedTarget;
+    this.keyboardLent = to instanceof HTMLElement && this.root.node()?.contains(to) === true;
+  };
+
+  private readonly onClickInView = (event: MouseEvent): void => {
+    if (!this.keyboardLent || event.detail === 0) return;
+    this.keyboardLent = false;
+    // A text field or a menu needs the keyboard itself; it gives it back when the reader clicks
+    // the scene.
+    const target = event.target;
+    if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]")) {
+      return;
+    }
+    this.canvas.focus({ preventScroll: true });
   };
 
   // Do not render while the tab is hidden.

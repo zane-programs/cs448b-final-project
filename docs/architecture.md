@@ -138,7 +138,8 @@ The engine loads the space before it constructs the scene, so field initialisers
 |---|---|
 | `this.anchor(id)` | the scene node of an anchor in `scene.json`: the parent for an `Element3D` |
 | `this.panel("top" \| "left" \| "right" \| "bottom")` | a panel laid over the 3D view: the parent for an `Element2D` |
-| `this.label([x, y, z])` | an HTML `<div>` that stays over a point in the room |
+| `this.label([x, y, z])` | an HTML `<div>` that stays over a point in the room; pass a function instead to follow something that moves |
+| `this.layer()` | the layer covering the whole view, for anything you place yourself with CSS |
 | `this.nav` | where the reader is (`pose`, `zone`, `focus`), `flyTo(view)`, `on("zone" \| "focus", …)` |
 | `this.data` | the pipeline's tables: `await this.data.table("coverage_by_month")` |
 | `this.manifest` | `scene.json` as loaded |
@@ -165,6 +166,30 @@ waits for "Enter"; use it where the page itself introduces the scene.
 `HallPage` is one view filling the window. `DemoArticle` is text, a chart in the text, and a view
 that stays put while `ScrollSteps` scroll past it; each step changes the page's state, and the page
 tells the scene what to show.
+
+## Putting text, charts and panes where you want them
+
+Everything laid over the 3D view is ordinary HTML or SVG, so any D3 chart, styled any way, goes in
+any of these places. An `Element2D` only needs a parent selection.
+
+| You want | Use | Shown by |
+|---|---|---|
+| A chart, legend or controls at an edge of the view | `this.panel("top" \| "left" \| "right" \| "bottom")`. A panel scrolls its own content when there is too much, and on a narrow view the panels stack along the bottom. | `DemoBarChart` in the right panel; the button in the top one |
+| A pane that scrolls by itself | Any element whose root has a height limit and `overflow: auto`. The wheel over it scrolls it and does not walk. | `DemoRowList` (`.demo-row-list`) |
+| Text or a small chart pinned to a place in the room | `this.label(point)`; give the `<div>` text, HTML or an `Element2D`. A function instead of a point follows something that moves. | the caption over the demo bars |
+| Anything placed anywhere on the view: a line across the middle, a full-view message, a large map | `this.layer()`, and position what you append with CSS. It lets clicks through unless a child sets `pointer-events: auto`. | the "You are at" line (`.demo-banner`) |
+| Text and charts in the page, outside any 3D view | Plain D3 on the page's `root`, and elements on any selection there. | `DemoArticle`'s paragraphs and figure |
+| Text that scrolls past a view that stays put | `ScrollSteps`. A step's content is HTML, and a page can append a chart into a step. | `DemoArticle` |
+
+The look of the panels (background, width, where they sit) is CSS in `src/styles/overlay.css`, set
+through a few custom properties at the top of that file; change it there or override it in your own
+stylesheet.
+
+After a click on a button in a panel, the view hands the keyboard back to the scene, so walking
+keys keep working. A text field or a menu keeps the keyboard until the reader clicks the scene.
+
+`docs/research/05-life-after-death-features.md` lists every feature of The Pudding's "Life after
+death?" and says, for each, whether this framework covers it, and how.
 
 ## Scene nodes: tags and attributes
 

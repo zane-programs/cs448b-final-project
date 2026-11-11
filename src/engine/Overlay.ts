@@ -1,5 +1,5 @@
-// HTML laid over the canvas: four panels around the edges, and labels that follow points in the
-// room.
+// HTML laid over the canvas: four panels around the edges, labels that follow points in the room,
+// and one free layer for anything placed by its own CSS.
 //
 //   container            the element the 3D view was given; must be a positioning context
 //     canvas             (SceneView)
@@ -7,6 +7,7 @@
 //     .ov-ui             measures the container for the container queries in overlay.css
 //       .ov-grid         CSS grid of the four panels
 //         .ov-panel ×4   top, left, right, bottom
+//     .ov-free           covers the whole view; what is appended to it is positioned by its own CSS
 //     .ov-modal          loading, the "enter" button, errors (filled by SceneView)
 //
 // Screen readers: each panel is plain DOM, so a chart describes itself the ordinary way, e.g.
@@ -60,6 +61,7 @@ export class Overlay {
 
   private readonly world: HTMLElement;
   private readonly ui: HTMLElement;
+  private readonly free: HTMLElement;
   private readonly panels: Map<Slot, HTMLElement>;
   private readonly labels = new Set<Label>();
   private readonly observer: ResizeObserver;
@@ -71,12 +73,13 @@ export class Overlay {
   constructor(container: HTMLElement) {
     this.world = div("ov-world");
     this.ui = div("ov-ui");
+    this.free = div("ov-free");
     this.modal = div("ov-modal");
     const grid = div("ov-grid");
     this.panels = new Map(SLOTS.map((slot) => [slot, div(`ov-panel ov-panel-${slot}`)]));
     grid.append(...this.panels.values());
     this.ui.append(grid);
-    container.append(this.world, this.ui, this.modal);
+    container.append(this.world, this.ui, this.free, this.modal);
 
     this.width = container.clientWidth;
     this.height = container.clientHeight;
@@ -93,6 +96,16 @@ export class Overlay {
     const panel = this.panels.get(slot);
     if (!panel) throw new Error(`overlay.panel: unknown slot "${slot}"`);
     return select(panel);
+  }
+
+  /**
+   * The free layer, as a d3 selection: it covers the whole view, above the panels. Append to it
+   * and place what you append with CSS (centred, full-width, a corner, anywhere). The layer lets
+   * clicks and drags through to the scene; give a child `pointer-events: auto` to make it
+   * clickable.
+   */
+  layer(): HtmlSelection {
+    return select(this.free);
   }
 
   /**
@@ -131,6 +144,7 @@ export class Overlay {
     this.labels.clear();
     this.world.remove();
     this.ui.remove();
+    this.free.remove();
     this.modal.remove();
   }
 }

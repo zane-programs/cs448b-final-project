@@ -109,6 +109,46 @@ test("3. holding the up arrow for one second walks forward into the zone", async
   expect(after.x).toBeCloseTo(before.x ?? Number.NaN, 6);
   expect(after.z).toBeLessThan((before.z ?? 0) - 1);
   expect(await page.evaluate(() => window.__page?.view.scene?.nav.zone)).toBe("line");
+  // The scene shows the zone as a line of text in its free layer, outside every panel.
+  await expect(page.locator(".demo-banner")).toHaveText("You are at: Placeholder serving line");
+});
+
+test("after a click on a button in a panel, the arrow keys still walk", async ({ page }) => {
+  await openTestScene(page);
+  await enter(page);
+  await expect(page.locator("canvas")).toBeFocused();
+
+  await page.getByRole("button", { name: "New numbers" }).click();
+  await expect(page.locator(".scene-view .demo-bar-chart rect")).toHaveCount(3);
+  await expect(page.locator("canvas")).toBeFocused();
+
+  const z = () => page.evaluate(() => window.__page?.view.scene?.nav.pose.z ?? Number.NaN);
+  const before = await z();
+  await page.keyboard.down("ArrowUp");
+  await expect.poll(z).toBeLessThan(before - 0.2);
+  await page.keyboard.up("ArrowUp");
+});
+
+test("the list in the left panel is drawn from the same rows and scrolls by itself", async ({
+  page,
+}) => {
+  await openTestScene(page);
+  await enter(page);
+  const rows = page.locator(".demo-row");
+  await expect(rows).toHaveCount(5);
+  // Five rows are more than the pane shows at once.
+  const list = page.locator(".demo-row-list");
+  expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  await list.hover();
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+
+  // Hovering a row of the list highlights the same row of the chart.
+  await rows.nth(4).hover();
+  await expect(page.locator(".scene-view .demo-bar-chart rect").nth(4)).toHaveAttribute(
+    "fill",
+    "white",
+  );
 });
 
 test("4. without WebGL 2 the fallback panel shows instead of the scene", async ({ page }) => {

@@ -16,15 +16,18 @@ const LOREM = [
   "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
 ];
 
-/** What each scroll step says, and what the hall does when the reader reaches it. */
+/** What each scroll step says (HTML), and where the hall's camera goes when the reader reaches it. */
 const STEPS = [
-  { text: "Step one. Lorem ipsum dolor sit amet: the room from where you come in.", view: "start" },
   {
-    text: "Step two. Consectetur adipiscing elit: closer, and the numbers change.",
+    html: "<strong>Step one.</strong> Lorem ipsum dolor sit amet: the room from where you come in.",
+    view: "start",
+  },
+  {
+    html: "<strong>Step two.</strong> Consectetur adipiscing elit: <em>closer</em>, and the numbers change.",
     view: "counter",
   },
   {
-    text: "Step three. Sed do eiusmod tempor: from the side, with new numbers again.",
+    html: "<strong>Step three.</strong> Sed do eiusmod tempor: from the side, with new numbers again.",
     view: "side",
   },
 ];
@@ -111,7 +114,7 @@ export class DemoArticle extends Page {
     }));
     this.chart.render(rows);
 
-    const steps: Step[] = STEPS.map((d, i) => ({ text: d.text, active: i === this.step }));
+    const steps: Step[] = STEPS.map((d, i) => ({ html: d.html, active: i === this.step }));
     this.steps.render(steps);
 
     this.room?.reseed(this.step);

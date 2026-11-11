@@ -7,6 +7,7 @@
    underneath; panels, labels and modal content opt back in. */
 .ov-world,
 .ov-ui,
+.ov-free,
 .ov-modal {
   position: absolute;
   inset: 0;
@@ -29,8 +30,14 @@
   --ov-gap: 12px;
   --ov-side-width: min(22rem, 30cqw);
 }
-.ov-modal {
+/* The free layer: nothing is laid out for you here. Whatever is appended is placed by its own
+   CSS, and stays click-through (pointer-events is inherited) unless it sets pointer-events: auto. */
+.ov-free {
   z-index: 3;
+  overflow: hidden;
+}
+.ov-modal {
+  z-index: 4;
   display: grid;
   place-items: center;
 }

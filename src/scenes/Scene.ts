@@ -74,9 +74,22 @@ export abstract class Scene<
     return this.stage.overlay.panel(slot);
   }
 
-  /** A new HTML <div> that stays over a point in the room (world metres). Give it text. */
-  label(at: Vec3): HtmlSelection {
-    return this.stage.overlay.label(() => at);
+  /**
+   * A new HTML <div> that stays over a point in the room (world metres). Give it text, or any
+   * content. Pass a function instead of a point for a label that follows something that moves: it
+   * is asked every frame, and returning null hides the label.
+   */
+  label(at: Vec3 | (() => Vec3 | null)): HtmlSelection {
+    return this.stage.overlay.label(typeof at === "function" ? at : () => at);
+  }
+
+  /**
+   * The layer that covers the whole 3D view, above the panels: for what belongs in no panel, such
+   * as a line of text across the middle or a full-view message. Append to it and place what you
+   * append with CSS. It lets clicks through unless a child sets `pointer-events: auto`.
+   */
+  layer(): HtmlSelection {
+    return this.stage.overlay.layer();
   }
 
   /** Switch one of scene.json's cutouts (a box or sphere of the scan that is not drawn). */

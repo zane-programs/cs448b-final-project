@@ -1,9 +1,10 @@
 import type { AnySelection } from "./BaseElement";
 import { Element2D } from "./Element2D";
 
-/** One block of text in the column, and whether it is the step the reader has reached. */
+/** One block in the column, and whether it is the step the reader has reached. */
 export interface Step {
-  text: string;
+  /** The block's content: plain text, or HTML (emphasis, links, an image). Written by the author. */
+  html: string;
   active: boolean;
 }
 
@@ -13,6 +14,10 @@ export interface Step {
  *
  * It only draws the blocks and reports where the reader is. What a step means is up to the page:
  * the page listens for "step", changes its own state, and redraws (see DemoArticle).
+ *
+ * A block's content is written once, when the block is first drawn; later renders only move the
+ * "active" class. So a page may append to a block, a chart for instance, and it stays:
+ *   new DemoBarChart(steps.root.select(".scroll-step:nth-child(2)"))
  */
 export class ScrollSteps extends Element2D<Step[], { step: number }> {
   private readonly observer: IntersectionObserver;
@@ -38,12 +43,13 @@ export class ScrollSteps extends Element2D<Step[], { step: number }> {
     const observer = this.observer;
     this.root
       .selectAll<HTMLElement, Step>(".scroll-step")
-      .data(steps)
+      .data(steps, (d) => d.html)
       .join(
         (enter) =>
           enter
-            .append("p")
+            .append("div")
             .attr("class", "scroll-step")
+            .html((d) => d.html)
             .each(function watch() {
               observer.observe(this);
             }),
@@ -55,8 +61,7 @@ export class ScrollSteps extends Element2D<Step[], { step: number }> {
             })
             .remove(),
       )
-      .classed("active", (d) => d.active)
-      .text((d) => d.text);
+      .classed("active", (d) => d.active);
   }
 
   override remove(): void {

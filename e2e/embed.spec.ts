@@ -11,6 +11,10 @@ declare global {
   }
 }
 
+// A point of the 600 × 400 canvas that no panel covers: in a box this narrow the panels stack along
+// the bottom, and the top panel is a thin bar.
+const CLEAR = { x: 300, y: 130 };
+
 test("two views on a scrolling page run, and take input only once clicked", async ({ page }) => {
   await page.goto("e2e/embed/");
   await expect
@@ -27,7 +31,7 @@ test("two views on a scrolling page run, and take input only once clicked", asyn
 
   // Not focused: the wheel over a scene and the arrow keys scroll the page and move nobody.
   await expect(left).not.toBeFocused();
-  await left.hover();
+  await left.hover({ position: CLEAR });
   await page.mouse.wheel(0, 200);
   await expect.poll(scrollY).toBeGreaterThan(0);
   const afterWheel = await scrollY();
@@ -37,7 +41,7 @@ test("two views on a scrolling page run, and take input only once clicked", asyn
 
   // Clicked: the left scene takes the arrow keys and the wheel; the page stays put, and the right
   // scene does not move.
-  await left.click();
+  await left.click({ position: CLEAR });
   await expect(left).toBeFocused();
   await page.keyboard.down("ArrowUp");
   await expect.poll(async () => (await z())[0]).toBeLessThan((start[0] ?? 0) - 0.1);
@@ -50,7 +54,7 @@ test("two views on a scrolling page run, and take input only once clicked", asyn
   expect((await z())[1]).toBe(start[1]);
 
   // Clicking the right scene moves the keyboard there: the left one no longer walks.
-  await right.click();
+  await right.click({ position: CLEAR });
   await expect(right).toBeFocused();
   const before = await z();
   await page.keyboard.down("ArrowUp");
