@@ -98,6 +98,26 @@ data-test:
 data-compare:
     {{ gentle }} uv run pipeline/checks/compare_to_old.py
 
+# Rewrite public/data/ and src/data-types.ts from build/ (stage 6 alone)
+[group('data')]
+data-export:
+    {{ gentle }} uv run pipeline/export.py
+
+# Fail if public/data/ or src/data-types.ts differ from what build/ produces
+[group('data')]
+data-check:
+    {{ gentle }} uv run pipeline/build.py --check
+
+# Stanfood against the official menus of the same services; writes build/checks/stanfood_agreement.md
+[group('data')]
+data-agreement:
+    {{ gentle }} uv run pipeline/checks/stanfood_agreement.py
+
+# Run one analysis script against the built tables, e.g. just eda 02_coverage.py
+[group('data')]
+eda SCRIPT *ARGS:
+    {{ gentle }} uv run eda/{{ SCRIPT }} {{ ARGS }}
+
 # ---------------------------------------------------------------------------------------------
 
 # Review proposed labels for ingredient terms: one key to agree, or correct (saves as you go)
