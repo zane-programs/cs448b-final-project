@@ -78,6 +78,8 @@ def load_items(task, path):
 
 def infer_variable(item):
     """Which variable a conflict row is about, or None if the owner must say."""
+    if item.get("variable") in VARIABLES:
+        return item["variable"]
     code = item.get("conflict", "").lower()
     if code.startswith("halal_"):
         return "halal"
@@ -249,6 +251,10 @@ def make_handler(task, items, out_path, annotator):
         def do_POST(self):
             if self.path != "/api/label":
                 return self.send(404, {"error": "not found"})
+            # A page on another site could try to post to this local server; only accept our own page.
+            origin = self.headers.get("Origin")
+            if origin and origin != f"http://{self.headers.get('Host')}":
+                return self.send(403, {"error": "cross-origin request refused"})
             try:
                 payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 item = items[int(payload["id"])]

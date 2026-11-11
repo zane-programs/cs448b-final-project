@@ -186,7 +186,7 @@ function buttonRow() {
   const row = el("div");
   if (task !== "conflicts") for (const [l, id, label] of CATS) row.append(catButton(l, id, label));
   if (task === "ingredients") {
-    row.append(el("br"), button("Space  nothing animal", () => saveIngredient(true, false)),
+    row.append(el("br"), button("Space  nothing animal", saveNothingAnimal),
       button("Enter  save", () => saveIngredient(true, false, true)),
       button("X  not an ingredient", () => saveIngredient(false, false)),
       button("U  unsure", () => saveIngredient(true, true)));
@@ -250,6 +250,11 @@ function skip() { skipped.add(idx); advance(); }
 function saveIngredient(isIngredient, unsure, needsToggle) {
   if (needsToggle && !contains.size && !may.size) return;
   post({ is_ingredient: isIngredient, unsure, contains: [...contains], may_contain: [...may] });
+}
+
+// Space always means "contains nothing animal", even if toggles are on (e.g. when redoing an item).
+function saveNothingAnimal() {
+  post({ is_ingredient: true, unsure: false, contains: [], may_contain: [] });
 }
 
 function saveDish(k) {
@@ -343,7 +348,7 @@ function categoryFor(k) { const c = CATS.find((c) => c[0] === k); return c && c[
 function ingredientKey(e, k) {
   const cat = categoryFor(k);
   if (cat) return toggle(cat, e.shiftKey);
-  if (e.key === " ") { e.preventDefault(); saveIngredient(true, false); }
+  if (e.key === " ") { e.preventDefault(); saveNothingAnimal(); }
   else if (e.key === "Enter") saveIngredient(true, false, true);
   else if (k === "x") saveIngredient(false, false);
   else if (k === "u") saveIngredient(true, true);
