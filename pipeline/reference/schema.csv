@@ -116,3 +116,45 @@ annotations,key,VARCHAR,annotated,"What is labelled: a dish_key, dish_base_key, 
 annotations,value,VARCHAR,inferred,"The label, a value of the variable's taxonomy. Annotated when every label of the variable is human or reviewed; the catalog gives the class per variable"
 annotations,method,VARCHAR,annotated,"How the label was produced: observed_from_source, rule, lookup:<database>, human or llm:<model id>"
 annotations,reviewed,BOOLEAN,derived,A person made the label (method human) or checked it (reviewed_by is filled)
+diet_lists,dish_key,VARCHAR,derived,The dish (normalized name)
+diet_lists,ingredients,VARCHAR,observed,"One distinct ingredient string published for this dish, in any source row (any source, any date, forecasts included)"
+diet_lists,n_rows,INTEGER,derived,Source rows of this dish that carry this string
+diet_lists,first_date,DATE,derived,First service date of those rows
+diet_lists,last_date,DATE,derived,Last service date of those rows
+diet_lists,sources,VARCHAR[],derived,Sources of those rows
+diet_lists,n_terms,INTEGER,derived,"Leaf terms of the string (§6.4 parser: a bracket of two or more parts is a sub-list, a bracket of one part a qualifier)"
+diet_lists,terms,VARCHAR[],derived,"The leaf terms, lower-cased with single spaces, in order, repeats kept"
+diet_lists,n_unclassified,INTEGER,derived,Terms with no row in the ingredient table and no Open Food Facts answer
+diet_lists,contains,VARCHAR[],inferred,"Categories (categories.csv) that some term certainly contains, by lookup, model or person"
+diet_lists,may_contain,VARCHAR[],inferred,"Categories that some term may contain depending on recipe or brand, less those in contains"
+diet_lists,policy_classes,VARCHAR[],inferred,"Policy classes of the terms (cheese, refined_sugar, natural_flavor, mono_diglycerides, other_additive, alcohol)"
+diet_lists,list_vegetarian,VARCHAR,inferred,"yes / no / unknown by the roll-up rule of §6.2 with policy.csv applied: no if a term contains meat; unknown if a term is unclassified or may contain meat, or no term is an ingredient"
+diet_lists,list_vegan,VARCHAR,inferred,"yes / no / unknown: no if not vegetarian or a term contains dairy or egg (honey per policy.csv); unknown if not certainly vegetarian or something may be contained"
+diet_dishes,dish_key,VARCHAR,derived,The dish (one row per row of the dishes table)
+diet_dishes,evidence,VARCHAR,derived,has_lists (an ingredient list was published for this name in some source row) / no_list
+diet_dishes,n_lists,INTEGER,derived,Distinct ingredient strings of the dish (its rows of diet_lists)
+diet_dishes,list_labels_agree,BOOLEAN,inferred,All lists of the dish give the same vegetarian and vegan labels; NULL if it has none
+diet_dishes,triggers,VARCHAR[],inferred,"Why the dish goes to the reviewer (§6.6): no_list, ambiguous_ingredient, name_vs_ingredients, short_list, allergen_mismatch, tag_conflict. Never shown to the reviewer"
+diet_dishes,review_vegetarian,VARCHAR,inferred,"The reviewer's verdict (dish_review.v1.csv): yes / no / cannot_tell; NULL if not reviewed"
+diet_dishes,review_vegan,VARCHAR,inferred,"The reviewer's verdict: yes / no / cannot_tell; NULL if not reviewed"
+diet_dishes,review_contains,VARCHAR[],inferred,Categories the reviewer believes the dish contains; NULL if not reviewed
+diet_dishes,review_justification,VARCHAR,inferred,"The reviewer's one or two sentences, written before its labels"
+diet_dishes,review_method,VARCHAR,derived,"Who reviewed: llm:<model id> or human; NULL if not reviewed"
+diet_dishes,owner_vegetarian,VARCHAR,annotated,"The owner's decision (owner_decisions.csv): yes / no / varies / unknown; NULL if none"
+diet_dishes,owner_vegan,VARCHAR,annotated,"The owner's decision: yes / no / varies / unknown; NULL if none"
+diet_offerings,date,DATE,observed,Service date
+diet_offerings,hall,VARCHAR,observed,Canonical hall name
+diet_offerings,meal,VARCHAR,observed,Breakfast / Lunch / Dinner
+diet_offerings,dish_key,VARCHAR,derived,The dish
+diet_offerings,diet_evidence_level,VARCHAR,derived,own_list (this offering's row has an ingredient list) / dish_lists (no own list; the dish has lists elsewhere) / no_list
+diet_offerings,det_vegetarian,VARCHAR,inferred,"Label from the lists and allergen codes (§6.5): yes / no / unknown / varies (the dish's lists disagree). A FISH or SHELLFISH code makes it no"
+diet_offerings,det_vegan,VARCHAR,inferred,"Label from the lists and allergen codes: yes / no / unknown / varies. Any of MILK, EGG, FISH, SHELLFISH makes it no"
+diet_offerings,det_basis,VARCHAR,derived,"Evidence behind det_*: own_list / dish_lists (the level whose lists were used; allergen codes can still turn a label into no) / allergens (no list anywhere: the codes alone) / none"
+diet_offerings,det_contains,VARCHAR[],inferred,"Categories behind det_*: union of the lists used, plus those the allergen codes prove"
+diet_offerings,review_vegetarian,VARCHAR,inferred,"The dish's review verdict: yes / no / cannot_tell; NULL if not reviewed"
+diet_offerings,review_vegan,VARCHAR,inferred,"The dish's review verdict: yes / no / cannot_tell; NULL if not reviewed"
+diet_offerings,final_vegetarian,VARCHAR,inferred,"yes / no / varies / unknown by the precedence of §6.7: owner; the deterministic label unless the review opposes it (then no); the review; an explicit published tag"
+diet_offerings,final_vegan,VARCHAR,inferred,"yes / no / varies / unknown, by the same precedence"
+diet_offerings,final_vegetarian_basis,VARCHAR,derived,"Rule that produced final_vegetarian: owner / own_list / dish_lists / allergens / restrictive_of_two / review / published_tag / none. Only owner rows are annotated"
+diet_offerings,final_vegan_basis,VARCHAR,derived,"Rule that produced final_vegan, same values"
+diet_offerings,diet_conflict,VARCHAR[],derived,"Conflict codes (§6.8): det_vs_review, final_vs_published, allergen_mismatch, halal_pork, halal_alcohol, halal_name_marker; [] if none"

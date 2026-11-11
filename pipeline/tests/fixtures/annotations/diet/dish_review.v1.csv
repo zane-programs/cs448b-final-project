@@ -1,0 +1,4 @@
+dish_key,vegetarian,vegan,contains,list_problem,method,method_detail,justification,date,reviewed_by
+copper kettle oatmeal,yes,no,dairy,incomplete,llm:claude-haiku-5-5,dish_review.v1.run1 batch_001,Dining-hall oatmeal is often cooked with milk; the list may leave it out.,2026-11-10,
+golden keftedes,no,no,meat_unspecified,none,llm:claude-haiku-5-5,dish_review.v1.run1 batch_001,Keftedes are meatballs.,2026-11-10,
+craveable grain bowl,cannot_tell,cannot_tell,,none,llm:claude-haiku-5-5,dish_review.v1.run1 batch_001,A station whose toppings vary.,2026-11-10,

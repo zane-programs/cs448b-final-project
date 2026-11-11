@@ -43,7 +43,7 @@ Each stage is one file that reads top to bottom and writes named tables. Stages 
 | 3 | `services.py` | stages 1 and 2 | `3_services.parquet`: one row per service with its calendar facts, schedule status and quality flags. `3_source_runs.parquet`: where a hall's series switches source |
 | 4 | `dishes.py` | stages 1 to 3 | `4_dishes.parquet`: one row per dish name. `4_dish_presence.parquet`: how constantly each dish is listed in each hall, term and meal |
 | 5 | `annotations.py` | `annotations/`, stages 2 to 4 | `5_annotations.parquet`: the labels of every active annotation variable (none yet). `5_annotation_eval.json`: how much of the menu each variable labels, by which method, and how well against its gold set |
-| 5b | `diet.py` | stages 1 to 4, `annotations/diet/` | the diet labels |
+| 5b | `diet.py` | stages 1, 2, 4 and `annotations/diet/` | `5_diet_lists.parquet`, `5_diet_dishes.parquet`, `5_diet_offerings.parquet`: vegetarian and vegan labels with the evidence behind each (see [Diet labels](#diet-labels-stage-5b) below) |
 | 6 | `export.py` | everything above, `tables/*.sql` | the browser's files: `public/data/<table>.json`, `public/data/catalog.json` and `src/data-types.ts` |
 
 After each stage the written file is compared with `reference/schema.csv`, the one place where every column's name, type, provenance class and description live.
@@ -97,3 +97,33 @@ Everything the pipeline knows that is not in the raw data is a row in `reference
 - `halls.csv`, `sources.csv`, `schema.csv`: hall names and aliases, the sources, and the table schema.
 
 The build stops with a message on anything it does not expect: an unknown hall or meal label, an unknown allergen or diet token, a file that does not parse, a table that differs from the schema, overlapping schedule rows.
+
+## Diet labels (stage 5b)
+
+`diet.py` labels every offering vegetarian and vegan as `yes`, `no`, `varies` or `unknown`, and says what each label rests on. The judgements live in tables anyone can open, under [`annotations/diet/`](../annotations/diet/); the build only reads them, and never calls a model or uses the network.
+
+- **Ingredient terms.** Each published ingredient list is split into leaf terms (a bracket of two or more parts is a sub-list; one part is a qualifier, so `mayonnaise (vegan)` stays one term). Each term is looked up by its whole name in a flattened copy of the Open Food Facts taxonomy (`seed/off_terms.csv`), which settles about a third of the terms and three quarters of all mentions. The rest are classified once, by a model or a person, in `ingredient_terms.v1.csv`: which of 11 animal-source categories (`categories.csv`) a term contains or may contain.
+- **The label of a list** follows from its terms: any meat category makes it not vegetarian; dairy or egg makes it not vegan; an unclassified term or a "may contain" leaves it `unknown`. Conventions such as "cheese counts as vegetarian" are rows of `policy.csv`; changing one changes the labels on the next build.
+- **The label of an offering** comes from its own list, else from all the lists ever published for that dish name (`varies` if they disagree, unless the offering's allergen codes rule some out), and allergen codes can only ever make it `no`. Then, in order: the owner's decision (`owner_decisions.csv`), the lists, a reviewer's verdict on the dish (`dish_review.v1.csv`, written blind to the published tags; where it opposes the lists the more restrictive label wins), and last the published tag. `final_vegetarian_basis` and `final_vegan_basis` name the rule that decided.
+- **Outputs**: `5_diet_lists`, `5_diet_dishes`, `5_diet_offerings` (columns in `reference/schema.csv`; on the `menu` view), `build/diet_terms.csv` (every term in use, what it contains and who said so), `build/worklists/` (what is still to annotate) and `build/conflicts_for_owner.csv` (one row per dish, variable and conflict).
+
+With the annotation tables empty the stage still runs: labels then rest on the lookup, the allergen codes and the published tags, and the worklists list everything else.
+
+### Filling the tables: the steps, in order
+
+These are explicit commands, never run by the build. Each prints what to do next.
+
+| step | shortcut | what it runs | what it does |
+|---|---|---|---|
+| 0 | `just data-seed-off 0e703e0f4ee7633c5b5b8754fa938c99d31364f3` | `uv run pipeline/annotate/seed_off.py <commit>` | Done once, already committed. Downloads the two Open Food Facts taxonomy files at that commit, checks their SHA-256 against `seed/SOURCE.md`, and rewrites `seed/off_terms.csv`. The only command in the repository that uses the network |
+| 1 | `just data-build` | `uv run pipeline/build.py` | Writes `build/worklists/ingredient_terms.todo.jsonl` (unclassified terms, most frequent first) |
+| 2 | `just diet-batches ingredient` | `uv run pipeline/annotate/make_batches.py ingredient` | Cuts the worklist into `annotations/diet/runs/ingredient.v1.run1/batch_001.in.jsonl`, … (50 terms each) and records the run in `run.json` |
+| 3 | — | — | For each batch, one model call (Claude Haiku) whose message is exactly: the text of `annotations/diet/prompts/ingredient.v1.md`, one empty line, then the lines of `batch_NNN.in.jsonl`. Save the reply, unedited, as `batch_NNN.out.jsonl` beside it |
+| 4 | `just diet-ingest ingredient v1 1` | `uv run pipeline/annotate/ingest_model_output.py ingredient v1 1` | Checks every reply against its batch and appends the accepted lines to `ingredient_terms.v1.csv`. A batch with any fault is refused whole: delete its `.out.jsonl`, ask again, ingest again. Rows already in the table (above all a person's) are never replaced |
+| 5 | `just diet-batches ingredient --repeat` | `uv run pipeline/annotate/make_batches.py ingredient --repeat` | A second, independent run on a fixed random 10% of run 1 (`run2`). Answer and ingest it as in steps 3–4 (`just diet-ingest ingredient v1 2`); it adds nothing to the table and is kept for the run-to-run agreement |
+| 6 | `just data-build --from 5` | `uv run pipeline/build.py --from 5` | Rebuilds the labels and `build/worklists/dish_review.todo.jsonl`, the dishes the lists cannot settle, as the reviewer will see them (no tags, no labels, no triggers) |
+| 7 | `just diet-batches dish_review`, then as steps 3–5 with `prompts/dish_review.v1.md` | `uv run pipeline/annotate/make_batches.py dish_review` | Batches of 25 dishes; ingest with `just diet-ingest dish_review v1 1`, and the repeat run with `--repeat` and `just diet-ingest dish_review v1 2` |
+| 8 | `just data-build --from 5`, then `just diet-checks` | `uv run pipeline/checks/diet_checks.py` | `build/checks/diet.md`: the old gold set, agreement with the old classifier, the reference sample (owner's blind labels, Sonnet's, owner-reviewed: three separate figures), run-to-run agreement, coverage |
+| 9 | `just diet-checks --draw-gold`, then `just label-dishes` and `just label-conflicts` | `uv run pipeline/checks/diet_checks.py --draw-gold` | Appends the remaining dish strata to the reference sample for the owner to label blind (only once both worklists are empty), then the owner rules on `conflicts_for_owner.csv`; decisions land in `owner_decisions.csv` and win on the next build |
+
+Nothing under `annotations/diet/gold/` (the reference sample and its labels) is ever put into a worklist, a batch or a prompt; a test checks it.
