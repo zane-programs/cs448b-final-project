@@ -220,7 +220,24 @@ What works **[spike, 11 tests]**: `select`, `selectAll`, `selectChild`, `selectC
 
 Unsupported on scene nodes, failing loudly: `.style()`, `.styleTween()`, `.text()`, `.textTween()`,
 `.html()`, `.clone()`, unknown tags, unknown attributes, unsupported selectors, and appending a
-child to a primitive. Text in the scene is an overlay label (§8), not a scene node.
+child to a primitive. Text in the scene is an overlay label (§7), not a scene node.
+
+**Found when the plain one-object-per-node version was built** (all covered by tests in
+`src/scene-dom.test.ts`):
+
+- `compareDocumentPosition` answers for full document order, not only for siblings. A join over
+  nodes under several parents otherwise re-parents them silently.
+- On a **transition**, pass vectors as `"x,y,z"` strings: d3-transition's typings reject arrays.
+  Arrays are fine on a plain selection.
+- `color` reads back as `rgb(r,g,b)`, whatever string was set.
+- `.attr(name, null)`, or an accessor that returns `null` or `undefined`, reaches
+  `removeAttribute`, which throws for everything except `id` and `class`.
+- The event a scene listener receives is typed by D3 as a DOM event. To read `event.point`, write
+  `event as unknown as SceneEvent`. `d3.pointer(event)` gives canvas pixels for `click`; for hover
+  events use `d3.pointer(event, canvas)`.
+- `scene-dom.ts` came to about 560 lines, mostly the two attribute `switch` statements and their
+  comments. The lead accepted that in place of the 400-line guide, because splitting the switches
+  would cost more readability than the length does.
 
 ### 3.3 Tags
 
