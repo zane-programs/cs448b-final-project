@@ -9,6 +9,14 @@ visualization should show or look like.
 Report 01 §2 already covers how the piece is built (stack, assets, performance). This report does not
 repeat that. Where I rely on report 01 instead of my own observation, the claim is labelled [source].
 
+> **What happened after this report (2026-11-10).** The report describes the framework as it was
+> when the piece was examined. Four of the gaps it found were closed the same day: G1 (a scene's
+> free layer, `Scene.layer()`), G2 (`Scene.label()` takes a function, so a label can follow a
+> moving thing), G3 (the view hands the keyboard back to the scene after a click on a panel
+> control) and G7 (a scroll step's content is HTML). Zane decided to leave the other three for
+> now: G4 (an overhead camera), G5 (a second live view) and G6 (crowds of animated figures). They
+> are capabilities to add if the design comes to need them.
+
 ## How I examined the piece
 
 - **Date:** 2026-11-10 (Pacific time).
