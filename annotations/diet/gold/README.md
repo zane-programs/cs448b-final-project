@@ -17,6 +17,7 @@ seed by `pipeline/annotate/draw_early_samples.py`. More dish strata are added by
 | `ingredient_gold.v1.csv`, rows with `annotator` = `zanestjohn` (52 terms) | The owner, by hand | Blind: no model output or published tag was shown | The strongest evidence here. 20 of the 52 are flagged `unsure`. |
 | `ingredient_gold.v1.csv` (other rows), `dish_gold.v1.csv` | Sonnet rows copied in by `gold_by_model.py merge`, so each file covers every sampled item | Same labels as the `.sonnet.csv` files | Same status as the provisional reference set. |
 | `ingredient_gold.v1.disagreements.csv` | — | The 11 terms where the owner's hand label and Sonnet's differ | For the owner to rule on. |
+| `old_gold_267.csv` | An agent, for the old pipeline (its `pipeline/diet_gold.csv`; labels and rationale copied, ingredient text left out) | Not blind to the old classifier; four of its disagreements tuned the old lexicon | A regression check only (`diet_checks.py` §1): no gold "no" should become "yes". Not an accuracy figure. |
 | `ingredient_review.v1.csv`, `dish_review.v1.csv` (created by the review app, `just label-ingredients` / `just label-dishes`) | The owner, reviewing Sonnet's proposal | Not blind: the proposal is on screen | A row here upgrades that item from "provisionally accepted" to "checked by a person who could see the model's label", which is still weaker than a blind label. Absent until the owner reviews. |
 
 Every row names its labeller in `annotator` (or `reviewer`), so any report can say exactly which
