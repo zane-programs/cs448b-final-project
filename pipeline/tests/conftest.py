@@ -25,7 +25,8 @@ REAL_REFERENCE = Path(__file__).parents[1] / "reference"
 def make_workspace(root: Path) -> SimpleNamespace:
     """Copy the fixture data tree and the reference files into `root`; nothing is built yet."""
     workspace = SimpleNamespace(data=root / "dining_data", reference=root / "reference", build=root / "build",
-                                public=root / "public_data", annotations=root / "annotations")
+                                public=root / "public_data", annotations=root / "annotations",
+                            collected=root / "collected")  # the Action's archive: absent unless a test adds it
     shutil.copytree(FIXTURES / "dining_data", workspace.data)
     shutil.copytree(REAL_REFERENCE, workspace.reference)
     for file in (FIXTURES / "reference").iterdir():  # the frozen seed schedule replaces the curated one
@@ -39,6 +40,7 @@ def point_pipeline_at(workspace: SimpleNamespace, monkeypatch) -> None:
     monkeypatch.setenv("DINING_BUILD_DIR", str(workspace.build))
     monkeypatch.setenv("DINING_PUBLIC_DIR", str(workspace.public))
     monkeypatch.setenv("DINING_ANNOTATIONS_DIR", str(workspace.annotations))
+    monkeypatch.setenv("DINING_COLLECTED_DIR", str(workspace.collected))
 
 
 def build_unified_tables() -> None:

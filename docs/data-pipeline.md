@@ -94,6 +94,11 @@ Tier 1 is anything scraped from the official Stanford menu site, tier 2 is entre
 | `entree_today` | 2 | 6 | `external-datasets/entree.today/FoodsFinal.csv` | Arrillaga 2022-05-11 → 2024-12-12: names, ingredients, 3 explicit tags |
 | `stanfood` | 3 | 7 | `external-datasets/stanfood/raw/*.json` | 9 halls 2024-03-27 → 2026-11-01: names, allergens, positive-only tags, photos |
 
+**A second archive, from a GitHub Action.** The laptop collector only captures a day while the laptop is on, and the official site cannot serve a past day. So a scheduled GitHub Action (`.github/workflows/collect-menus.yml`, `collector/README.md`) also collects the official site and Stanfood, three times a day, onto a `collected-data` branch, in the same file formats. `collector/pull_collected.sh` copies that branch into `collected/` (git-ignored; `DINING_COLLECTED_DIR` overrides it). When `collected/` is absent the build is exactly what it was without it. When present, the `collector` adapter also reads `collected/official/menus/*.json` and the `stanfood` adapter `collected/stanfood/raw/*.json`; their `source_file` and `1_inputs.json` paths start with `collected/`. The merge rule, each in one commented function:
+
+- **`collector`** (`slot_rank()`): where both archives have a date, each hall × slot is taken whole (menu, `captures[]`, counts) from one archive: a capture made on the menu's own date beats a forecast; then the later capture date; then, between two same-day captures, the later capture time. The Action's files record that time (`captures[].collected_at`, a key the laptop's files lack); for a laptop capture it is the modification time of the raw page the capture names, which the laptop collector rewrites at every capture. This is the one place the build reads a file time, and it only matters when both archives captured the same slot on its day. Ties go to the laptop.
+- **`stanfood`** (`day_files()`): the mirror covers dates through 2026-11-01, the Action's archive the dates after. Where both have a date the later retrieval wins, which is always the Action's (the mirror was retrieved once, before the Action existed); the mirror's file for that date is not opened. `captured_on` for an Action file is its own date or the snapshot date, whichever is later, because the Action fetches each day on the day.
+
 Not adapted:
 
 | source | decision | reason |
