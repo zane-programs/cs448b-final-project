@@ -649,7 +649,19 @@ Paste the output into `capture/pipeline/farmshare/FACTS.md` (by hand).
 
 ### 5.1 Test clip: end to end on the Mac (the owner shoots; about 30 min on site)
 
-**Room:** an ordinary, furnished room of about 4×5 m, lit, with one tape-measured wall-to-wall distance. Record the measurement.
+**Room (owner's decision, 2026-11-10):** the owner's own dorm room, a small single. It stands in for "an ordinary, furnished, lit room"; record one tape-measured wall-to-wall distance. The test proves the scanning infrastructure (app → pull → pipeline → renderer) and nothing about the visualization, so it needs no design decisions and waits for none.
+
+**When:** after the foundation work has landed (the app's device checklist of §2.8 passed, the pipeline merged). It is not on the critical path of anything else and can be done in one sitting.
+
+**Adjustments for a small room:**
+- The three loops of capture A shrink to what the floor allows: stand near the middle and turn slowly facing outward, then walk the edge facing inward as far as furniture permits, then repeat lower. Around 2 minutes per capture is enough.
+- Close-range surfaces (under about 0.5 m) blur and confuse feature matching. Keep the phone at arm's length from walls and shelves, and keep the "Too fast" banner off.
+- Mirrors, windows at night and screens that are switched on reconstruct badly. Cover or avoid them, and note which were in view.
+- The starter walkable polygon is small; the acceptance test is that walking stays inside it, not that there is room to roam.
+
+**Privacy:** this is a private room. `capture/raw/` and `capture/work/` are git-ignored, and the scene is published with `publish.sh local room-test` only: it is never uploaded to R2 or deployed. Before the optional FarmShare run below, put away anything that should not be in an upload (mail, IDs, a lit screen); FarmShare is not approved for personal information.
+
+**Optional fourth run, to prove the cluster path before the hall:** run capture A's training stage on FarmShare with the scripts of §4 (`first_login_check.sh`, `setup_env.sh`, submit, fetch) and compare its splat with the Mac's. It is optional for §5.1's "done", but it is the only rehearsal of the cluster scripts before the real capture.
 
 | # | Capture | Length |
 |---|---|---|
@@ -699,7 +711,7 @@ Paste the output into `capture/pipeline/farmshare/FACTS.md` (by hand).
 **What the owner does by hand:**
 1. Set the bundle ID and signing team in Xcode, and run on the phone.
 2. The §2.8 device checklist.
-3. Shoot the §5.1 test room (A, B, C).
+3. Shoot the §5.1 test room (A, B, C) in the owner's dorm room, after the foundation work has landed.
 4. Edit `frame.json` after the first alignment.
 5. FarmShare: put `FARMSHARE_USER` in `env.sh`, run `first_login_check.sh` and paste the result into `FACTS.md`, then run `setup_env.sh`.
 6. SuperSplat cleanup passes.

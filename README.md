@@ -78,6 +78,13 @@ three.js objects in `src/scene-dom.ts`, and the visualization itself lives in `s
 | `docs/` | Specs and research: architecture, data pipeline, capture tooling |
 | `justfile` | The one list of command shortcuts (see "Commands" above) |
 
+## When the foundation is in place (Zane's to-do)
+
+- [ ] **Test scan of your own room**, to prove the scanning infrastructure end to end before the
+  hall: three short captures, then the pipeline, then the room opens in the renderer. Needs no
+  visualization design. Steps and pass criteria: `docs/capture-tooling.md` §5.1. First: the capture
+  app's on-device checklist in [`capture/ios/README.md`](capture/ios/README.md).
+
 ## Before submission (Zane's to-do)
 
 - [ ] **Go back through the reference labels yourself.** The check set for the diet labels
