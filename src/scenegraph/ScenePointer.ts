@@ -5,44 +5,69 @@
 // writes selection.on("click", (event, d) => …) on a 3D mark exactly as it would on an SVG one.
 
 import { type Camera, type Object3D, Raycaster, Vector2 } from "three";
-import { type SceneNode as PickedNode, SceneNodeEvent } from "./scene-dom";
-import type { SceneNode, Vec3 } from "./types";
+import type { Vec3 } from "./Manifest";
+import { SceneEvent } from "./SceneEvent";
+import type { SceneNode } from "./SceneNode";
 
 /** A press and release further apart than this is a drag (looking around), not a click. */
 const CLICK_TRAVEL_PX = 5;
 
 interface Hit {
-  node: PickedNode;
+  node: SceneNode;
   /** World position of the hit. */
   point: Vec3;
 }
 
-export function createScenePointer(
-  canvas: HTMLCanvasElement,
-  camera: Camera,
-  root: SceneNode,
-  proxy: Object3D | null,
-): { update(): void; dispose(): void } {
-  const raycaster = new Raycaster();
-  const targets = proxy ? [root.object, proxy] : [root.object];
+export class ScenePointer {
+  private readonly canvas: HTMLCanvasElement;
+  private readonly camera: Camera;
+  private readonly raycaster = new Raycaster();
+  private readonly targets: Object3D[];
 
   /** The latest pointer event on the canvas; hover events carry it as `sourceEvent`. */
-  let lastEvent: PointerEvent | null = null;
+  private lastEvent: PointerEvent | null = null;
   /** Where the pointer is, in normalized device coordinates; null while it is off the canvas. */
-  let pointerAt: Vector2 | null = null;
-  let pressedAt: { x: number; y: number } | null = null;
+  private pointerAt: Vector2 | null = null;
+  private pressedAt: { x: number; y: number } | null = null;
   /** The hovered node and its ancestors, innermost first; empty when nothing is hovered. */
-  let hoverPath: PickedNode[] = [];
+  private hoverPath: SceneNode[] = [];
+
+  constructor(canvas: HTMLCanvasElement, camera: Camera, root: SceneNode, proxy: Object3D | null) {
+    this.canvas = canvas;
+    this.camera = camera;
+    this.targets = proxy ? [root.object, proxy] : [root.object];
+
+    canvas.addEventListener("pointermove", this.onPointerMove);
+    canvas.addEventListener("pointerleave", this.onPointerLeave);
+    canvas.addEventListener("pointerdown", this.onPointerDown);
+    canvas.addEventListener("pointerup", this.onPointerUp);
+    proxy?.updateMatrixWorld(true); // it may not be in the rendered scene, which would keep it current
+  }
+
+  /** Once per frame: re-pick under the pointer, because marks move even when it does not. */
+  update(): void {
+    // Nothing to do before the first pointer event; and a drag in progress keeps the hover.
+    if (this.lastEvent?.buttons !== 0) return;
+    this.hover(this.pointerAt ? this.pick(this.pointerAt) : null);
+  }
+
+  dispose(): void {
+    this.canvas.removeEventListener("pointermove", this.onPointerMove);
+    this.canvas.removeEventListener("pointerleave", this.onPointerLeave);
+    this.canvas.removeEventListener("pointerdown", this.onPointerDown);
+    this.canvas.removeEventListener("pointerup", this.onPointerUp);
+    this.canvas.style.cursor = "";
+  }
 
   // The canvas position is read here, when an event arrives, so that update() reads no layout.
-  function track(event: PointerEvent, overCanvas: boolean): void {
-    lastEvent = event;
+  private track(event: PointerEvent, overCanvas: boolean): void {
+    this.lastEvent = event;
     if (!overCanvas) {
-      pointerAt = null;
+      this.pointerAt = null;
       return;
     }
-    const rect = canvas.getBoundingClientRect();
-    pointerAt = new Vector2(
+    const rect = this.canvas.getBoundingClientRect();
+    this.pointerAt = new Vector2(
       ((event.clientX - rect.left) / rect.width) * 2 - 1,
       1 - ((event.clientY - rect.top) / rect.height) * 2,
     );
@@ -55,14 +80,14 @@ export function createScenePointer(
    *
    * Uses the world matrices of the last rendered frame, so picking matches what is on screen.
    */
-  function pick(at: Vector2): Hit | null {
-    raycaster.setFromCamera(at, camera);
-    for (const hit of raycaster.intersectObjects(targets, true)) {
+  private pick(at: Vector2): Hit | null {
+    this.raycaster.setFromCamera(at, this.camera);
+    for (const hit of this.raycaster.intersectObjects(this.targets, true)) {
       // A hit on a <mesh> or <model> may be on a child object, so walk up to the owning node.
-      let node: PickedNode | null = null;
+      let node: SceneNode | null = null;
       let visible = true;
       for (let object: Object3D | null = hit.object; object; object = object.parent) {
-        node ??= (object.userData.node as PickedNode | undefined) ?? null;
+        node ??= (object.userData.node as SceneNode | undefined) ?? null;
         visible &&= object.visible;
       }
       if (!node) return null; // the proxy
@@ -73,69 +98,47 @@ export function createScenePointer(
 
   // DOM semantics: pointerleave and pointerenter fire on every node left or entered, ancestors
   // included, and do not bubble.
-  function hover(hit: Hit | null): void {
-    if ((hit?.node ?? null) === (hoverPath[0] ?? null)) return;
-    const left = hoverPath;
-    const entered: PickedNode[] = [];
+  private hover(hit: Hit | null): void {
+    if ((hit?.node ?? null) === (this.hoverPath[0] ?? null)) return;
+    const left = this.hoverPath;
+    const entered: SceneNode[] = [];
     for (let node = hit?.node ?? null; node; node = node.parentNode) entered.push(node);
-    hoverPath = entered;
-    canvas.style.cursor = entered.some((node) => node.hasListeners()) ? "pointer" : "";
+    this.hoverPath = entered;
+    this.canvas.style.cursor = entered.some((node) => node.hasListeners()) ? "pointer" : "";
 
-    const init = { point: hit?.point, sourceEvent: lastEvent ?? undefined };
+    const init = { point: hit?.point, sourceEvent: this.lastEvent ?? undefined };
     for (const node of left) {
-      if (!entered.includes(node)) node.dispatchEvent(new SceneNodeEvent("pointerleave", init));
+      if (!entered.includes(node)) node.dispatchEvent(new SceneEvent("pointerleave", init));
     }
     for (const node of [...entered].reverse()) {
-      if (!left.includes(node)) node.dispatchEvent(new SceneNodeEvent("pointerenter", init));
+      if (!left.includes(node)) node.dispatchEvent(new SceneEvent("pointerenter", init));
     }
   }
 
-  function onPointerMove(event: PointerEvent): void {
-    track(event, true);
-  }
+  private readonly onPointerMove = (event: PointerEvent) => {
+    this.track(event, true);
+  };
 
-  function onPointerLeave(event: PointerEvent): void {
-    track(event, false);
-  }
+  private readonly onPointerLeave = (event: PointerEvent) => {
+    this.track(event, false);
+  };
 
-  function onPointerDown(event: PointerEvent): void {
-    track(event, true);
-    pressedAt = event.button === 0 ? { x: event.clientX, y: event.clientY } : null;
-  }
+  private readonly onPointerDown = (event: PointerEvent) => {
+    this.track(event, true);
+    this.pressedAt = event.button === 0 ? { x: event.clientX, y: event.clientY } : null;
+  };
 
   // `click` is dispatched here, inside the browser's own event, so d3.pointer(event) in a click
   // listener can still read the canvas from the source event.
-  function onPointerUp(event: PointerEvent): void {
-    track(event, true);
-    const press = pressedAt;
-    pressedAt = null;
-    if (!press || !pointerAt) return;
+  private readonly onPointerUp = (event: PointerEvent) => {
+    this.track(event, true);
+    const press = this.pressedAt;
+    this.pressedAt = null;
+    if (!press || !this.pointerAt) return;
     if (Math.hypot(event.clientX - press.x, event.clientY - press.y) >= CLICK_TRAVEL_PX) return;
-    const hit = pick(pointerAt);
+    const hit = this.pick(this.pointerAt);
     hit?.node.dispatchEvent(
-      new SceneNodeEvent("click", { bubbles: true, point: hit.point, sourceEvent: event }),
+      new SceneEvent("click", { bubbles: true, point: hit.point, sourceEvent: event }),
     );
-  }
-
-  canvas.addEventListener("pointermove", onPointerMove);
-  canvas.addEventListener("pointerleave", onPointerLeave);
-  canvas.addEventListener("pointerdown", onPointerDown);
-  canvas.addEventListener("pointerup", onPointerUp);
-  proxy?.updateMatrixWorld(true); // it may not be in the rendered scene, which would keep it current
-
-  return {
-    /** Once per frame: re-pick under the pointer, because marks move even when it does not. */
-    update() {
-      // Nothing to do before the first pointer event; and a drag in progress keeps the hover.
-      if (lastEvent?.buttons !== 0) return;
-      hover(pointerAt ? pick(pointerAt) : null);
-    },
-    dispose() {
-      canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerleave", onPointerLeave);
-      canvas.removeEventListener("pointerdown", onPointerDown);
-      canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.style.cursor = "";
-    },
   };
 }

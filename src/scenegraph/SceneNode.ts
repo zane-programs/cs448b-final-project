@@ -4,32 +4,20 @@
 // node.setAttribute("height", 1.2), which writes object.scale.y on the node's three.js object.
 // One scene node owns one three.js object and keeps no copy of its values.
 //
-// In reading order: the tag table, selectors, the event object, SceneNode, SceneDocument,
-// createSceneDocument.
+// In reading order: selectors, SceneNode, and the two helpers that read attribute values. The tag
+// table and the document that creates nodes are in SceneDocument.ts; the event object is in
+// SceneEvent.ts.
 
-import { select } from "d3";
+import type * as d3 from "d3";
 import * as THREE from "three";
-import type { SceneEvent, SceneNode as SceneNodeApi, SceneSelection, Vec3 } from "./types";
+import type { SceneDocument } from "./SceneDocument";
+import type { SceneEvent } from "./SceneEvent";
 
-// ---- Tags (§3.3). Adding a tag is adding a line to TAGS.
-
-// Every node of a tag shares one unit geometry and gets its own material, so colour and opacity
-// are per node. Box and cylinder stand on y = 0, so `height` grows upward from where they sit.
-const BOX = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
-const CYLINDER = new THREE.CylinderGeometry(0.5, 0.5, 1, 24).translate(0, 0.5, 0);
-const SPHERE = new THREE.SphereGeometry(0.5, 24, 16);
-const PLANE = new THREE.PlaneGeometry(1, 1);
-
-const TAGS: Record<string, () => THREE.Object3D> = {
-  group: () => new THREE.Group(), // the only tag that may have children
-  box: () => new THREE.Mesh(BOX, new THREE.MeshBasicMaterial()),
-  cylinder: () => new THREE.Mesh(CYLINDER, new THREE.MeshBasicMaterial()),
-  sphere: () => new THREE.Mesh(SPHERE, new THREE.MeshBasicMaterial()),
-  plane: () => new THREE.Mesh(PLANE, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })),
-  // Empty until .property("geometry", …) and .property("material", …) fill it in.
-  mesh: () => new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial()),
-  model: () => new THREE.Group(), // filled by .attr("src", modelId)
-};
+/**
+ * A d3 selection of scene nodes. d3's typings only admit DOM elements, so SceneDocument creates
+ * this with one cast and the rest of the app uses it as an ordinary selection.
+ */
+export type SceneSelection = d3.Selection<Element, unknown, null, undefined>;
 
 /** What the attribute code needs from a mesh's material, whichever material class it is. */
 type NodeMaterial = THREE.Material & {
@@ -67,46 +55,13 @@ function parseSelector(text: string): Selector {
   return selector;
 }
 
-// ---- Events
-
-/**
- * The event object scene nodes dispatch. scene-events.ts creates these for clicks and hovers;
- * selection.dispatch() creates them through SceneDocument.defaultView.CustomEvent.
- */
-export class SceneNodeEvent implements SceneEvent {
-  readonly type: string;
-  /** Whether the event also visits the target's ancestors. `click` does; hovers do not. */
-  readonly bubbles: boolean;
-  readonly detail: unknown;
-  readonly point?: Vec3;
-  readonly sourceEvent?: Event;
-  target: SceneNode | null = null;
-  currentTarget: SceneNode | null = null;
-  stopped = false;
-
-  constructor(
-    type: string,
-    init: { bubbles?: boolean; detail?: unknown; point?: Vec3; sourceEvent?: Event } = {},
-  ) {
-    this.type = type;
-    this.bubbles = init.bubbles ?? false;
-    this.detail = init.detail;
-    this.point = init.point;
-    this.sourceEvent = init.sourceEvent;
-  }
-
-  stopPropagation(): void {
-    this.stopped = true;
-  }
-}
-
 type Listener = (this: SceneNode, event: SceneEvent) => void;
 
 // ---- SceneNode
 
 /**
  * A scene node: the part of the DOM `Element` interface that D3 uses, on top of one three.js
- * object. (`SceneNode` in types.ts is the smaller view the rest of the app may rely on.)
+ * object.
  *
  * The member list is not a guess. It was read from the source of d3-selection 3.0.1 and
  * d3-transition 3.0.2, and confirmed by running both against nodes in a recording Proxy:
@@ -121,9 +76,10 @@ type Listener = (this: SceneNode, event: SceneEvent) => void;
  *                   removeEventListener, dispatchEvent, compareDocumentPosition
  *   must throw      style, textContent, innerHTML, cloneNode: what a scene node cannot do
  */
-export class SceneNode implements SceneNodeApi {
+export class SceneNode {
   readonly ownerDocument: SceneDocument;
   readonly tagName: string;
+  /** The three.js object this node owns. Do not touch it on primitives (§3.8). */
   readonly object: THREE.Object3D;
   /** Any constant except the XHTML namespace, so that selection.append calls createElementNS. */
   readonly namespaceURI = "urn:scene";
@@ -147,7 +103,7 @@ export class SceneNode implements SceneNodeApi {
     this.ownerDocument = ownerDocument;
     this.tagName = tagName;
     this.object = object;
-    object.userData.node = this; // how a raycast hit finds its node (scene-events.ts)
+    object.userData.node = this; // how a raycast hit finds its node (ScenePointer.ts)
   }
 
   // ---- Tree
@@ -459,7 +415,7 @@ export class SceneNode implements SceneNodeApi {
     return this.object as THREE.Mesh;
   }
 
-  // ---- Events. selection.on() registers here; scene-events.ts and selection.dispatch() dispatch.
+  // ---- Events. selection.on() registers here; ScenePointer.ts and selection.dispatch() dispatch.
 
   addEventListener(type: string, listener: Listener): void {
     this.listeners = [...this.listeners, { type, listener }];
@@ -473,7 +429,7 @@ export class SceneNode implements SceneNodeApi {
     return this.listeners.length > 0;
   }
 
-  dispatchEvent(event: SceneEvent & { bubbles?: boolean; stopped?: boolean }): boolean {
+  dispatchEvent(event: SceneEvent): boolean {
     event.target ??= this;
     for (let node: SceneNode | null = this; node; node = event.bubbles ? node.parentNode : null) {
       event.currentTarget = node;
@@ -523,37 +479,4 @@ function toNumbers(name: string, value: unknown, count: number): number[] {
     throw new Error(`scene attribute "${name}" expects ${count} numbers, got ${String(value)}`);
   }
   return numbers;
-}
-
-// ---- SceneDocument
-
-/** The `ownerDocument` of every scene node. D3 asks it to create nodes and events. */
-export class SceneDocument {
-  /** Loaded scene.json models by id, for <model src="id">. */
-  readonly models: Map<string, THREE.Object3D>;
-  /** selection.dispatch() builds its event with ownerDocument.defaultView.CustomEvent. */
-  readonly defaultView = { CustomEvent: SceneNodeEvent };
-
-  constructor(models: Map<string, THREE.Object3D>) {
-    this.models = models;
-  }
-
-  /** selection.append("box") and selection.join("box") end up here. */
-  createElementNS(_namespace: string, tagName: string): SceneNode {
-    const createObject = Object.hasOwn(TAGS, tagName) ? TAGS[tagName] : undefined;
-    if (!createObject) throw new Error(`unknown scene tag <${tagName}> (§3.3 lists the tags)`);
-    return new SceneNode(this, tagName, createObject());
-  }
-}
-
-/** Wraps `rootObject` in a root <group> node and returns it with `d3.select(root)`. */
-export function createSceneDocument(
-  rootObject: THREE.Object3D,
-  models: Map<string, THREE.Object3D>,
-): { root: SceneNode; scene: SceneSelection } {
-  const root = new SceneNode(new SceneDocument(models), "group", rootObject);
-  // The one cast. d3's typings accept only DOM elements, but at run time d3 uses just the members
-  // listed above SceneNode, so a scene node is a valid thing to select.
-  const scene: SceneSelection = select(root as unknown as Element);
-  return { root, scene };
 }

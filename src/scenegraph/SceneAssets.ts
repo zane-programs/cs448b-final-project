@@ -12,105 +12,124 @@ import {
 import type { Object3D, Scene } from "three";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { parseManifest } from "./manifest";
-import { isPhone } from "./renderer";
-import type { Cutout, SceneManifest, SplatAsset } from "./types";
+import { isPhone } from "../engine/Renderer";
+import { type Cutout, parseManifest, type SceneManifest, type SplatAsset } from "./Manifest";
 
 const DEFAULT_SOFT_EDGE = 0.02; // metres
 
-/**
- * Loads everything a scene.json names and adds the splats and the enabled cutouts to `scene`,
- * which must be the one createRenderer made. Resolves when every file has loaded; `onProgress`
- * is called with a short sentence for the loading panel as it goes.
- */
-export async function loadScene(
-  manifestUrl: string,
-  scene: Scene,
-  onProgress: (stage: string) => void,
-): Promise<{
-  manifest: SceneManifest;
-  models: Map<string, Object3D>;
-  proxy: Object3D | null;
-  setCutout(id: string, enabled: boolean): void;
-}> {
-  onProgress("Reading the scene description");
-  const url = new URL(manifestUrl, document.baseURI).href;
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`could not load ${url} (HTTP ${response.status})`);
-  let manifest: SceneManifest;
-  try {
-    manifest = parseManifest(await response.json(), url);
-  } catch (error) {
-    throw new Error(`${url} is not a valid scene.json:\n${messageOf(error)}`);
+/** What a scene.json names, loaded: the manifest, models and collision proxy, and the cutouts. */
+export class SceneAssets {
+  readonly manifest: SceneManifest;
+  /** The scene.json models by id, less the `debug` ones, for <model src="id">. */
+  readonly models: Map<string, Object3D>;
+  readonly proxy: Object3D | null;
+  private readonly cutouts: Map<string, SplatEdit>;
+  private readonly scene: Scene;
+
+  /**
+   * Loads everything a scene.json names and adds the splats and the enabled cutouts to `scene`,
+   * which must be the one Renderer made. Resolves when every file has loaded; `onProgress`
+   * is called with a short sentence for the loading panel as it goes.
+   */
+  static async load(
+    manifestUrl: string,
+    scene: Scene,
+    onProgress: (stage: string) => void,
+  ): Promise<SceneAssets> {
+    onProgress("Reading the scene description");
+    const url = new URL(manifestUrl, document.baseURI).href;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`could not load ${url} (HTTP ${response.status})`);
+    let manifest: SceneManifest;
+    try {
+      manifest = parseManifest(await response.json(), url);
+    } catch (error) {
+      throw new Error(`${url} is not a valid scene.json:\n${messageOf(error)}`);
+    }
+
+    // Anti-aliasing is one setting for every splat in the scene, on the SparkRenderer.
+    // A scan trained with anti-aliasing wants Spark's defaults; one trained without wants the
+    // classic fixed blur instead.
+    const spark = scene.children.find((child) => child instanceof SparkRenderer);
+    if (!spark) throw new Error("SceneAssets.load needs the scene that Renderer made");
+    spark.blurAmount = manifest.splatRender.antialiased ? 0.3 : 0;
+    spark.preBlurAmount = manifest.splatRender.antialiased ? 0 : 0.3;
+
+    // `debug` models are for the ?debug view, which loads them itself with loadModel().
+    const modelAssets = manifest.models.filter((model) => !model.debug);
+    const proxyUrl = manifest.nav.proxy;
+
+    // Every file downloads at once; progress counts them as they finish.
+    const total = manifest.splats.length + modelAssets.length + (proxyUrl ? 1 : 0);
+    let finished = 0;
+    const report = () => onProgress(`Loading the scene: ${finished} of ${total} files`);
+    function track<T>(what: string, loading: Promise<T>): Promise<T> {
+      return loading.then(
+        (value) => {
+          finished += 1;
+          report();
+          return value;
+        },
+        (error) => {
+          throw new Error(`could not load ${what}: ${messageOf(error)}`);
+        },
+      );
+    }
+    report();
+
+    const maxSh = isPhone() ? manifest.splatRender.maxSh.phone : manifest.splatRender.maxSh.desktop;
+    const [splatMeshes, modelObjects, proxy] = await Promise.all([
+      Promise.all(manifest.splats.map((asset) => track(asset.url, loadSplat(asset, maxSh)))),
+      Promise.all(modelAssets.map((asset) => track(asset.url, loadModel(asset.url)))),
+      proxyUrl ? track(proxyUrl, loadModel(proxyUrl)) : null,
+    ]);
+
+    // Splats are Spark objects in the three.js scene, not scene nodes: D3 never sees them.
+    for (const mesh of splatMeshes) scene.add(mesh);
+
+    const models = new Map<string, Object3D>();
+    modelAssets.forEach((asset, index) => {
+      const object = modelObjects[index];
+      if (object) models.set(asset.id, object);
+    });
+
+    // The proxy is only ever raycast, never drawn, so it is not added to the scene. Nothing else
+    // would compute its world matrices, which raycasting needs.
+    proxy?.updateMatrixWorld(true);
+
+    const cutouts = new Map<string, SplatEdit>();
+    for (const cutout of manifest.cutouts) {
+      const edit = makeCutout(cutout);
+      cutouts.set(cutout.id, edit);
+      if (cutout.enabled !== false) scene.add(edit);
+    }
+
+    return new SceneAssets(manifest, models, proxy, cutouts, scene);
   }
 
-  // Anti-aliasing is one setting for every splat in the scene, on the SparkRenderer.
-  // A scan trained with anti-aliasing wants Spark's defaults; one trained without wants the
-  // classic fixed blur instead.
-  const spark = scene.children.find((child) => child instanceof SparkRenderer);
-  if (!spark) throw new Error("loadScene needs the scene that createRenderer made");
-  spark.blurAmount = manifest.splatRender.antialiased ? 0.3 : 0;
-  spark.preBlurAmount = manifest.splatRender.antialiased ? 0 : 0.3;
-
-  // `debug` models are for the ?debug view, which loads them itself with loadModel().
-  const modelAssets = manifest.models.filter((model) => !model.debug);
-  const proxyUrl = manifest.nav.proxy;
-
-  // Every file downloads at once; progress counts them as they finish.
-  const total = manifest.splats.length + modelAssets.length + (proxyUrl ? 1 : 0);
-  let finished = 0;
-  const report = () => onProgress(`Loading the scene: ${finished} of ${total} files`);
-  function track<T>(what: string, loading: Promise<T>): Promise<T> {
-    return loading.then(
-      (value) => {
-        finished += 1;
-        report();
-        return value;
-      },
-      (error) => {
-        throw new Error(`could not load ${what}: ${messageOf(error)}`);
-      },
-    );
-  }
-  report();
-
-  const maxSh = isPhone() ? manifest.splatRender.maxSh.phone : manifest.splatRender.maxSh.desktop;
-  const [splatMeshes, modelObjects, proxy] = await Promise.all([
-    Promise.all(manifest.splats.map((asset) => track(asset.url, loadSplat(asset, maxSh)))),
-    Promise.all(modelAssets.map((asset) => track(asset.url, loadModel(asset.url)))),
-    proxyUrl ? track(proxyUrl, loadModel(proxyUrl)) : null,
-  ]);
-
-  // Splats are Spark objects in the three.js scene, not scene nodes: D3 never sees them.
-  for (const mesh of splatMeshes) scene.add(mesh);
-
-  const models = new Map<string, Object3D>();
-  modelAssets.forEach((asset, index) => {
-    const object = modelObjects[index];
-    if (object) models.set(asset.id, object);
-  });
-
-  // The proxy is only ever raycast, never drawn, so it is not added to the scene. Nothing else
-  // would compute its world matrices, which raycasting needs.
-  proxy?.updateMatrixWorld(true);
-
-  const cutouts = new Map<string, SplatEdit>();
-  for (const cutout of manifest.cutouts) {
-    const edit = makeCutout(cutout);
-    cutouts.set(cutout.id, edit);
-    if (cutout.enabled !== false) scene.add(edit);
+  /** Use SceneAssets.load(). */
+  private constructor(
+    manifest: SceneManifest,
+    models: Map<string, Object3D>,
+    proxy: Object3D | null,
+    cutouts: Map<string, SplatEdit>,
+    scene: Scene,
+  ) {
+    this.manifest = manifest;
+    this.models = models;
+    this.proxy = proxy;
+    this.cutouts = cutouts;
+    this.scene = scene;
   }
 
-  function setCutout(id: string, enabled: boolean) {
-    const edit = cutouts.get(id);
-    if (!edit) throw new Error(`scene "${manifest.id}" has no cutout "${id}"`);
+  setCutout(id: string, enabled: boolean): void {
+    const edit = this.cutouts.get(id);
+    if (!edit) throw new Error(`scene "${this.manifest.id}" has no cutout "${id}"`);
     // Spark looks for SplatEdit objects in the scene on every frame, so adding or removing one
     // is the whole toggle.
-    if (enabled) scene.add(edit);
-    else scene.remove(edit);
+    if (enabled) this.scene.add(edit);
+    else this.scene.remove(edit);
   }
-
-  return { manifest, models, proxy, setCutout };
 }
 
 async function loadSplat(asset: SplatAsset, maxSh: number): Promise<SplatMesh> {
