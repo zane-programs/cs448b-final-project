@@ -1007,7 +1007,5 @@ Still open (⚑):
 
 1. **Hall schedule facts** (§4.4), waiting on the research agent's `docs/research/04-hall-schedules.md`, not on the owner: EVGR's status, Casper's weekend service, every summer and break. Until it lands those rows are `confidence = low` or absent (`unknown`).
 2. **Academic-calendar dates** (§4.4). `calendar_periods.csv` and `term()` use fixed approximations (summer = June 16 → September 14). If the research gives real dates per year, the calendar file takes them; say whether `term()` should follow or stay fixed for comparability with the EDA.
-3. **Diet policy** (§6.2). The six conventions default to the old pipeline's (cheese vegetarian; sugar, natural flavors, mono- and diglycerides and other additives vegan; honey not vegan). Confirm or change.
-4. **Forecast rows** (§3.1). I excluded kevintran's 14 forecast dates under the same rule as the collector. If the owner prefers tier order over capture time, deleting `kevintran` from the `forecast_capture` rule restores them (2,608 rows; measured agreement with Stanfood 91.9% against 97.7% for same-day captures).
-5. **Owner time for §6**: hand-labelling 150 ingredient terms and 200 dishes, and deciding the rows of `conflicts_for_owner.csv`. The labels can be produced without this; their accuracy cannot be stated without it.
-6. **maleeka** (§3.1) stays validation-only by my judgment. Say so if those 7 November-2025 dates should be adapted anyway.
+3. **Forecast rows** (§3.1). I excluded kevintran's 14 forecast dates under the same rule as the collector. If the owner prefers tier order over capture time, deleting `kevintran` from the `forecast_capture` rule restores them (2,608 rows; measured agreement with Stanfood 91.9% against 97.7% for same-day captures).
+4. **maleeka** (§3.1) stays validation-only by my judgment. Say so if those 7 November-2025 dates should be adapted anyway.
