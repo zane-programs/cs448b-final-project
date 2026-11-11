@@ -93,7 +93,7 @@ function readImport(fence: Fence): void {
     return;
   }
 
-  // The path is the last quoted string of the statement.
-  const pathAt = start + text.lastIndexOf(path, text.lastIndexOf(match[2] ?? '"') - 1);
+  // The path ends where the statement's last quote is, and starts its own length before that.
+  const pathAt = start + text.lastIndexOf(match[2] ?? '"') - path.length;
   fence.path = { text: path, start: pathAt, end: pathAt + path.length };
 }

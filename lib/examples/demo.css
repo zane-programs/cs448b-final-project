@@ -143,3 +143,11 @@
   opacity: 0.45;
   cursor: default;
 }
+
+/* On a narrow view the panels fill the bottom, so the line of text moves up out of their way. */
+@container d3s (width < 720px) {
+  .demo-banner {
+    top: 22%;
+    bottom: auto;
+  }
+}

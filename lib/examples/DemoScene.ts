@@ -2,7 +2,9 @@
 // design proposal.
 
 import "./demo.css";
+import "./demoGauge"; // defines the <demo-gauge> tag used below
 import * as d3 from "d3";
+import type { Pose } from "../render/Manifest";
 import { Scene } from "../Scene";
 import makeExplainer from "./demo-explainer.md";
 import { type DemoMark, demoColour, makeDemoRows } from "./demo-rows";
@@ -13,19 +15,38 @@ import { demoRowList } from "./demoRowList";
 const ANCHOR = "#warmer-1";
 const BAR = 0.12; // each bar's width and depth, metres
 const SPAN = 0.72; // from the first bar's centre to the last's, metres
+const AXIS_X = -SPAN / 2 - 0.14; // where the value axis stands, left of the first bar
+/** A small model that the test scene ships; any .glb address works the same way. */
+const TRAY = "./scenes/test/meshes/tray.glb";
 
 const formatValue = d3.format(".0f");
+
+/** How near the reader is to the bars, in three steps. */
+type Nearness = "far" | "near" | "close";
+// The reader's distance in metres goes through a scale, like any other number in D3.
+const nearness = d3.scaleThreshold<number, Nearness>([2, 3.5], ["close", "near", "far"]);
+const trayColour = d3.scaleOrdinal<Nearness, string>(
+  ["far", "near", "close"],
+  ["#2b2b2b", "#5a4a2a", "#b8860b"],
+);
 
 /**
  * The same made-up rows drawn several times: as boxes standing on a counter in the 3D world, as an
  * SVG chart and a scrolling list in a panel, and inside a Markdown explainer in another. Around
- * them, one of each kind of thing a scene can do: a caption placed in the world, a button, links
- * in text that move the camera, and a line of text that appears when the reader walks up to the
- * counter. Subclasses only say which space it is in.
+ * them, one of each kind of thing a scene can do:
  *
- * How it reads, top to bottom: the state is five fields; build() puts the fixed structure on the
- * page once and connects what the reader does to the methods that change the state; each of those
- * ends in draw(), which turns the state into rows and joins the rows to every drawing.
+ *   in the world     boxes joined to rows; a value axis made of <line> and <text>; a caption that
+ *                    is an <html> node; a <model> from a .glb file; a tag of this example's own,
+ *                    drawn by a shader (demoGauge.ts)
+ *   over the view    panels docked at the edges; a chart and a list as selection.call() components;
+ *                    a Markdown explainer with a D3 block and links; a line of text placed by CSS
+ *   the reader       a guided camera move; the walk's "zone" and "move" events
+ *
+ * Subclasses only say which space it is in.
+ *
+ * How it reads, top to bottom: the state is six fields; build() puts the fixed structure in place
+ * once and connects what the reader does to the methods that change the state; each of those ends
+ * in draw(), which turns the state into rows and joins the rows to every drawing.
  */
 export abstract class DemoScene extends Scene {
   static readonly title = "Placeholder room";
@@ -38,6 +59,8 @@ export abstract class DemoScene extends Scene {
   zone: string | null = null;
   /** Which section of the explainer is showing. */
   step = 0;
+  /** How near the reader is to the bars. */
+  nearness: Nearness = "far";
 
   // ---- Reusable pieces, made and configured the D3 way
   private readonly chart = demoBarChart()
@@ -57,7 +80,17 @@ export abstract class DemoScene extends Scene {
   // ---- Once: the structure that never changes, and the wiring
 
   override build(): void {
-    // Over the view. A d3s-panel is docked at an edge by the library's stylesheet.
+    this.buildOverlay();
+    this.buildWorld();
+
+    this.walk.on("zone", (id) => this.arrive(id));
+    this.walk.on("move", (pose) => this.stand(pose));
+    this.stand(this.walk.pose());
+    this.draw();
+  }
+
+  /** What is laid over the view. A d3s-panel is docked at an edge by the library's stylesheet. */
+  private buildOverlay(): void {
     this.overlay
       .append("div")
       .attr("class", "d3s-panel d3s-top")
@@ -66,12 +99,15 @@ export abstract class DemoScene extends Scene {
       .attr("class", "demo-button")
       .text("New numbers")
       .on("click", () => this.reseed(this.seed + 1));
+
     const right = this.overlay
       .append("aside")
       .attr("class", "d3s-panel d3s-right")
       .attr("aria-label", "Placeholder chart and rows");
     right.append("svg").attr("class", "demo-bar-chart");
-    right.append("ul").attr("class", "demo-row-list d3s-scroll").attr("tabindex", 0); // so that a keyboard can scroll the list
+    // d3s-scroll: the wheel over the list scrolls it and does not walk. tabindex lets a keyboard
+    // scroll it too.
+    right.append("ul").attr("class", "demo-row-list d3s-scroll").attr("tabindex", 0);
 
     const left = this.overlay
       .append("aside")
@@ -93,20 +129,58 @@ export abstract class DemoScene extends Scene {
       .attr("class", "demo-button demo-next")
       .text("Next")
       .on("click", () => this.showStep(this.step + 1));
+
     // Not a panel: placed across the lower middle of the view by its own CSS (demo.css).
     this.overlay.append("p").attr("class", "demo-banner").attr("role", "status");
+  }
 
-    // In the world: a caption above the bars. An <html> node is placed in metres like a box, and
-    // what is inside it is ordinary HTML.
-    this.world
-      .select(ANCHOR)
-      .append("html")
-      .attr("class", "demo-caption")
-      .attr("y", 1.45)
-      .attr("size", "screen"); // faces the reader, and stays the size its CSS says
+  /**
+   * What stands in the 3D world besides the bars. Everything is appended to the anchor's <group>,
+   * so positions are metres from the anchor's point: +X along the counter to the reader's right,
+   * +Y up out of the surface, +Z toward the reader.
+   */
+  private buildWorld(): void {
+    const anchor = this.world.select(ANCHOR);
+    const top = this.barHeight(100);
 
-    this.walk.on("zone", (id) => this.arrive(id));
-    this.draw();
+    // A model from a .glb file, under the bars. It is placed and coloured like any other mark.
+    anchor.append("model").attr("class", "demo-tray").attr("href", TRAY).attr("scale", 1.9);
+
+    // A value axis: two <line> nodes and two <text> ticks. They are part of the 3D picture, so a
+    // bar in front of them hides them.
+    anchor
+      .append("line")
+      .attr("class", "demo-axis")
+      .attr("x1", AXIS_X)
+      .attr("x2", AXIS_X)
+      .attr("y2", top)
+      .attr("stroke", "white")
+      .attr("stroke-width", 2);
+    anchor
+      .selectAll("text.demo-tick")
+      .data([0, 100])
+      .join("text")
+      .attr("class", "demo-tick")
+      .text((value) => formatValue(value))
+      .attr("x", AXIS_X - 0.03)
+      .attr("y", (value) => this.barHeight(value))
+      .attr("font-size", 0.06)
+      .attr("text-anchor", "end")
+      .attr("fill", "white");
+
+    // A tag this example defines itself (demoGauge.ts): a ring drawn by a shader, lying on the
+    // counter beside the axis.
+    anchor
+      .append("demo-gauge")
+      .attr("x", AXIS_X - 0.3)
+      .attr("y", 0.045)
+      .attr("z", 0.02)
+      .attr("scale", 0.26)
+      .attr("fill", "white");
+
+    // A caption above the bars. An <html> node is placed in metres like a box, and what is inside
+    // it is ordinary HTML. size="screen" keeps it facing the reader at the size its CSS says.
+    anchor.append("html").attr("class", "demo-caption").attr("y", 1.45).attr("size", "screen");
   }
 
   // ---- What can change the state. Setting a value it already has does nothing.
@@ -151,6 +225,20 @@ export abstract class DemoScene extends Scene {
     this.draw();
   }
 
+  /**
+   * Note how near the reader now stands. "move" fires on every step, so the pose is turned into
+   * a state of three values first, and the scene is redrawn only when that value changes.
+   */
+  private stand(pose: Readonly<Pose>): void {
+    const anchor = this.manifest.anchors.find((a) => `#${a.id}` === ANCHOR);
+    if (!anchor) return;
+    const [x, , z] = anchor.position;
+    const now = nearness(Math.hypot(pose.x - x, pose.z - z));
+    if (now === this.nearness) return;
+    this.nearness = now;
+    this.draw();
+  }
+
   // ---- State → rows → joins. The only place anything is drawn.
 
   /** The rows as every drawing takes them: the made-up data, plus what the state says of each. */
@@ -164,16 +252,21 @@ export abstract class DemoScene extends Scene {
 
   private draw(): void {
     const rows = this.rows();
+    this.drawWorld(rows);
+    this.drawOverlay(rows);
+  }
 
-    // 3D: boxes on the counter. An anchor's +X runs along the counter, to the reader's right, and
-    // its origin is the anchor's point, so the scale is centred on zero.
+  private drawWorld(rows: DemoMark[]): void {
+    const anchor = this.world.select(ANCHOR);
+    const named = rows.find((d) => d.highlighted) ?? rows.find((d) => d.selected);
+
+    // The bars. The scale is centred on zero because the anchor's point is the middle.
     const x = d3.scalePoint(
       rows.map((d) => d.id),
       [-SPAN / 2, SPAN / 2],
     );
     const { barHeight } = this;
-    this.world
-      .select(ANCHOR)
+    anchor
       .selectAll<d3.BaseType, DemoMark>("box")
       .data(rows, (d) => d.id)
       .join(
@@ -201,18 +294,28 @@ export abstract class DemoScene extends Scene {
       .attr("x", (d) => x(d.id) ?? 0)
       .attr("height", (d) => barHeight(d.value));
 
-    // 2D: the same rows, handed to the two components.
+    // The gauge fills to the named row's value. "u-level" is a uniform of its shader.
+    anchor
+      .select("demo-gauge")
+      .transition()
+      .duration(600)
+      .attr("u-level", named ? named.value / 100 : 0);
+
+    // The tray's colour follows how near the reader stands.
+    anchor.select("model.demo-tray").transition().attr("fill", trayColour(this.nearness));
+
+    anchor
+      .select("html.demo-caption")
+      .text(named ? `${named.id}: ${formatValue(named.value)}` : "Placeholder bars");
+  }
+
+  private drawOverlay(rows: DemoMark[]): void {
+    // The same rows, handed to the two components.
     this.overlay.select<SVGSVGElement>("svg.demo-bar-chart").datum(rows).call(this.chart);
     this.overlay.select<HTMLUListElement>("ul.demo-row-list").datum(rows).call(this.list);
 
-    const named = rows.find((d) => d.highlighted) ?? rows.find((d) => d.selected);
-    this.world
-      .select("html.demo-caption")
-      .text(named ? `${named.id}: ${formatValue(named.value)}` : "Placeholder bars");
-
-    const place = this.manifest.anchors.find((anchor) => anchor.id === this.zone);
-
     // The explainer: the datum fills its {{values}}, and `this` is handed on to its D3 block.
+    const place = this.manifest.anchors.find((anchor) => anchor.id === this.zone);
     this.overlay
       .select<HTMLElement>(".demo-explainer")
       .datum({

@@ -6,3 +6,5 @@ import "./mesh";
 import "./model";
 import "./camera";
 import "./html";
+import "./line";
+import "./text";

@@ -207,6 +207,50 @@ test("a Markdown explainer fills its values, draws its D3 block and reports its 
   await expect(explainer.locator('[data-value="step"]')).toHaveText("2");
 });
 
+// Where the placeholder scene's other 3D marks are (lib/examples/DemoScene.ts): everything hangs
+// from the anchor "warmer-1" at (-1.2, 0.9, -3).
+const TRAY_CORNER: Vec3 = [-0.78, 0.98, -2.75]; // on top of the tray model, in front of the bars
+const AXIS_MIDDLE: Vec3 = [-1.7, 1.5, -3]; // halfway up the value axis, a <line>
+const BESIDE_AXIS: Vec3 = [-1.9, 1.5, -3]; // the wall, a little to its left
+const GAUGE_WEST: Vec3 = [-2.105, 0.945, -2.98]; // on the gauge's ring, on its left side
+
+test("a model, a line, 3D text and a shader-drawn tag are part of the 3D picture", async ({
+  page,
+}) => {
+  await openTestScene(page);
+  await enter(page);
+
+  // <model href>: the tray is dark while the reader stands far away...
+  const isDark = ([r, g, b]: Rgb) => r < 70 && g < 70 && b < 70;
+  const isGold = ([r, g, b]: Rgb) => r > 150 && g > 100 && b < 60;
+  await expect.poll(async () => isDark(await pixel(page, TRAY_CORNER))).toBe(true);
+
+  // <line>: two pixels of white over the blue wall make the patch redder than the wall beside it.
+  await expect
+    .poll(async () => (await pixel(page, AXIS_MIDDLE))[0] - (await pixel(page, BESIDE_AXIS))[0])
+    .toBeGreaterThan(40);
+
+  // <text>: the tick's string was painted to a texture, and reads back like any text.
+  const tick = await page.evaluate(() => {
+    const text = window.__scene?.world.select("text.demo-tick");
+    type Painted = { object: { children: { material: { map: { image: { width: number } } } }[] } };
+    const node = text?.node() as unknown as Painted;
+    return { string: text?.text(), width: node.object.children[0]?.material.map.image.width ?? 0 };
+  });
+  expect(tick.string).toBe("0");
+  expect(tick.width).toBeGreaterThan(10);
+
+  // ...and gold once they stand close: the scene turned the walk's "move" into a state.
+  await page.evaluate(() => window.__scene?.goTo("counter"));
+  await expect.poll(async () => isGold(await pixel(page, TRAY_CORNER))).toBe(true);
+
+  // A tag of the example's own, drawn by a shader. Selecting row c (value 86) lights most of its
+  // ring, the left side included, through a transition of the uniform "u-level".
+  const unlit = (await pixel(page, GAUGE_WEST))[0];
+  await page.evaluate(() => window.__scene?.select("c"));
+  await expect.poll(async () => (await pixel(page, GAUGE_WEST))[0]).toBeGreaterThan(unlit + 60);
+});
+
 test("4. without WebGL 2 a message shows instead of the scene", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { value: () => null });

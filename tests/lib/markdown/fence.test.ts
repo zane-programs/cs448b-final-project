@@ -52,6 +52,16 @@ describe("findFences", () => {
     expect(text.slice(0, name?.start)).toBe("```d3\nimport { ");
   });
 
+  test("an empty path is a span of no length, just inside the quotes", () => {
+    const text = '```d3\nimport { dots } from ""\n```\n';
+    const [fence] = findFences(text);
+    expect(fence?.path).toEqual({
+      text: "",
+      start: text.indexOf('""') + 1,
+      end: text.indexOf('""') + 1,
+    });
+  });
+
   test.each([
     ["an empty fence", ""],
     ["code that is not an import", "figure.append('svg');"],
