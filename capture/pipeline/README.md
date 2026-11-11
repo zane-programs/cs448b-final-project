@@ -33,7 +33,8 @@ failure, and leaves a summary in `W/reports/<stage>.json`. All coordinate conver
 | 2b | `just capture-inspect SESSION` | `uv run capture/pipeline/inspect_session.py raw/<id> [--work W]` | `raw/<id>` → LiDAR `<id>_points.ply` | walls flat and single in a PLY viewer |
 | 3 | `just capture-ingest W raw/A raw/B …` | `uv run capture/pipeline/ingest.py --work W raw/A raw/B …` | sessions, SplatKing zips, image folders → `clips.json`, `arkit/*.json` | every clip listed with the right kind |
 | 4 | `just capture-frames W` | `uv run capture/pipeline/extract_frames.py --work W` | clips → `images/<clip>/*.jpg` (1920 px) | dropped share < 30% per photo clip |
-| 5 | `just capture-masks W` | `uv run capture/pipeline/mask_people.py --work W [--force]` | `images/` → `masks/`, people blacked out, `reports/mask_contact.jpg` | contact sheet shows people covered |
+| 5 | `just capture-masks W [--strict]` | `uv run capture/pipeline/mask_people.py --work W [--strict] [--force]` | `images/` → `masks/`, people blacked out, `reports/mask_review/NNN.jpg` | every frame on the sheets shows its people tinted red |
+| 5r | `just capture-masks W --drop NAME …` then `just capture-masks W --reviewed` | `uv run capture/pipeline/mask_people.py --work W --drop NAME …` / `--reviewed` | frames with a missed person removed; `reports/mask_review_ok.json` | `--check-reviewed` prints `ok` (upload refuses otherwise) |
 | 6 | `just capture-sfm W` | `uv run capture/pipeline/sfm.py --work W [--mapper incremental] [--gpu]` | `images/`, `masks/` → `colmap/sparse/0` | ≥ 95% registered per clip, reprojection < 1.5 px, 1 model |
 | 7 | `just capture-align W [--init-frame]` | `uv run capture/pipeline/align.py --work W [--init-frame] [--arkit-only CLIP]` | SfM model, `arkit/`, `frame.json` → `sparse/0` (renderer frame) | Sim(3) inliers ≥ 80%, scale spread < 2%, floor RMS < 2 cm, tape within 2% |
 | 8 | `just capture-train W [iters] [splats]` | `capture/pipeline/train_brush.sh W [iters=30000] [max_splats=1500000]` | `images/`, `masks/`, `sparse/0` → `splat/master.ply` | eval PSNR > ~22 dB; floor at y ≈ 0 in SuperSplat |
@@ -50,7 +51,11 @@ P=~/capture-work/room; W=$P/work
 DEVICE="<iPhone name>" BUNDLE_ID=<bundle id> just capture-pull $W
 just capture-check $P/raw/<id> && just capture-inspect $P/raw/<id>
 just capture-ingest $W $P/raw/<id>
-just capture-frames $W && just capture-masks $W && just capture-sfm $W
+just capture-frames $W
+just capture-masks $W --strict          # people were around: strict. Then look at every $W/reports/mask_review/*.jpg
+just capture-masks $W --drop <clip>/<name>.jpg ...   # only if a sheet shows a person not tinted red
+just capture-masks $W --reviewed        # after looking at every sheet; uploads refuse until this is done
+just capture-sfm $W
 just capture-align $W --init-frame      # then edit $W/frame.json (yaw, origin, crop box, tape check), and:
 just capture-align $W
 just fast=1 capture-train $W            # full-size training: when the Mac is free (or use FarmShare)
@@ -61,6 +66,30 @@ just capture-publish local room-test    # then pnpm dev and open ?scene=room-tes
 
 Without `just`, each line is the "Runs" column of the table above. For A+B (run 2) pass both session folders to the
 ingest step; for C (run 3) pass `raw/splatking/<name>.zip`.
+
+## People: masking and the review before any upload
+
+FarmShare is not approved for personal information, so people are masked and blacked out on the Mac, and a person
+checks every frame, before anything leaves the laptop. Order: mask → look at the sheets → drop frames or redo the
+clip with `--strict` → `--reviewed` → upload.
+
+- **Gated (default)** masks a frame only where Vision also finds a body box or a face, because the mask requests on
+  their own hallucinate people on pipes and blank walls (5 of 14 frames of the ETH3D "pipes" test set; 0 when gated).
+  A person both detectors miss (far away, back turned, half hidden, cut by the frame edge, blurred) gets no mask.
+- **`--strict`** sends every frame to the mask requests. Use it for any clip shot while people were around: a lost
+  patch of blank wall costs little. To redo a clip that was masked gated: `extract_frames.py --work W --only CLIP`,
+  then `mask_people.py --work W --strict`.
+- **Review sheets** `W/reports/mask_review/NNN.jpg`: every frame in capture order, upright, 80 to a sheet, masked area
+  tinted red, name under each. A few hundred frames take minutes to skim.
+- **`--drop NAME …`** deletes frames that show a missed person (listed in `reports/masks.json`); re-run `sfm.py` after.
+- **`--reviewed`** records the review (date and frame count in `reports/mask_review_ok.json`). It goes stale when any
+  image or mask changes or the frame count does; `farmshare/upload.sh` runs `--check-reviewed` and refuses until
+  every frame has a mask and the review is current. `publish.sh` has no such check (it ships a trained splat, not
+  frames), but the same review comes before any upload of frames anywhere.
+
+What it can promise: every frame went through Vision and was seen by a person before upload. What it cannot: that
+Vision found every person, or that the reviewer spotted every miss. Any miss also trains that person into the
+splat; the SuperSplat cleanup pass is the last place to remove them.
 
 ## Running gently on the laptop
 
@@ -84,7 +113,7 @@ The owner runs these; they need a password and Duo. Set `FARMSHARE_USER` in `far
    `/farmshare/user_data/$USER/capture/pipeline/farmshare/`); paste the output into `farmshare/FACTS.md`.
 2. On rice: `srun -p gpu --gres=gpu:1 --time=1:00:00 --pty bash`, then `bash setup_env.sh` (set `CUDA_MODULE` and
    `TORCH_CUDA_ARCH_LIST` from the facts). The last line must print the GPU name and `True`.
-3. On the Mac, after stages 3–5 (people are blacked out before anything leaves the laptop):
+3. On the Mac, after stages 3–5 and the mask review (`--reviewed`; the upload refuses without it):
    `just farmshare-upload $W hall` (runs `capture/pipeline/farmshare/upload.sh $W hall`).
 4. On rice: `cd /farmshare/user_data/$USER/capture/pipeline/farmshare && PROJECT=hall bash submit.sh`
    (`SKIP_SFM=1` if `sparse/0` was made on the Mac; `STEPS`, `CAP` to change training length and splat cap).

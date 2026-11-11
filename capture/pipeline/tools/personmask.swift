@@ -1,7 +1,8 @@
 // personmask: person masks with Apple Vision (macOS 14+). Called by mask_people.py; compile with
 //   swiftc -O personmask.swift -o personmask
 //
-// Usage: personmask <images_root> <masks_root>
+// Usage: personmask <images_root> <masks_root> [--strict]
+//   --strict: skip the person gate below and run the mask requests on every frame (see personMask).
 //   stdin:  one line per image: "<relative path>\t<orientation>"; orientation is the EXIF code (1, 3, 6 or 8) that
 //           makes the stored image upright. Vision finds people far more reliably when they stand upright.
 //   output: <masks_root>/<relative path>.png, 8-bit gray, same size and orientation as the stored image,
@@ -9,7 +10,7 @@
 //   stdout: one line per image: "<relative path>\t<person fraction>\t<method>", method = instance | segmentation
 //           | none | error.
 //
-// Method: only frames where Vision finds a body box or a face are masked (see personMask for why). The mask is
+// Method: by default only frames where Vision finds a body box or a face are masked (see personMask). The mask is
 // VNGeneratePersonInstanceMaskRequest's, or, if it finds no person, VNGeneratePersonSegmentationRequest's with
 // .accurate quality (docs/capture-tooling.md §3.3 stage 5). Method "none" = no person found.
 
@@ -39,11 +40,14 @@ func anyPerson(_ handler: VNImageRequestHandler) throws -> Bool {
 ///
 /// The mask requests alone hallucinate: on frames without people they returned masks on pipes (4 of 14 ETH3D "pipes"
 /// frames) and over half of a flat grey image, which would cost whole blank-wall frames. So a frame is masked only if
-/// a body box or a face is found anywhere in it. The mask itself is not cropped to those boxes: a missed person is
-/// a privacy failure, while a false positive only means a few pixels are not trained from that one frame.
-func personMask(upright: CIImage) throws -> (CIImage, String)? {
+/// a body box or a face is found anywhere in it. The mask itself is not cropped to those boxes.
+///
+/// The gate's cost: a person both detectors miss (far away, back turned, half hidden, cut by the frame edge, blurred)
+/// gets no mask at all. With `gated` false (--strict) every frame goes to the mask requests, trading lost blank-wall
+/// pixels for fewer missed people.
+func personMask(upright: CIImage, gated: Bool) throws -> (CIImage, String)? {
     let handler = VNImageRequestHandler(ciImage: upright, options: [:])
-    if try !anyPerson(handler) { return nil }
+    if gated, try !anyPerson(handler) { return nil }
 
     let mask: CIImage
     let method: String
@@ -89,7 +93,7 @@ func processImage(_ inputURL: URL, _ outputURL: URL, orientation: UInt32) throws
 
     var person = [UInt8](repeating: 0, count: width * height)
     var method = "none"
-    if let (mask, how) = try personMask(upright: upright) {
+    if let (mask, how) = try personMask(upright: upright, gated: !strict) {
         method = how
         let back = atOrigin(mask.oriented(inverse(orientation)))  // back to the stored orientation
         ciContext.render(back, toBitmap: &person, rowBytes: width,
@@ -117,12 +121,13 @@ func processImage(_ inputURL: URL, _ outputURL: URL, orientation: UInt32) throws
 }
 
 let args = CommandLine.arguments
-guard args.count == 3 else {
-    FileHandle.standardError.write("usage: personmask <images_root> <masks_root> < list\n".data(using: .utf8)!)
+guard args.count == 3 || (args.count == 4 && args[3] == "--strict") else {
+    FileHandle.standardError.write("usage: personmask <images_root> <masks_root> [--strict] < list\n".data(using: .utf8)!)
     exit(2)
 }
 let imagesRoot = URL(fileURLWithPath: args[1])
 let masksRoot = URL(fileURLWithPath: args[2])
+let strict = args.count == 4
 
 while let line = readLine() {
     let parts = line.split(separator: "\t").map(String.init)
