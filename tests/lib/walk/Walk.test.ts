@@ -92,6 +92,7 @@ function setUp(spawn = { x: 0, z: 0, yaw: 0, pitch: 0 }) {
   camera = new THREE.PerspectiveCamera();
   walk = new Walk({
     canvas: canvas as unknown as HTMLCanvasElement,
+    focus: canvas,
     view: view as unknown as HTMLElement,
     keys,
     camera,

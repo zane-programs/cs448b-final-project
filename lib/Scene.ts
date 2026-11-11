@@ -1,4 +1,5 @@
 import type { Selection } from "d3";
+import type { Preferences } from "./a11y/Preferences";
 import type { SceneManifest } from "./render/Manifest";
 import type { SceneAssets } from "./render/SceneAssets";
 import type { SceneView } from "./SceneView";
@@ -14,6 +15,7 @@ export interface Stage {
   overlay: HtmlSelection;
   camera: SceneSelection;
   walk: Walk;
+  prefers: Preferences;
   assets: SceneAssets;
   view: SceneView;
 }
@@ -27,6 +29,11 @@ export interface SceneClass<S extends Scene = Scene> {
   readonly manifestUrl: string;
   /** The scene's name: the heading of the start screen, and what screen readers call the view. */
   readonly title?: string;
+  /**
+   * How far the scan is dimmed when the reader asks for more contrast: 0 not at all, 1 to black.
+   * Left out, the library's default applies.
+   */
+  readonly calm?: number;
   new (stage: Stage): S;
 }
 
@@ -74,6 +81,13 @@ export abstract class Scene {
   readonly walk: Walk;
   /** scene.json as loaded: anchors, views, the floor plan. */
   readonly manifest: SceneManifest;
+  /**
+   * What the reader asked for on the start screen: `this.prefers.reducedMotion`, `.moreContrast`,
+   * `.moveButtons`, and `this.prefers.on("change", () => this.draw())`. The library already acts
+   * on each (transitions become cuts, the scan is dimmed, the buttons appear); read them to make
+   * your own drawing follow, for instance a thicker outline under moreContrast.
+   */
+  readonly prefers: Preferences;
   /** The machinery around the scene. For tests and debugging; a scene does not need it. */
   readonly view: SceneView;
 
@@ -84,6 +98,7 @@ export abstract class Scene {
     this.overlay = stage.overlay;
     this.camera = stage.camera;
     this.walk = stage.walk;
+    this.prefers = stage.prefers;
     this.manifest = stage.assets.manifest;
     this.view = stage.view;
     this.assets = stage.assets;

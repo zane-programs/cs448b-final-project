@@ -9,7 +9,10 @@
 //   proxy       the collision proxy, as a white wireframe
 //   models      the scene's `debug: true` models, which only this file loads
 //
-// The panel also shows the pose and the frame time. The pick tool: a click (not the end of a drag)
+// The panel also shows the pose, the frame time and how many flashes the picture has had in the
+// last second (flash-meter.ts), with a warning in the console when that is more than WCAG allows.
+//
+// The pick tool: a click (not the end of a drag)
 // on the proxy or a debug model copies where it hit, as scene.json would write it, and marks the
 // spot with the axes an anchor placed there would have. The geometry behind both (outlines, the
 // copied numbers) is in debug-math.ts, with its tests.
@@ -28,6 +31,7 @@ import { ModelCache } from "../world/ModelCache";
 import { SceneDocument } from "../world/SceneDocument";
 import type { SceneNode, SceneSelection } from "../world/SceneNode";
 import { type Edge, edgesOf, formatPick, type Pick, pickResult, rectangle } from "./debug-math";
+import { FlashMeter, MAX_FLASHES_PER_SECOND, relativeLuminance } from "./flash-meter";
 
 const LINE = 0.02; // metres: the thickness of axes and surface outlines
 const FLOOR_LINE = 0.03; // metres: the floor plan's lines, seen from further away
@@ -88,6 +92,15 @@ export class DebugView {
   private frameMs = 0;
   private sinceWritten = Number.POSITIVE_INFINITY;
 
+  // The flash meter looks at a small copy of each frame: 32 × 18 cells is plenty to tell whether
+  // a quarter of the picture changed brightness.
+  private readonly flashMeter = new FlashMeter();
+  private readonly thumbnail = document.createElement("canvas").getContext("2d", {
+    willReadFrequently: true,
+  });
+  private flashes = 0;
+  private warnedOfFlashes = false;
+
   constructor(parts: {
     renderer: Renderer;
     canvas: HTMLCanvasElement;
@@ -101,6 +114,10 @@ export class DebugView {
     this.renderer = renderer;
     this.canvas = canvas;
     this.walk = walk;
+    if (this.thumbnail) {
+      this.thumbnail.canvas.width = 32;
+      this.thumbnail.canvas.height = 18;
+    }
 
     // The debug view has a scene DOM of its own, beside the app's rather than inside it, so that
     // ScenePointer.ts never picks a debug mark: an axis must not take the hover from one of the scene's own marks.
@@ -178,8 +195,39 @@ export class DebugView {
     const f = (n: number) => n.toFixed(3);
     this.readout.text(
       `pose  { "x": ${f(x)}, "z": ${f(z)}, "yaw": ${f(yaw)}, "pitch": ${f(pitch)} }\n` +
-        `frame ${this.frameMs.toFixed(1)} ms`,
+        `frame ${this.frameMs.toFixed(1)} ms\n` +
+        `flashes in the last second: ${this.flashes}`,
     );
+  }
+
+  /**
+   * Called right after each frame is drawn, while the canvas still holds it: copy it small, turn
+   * each pixel into a luminance, and count flashes.
+   */
+  afterRender(nowMs: number): void {
+    const { thumbnail } = this;
+    if (!thumbnail) return;
+    const { width, height } = thumbnail.canvas;
+    thumbnail.drawImage(this.canvas, 0, 0, width, height);
+    const { data } = thumbnail.getImageData(0, 0, width, height);
+    const luminance = new Float32Array(width * height);
+    for (let cell = 0; cell < luminance.length; cell++) {
+      luminance[cell] = relativeLuminance(
+        data[cell * 4] ?? 0,
+        data[cell * 4 + 1] ?? 0,
+        data[cell * 4 + 2] ?? 0,
+      );
+    }
+    this.flashes = this.flashMeter.sample(luminance, nowMs);
+
+    if (this.flashes > MAX_FLASHES_PER_SECOND && !this.warnedOfFlashes) {
+      this.warnedOfFlashes = true; // once is enough; the panel keeps showing the count
+      console.warn(
+        `d3-scene: ${this.flashes} flashes in one second. WCAG 2.3.1 allows at most ` +
+          `${MAX_FLASHES_PER_SECOND}, because flashing can trigger seizures. Slow the change ` +
+          "down, make it smaller, or lower its contrast.",
+      );
+    }
   }
 
   // ---- Anchors: a group at each anchor's pose, holding its axes and its surface outline

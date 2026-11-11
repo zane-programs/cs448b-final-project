@@ -5,20 +5,33 @@
 //
 //   const room = await mount(DemoRoom, "#app");
 //
-// What a reader sees, in order: a message that reports loading, then the scene behind a start
+// What a reader sees, in order: a message that reports loading, then the scene behind the start
 // screen. If loading fails, or the browser has no WebGL 2, a message saying so instead. If the
 // browser takes the GPU away later (the WebGL context is lost), a message with a Reload button:
 // nothing is restored.
 //
 // The scene is sized by the element it was given. It expects to be the whole experience on the
 // page (agents/d3-scene.md §7, §8): its keys are listened for on the window.
+//
+// The layers, back to front. Each is one element inside the scene's element:
+//
+//   canvas.d3s-canvas   the 3D picture. Hidden from screen readers: it is one opaque image.
+//   .d3s-marks          the twins of the 3D marks, for keyboards and screen readers (lib/a11y/)
+//   .d3s-html3d         <html> nodes, placed in the 3D world by CSS transforms
+//   .d3s-overlay        what a scene appends to this.overlay
+//   .d3s-controls       the library's own controls: "Accessibility", and the move buttons
+//   .d3s-modal          the start screen, loading and error messages
 
 import "./styles/scene.css";
 import * as d3 from "d3";
 import { Group, Vector3 } from "three";
 import { CSS3DRenderer } from "three/examples/jsm/renderers/CSS3DRenderer.js";
+import { moveButtons } from "./a11y/moveButtons";
+import { Preferences } from "./a11y/Preferences";
+import { showStartScreen } from "./a11y/start-screen";
+import { Twins } from "./a11y/Twins";
 import { DebugView } from "./debug/DebugView";
-import type { Anchor, Vec3 } from "./render/Manifest";
+import type { Anchor, Vec3, View } from "./render/Manifest";
 import { Renderer } from "./render/Renderer";
 import { installReducedMotion } from "./render/reduced-motion";
 import { loadModel, SceneAssets } from "./render/SceneAssets";
@@ -26,14 +39,15 @@ import type { HtmlSelection, Scene, SceneClass } from "./Scene";
 import { Walk } from "./walk/Walk";
 import { ModelCache } from "./world/ModelCache";
 import { SceneDocument } from "./world/SceneDocument";
+import type { SceneSelection } from "./world/SceneNode";
 import { ScenePointer } from "./world/ScenePointer";
 
 export interface SceneViewOptions {
-  /** Draw the debug view over the scene (anchors, floor plan, the pick tool). */
+  /** Draw the debug view over the scene (anchors, floor plan, the pick tool, the flash meter). */
   debug?: boolean;
   /**
-   * Whether the loaded scene waits behind the start screen. Default true. The browser tests that
-   * exercise one part alone turn it off.
+   * Whether the loaded scene waits behind the start screen. Default true. Turning it off also
+   * takes away the reader's first chance to choose the accessibility options, so it is for tests.
    */
   startScreen?: boolean;
 }
@@ -41,17 +55,23 @@ export interface SceneViewOptions {
 /** What exists once a scene is showing. */
 interface Showing {
   scene: Scene;
+  title: string;
   renderer: Renderer;
   html3d: CSS3DRenderer;
   world: SceneDocument;
   walk: Walk;
   pointer: ScenePointer;
+  twins: Twins;
+  prefers: Preferences;
   debug: DebugView | null;
 }
 
 const NO_WEBGL2 =
   "This site draws a 3D scan with WebGL 2, which this browser does not provide. A recent " +
   "Chrome, Edge, Firefox or Safari on a computer or a recent iPhone will show it.";
+
+/** How far "more contrast" dims the scan unless the scene class says otherwise: 0 none, 1 black. */
+const DEFAULT_CALM = 0.55;
 
 export class SceneView {
   /** The element the scene fills. */
@@ -61,8 +81,11 @@ export class SceneView {
 
   private readonly options: SceneViewOptions;
   private readonly canvas: HTMLCanvasElement;
+  private readonly heading: HtmlSelection;
+  private readonly marks: HtmlSelection;
   private readonly html3d: HtmlSelection;
   private readonly overlay: HtmlSelection;
+  private readonly controls: HtmlSelection;
   private readonly modal: HtmlSelection;
   private readonly live: HtmlSelection;
   private showing: Showing | null = null;
@@ -84,19 +107,26 @@ export class SceneView {
       .classed("d3s-scene", true);
     this.root.selectChildren().remove(); // the static "Loading…" the HTML file shows first
 
+    const layer = (className: string) =>
+      this.root.append<HTMLElement>("div").attr("class", className);
+    // The page's heading, for screen readers and for anyone listing the headings; never drawn.
+    this.heading = this.root.append<HTMLElement>("h1").attr("class", "d3s-sr-only");
     this.canvas = this.root
       .append("canvas")
       .attr("class", "d3s-canvas")
-      .attr("tabindex", 0) // focusable: W A S D walk only while the view has the keyboard
-      .attr("data-d3s-view", "")
+      .attr("aria-hidden", "true")
       .node() as HTMLCanvasElement;
-    this.html3d = this.root.append<HTMLElement>("div").attr("class", "d3s-html3d");
-    this.overlay = this.root.append<HTMLElement>("div").attr("class", "d3s-overlay");
-    this.modal = this.root.append<HTMLElement>("div").attr("class", "d3s-modal");
-    this.live = this.root
-      .append<HTMLElement>("div")
-      .attr("class", "d3s-sr-only")
-      .attr("aria-live", "polite");
+    // The marks layer is also what holds the keyboard focus for "the 3D view itself": W A S D
+    // walk while the focus is on it or on a twin inside it (lib/walk/Walk.ts).
+    this.marks = layer("d3s-marks")
+      .attr("role", "group")
+      .attr("tabindex", 0)
+      .attr("data-d3s-view", "");
+    this.html3d = layer("d3s-html3d");
+    this.overlay = layer("d3s-overlay");
+    this.controls = layer("d3s-controls");
+    this.modal = layer("d3s-modal");
+    this.live = layer("d3s-sr-only").attr("aria-live", "polite");
 
     // Size comes from the scene's own box. The observer only notes the new size; frame() applies
     // it, so the canvas is never resized in the middle of a frame.
@@ -121,13 +151,17 @@ export class SceneView {
    */
   async show<S extends Scene>(SceneClass: SceneClass<S>): Promise<S> {
     if (this.showing) throw new Error("this SceneView is already showing a scene");
+    const title = SceneClass.title ?? "3D scene";
+    this.heading.text(title);
+    this.marks.attr("aria-label", `${title}: the 3D view. The arrow keys walk and turn.`);
+
     const loading = this.showMessage("Loading…");
     let renderer: Renderer | null = null;
     let scene: S;
     try {
       if (!hasWebGL2()) throw new Error(NO_WEBGL2);
       renderer = new Renderer(this.canvas);
-      scene = await this.load(SceneClass, renderer, (stage) => loading.setText(stage));
+      scene = await this.load(SceneClass, title, renderer, (stage) => loading.setText(stage));
     } catch (error) {
       loading.remove();
       renderer?.dispose();
@@ -146,7 +180,8 @@ export class SceneView {
     loading.remove();
     this.lastMs = performance.now();
     this.rafId = requestAnimationFrame(this.frame);
-    if (this.options.startScreen !== false) this.showStartScreen(SceneClass.title);
+    // The scene is drawing behind the start screen by now, so Spark is already choosing splats.
+    if (this.options.startScreen !== false) void this.openStartScreen("Start");
     this.setPhase("ready");
     return scene;
   }
@@ -154,6 +189,7 @@ export class SceneView {
   /** Everything that can fail while loading. Sets `this.showing` and returns the built scene. */
   private async load<S extends Scene>(
     SceneClass: SceneClass<S>,
+    title: string,
     renderer: Renderer,
     onProgress: (stage: string) => void,
   ): Promise<S> {
@@ -185,6 +221,7 @@ export class SceneView {
 
     const walk = new Walk({
       canvas: this.canvas,
+      focus: this.marks.node() as HTMLElement,
       view: this.root.node() as HTMLElement,
       keys: window,
       camera: renderer.camera,
@@ -197,8 +234,31 @@ export class SceneView {
     // <html> nodes are drawn by the browser, with CSS transforms that follow the same camera.
     const html3d = new CSS3DRenderer({ element: this.html3d.node() as HTMLElement });
     const pointer = new ScenePointer(this.canvas, renderer.camera, world.root, assets.proxy);
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    installReducedMotion(() => reducedMotion.matches);
+    const twins = new Twins({ layer: this.marks, world, walk, cameraNode: camera });
+
+    // What the reader has asked for, and what each choice does.
+    const prefers = new Preferences({
+      matches: (query) => matchMedia(query).matches,
+      storage: storageOrNull(),
+    });
+    installReducedMotion(() => prefers.reducedMotion);
+    const calm = SceneClass.calm ?? DEFAULT_CALM;
+    const applyChoices = () => {
+      this.root
+        .attr("data-contrast", prefers.moreContrast ? "more" : null)
+        .attr("data-motion", prefers.reducedMotion ? "reduced" : null);
+      renderer.dimScan(prefers.moreContrast ? calm : 0);
+      this.drawControls(prefers, walk, camera, manifest.views);
+    };
+    prefers.on("change.d3s-scene", applyChoices);
+    applyChoices();
+
+    // Walking into a named place is said aloud; a sighted reader sees it. The listener has a name
+    // of its own, so a scene's walk.on("zone", …) does not replace it.
+    walk.on("zone.d3s-announce", (id) => {
+      const label = manifest.anchors.find((anchor) => anchor.id === id)?.label;
+      if (label) this.announce(`At ${label}`);
+    });
 
     onProgress("Preparing the scene");
     const scene = new SceneClass({
@@ -206,6 +266,7 @@ export class SceneView {
       overlay: this.overlay,
       camera,
       walk,
+      prefers,
       assets,
       view: this,
     });
@@ -214,7 +275,7 @@ export class SceneView {
     const debug = this.options.debug
       ? new DebugView({ renderer, canvas: this.canvas, assets, walk, overlay: this.overlay })
       : null;
-    this.showing = { scene, renderer, html3d, world, walk, pointer, debug };
+    this.showing = { scene, title, renderer, html3d, world, walk, pointer, twins, prefers, debug };
     return scene;
   }
 
@@ -222,7 +283,7 @@ export class SceneView {
 
   private readonly frame = (nowMs: number): void => {
     if (!this.showing) return;
-    const { renderer, html3d, world, walk, pointer, debug } = this.showing;
+    const { renderer, html3d, world, walk, pointer, twins, debug } = this.showing;
     // Asked for first, so that an exception below (a bad value in a transition, say) costs one
     // frame and an error in the console, not a scene that never draws again.
     this.rafId = requestAnimationFrame(this.frame);
@@ -232,6 +293,7 @@ export class SceneView {
     if (this.resized) {
       renderer.resize(this.width, this.height);
       html3d.setSize(this.width, this.height);
+      twins.resize(this.width, this.height);
       world.viewHeight = this.height;
       debug?.resize(this.height);
       this.resized = false;
@@ -248,6 +310,8 @@ export class SceneView {
 
     renderer.render();
     html3d.render(renderer.scene, renderer.camera);
+    twins.update(); // after drawing, so each twin sits where its mark was just drawn
+    debug?.afterRender(nowMs);
   };
 
   // Do not render while the tab is hidden.
@@ -288,7 +352,13 @@ export class SceneView {
     this.showing?.walk.dispose();
     this.showing?.renderer.dispose();
     this.showing = null;
-    this.root.classed("d3s-scene", false).attr("data-phase", null).selectChildren().remove();
+    this.root
+      .classed("d3s-scene", false)
+      .attr("data-phase", null)
+      .attr("data-contrast", null)
+      .attr("data-motion", null)
+      .selectChildren()
+      .remove();
   }
 
   // ---- For the browser tests, which cannot look inside a WebGL canvas
@@ -309,42 +379,57 @@ export class SceneView {
     return this.showing?.renderer.pixelAt(point) ?? null;
   }
 
-  // ---- Messages: loading, the start screen, errors. One look for all of them (.d3s-message).
+  // ---- The library's own controls, and the start screen (agents/d3-scene.md §9.1)
+
+  /** The "Accessibility" button, always; the move buttons, when the reader has asked for them. */
+  private drawControls(
+    prefers: Preferences,
+    walk: Walk,
+    camera: SceneSelection,
+    views: View[],
+  ): void {
+    this.controls
+      .selectAll("button.d3s-settings")
+      .data([null])
+      .join("button")
+      .attr("type", "button")
+      .attr("class", "d3s-settings")
+      .text("Accessibility")
+      .on("click", () => void this.openStartScreen("Continue"));
+
+    if (prefers.moveButtons) this.controls.call(moveButtons(walk, camera, views));
+    else this.controls.selectAll(".d3s-move, .d3s-places").remove();
+  }
 
   /**
-   * The loaded scene is already drawing behind this, so Spark is choosing splats while the reader
-   * reads. Walking is off until they start, so that keys pressed here do not move the scene.
+   * Shows the start screen until the reader leaves it. Meanwhile everything behind it is inert
+   * (no focus, no clicks, not read out) and walking is off, so keys pressed in the dialog do not
+   * move the scene.
    */
-  private showStartScreen(title: string | undefined): void {
-    const walk = this.showing?.walk;
-    if (walk) walk.enabled = false;
-    const start = this.showMessage(
-      "Walk with the arrow keys or the mouse wheel; drag to look around.",
-      {
-        title,
-        button: {
-          label: "Start",
-          onClick: () => {
-            start.remove();
-            if (walk) walk.enabled = true;
-            this.canvas.focus({ preventScroll: true });
-          },
-        },
-      },
-    );
-    start.button?.focus({ preventScroll: true }); // Enter or Space starts at once
+  private async openStartScreen(action: "Start" | "Continue"): Promise<void> {
+    if (!this.showing) return;
+    const { walk, prefers, title } = this.showing;
+    const behind = [this.marks, this.html3d, this.overlay, this.controls];
+    const cameFrom = document.activeElement;
+
+    walk.enabled = false;
+    for (const layer of behind) layer.attr("inert", "");
+    await showStartScreen(this.modal, { title, prefers, action });
+    for (const layer of behind) layer.attr("inert", null);
+    walk.enabled = true;
+
+    // The first time, the keyboard goes to the 3D view. Afterwards, back to where it came from.
+    const back = action === "Continue" && cameFrom instanceof HTMLElement ? cameFrom : null;
+    (back ?? this.marks.node())?.focus({ preventScroll: true });
   }
+
+  // ---- Messages: loading and errors. One look for all of them (.d3s-message).
 
   private showMessage(
     text: string,
-    extra: {
-      title?: string;
-      detail?: string;
-      button?: { label: string; onClick: () => void };
-    } = {},
+    extra: { detail?: string; button?: { label: string; onClick: () => void } } = {},
   ) {
     const message = this.modal.append("div").attr("class", "d3s-message");
-    if (extra.title) message.append("h1").text(extra.title);
     const status = message.append("p").attr("role", "status").text(text);
     if (extra.detail) message.append("p").attr("class", "d3s-detail").text(extra.detail);
     const button = extra.button
@@ -352,7 +437,6 @@ export class SceneView {
       : null;
     if (extra.button) button?.on("click", extra.button.onClick);
     return {
-      button: button?.node() ?? null,
       setText: (value: string) => status.text(value),
       remove: () => message.remove(),
     };
@@ -369,6 +453,15 @@ function hasWebGL2(): boolean {
     return document.createElement("canvas").getContext("webgl2") !== null;
   } catch {
     return false;
+  }
+}
+
+/** localStorage, or null where the browser refuses it (some private windows do). */
+function storageOrNull(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
   }
 }
 

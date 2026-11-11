@@ -1,7 +1,5 @@
-// Browser tests of the whole site: index.html from the production build, opened with ?test so that
-// window.__scene exists. The test scene and the placeholder scene (lib/examples/DemoScene.ts)
-// supply known things to look at: five bars on the anchor "warmer-1", a blue back wall, and a "line" trigger
-// 2.5 m around the counter.
+// Browser tests of the whole site: the placeholder scene, the failure modes, and the ?debug view.
+// helpers.ts says what page they open and what is known to be in it.
 //
 // The page's clock is Playwright's fake one, installed before the page loads, because d3-timer
 // captures the clock when it loads (agents/web-app-spec.md §3.6). It runs at real speed until a
@@ -9,57 +7,24 @@
 
 import { existsSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
-import type { DemoScene } from "../lib/examples/DemoScene";
 import type { Vec3 } from "../lib/render/Manifest";
-
-declare global {
-  interface Window {
-    /** main.ts sets this with ?test, once the scene has loaded. Here it is a placeholder scene. */
-    __scene?: DemoScene;
-  }
-}
-
-/** "loading", "ready" or "error": the scene's element says which, before any scene exists. */
-const phase = (page: Page) => page.locator("#app").getAttribute("data-phase");
-
-type Rgb = [number, number, number];
-
-const WALL: Vec3 = [-3, 2.5, -4];
-// Bar "a", the leftmost of the demo's five: warmer-1 is at (-1.2, 0.9, -3) and bar a stands
-// 0.36 m to its left. Every bar is at least 0.24 m tall, so 0.1 m up is inside it.
-const BAR_A: Vec3 = [-1.56, 1.0, -3];
-const BAR_A_COLOUR: Rgb = [0x4e, 0x79, 0xa7]; // d3.schemeTableau10[0], the colour of its group
-
-const isWallBlue = ([r, g, b]: Rgb) => b > r + 60 && b > g + 20;
-const near = (a: Rgb, b: Rgb) => a.every((value, i) => Math.abs(value - (b[i] ?? 0)) <= 2);
+import {
+  BAR_A,
+  BAR_A_COLOUR,
+  enter,
+  isWallBlue,
+  near,
+  open,
+  openTestScene,
+  phase,
+  pixel,
+  type Rgb,
+  WALL,
+} from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install();
 });
-
-/** Opens the app and waits until loading has finished, one way or the other. */
-async function open(page: Page, query: string) {
-  await page.goto(`./?${query}&test`);
-  await expect.poll(() => phase(page)).not.toBe("loading");
-}
-
-async function openTestScene(page: Page) {
-  await open(page, "scene=test");
-  // If loading failed, the message on the page says why; show it in the test's failure message.
-  expect(await phase(page), await page.locator(".d3s-message").allInnerTexts().then(String)).toBe(
-    "ready",
-  );
-  await expect.poll(() => page.evaluate(() => window.__scene !== undefined)).toBe(true);
-}
-
-function pixel(page: Page, point: Vec3): Promise<Rgb> {
-  return page.evaluate((p) => window.__scene?.view.pixelAt(p) ?? [0, 0, 0], point);
-}
-
-/** Leaves the start screen, which every scene opens behind. */
-async function enter(page: Page) {
-  await page.getByRole("button", { name: "Start" }).click();
-}
 
 test("1. the test scene loads and draws the splats and a known bar", async ({ page }) => {
   await openTestScene(page);
@@ -94,8 +59,8 @@ test("2. a real click on a bar selects it", async ({ page }) => {
 
 test("3. holding the up arrow for one second walks forward into the zone", async ({ page }) => {
   await openTestScene(page);
-  await enter(page); // starting gives the scene the keyboard focus
-  await expect(page.locator("canvas")).toBeFocused();
+  await enter(page); // starting gives the 3D view the keyboard focus
+  await expect(page.locator(".d3s-marks")).toBeFocused();
 
   const pose = () => page.evaluate(() => ({ ...window.__scene?.walk.pose() }));
   const before = await pose();
@@ -332,6 +297,9 @@ test("?debug draws anchors, debug models and the floor plan where scene.json put
   await openDebugView(page);
   await expect.poll(async () => isAxisGreen(await pixel(page, WARMER_2_Y_AXIS))).toBe(true);
   await expect.poll(async () => isCalibration(await pixel(page, CALIBRATION_FRONT))).toBe(true);
+
+  // The panel's readout includes the flash meter's count; a still scene has none.
+  await expect(page.locator(".debug-readout")).toContainText("flashes in the last second: 0");
 
   // The panel switches a layer off and on.
   const anchors = page.getByLabel("Anchors: axes, surfaces, ids");

@@ -86,6 +86,16 @@ export class Renderer {
   }
 
   /**
+   * Dims every splat: 0 leaves the scan as it is, 1 makes it black. Marks keep their colours, so
+   * they stand out more against it (the "more contrast" choice, lib/a11y/Preferences.ts).
+   */
+  dimScan(amount: number): void {
+    this.scene.traverse((object) => {
+      if (object instanceof SplatMesh) object.recolor.setScalar(1 - amount);
+    });
+  }
+
+  /**
    * The colour drawn at a world point, as [r, g, b] 0–255, averaged over a 5 × 5 pixel patch.
    * For the browser tests only: with it, no assertion ever needs a screenshot.
    */

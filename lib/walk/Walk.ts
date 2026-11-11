@@ -71,7 +71,7 @@ const USES_ARROWS = [
   ".d3s-scroll", // a pane that scrolls itself: the arrows scroll it while it has focus
 ].join(", ");
 
-/** Where the letter keys walk: the canvas, and the marks' twins (lib/a11y/). */
+/** Where the letter keys walk: the layer that holds the marks' twins (lib/a11y/Twins.ts). */
 const TAKES_LETTERS = "[data-d3s-view]";
 
 /** The <camera> node as a selection. */
@@ -96,6 +96,8 @@ interface Press {
 export interface WalkParts {
   /** Receives drags and touches. */
   canvas: HTMLCanvasElement;
+  /** What gets the keyboard focus when the scene is pressed: the element W A S D work on. */
+  focus: { focus(options?: FocusOptions): void };
   /** The element the scene fills: wheel events anywhere in it are considered. */
   view: HTMLElement;
   /** Receives keys wherever the focus is. In a browser, `window`. */
@@ -370,9 +372,9 @@ export class Walk implements PoseStore {
   private readonly onPointerDown = (event: PointerEvent) => {
     if (!this.enabled || this.press) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
-    const { canvas } = this.parts;
+    const { canvas, focus } = this.parts;
     // A press on the scene gives it the keyboard focus, which is what turns W A S D on.
-    canvas.focus({ preventScroll: true });
+    focus.focus({ preventScroll: true });
     // Keeps the drag ours if the pointer leaves the canvas before release.
     canvas.setPointerCapture(event.pointerId);
     this.press = {
