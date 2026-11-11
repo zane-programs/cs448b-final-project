@@ -37,9 +37,7 @@ dining hall. The repository has four parts:
 7. **Tests that mean something.** Nothing timing- or load-dependent, nothing that restates the
    code. Unit tests are in `tests/` (`tests/lib/` mirrors `lib/`, `tests/src/` mirrors `src/`);
    browser tests are in `e2e/`.
-8. **Git stays local.** Commit and merge locally; do not push or open pull requests unless Zane
-   asks in that conversation.
-9. **The laptop is in use.** Heavy jobs go through `just`, which runs them at background priority
+8. **The laptop is in use.** Heavy jobs go through `just`, which runs them at background priority
    on macOS.
 
 ## Commands

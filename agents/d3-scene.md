@@ -28,7 +28,7 @@ not hostile to people using screen readers, with low vision, with photosensitivi
 their browser for reduced motion.
 
 The standing rules are unchanged: Zane designs the visualization (everything drawn here is a
-labelled placeholder), readable beats clever, tests that mean something, git stays local.
+labelled placeholder), readable beats clever, tests that mean something.
 
 ## 2. What Zane decided (2026-11-10)
 
