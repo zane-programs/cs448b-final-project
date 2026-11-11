@@ -223,6 +223,28 @@ describe('face="camera"', () => {
   });
 });
 
+test("screen-sized content keeps its pixel size off axis and under a scaled parent", () => {
+  world.camera.fov = 60;
+  world.camera.aspect = 1;
+  world.camera.updateProjectionMatrix();
+  world.viewHeight = 600;
+  // A 200 px card is a 0.2 m plane before screen-size compensation (one px = one mm).
+  const parent = scene.append("group").attr("scale", 2);
+  const label = parent.append("plane").attr("position", [1, 0, -2]).attr("face", "camera");
+  const node = nodeOf(label);
+  world.screenSized.add(node);
+  world.root.object.updateMatrixWorld(true);
+  world.update();
+  world.root.object.updateMatrixWorld(true);
+  const left = new THREE.Vector3(-0.1, 0, 0)
+    .applyMatrix4(node.object.matrixWorld)
+    .project(world.camera);
+  const right = new THREE.Vector3(0.1, 0, 0)
+    .applyMatrix4(node.object.matrixWorld)
+    .project(world.camera);
+  expect((right.x - left.x) * 300).toBeCloseTo(200, 6);
+});
+
 describe("accessibility attributes", () => {
   test("are stored, read back and removed, as on an element", () => {
     const box = scene.append("box").attr("aria-label", "Bar a: 40").attr("role", "button");

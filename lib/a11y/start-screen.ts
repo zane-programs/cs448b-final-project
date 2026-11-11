@@ -89,6 +89,18 @@ export function showStartScreen(
     button.on("click", close);
     dialog.on("keydown", (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
+      if (event.key === "Tab") {
+        // Inert scene layers do not include the page's skip link. Keep Tab in the modal.
+        const first = dialog.select<HTMLInputElement>("input").node();
+        const last = button.node();
+        if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        } else if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        }
+      }
     });
   });
 }

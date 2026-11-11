@@ -14,7 +14,10 @@ function run(moduleSource: string): { sections: string[]; blocks: Record<string,
       imported.push(`${names} <- ${path}`);
       return names
         .split(", ")
-        .map((name) => `const ${name} = ${JSON.stringify(`${name} from ${JSON.parse(path)}`)};`)
+        .map((binding) => {
+          const [name, alias = name] = binding.split(" as ");
+          return `const ${alias} = ${JSON.stringify(`${name} from ${JSON.parse(path)}`)};`;
+        })
         .join("\n");
     })
     .replace("export default () => explainer(sections, blocks);", "return { sections, blocks };");
@@ -59,15 +62,15 @@ describe("compileMarkdown", () => {
     const { sections, blocks } = run(compileMarkdown(source));
     const html = sections[0] ?? "";
 
-    expect(html).toContain('<figure class="d3s-figure" data-block="dots">');
-    expect(html).toContain('<figure class="d3s-figure" data-block="bars">');
+    expect(html).toContain('<figure class="d3s-figure" data-block="block0">');
+    expect(html).toContain('<figure class="d3s-figure" data-block="block1">');
     // The caption is text, not markup.
     expect(html).toContain("<figcaption>A &lt;b&gt;caption&lt;/b&gt;</figcaption>");
     // Other code blocks are ordinary code.
     expect(html).toContain("<pre><code");
     expect(html).not.toContain("import {");
 
-    expect(blocks).toEqual({ dots: "dots from ./blocks", bars: "bars from ./blocks" });
+    expect(blocks).toEqual({ block0: "dots from ./blocks", block1: "bars from ./blocks" });
   });
 
   test("a block imported by two fences is imported once", () => {
@@ -75,6 +78,48 @@ describe("compileMarkdown", () => {
     const moduleSource = compileMarkdown(`${fence}\n---\n\n${fence}`);
     expect(moduleSource.match(/from "\.\/blocks"/g)).toHaveLength(1);
     expect(run(moduleSource).sections).toHaveLength(2);
+  });
+
+  test("blocks with the same export name from different files stay distinct", () => {
+    const { sections, blocks } = run(
+      compileMarkdown(
+        '```d3\nimport { draw } from "./a"\n```\n\n```d3\nimport { draw } from "./b"\n```\n',
+      ),
+    );
+    expect(Object.values(blocks)).toEqual(["draw from ./a", "draw from ./b"]);
+    for (const key of Object.keys(blocks)) expect(sections[0]).toContain(`data-block="${key}"`);
+  });
+
+  test("block names do not collide with the generated module's own variables", () => {
+    const { blocks } = run(
+      compileMarkdown('```d3\nimport { explainer, sections, blocks } from "./blocks"\n```\n'),
+    );
+    expect(Object.values(blocks)).toEqual([
+      "explainer from ./blocks",
+      "sections from ./blocks",
+      "blocks from ./blocks",
+    ]);
+  });
+
+  test("a literal d3 example inside another code fence imports nothing", () => {
+    const { sections, blocks } = run(
+      compileMarkdown('````md\n```d3\nimport { draw } from "./missing"\n```\n````\n'),
+    );
+    expect(blocks).toEqual({});
+    expect(sections[0]).toContain("language-md");
+  });
+
+  test("commented-out d3 fences import nothing", () => {
+    const { blocks } = run(
+      compileMarkdown('<!--\n```d3\nimport { draw } from "./missing"\n```\n-->\n'),
+    );
+    expect(blocks).toEqual({});
+  });
+
+  test("a d3 fence nested in a quote reports an unsupported placement", () => {
+    expect(() => compileMarkdown('> ```d3\n> import { draw } from "./blocks"\n> ```\n')).toThrow(
+      /top level/,
+    );
   });
 
   test("a fence that is not an import fails, naming its line", () => {

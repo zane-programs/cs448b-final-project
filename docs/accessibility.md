@@ -17,14 +17,15 @@ An "Accessibility" button on the scene reopens it.
 |---|---|---|
 | Reduce motion | Every D3 transition, and every guided camera move, becomes a cut. | the system asks for reduced motion |
 | More contrast | The scan is dimmed behind marks and text; panels become solid black with white borders; the focus ring becomes yellow. | the system asks for more contrast, or forced colours are on |
-| On-screen move buttons | Four buttons to walk and turn, and a list of the named places to go to. | the device is a touch screen |
+| On-screen move buttons | Buttons to walk, turn, look up and down, and a list of the named places to go to. | the device is a touch screen |
 
 The accessible experience is opt-in, at the reader's first contact with the scene. Three things
 make that sound:
 
 1. The start screen is itself accessible: a labelled dialog, real checkboxes with visible labels,
    the keyboard on its button from the start, nothing moving. While it is up, everything behind
-   it is inert.
+   it is inert; held movement and guided camera moves stop. Tab cycles through the dialog,
+   and Escape closes it.
 2. What the system has already asked for is taken as the answer, so nobody has to ask twice.
 3. Nothing that would harm or shut someone out sits behind a switch. Keyboard access, the names
    screen readers need and a visible focus ring are always on, and the library's own effects
@@ -40,7 +41,8 @@ drawn.
 - If the mark is out of view when it takes the focus, the camera turns to it.
 
 **Walking without dragging and without a mouse.** Arrow keys walk and turn from anywhere on the
-page. The move buttons do the same by click or tap, and the "Go to" list jumps to a named place.
+page. The move buttons do the same by click or tap, with two more buttons to look up and down.
+The "Go to" list moves to a named place. Browser zoom gestures remain available.
 W A S D work only while the 3D view has the focus, because WCAG 2.1.4 does not allow a
 single-letter shortcut that is always on.
 

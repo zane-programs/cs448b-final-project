@@ -225,6 +225,25 @@ describe("keyboard", () => {
     expect(wheel.defaultPrevented).toBe(false);
   });
 
+  test("opening a modal cancels held and queued input, including a guided move", () => {
+    cameraNode.transition().duration(1000).call(walk.to, "corner");
+    clock.advance(0);
+    clock.advance(100);
+    press("ArrowUp");
+    fire(view, "wheel", { deltaY: -50, deltaMode: 0 });
+    fire(canvas, "pointerdown", { ...mouse, clientX: 0, clientY: 0 });
+    fire(canvas, "pointermove", { ...mouse, clientX: 100, clientY: 0 });
+    const before = { ...walk.pose() };
+    walk.enabled = false;
+    clock.advance(1000);
+    run(10);
+    expect(walk.pose()).toEqual(before);
+    walk.enabled = true;
+    fire(canvas, "pointermove", { ...mouse, clientX: 200, clientY: 0 });
+    run(10);
+    expect(walk.pose()).toEqual(before);
+  });
+
   test("hold() walks as a held key does: what the on-screen move buttons call", () => {
     walk.hold("ArrowUp", true);
     run(50);
@@ -277,6 +296,13 @@ describe("mouse", () => {
     run(1);
     expect(event.defaultPrevented).toBe(true);
     expect(walk.pose().z).toBeCloseTo(-0.2, 9);
+  });
+
+  test("Ctrl-wheel and trackpad pinch stay available for browser zoom", () => {
+    const event = fire(view, "wheel", { deltaY: -50, deltaMode: 0, ctrlKey: true });
+    run(1);
+    expect(event.defaultPrevented).toBe(false);
+    expect(walk.pose().z).toBe(0);
   });
 
   test("the wheel over a pane that scrolls itself is left to that pane", () => {

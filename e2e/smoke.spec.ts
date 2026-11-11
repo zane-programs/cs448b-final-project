@@ -138,6 +138,34 @@ test("an <html> node is real HTML, placed where its 3D position projects", async
   await expect(caption).toHaveText(/^a: \d+$/);
 });
 
+test("a styled HTML card remains clickable after its class changes", async ({ page }) => {
+  await openTestScene(page);
+  await enter(page);
+  await page.evaluate(() => {
+    const scene = window.__scene;
+    if (!scene) throw new Error("no scene");
+    scene.world
+      .append("html")
+      .attr("id", "review-card")
+      .attr("position", [0, 1.6, -2])
+      .attr("size", "screen")
+      .attr("class", "demo-review-card")
+      .append("button")
+      .text("Demo card action")
+      .on("click", function () {
+        this.textContent = "Demo card clicked";
+      });
+  });
+  const button = page.locator(".demo-review-card button");
+  await button.click();
+  await expect(button).toHaveText("Demo card clicked");
+  await page.evaluate(() => window.__scene?.world.select("#review-card").attr("class", null));
+  await expect(page.getByRole("button", { name: "Demo card clicked" })).toHaveCSS(
+    "pointer-events",
+    "auto",
+  );
+});
+
 test("a Markdown explainer fills its values, draws its D3 block and reports its links", async ({
   page,
 }) => {
@@ -151,7 +179,9 @@ test("a Markdown explainer fills its values, draws its D3 block and reports its 
   await expect(explainer.locator('[data-value="count"]')).toHaveText("3");
 
   // The fence became a figure, with its caption, and the block drew one dot per row into it.
-  const figure = explainer.locator('figure[data-block="demoDots"]');
+  const figure = explainer.getByRole("figure", {
+    name: "The same rows as dots, drawn by a D3 block",
+  });
   await expect(figure.locator("figcaption")).toHaveText(/drawn by a D3 block/);
   await expect(figure.locator("circle")).toHaveCount(3);
 

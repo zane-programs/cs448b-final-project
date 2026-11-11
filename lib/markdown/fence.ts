@@ -35,9 +35,10 @@ export interface Fence {
   problem: string | null;
 }
 
-// An opening line of at least three backticks and the word d3, the body, and a closing line of
-// backticks. `m` lets ^ and $ match at line ends; [\s\S] matches any character, newlines included.
-const FENCE = /^(`{3,})d3\b([^\n]*)\n([\s\S]*?)^\1`*[ \t]*$/gm;
+// Track every fenced block, including other languages, so a literal Markdown example cannot
+// accidentally import code. Offsets stay in the original source, including CRLF newlines.
+const OPEN = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)$/;
+const CLOSE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/;
 
 // import { a, b } from "./file"   (a trailing semicolon and either kind of quote are fine)
 const IMPORT = /^\s*import\s*\{([^}]*)\}\s*from\s*(["'])([^"'\n]*)\2\s*;?\s*$/;
@@ -45,21 +46,39 @@ const IMPORT = /^\s*import\s*\{([^}]*)\}\s*from\s*(["'])([^"'\n]*)\2\s*;?\s*$/;
 /** Every `d3` fence in a Markdown source, in order. */
 export function findFences(markdown: string): Fence[] {
   const fences: Fence[] = [];
-  for (const match of markdown.matchAll(FENCE)) {
-    const [, ticks = "", afterLang = "", body = ""] = match;
-    const start = match.index;
-    const bodyStart = start + ticks.length + "d3".length + afterLang.length + 1;
-    const fence: Fence = {
-      start,
-      line: markdown.slice(0, start).split("\n").length,
-      caption: afterLang.trim(),
-      body: { text: body, start: bodyStart, end: bodyStart + body.length },
-      names: [],
-      path: null,
-      problem: null,
-    };
-    readImport(fence);
-    fences.push(fence);
+  const lines = [...markdown.matchAll(/[^\r\n]*(?:\r?\n|$)/g)].filter((line) => line[0] !== "");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line) continue;
+    const opening = OPEN.exec(line[0].replace(/\r?\n$/, ""));
+    if (!opening) continue;
+    const ticks = opening[1] ?? "";
+    const info = (opening[2] ?? "").trim();
+    // CommonMark does not permit a backtick in the info string of a backtick fence.
+    if (ticks[0] === "`" && info.includes("`")) continue;
+    const start = line.index + line[0].indexOf(ticks);
+    const bodyStart = line.index + line[0].length;
+    let end = i + 1;
+    for (; end < lines.length; end++) {
+      const closing = CLOSE.exec((lines[end]?.[0] ?? "").replace(/\r?\n$/, ""));
+      const marks = closing?.[1] ?? "";
+      if (marks[0] === ticks[0] && marks.length >= ticks.length) break;
+    }
+    const bodyEnd = lines[end]?.index ?? markdown.length;
+    if (info.split(/\s+/)[0] === "d3") {
+      const fence: Fence = {
+        start,
+        line: i + 1,
+        caption: info.slice(2).trim(),
+        body: { text: markdown.slice(bodyStart, bodyEnd), start: bodyStart, end: bodyEnd },
+        names: [],
+        path: null,
+        problem: null,
+      };
+      readImport(fence);
+      fences.push(fence);
+    }
+    i = end; // a different language's fence also hides everything inside it
   }
   return fences;
 }

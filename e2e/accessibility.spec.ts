@@ -171,6 +171,38 @@ test("the move buttons walk while held, and the list of places goes to one", asy
   await expect(settings).toBeFocused();
 });
 
+test("move controls handle a tap between frames and can look vertically", async ({ page }) => {
+  await openTestScene(page);
+  await page.getByLabel("On-screen move buttons").check();
+  // Tab cycles inside the dialog instead of escaping to the page's skip link.
+  await page.getByRole("button", { name: "Start" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByLabel("Reduce motion")).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("button", { name: "Start" })).toBeFocused();
+  await enter(page);
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+  const before = await pose(page);
+  await page.getByRole("button", { name: "Walk forward" }).evaluate((button) => {
+    button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    button.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
+    button.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+  });
+  await page.clock.runFor(100);
+  expect((await pose(page)).z).toBeLessThan(before.z ?? 0);
+  await page.clock.runFor(400);
+  const stopped = await pose(page);
+  await page.clock.runFor(100);
+  expect(await pose(page)).toEqual(stopped);
+
+  await page.getByRole("button", { name: "Look up" }).click();
+  await page.clock.runFor(300);
+  expect((await pose(page)).pitch).toBeCloseTo(Math.PI / 12, 6);
+  await page.getByRole("button", { name: "Look down" }).click();
+  await page.clock.runFor(300);
+  expect((await pose(page)).pitch).toBeCloseTo(0, 6);
+});
+
 test.describe("when the browser asks for reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 

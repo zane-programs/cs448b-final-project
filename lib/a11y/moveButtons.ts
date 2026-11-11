@@ -26,6 +26,13 @@ const STEP_MS = 350;
 const GO_MS = 900;
 
 export function moveButtons(walk: Walk, camera: SceneSelection, views: View[]) {
+  // A quick tap can begin and end between frames. In that case it still needs to take one step.
+  const pressedAt = new Map<string, string>();
+  const poseKey = () => JSON.stringify(walk.pose());
+  const press = (code: string) => {
+    if (!pressedAt.has(code)) pressedAt.set(code, poseKey());
+    walk.hold(code, true);
+  };
   // biome-ignore lint/suspicious/noExplicitAny: any selection of one HTML element will do
   return function render(layer: d3.Selection<any, any, any, any>): void {
     const pad = layer
@@ -37,27 +44,57 @@ export function moveButtons(walk: Walk, camera: SceneSelection, views: View[]) {
       .attr("aria-label", "Move");
 
     pad
-      .selectAll<HTMLButtonElement, (typeof BUTTONS)[number]>("button")
+      .selectAll<HTMLButtonElement, (typeof BUTTONS)[number]>("button.d3s-step")
       .data(BUTTONS)
       .join("button")
+      .attr("class", "d3s-step")
       .attr("type", "button")
       .attr("aria-label", (d) => d.label)
       .attr("title", (d) => d.label)
       .style("grid-area", (d) => d.area)
       .text((d) => d.sign)
       // Held down, a button walks for as long as it is held, like its key.
-      .on("pointerdown", (_event, d) => walk.hold(d.code, true))
+      .on("pointerdown", (_event, d) => {
+        pressedAt.delete(d.code);
+        press(d.code);
+      })
       .on("pointerup pointerleave pointercancel blur", (_event, d) => walk.hold(d.code, false))
       .on("keydown", (event: KeyboardEvent, d) => {
-        if (event.key === "Enter" || event.key === " ") walk.hold(d.code, true);
+        if ((event.key === "Enter" || event.key === " ") && !event.repeat) press(d.code);
       })
       .on("keyup", (_event, d) => walk.hold(d.code, false))
       .on("click", (event: MouseEvent, d) => {
-        // detail is 0 for a click that no press produced: a screen reader activating the button.
-        // It gets one step. A click from a real press has already walked while it was held.
-        if (event.detail !== 0) return;
+        // A screen reader sends click alone. A quick real press may also have walked no frame.
+        const before = pressedAt.get(d.code);
+        pressedAt.delete(d.code);
+        if (before !== undefined && before !== poseKey()) return;
+        if (before === undefined && event.detail !== 0) return;
         walk.hold(d.code, true);
         d3.timeout(() => walk.hold(d.code, false), STEP_MS);
+      });
+
+    // Looking up and down also needs a single-click alternative to the canvas's vertical drag.
+    pad
+      .selectAll<HTMLButtonElement, { label: string; pitch: number; area: string }>(
+        "button.d3s-look",
+      )
+      .data([
+        { label: "Look up", pitch: Math.PI / 12, area: "up" },
+        { label: "Look down", pitch: -Math.PI / 12, area: "down" },
+      ])
+      .join("button")
+      .attr("class", "d3s-look")
+      .attr("type", "button")
+      .style("grid-area", (d) => d.area)
+      .text((d) => d.label)
+      .on("click", (_event, d) => {
+        camera
+          .transition()
+          .duration(200)
+          .call(walk.to, {
+            ...walk.pose(),
+            pitch: walk.pose().pitch + d.pitch,
+          });
       });
 
     // Places: the views scene.json names. Choosing one walks the camera there.

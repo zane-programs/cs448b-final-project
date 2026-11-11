@@ -35,20 +35,38 @@ export class FenceError extends Error {
 
 /** The module source for one Markdown file. Throws a FenceError for a fence that is not an import. */
 export function compileMarkdown(markdown: string): string {
-  const fences = findFences(markdown);
-  for (const fence of fences) {
-    if (fence.problem) throw new FenceError(fence.problem, fence.line);
-  }
+  // Marked normalizes newlines too; use the same text when locating a token's source line.
+  const source = markdown.replace(/\r\n?/g, "\n");
 
-  // The fences in the order marked meets them, which is the order findFences found them in.
-  let next = 0;
+  // Import under private names. Two files may both export "draw", and a block may itself be
+  // called "sections" or "explainer"; neither may collide with this module's variables.
+  const imports = new Map<string, { path: string; name: string; key: string }>();
+  const keyOf = (fence: Fence, name: string): string => {
+    const path = fence.path?.text ?? "";
+    const id = JSON.stringify([path, name]);
+    let block = imports.get(id);
+    if (!block) {
+      block = { path, name, key: `block${imports.size}` };
+      imports.set(id, block);
+    }
+    return block.key;
+  };
+  const topLevel = new Set<Tokens.Generic>();
   const marked = new Marked({
     renderer: {
       // A d3 fence becomes one <figure> per imported block; any other code block is left alone.
       code(token: Tokens.Code) {
         if (token.lang?.split(/\s+/)[0] !== "d3") return false;
-        const fence = fences[next++];
-        return fence ? figuresFor(fence) : false;
+        const line = source.slice(0, Math.max(0, source.indexOf(token.raw))).split("\n").length;
+        if (!topLevel.has(token)) {
+          throw new FenceError("d3 fences must be at the top level of the document", line);
+        }
+        // Parse only actual Markdown code tokens: commented-out examples and HTML blocks must
+        // never add imports. The editor and build still share the import syntax reader.
+        const fence = findFences(token.raw)[0];
+        if (!fence) throw new FenceError("could not read this d3 fence", line);
+        if (fence.problem) throw new FenceError(fence.problem, line);
+        return figuresFor(fence, (name) => keyOf(fence, name));
       },
     },
     extensions: [
@@ -70,7 +88,8 @@ export function compileMarkdown(markdown: string): string {
   // quote is an ordinary rule.
   const sections: string[] = [];
   let current: Tokens.Generic[] = [];
-  const tokens = marked.lexer(markdown);
+  const tokens = marked.lexer(source);
+  for (const token of tokens) topLevel.add(token);
   for (const token of tokens) {
     if (token.type === "hr") {
       sections.push(marked.parser(current));
@@ -81,33 +100,25 @@ export function compileMarkdown(markdown: string): string {
   }
   sections.push(marked.parser(current));
 
-  // One import line per fence. Two fences may import the same block; the module needs it once.
-  const imports = new Map<string, Set<string>>();
-  for (const fence of fences) {
-    const path = fence.path?.text ?? "";
-    const names = imports.get(path) ?? new Set<string>();
-    for (const name of fence.names) names.add(name.text);
-    imports.set(path, names);
-  }
-  const blockNames = [...new Set([...imports.values()].flatMap((names) => [...names]))];
-
   return [
     `import { explainer } from "d3-scene";`,
-    ...[...imports].map(
-      ([path, names]) => `import { ${[...names].join(", ")} } from ${JSON.stringify(path)};`,
+    ...[...imports.values()].map(
+      ({ path, name, key }) => `import { ${name} as __${key} } from ${JSON.stringify(path)};`,
     ),
     `const sections = ${JSON.stringify(sections, null, 2)};`,
-    `const blocks = { ${blockNames.join(", ")} };`,
+    `const blocks = { ${[...imports.values()].map(({ key }) => `${key}: __${key}`).join(", ")} };`,
     `export default () => explainer(sections, blocks);`,
     "",
   ].join("\n");
 }
 
 /** The HTML that stands where a fence was: a <figure> for each block, with the fence's caption. */
-function figuresFor(fence: Fence): string {
+function figuresFor(fence: Fence, keyOf: (name: string) => string): string {
   const caption = fence.caption ? `<figcaption>${escapeHtml(fence.caption)}</figcaption>` : "";
   return fence.names
-    .map((name) => `<figure class="d3s-figure" data-block="${name.text}">${caption}</figure>\n`)
+    .map(
+      (name) => `<figure class="d3s-figure" data-block="${keyOf(name.text)}">${caption}</figure>\n`,
+    )
     .join("");
 }
 

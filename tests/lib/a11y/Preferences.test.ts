@@ -53,6 +53,36 @@ describe("Preferences", () => {
     expect(prefers.moveButtons).toBe(true);
   });
 
+  test("a failed storage write still applies and announces the choice", () => {
+    const prefers = new Preferences({
+      matches: () => false,
+      storage: {
+        getItem: () => null,
+        setItem: () => {
+          throw new Error("storage quota exceeded");
+        },
+      },
+    });
+    let heard = false;
+    prefers.on("change", () => {
+      heard = prefers.moreContrast;
+    });
+    expect(() => prefers.set("moreContrast", true)).not.toThrow();
+    expect(heard).toBe(true);
+  });
+
+  test("only boolean stored choices override browser preferences", () => {
+    const prefers = new Preferences(
+      browser(
+        ["prefers-reduced-motion"],
+        '{"reducedMotion":"false","moreContrast":false,"moveButtons":1}',
+      ).sources,
+    );
+    expect(prefers.reducedMotion).toBe(true);
+    expect(prefers.moreContrast).toBe(false);
+    expect(prefers.moveButtons).toBe(false);
+  });
+
   test("storage that is missing, refuses, or holds rubbish does not break anything", () => {
     expect(new Preferences({ matches: () => false, storage: null }).reducedMotion).toBe(false);
     expect(new Preferences(browser([], "not json").sources).reducedMotion).toBe(false);

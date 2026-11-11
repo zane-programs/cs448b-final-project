@@ -113,7 +113,8 @@ export class HtmlNode extends SceneNode {
   override setAttribute(name: string, value: unknown): void {
     if (name === "class") {
       super.setAttribute(name, value); // so that world.selectAll("html.card") finds it
-      this.element.className = String(value); // so that CSS can style it
+      // Keep the library's pointer handling even when the author supplies their own classes.
+      this.element.className = `d3s-html ${String(value)}`;
     } else if (this.isPlacement(name)) {
       super.setAttribute(name, value);
     } else {
@@ -127,7 +128,7 @@ export class HtmlNode extends SceneNode {
   override removeAttribute(name: string): void {
     if (name === "class") {
       super.removeAttribute(name);
-      this.element.removeAttribute(name);
+      this.element.className = "d3s-html";
     } else if (this.isPlacement(name)) {
       super.removeAttribute(name);
     } else {

@@ -137,7 +137,9 @@ makes that work.
 
 A D3 block is `(figure, ...args) => void`: an ordinary component, drawn into a `<figure>` where
 its `d3` fence was. The fence holds `import { name } from "./module"`; text after `d3` on the
-fence's first line is the figure's caption.
+fence's first line is the figure's caption. Put D3 fences at the document's top level, outside
+lists and quotes. Backtick and tilde fences work; examples inside another code fence stay literal.
+Blocks from different files can have the same exported name.
 
 ## CSS classes
 

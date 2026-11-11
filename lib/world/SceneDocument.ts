@@ -22,7 +22,7 @@ const noModels = new ModelCache(() =>
   Promise.reject(new Error("this scene document was given no way to load models")),
 );
 const parentTurn = new Quaternion();
-const eye = new Vector3();
+const parentScale = new Vector3();
 const place = new Vector3();
 
 /**
@@ -81,11 +81,19 @@ export class SceneDocument {
     // How many CSS pixels a metre covers on screen, one metre from the eye.
     const fov = (this.camera.fov * Math.PI) / 180;
     const pixelsPerMetre = this.viewHeight / (2 * Math.tan(fov / 2));
-    this.camera.getWorldPosition(eye);
+    this.camera.updateWorldMatrix(true, false);
     for (const node of this.screenSized) {
-      // Twice as far away is half as big on screen, so the node is made twice as big.
-      const distance = node.object.getWorldPosition(place).distanceTo(eye);
-      node.object.scale.setScalar(distance / pixelsPerMetre / METRES_PER_PIXEL);
+      // Perspective divides by depth along the camera's axis, not distance from the eye.
+      // Undo inherited scale as well, so a card's CSS pixels stay pixels under a scaled anchor.
+      node.object.getWorldPosition(place).applyMatrix4(this.camera.matrixWorldInverse);
+      const scale = Math.abs(place.z) / pixelsPerMetre / METRES_PER_PIXEL;
+      parentScale.set(1, 1, 1);
+      node.object.parent?.getWorldScale(parentScale);
+      node.object.scale.set(
+        parentScale.x === 0 ? 0 : scale / parentScale.x,
+        parentScale.y === 0 ? 0 : scale / parentScale.y,
+        parentScale.z === 0 ? 0 : scale / parentScale.z,
+      );
     }
 
     for (const node of this.facing) {

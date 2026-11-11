@@ -76,6 +76,18 @@ describe("findFences", () => {
     expect(fence?.path).toBeNull();
   });
 
+  test("ignores d3 examples enclosed by another code fence", () => {
+    expect(findFences('````md\n```d3\nimport { a } from "./a"\n```\n````\n')).toEqual([]);
+  });
+
+  test("accepts tilde fences and up to three spaces of indentation", () => {
+    const text = '  ~~~d3 Caption\r\n  import { a } from "./a"\r\n  ~~~\r\n';
+    const [fence] = findFences(text);
+    expect(fence).toMatchObject({ caption: "Caption", problem: null });
+    expect(fence?.names[0]?.text).toBe("a");
+    expect(text.slice(fence?.body.start, fence?.body.end)).toBe(fence?.body.text);
+  });
+
   test("a fence of another language whose name starts with d3 is not a d3 fence", () => {
     expect(findFences("```d3x\nimport { a } from './a'\n```\n")).toEqual([]);
   });

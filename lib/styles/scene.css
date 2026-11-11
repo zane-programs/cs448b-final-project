@@ -349,7 +349,7 @@
 .d3s-move {
   display: grid;
   grid-template-areas:
-    ". forward ."
+    "up forward down"
     "left back right";
   gap: 4px;
 }
@@ -360,6 +360,10 @@
   touch-action: none; /* a held finger walks; it does not scroll or zoom */
   user-select: none;
   -webkit-user-select: none;
+}
+.d3s-move button.d3s-look {
+  font-size: 0.75rem;
+  padding: 2px;
 }
 .d3s-places {
   display: flex;

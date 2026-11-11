@@ -121,7 +121,21 @@ const scratch = new Vector3();
  */
 export class Walk implements PoseStore {
   /** False while something modal (the start screen) is in front: input is ignored. */
-  enabled = true;
+  private active = true;
+
+  get enabled(): boolean {
+    return this.active;
+  }
+
+  set enabled(value: boolean) {
+    this.active = value;
+    if (!value) {
+      // A dialog can open in the middle of a press or guided move. Closing it must not resume
+      // old input whose release may have gone to the dialog instead of the canvas.
+      this.clearInput();
+      this.cameraNode?.interrupt();
+    }
+  }
 
   private readonly parts: WalkParts;
   private readonly current: Pose;
@@ -363,11 +377,16 @@ export class Walk implements PoseStore {
   };
 
   // The window lost focus: keys released from now on send their keyup somewhere else.
-  private readonly onBlur = () => {
+  private readonly onBlur = () => this.clearInput();
+
+  private clearInput(): void {
     this.intent.keys.clear();
     this.intent.stick = null;
+    this.intent.lookX = 0;
+    this.intent.lookY = 0;
+    this.intent.wheelMetres = 0;
     this.press = null;
-  };
+  }
 
   private readonly onPointerDown = (event: PointerEvent) => {
     if (!this.enabled || this.press) return;
@@ -412,7 +431,8 @@ export class Walk implements PoseStore {
   };
 
   private readonly onWheel = (event: WheelEvent) => {
-    if (!this.enabled) return;
+    // Browsers also report trackpad pinch as Ctrl-wheel. Leave zoom to the browser.
+    if (!this.enabled || event.ctrlKey || event.metaKey) return;
     if (scrollsItself(event.target, this.parts.view)) return; // that pane's wheel, not ours
     event.preventDefault();
     // deltaMode 0 is pixels; Firefox with a mouse wheel reports lines, about 16 px each.

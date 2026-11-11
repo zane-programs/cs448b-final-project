@@ -556,17 +556,25 @@ What the build did differently from the sections above, and what it settled.
   object, and in a transition they do not take an array either, so a vector there is a string.
 - §5.3: `walk.pose()`, `walk.zone()` and `walk.facing()` are methods. `walk.sees(point)` exists.
 - §5.4: an `html` node has `size="screen"` (which also faces the reader). There is no separate
-  `face` value for it beyond the common `face="camera"`.
+  `face` value for it beyond the common `face="camera"`. Screen sizing uses camera depth and
+  compensates for parent scale, so moving a label off axis does not enlarge it.
 - §5.5: `model` announces `error` with `event.message`, the name the browser's own error events
   use, so that d3's typings accept it.
 - §6: the placeholder's files are `lib/examples/demo-explainer.md` and `demo-blocks.ts`. A fence
   may import several blocks; each becomes its own `<figure>`. Text after `d3` on the fence's first
-  line is the figure's caption.
+  line is the figure's caption. Fences must be at the document's top level (not inside a list
+  or quote); backticks and tildes are accepted. Literal examples inside another code fence are
+  left as code. Blocks from different modules may share an export name.
 - §6.1: the editor plugin finds a module's exports by scanning its text, not with the TypeScript
   compiler; `export * from` is not followed. It has unit tests for its logic and packages to a
   `.vsix`, and has **not** been tried in a VS Code window.
 - §9.1: the start screen's switches are "Reduce motion", "More contrast" and "On-screen move
-  buttons". The button that reopens it reads "Accessibility".
+  buttons". The button that reopens it reads "Accessibility". The move pad also has "Look up"
+  and "Look down" buttons, covering vertical drag without a pointer gesture. A tap that occurs
+  entirely between frames still takes a step. Opening the dialog cancels held input and guided
+  moves; Tab stays within its controls, and Escape closes it. Storage failure does not prevent
+  a choice taking effect for the current visit.
+- §8: Ctrl-wheel (including trackpad pinch) and Meta-wheel are left to browser zoom.
 - §9.2: twins live in `.d3s-marks`, which is also what holds the keyboard focus for "the 3D view".
   The canvas is `aria-hidden` and not focusable. The layer has `role="group"`, not
   `role="application"`: a screen reader can still read the marks in its browse mode, and walks

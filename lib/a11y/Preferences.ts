@@ -66,7 +66,14 @@ export class Preferences implements Choices {
     if (this[choice] === value) return;
     this[choice] = value;
     // Only what the reader chose is stored, so a choice never made keeps following the browser.
-    this.sources.storage?.setItem(STORAGE_KEY, JSON.stringify({ ...this.read(), [choice]: value }));
+    try {
+      this.sources.storage?.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ ...this.read(), [choice]: value }),
+      );
+    } catch {
+      // Storage may be readable but full or write-protected. The choice still applies now.
+    }
     this.events.call("change", this);
   }
 
@@ -80,7 +87,12 @@ export class Preferences implements Choices {
   private read(): Partial<Choices> {
     try {
       const stored = JSON.parse(this.sources.storage?.getItem(STORAGE_KEY) ?? "{}");
-      return typeof stored === "object" && stored !== null ? stored : {};
+      if (typeof stored !== "object" || stored === null) return {};
+      const choices: Partial<Choices> = {};
+      for (const choice of Object.keys(BROWSER_SAYS) as Choice[]) {
+        if (typeof stored[choice] === "boolean") choices[choice] = stored[choice];
+      }
+      return choices;
     } catch {
       return {}; // unreadable, or storage refused: start from the browser's settings
     }
