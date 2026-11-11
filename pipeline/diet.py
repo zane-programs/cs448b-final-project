@@ -322,7 +322,17 @@ STATEMENTS = [
     # --- Lists -----------------------------------------------------------------------------
     # 4. Each distinct ingredient string rolled up from its terms: C = what its terms contain,
     #    M = what they may contain (less what is certain), and the policy classes present.
+    #    A policy class is the one channel for the doubt it names, so that policy.csv decides it
+    #    and a model's hedge on the same term does not decide it a second time: a cheese's "may
+    #    contain animal rennet" is dropped (cheese_is_vegetarian rules on rennet), and so is any
+    #    "may contain" on a sugar, flavor or additive term (their *_is_vegan keys rule on their
+    #    source). Other doubts on a cheese term stay: the egg in "cheese tortellini" is about pasta.
     ("string_contents", """
+        WITH classified AS (
+            SELECT * REPLACE (CASE WHEN policy_class = 'cheese' THEN [x for x in may_contain if x <> 'other_animal']
+                                   WHEN policy_class IN ('refined_sugar', 'natural_flavor', 'mono_diglycerides', 'other_additive') THEN []
+                                   ELSE may_contain END AS may_contain)
+            FROM classified)
         SELECT s.ingredients,
                count(p.term)::INTEGER AS n_terms,
                coalesce(list(p.term ORDER BY p.position) FILTER (WHERE p.term IS NOT NULL), []) AS terms,

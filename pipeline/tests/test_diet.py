@@ -147,6 +147,13 @@ def test_a_list_whose_only_animal_product_is_dairy_is_vegetarian_not_vegan(dcon)
         == [("yes", "no", ["dairy"])]
 
 
+def test_the_cheese_policy_rules_on_rennet_not_the_annotators_hedge(dcon):
+    # The fixture's parmesan row says "may contain other_animal" (rennet). cheese_is_vegetarian = yes
+    # is the owner's ruling on exactly that doubt, so the list is vegetarian, not unknown.
+    assert rows(dcon, """SELECT list_vegetarian, list_vegan, may_contain FROM diet_lists
+                         WHERE ingredients LIKE '%ditalini pasta, parmesan cheese'""") == [("yes", "no", [])]
+
+
 def test_an_unclassified_term_makes_the_list_unknown(dcon):
     assert rows(dcon, """SELECT list_vegetarian, list_vegan, n_unclassified FROM diet_lists
                          WHERE ingredients LIKE '%mystery spice blend%'""") == [("unknown", "unknown", 1)]

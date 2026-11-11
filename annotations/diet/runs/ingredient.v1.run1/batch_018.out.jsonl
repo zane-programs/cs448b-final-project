@@ -1,0 +1,50 @@
+{"term": "meatless breaded \"chicken\" cutlet", "justification": "Meatless and quoted \"chicken\" mean the animal meat is absent, and the rest is plant seasonings and oil.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "miso", "justification": "Miso is a fermented soybean paste, typically made with rice or barley and no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "mozzarella sub \"cheese\"", "justification": "The sub prefix and quoted word mean a non-dairy substitute stands in for the cheese.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "mussels and/or clams", "justification": "Mussels and clams are molluscs, so the term names shellfish directly.", "is_ingredient": true, "contains": ["shellfish"], "may_contain": [], "policy_class": null}
+{"term": "natural butter type flavor", "justification": "A flavor that imitates butter may be made from dairy or from non-animal sources, and the term does not say which.", "is_ingredient": true, "contains": [], "may_contain": ["dairy"], "policy_class": "natural_flavor"}
+{"term": "nut or seed spreads", "justification": "Nut and seed spreads are plant foods.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "olives stuffed with minced pimiento chili peppers", "justification": "Olives stuffed with pimiento are a plant food, and no animal ingredient is named.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "or sunflower", "justification": "This is a fragment of a vegetable oil list, not a food ingredient on its own.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "orecchiette pasta (durum wheat semolina)", "justification": "Orecchiette is durum wheat pasta, and egg pasta varieties exist, so egg depends on the recipe.", "is_ingredient": true, "contains": [], "may_contain": ["egg"], "policy_class": null}
+{"term": "parmesan cheese blend ( milk )", "justification": "The term names parmesan cheese and states it is made from milk.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": "cheese"}
+{"term": "plain and flavored cream cheese", "justification": "Cream cheese is a dairy cheese.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": "cheese"}
+{"term": "poblano pepper", "justification": "A plant chile pepper.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "preserves", "justification": "Fruit preserves are plant foods, and the term names no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "rice vinegar or white wine vinegar", "justification": "Both options are vinegars with no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "saffron spice", "justification": "Saffron is a plant spice.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "seasonal leafy greens", "justification": "Leafy vegetables are plant foods.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "smashed avocado", "justification": "Avocado is a plant fruit.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "sub \"butter\"", "justification": "The sub prefix and quoted word mean a non-dairy substitute stands in for the butter.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "tossed sesame seeds", "justification": "Sesame seeds are plant seeds.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "turmeric oleoresin", "justification": "Turmeric oleoresin is a plant-derived spice extract.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "vegetable filling", "justification": "A filling made from vegetables.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "white pepper powder", "justification": "Ground white pepper is a plant spice.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "white powder", "justification": "The term does not name what the white powder is, so no animal category can be assigned from it alone.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "whole star anise", "justification": "Star anise is a plant spice.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "whole wheat bun", "justification": "A bun is bread, and buns often include milk or egg, which the term does not settle.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "policy_class": null}
+{"term": "yellow or red onions", "justification": "Onions are plant vegetables.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "(non-halal) ham", "justification": "Ham is cured pig meat, and the halal note does not change that.", "is_ingredient": true, "contains": ["pork"], "may_contain": [], "policy_class": null}
+{"term": "(non-halal) mirin", "justification": "Mirin is a sweet rice cooking wine, which falls in the alcohol category.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": "alcohol"}
+{"term": "[ halal ] chicken thighs", "justification": "Chicken thighs are poultry meat.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "policy_class": null}
+{"term": "[ non-halal ] tofu ( soy )", "justification": "Tofu is soybean curd, and the non-halal note adds no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "ale", "justification": "Ale is a beer, which is an alcoholic beverage.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": "alcohol"}
+{"term": "ap flour ( wheat )", "justification": "All-purpose flour is a wheat product with no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "assorted meat and vegetarian pizzas", "justification": "This describes a menu item category, not a single food ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "beef-style vegetable soup base", "justification": "Beef-style means the beef is absent, and the base is vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "bread crumbs (wheat)", "justification": "Bread crumbs are made from bread, which can contain milk or egg depending on the recipe.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "policy_class": null}
+{"term": "butter substitute", "justification": "A butter substitute is non-dairy by the meaning of the word.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "buttermilk (milk)", "justification": "Buttermilk is a dairy product.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": null}
+{"term": "cage free egg", "justification": "Eggs from cage-free hens are egg.", "is_ingredient": true, "contains": ["egg"], "may_contain": [], "policy_class": null}
+{"term": "cake flour", "justification": "Cake flour is a plant flour.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "canola oil blend", "justification": "A plant oil blend.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "chimichurri sauce", "justification": "Chimichurri is an herb, oil and vinegar sauce, typically with no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "chinese 5-spice", "justification": "A spice blend with no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "chinese five-spice", "justification": "A spice blend with no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "chipotle in adobo", "justification": "Chipotle peppers in an adobo sauce of tomato and vinegar are plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "chipotle peppers canned in adobo", "justification": "Chipotle peppers canned in adobo sauce are plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "coconut milk powder", "justification": "Coconut milk is a plant product despite the word milk.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "colorado chile", "justification": "A plant chile.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "contains egg", "justification": "This is an allergen statement, not a food ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "cumin powder", "justification": "Ground cumin is a plant spice.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "daiya cheese", "justification": "Daiya is a brand of dairy-free, plant-based cheese, so the brand name does not indicate animal ingredients.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": "cheese"}

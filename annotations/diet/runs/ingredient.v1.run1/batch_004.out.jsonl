@@ -1,0 +1,50 @@
+{"term": "canola oil/olive oil blend", "justification": "A blend of two plant oils, with no animal source in its ordinary meaning.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "clam soup base", "justification": "A soup base named for clam, so it is made from shellfish by its ordinary meaning.", "is_ingredient": true, "contains": ["shellfish"], "may_contain": [], "policy_class": null}
+{"term": "sweet potato noodles", "justification": "Noodles made from sweet potato starch, which are plant-based by their ordinary meaning.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "blackstrap molasses", "justification": "A plant-derived sugarcane syrup with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "buttermilk ( milk )", "justification": "Buttermilk is a dairy product, and the label names milk as its source.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": null}
+{"term": "ground cumin", "justification": "A ground spice from a plant seed with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "salsa", "justification": "Salsa is ordinarily a vegetable and chile sauce, with no animal ingredient named in the term.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "cheeses ( milk )", "justification": "Cheese is a dairy product, and the label names milk as its source.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": "cheese"}
+{"term": "enriched durum flour", "justification": "Flour milled from durum wheat, with no animal source in its ordinary meaning.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "diced tomatoes", "justification": "Tomatoes cut into pieces, which are plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "macaroni", "justification": "Macaroni is a pasta, and many pastas are made with egg, though plain dried macaroni is not.", "is_ingredient": true, "contains": [], "may_contain": ["egg"], "policy_class": null}
+{"term": "tamari ( soy )", "justification": "Tamari is a fermented soy sauce, with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "allergen free vegan butter", "justification": "The term says vegan and allergen free, so the butter analogue contains no animal product.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "flour [ wheat ]", "justification": "Wheat flour, with no animal source in its ordinary meaning.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "fire-roasted tomatoes", "justification": "Tomatoes roasted over fire, which are plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "chala bread", "justification": "Challah is a braided bread that is traditionally enriched with eggs, and the term is a spelling of it.", "is_ingredient": true, "contains": ["egg"], "may_contain": [], "policy_class": null}
+{"term": "expeller pressed canola oil", "justification": "Canola oil pressed without solvent, with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "fajita seasoning", "justification": "A spice blend for fajitas, with no animal ingredient named in the term.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "serrano chile", "justification": "A fresh chile pepper, which is plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "seasonal squash", "justification": "A type of squash, which is plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "alcohol free tamari", "justification": "Tamari labelled alcohol free, with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "soy sauce", "justification": "Soy sauce is fermented soybeans and wheat, with no animal source in its ordinary meaning.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "herb de provence", "justification": "A dried herb blend with no animal ingredient named in the term.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "niacin", "justification": "Vitamin B3, which is made synthetically and is not an animal-source additive.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "corn tortilla", "justification": "Corn masa flatbread, which is ordinarily plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "folic acid", "justification": "Vitamin B9, which is made synthetically and is not an animal-source additive.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "masala", "justification": "A spice blend, with no animal ingredient named in the term.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "or thyme", "justification": "A fragment of a longer list split at the word or, not a food ingredient on its own.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "or tomatoes", "justification": "A fragment of a longer list split at the word or, not a food ingredient on its own.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "salt tarragon", "justification": "A garbled fragment of the list item salt, tarragon, not a food ingredient on its own.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "sunchokes", "justification": "Sunchokes are Jerusalem artichoke tubers, which are plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "bacterial culture", "justification": "A cheese starter culture whose growth medium is often milk, so the term alone does not settle its dairy content.", "is_ingredient": true, "contains": [], "may_contain": ["dairy"], "policy_class": null}
+{"term": "beta carotene", "justification": "A plant-derived or synthetic colorant with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "riboflavin", "justification": "Vitamin B2, which is produced by fermentation and is not an animal-source additive.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "reduced iron", "justification": "A mineral iron powder added to flour, with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "vegetable base", "justification": "A vegetable-based soup base, so the term names no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "annatto extract", "justification": "A colorant from the seed of the achiote tree, with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "beet juice extract", "justification": "A colorant from beets, with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "cajun seasoning", "justification": "A spice blend with no animal ingredient named in the term.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "cream corn", "justification": "Creamed corn, where cream names the style and the term does not say whether dairy is used.", "is_ingredient": true, "contains": [], "may_contain": ["dairy"], "policy_class": null}
+{"term": "granulated garlic", "justification": "Dried garlic in granulated form, with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "olive canola oil", "justification": "A blend of two plant oils, with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "whey ( milk )", "justification": "Whey is a dairy product, and the label names milk as its source.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": null}
+{"term": "chinese five spice powder", "justification": "A spice blend with no animal ingredient named in the term.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "citrus fruit extract", "justification": "An extract from citrus fruit, which is plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "gnocchi", "justification": "Gnocchi are dumplings usually made from potato and flour, and many versions include egg or ricotta, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["egg", "dairy"], "policy_class": null}
+{"term": "breadcrumbs", "justification": "Breadcrumbs are bread, and bread is often made with milk or egg, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "policy_class": null}
+{"term": "seasoned rice vinegar", "justification": "Rice vinegar with seasoning, with no animal source in its ordinary meaning.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "snap peas", "justification": "Snap peas are a plant vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "olive/canola blended oil", "justification": "A blend of two plant oils, with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}

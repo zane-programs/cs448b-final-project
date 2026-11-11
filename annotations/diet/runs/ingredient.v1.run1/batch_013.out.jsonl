@@ -1,0 +1,50 @@
+{"term": "cultured whey ( milk )", "justification": "Whey is a milk product, so the term contains dairy.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": null}
+{"term": "dandelion greens", "justification": "Dandelion greens are a leafy vegetable with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "deep fried in canola oil", "justification": "This is a cooking note rather than an ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "fruit juice for color", "justification": "Fruit juice used as a colorant is plant-derived and the term names nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "gigante beans", "justification": "Gigante beans are a plant legume.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "gluten free brown rice penne pasta", "justification": "Rice penne is usually made without egg, but pasta can contain egg depending on the brand, and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["egg"], "policy_class": null}
+{"term": "greek style pita bread", "justification": "Pita bread is a flour bread whose recipe may include milk or egg, and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "policy_class": null}
+{"term": "hash brown potatoes", "justification": "Hash browns are potatoes and the term names no animal fat.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "liquidsmoke", "justification": "Liquid smoke is a plant-derived smoke flavoring and the term names no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "mixed greens", "justification": "Mixed greens are leafy vegetables with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "mushroom flavor", "justification": "Mushroom flavor is derived from mushrooms and the term names nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "natural carrot extractives", "justification": "Carrot extractives are a plant-derived colorant with no animal source named.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "parsley oil", "justification": "Parsley oil is a plant extract with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "plant-forward chick'n strips", "justification": "The plant-forward and chick'n wording means the chicken is absent, so nothing animal is contained.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "pumpkin puree", "justification": "Pumpkin puree is a plant food with no animal source named.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "roasted garlic", "justification": "Roasted garlic is a plant food with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "sauteed mushrooms", "justification": "The mushrooms are plant-based, but sauteing may use butter, which the term does not settle.", "is_ingredient": true, "contains": [], "may_contain": ["dairy"], "policy_class": null}
+{"term": "steamed broccoli", "justification": "Steamed broccoli is a plant food with no animal source named.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "tamari [ soy ]", "justification": "Tamari is a soy sauce, which is plant-derived.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "thai chiles", "justification": "Thai chiles are a plant food with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "thai green chilies", "justification": "Thai green chilies are a plant food with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "vegetarian oyster sauce (contains soy sauce)", "justification": "The word vegetarian means the oyster sauce has no animal ingredient, and the soy sauce is plant-derived.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "watermelon radish", "justification": "Watermelon radish is a plant vegetable with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "white corn meal", "justification": "Corn meal is a plant grain with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "a1 sauce", "justification": "A1 is a brand steak sauce and the term names no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "abf chicken [halal]", "justification": "ABF means antibiotic-free and the term names chicken, which is poultry.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "policy_class": null}
+{"term": "annatto powder", "justification": "Annatto is a plant seed colorant with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "beef base", "justification": "Beef base is a beef stock product, so it contains beef.", "is_ingredient": true, "contains": ["beef"], "may_contain": [], "policy_class": null}
+{"term": "bleached wheat flour", "justification": "Wheat flour is a plant grain with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "blended oil", "justification": "Blended oil is a vegetable oil blend and the term names no animal fat.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "buttermilk marinade", "justification": "Buttermilk is milk, so the marinade contains dairy.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": null}
+{"term": "chicken tenderloins", "justification": "Chicken tenderloins are poultry meat.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "policy_class": null}
+{"term": "coconut aminos", "justification": "Coconut aminos is a plant-derived seasoning.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "dried cranberries", "justification": "Dried cranberries are a plant fruit with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "dried red pepper", "justification": "Dried red pepper is a plant spice with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "glycerides", "justification": "Glycerides are mono- and diglycerides whose source can be animal or plant, and the term does not say which.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": "mono_diglycerides"}
+{"term": "ground turkey", "justification": "Ground turkey is poultry meat.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "policy_class": null}
+{"term": "guajillo", "justification": "Guajillo is a dried plant chili with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "jalapeno chile pepper", "justification": "Jalapeno is a plant chili with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "jalapeno chilis", "justification": "Jalapeno chilis are a plant food with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "japanese eggplant", "justification": "Eggplant is a plant food and the name does not indicate any animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "liquid smoke flavoring", "justification": "Liquid smoke is a plant-derived smoke flavoring and the term names no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "miso paste", "justification": "Miso is fermented soybean paste, but some miso is made with bonito dashi, so fish is possible and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["fish"], "policy_class": null}
+{"term": "mushroom blend", "justification": "A mushroom blend is plant-derived and the term names nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "mussel in shell", "justification": "Mussels are molluscs, so the term contains shellfish.", "is_ingredient": true, "contains": ["shellfish"], "may_contain": [], "policy_class": null}
+{"term": "non allergen vegan butter", "justification": "Vegan butter is made without dairy, so nothing animal is contained.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "non-halal parmesan cheese", "justification": "Parmesan is a cheese made from milk, so it contains dairy, and it is often made with animal rennet, which is possible but not settled by the term.", "is_ingredient": true, "contains": ["dairy"], "may_contain": ["other_animal"], "policy_class": "cheese"}
+{"term": "pasilla negro chili powder", "justification": "Pasilla negro chili powder is a plant spice with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "pasteurized milk", "justification": "Pasteurized milk is milk, which is dairy.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": null}
+{"term": "portabello mushroom", "justification": "Portabello mushroom is a plant food with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}

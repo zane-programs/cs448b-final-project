@@ -1,0 +1,50 @@
+{"term": "chicken apple sausage ( not halal )", "justification": "A sausage named for chicken, so it contains poultry, and the term does not give any other meat.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "policy_class": null}
+{"term": "chili crisp", "justification": "Chili crisp is usually chili, oil, and seasonings, but some brands add dried shrimp, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["shellfish"], "policy_class": null}
+{"term": "chipotle chili pepper", "justification": "A dried smoked chili pepper, which is a plant food.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "clam extract", "justification": "Clam extract is made from clams, which are molluscs.", "is_ingredient": true, "contains": ["shellfish"], "may_contain": [], "policy_class": null}
+{"term": "coconut yogurt", "justification": "Coconut yogurt is a plant-based yogurt made from coconut, so it contains no dairy.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "cooked spaetzle dumplings", "justification": "Spaetzle is traditionally made from an egg dough, but the term does not state the recipe, so egg is a possible rather than certain ingredient.", "is_ingredient": true, "contains": [], "may_contain": ["egg"], "policy_class": null}
+{"term": "corn tortilla chips", "justification": "Corn tortilla chips are corn, oil, and salt, with no animal ingredient named.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "crawfish", "justification": "Crawfish are freshwater crustaceans, so they are shellfish.", "is_ingredient": true, "contains": ["shellfish"], "may_contain": [], "policy_class": null}
+{"term": "cream ( milk )", "justification": "Cream is a milk product, and the term declares milk.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": null}
+{"term": "crema mexicana", "justification": "Crema mexicana is a cultured dairy cream.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": null}
+{"term": "croutons", "justification": "Croutons are bread cubes, and the recipe may add butter, cheese, or egg, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "policy_class": null}
+{"term": "dark chicken meat", "justification": "Dark chicken meat is chicken muscle, which is poultry.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "policy_class": null}
+{"term": "dehydrated green pepper", "justification": "Dried green pepper is a vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "dehydrated unripe mango", "justification": "Dried unripe mango is a fruit with no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "dijon mustard (alcohol)", "justification": "Dijon mustard is a plant-based condiment, and the parenthetical declares alcohol, which is a wine ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": "alcohol"}
+{"term": "dried chili", "justification": "Dried chili is a plant food.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "dried chillis", "justification": "Dried chilies are a plant food.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "dried ginger", "justification": "Dried ginger is a plant spice.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "dried whey ( milk )", "justification": "Dried whey is a milk product, and the term declares milk.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": null}
+{"term": "dry oregano", "justification": "Dried oregano is a plant herb.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "egg noodles", "justification": "Egg noodles are defined by egg, so they contain egg.", "is_ingredient": true, "contains": ["egg"], "may_contain": [], "policy_class": null}
+{"term": "elbow macaroni ( wheat )", "justification": "Dried elbow macaroni is wheat pasta, usually made without egg.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "enchilada sauce", "justification": "Enchilada sauce is usually a chili and tomato sauce, but some brands use meat broth, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["beef", "poultry"], "policy_class": null}
+{"term": "enzyme", "justification": "An unspecified enzyme may be microbial or plant, or it may be animal-derived such as rennet or pancreatin, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["other_animal"], "policy_class": "other_additive"}
+{"term": "fdc yellow #5 & #6", "justification": "These are synthetic food dyes with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "ferrous sulfate", "justification": "Ferrous sulfate is a mineral iron supplement with no animal source.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "flake", "justification": "This is a fragment of a longer term, most likely red pepper flake, and not a complete food ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "flame-roasted corn", "justification": "Flame-roasted corn is a vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "fresh ginger", "justification": "Fresh ginger is a plant root.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "fresh grated ginger", "justification": "Fresh grated ginger is a plant root.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "fresh minced garlic", "justification": "Fresh minced garlic is a plant bulb.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "fried onions", "justification": "Fried onions are onions fried in oil, with no animal ingredient named.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "frying oil (soybean oil)", "justification": "The parenthetical names soybean oil, which is a plant oil.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "garnish (green peas)", "justification": "The garnish is green peas, which are a plant food.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "gf breadcrumbs", "justification": "Gluten-free breadcrumbs are bread-based and may include butter, cheese, or egg depending on the brand, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "policy_class": null}
+{"term": "glycerin", "justification": "Glycerin can be made from animal fat or from plant oil, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["other_animal"], "policy_class": "other_additive"}
+{"term": "grilled turmeric lime chicken", "justification": "A dish named for chicken, so it contains poultry.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "policy_class": null}
+{"term": "hydrogenated cottonseed oil", "justification": "Hydrogenated cottonseed oil is a plant oil.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "imitation vanilla extract", "justification": "Imitation means a synthetic flavor with no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "jack cheese", "justification": "Jack cheese is a cheese made from milk.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "policy_class": "cheese"}
+{"term": "jalalpeno chili", "justification": "Jalapeno chili is a plant pepper; the spelling is a typo for jalapeno.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "karoori methi (fenugreek)", "justification": "Karoori methi is dried fenugreek leaf, a plant herb.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "kashmiri chilies", "justification": "Kashmiri chilies are a plant pepper.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "kofta sauce", "justification": "Kofta sauce is often a yogurt or tomato sauce, so it may contain dairy depending on the recipe.", "is_ingredient": true, "contains": [], "may_contain": ["dairy"], "policy_class": null}
+{"term": "lime wedges", "justification": "Lime wedges are a plant fruit.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "long bean", "justification": "Long bean is a plant vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "mayo", "justification": "Mayonnaise is defined by egg, so it contains egg.", "is_ingredient": true, "contains": ["egg"], "may_contain": [], "policy_class": null}
+{"term": "monoglyceride", "justification": "Monoglycerides are emulsifiers that can come from animal or plant fat, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["other_animal"], "policy_class": "mono_diglycerides"}
+{"term": "multigrain pancake mix", "justification": "Pancake mix often includes dried milk or egg powder, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "policy_class": null}
+{"term": "natural butter flavor", "justification": "This is a flavor that may or may not come from dairy, so the term alone does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy"], "policy_class": "natural_flavor"}

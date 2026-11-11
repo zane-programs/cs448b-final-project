@@ -10,7 +10,7 @@ sesame oil,true,,,,llm:claude-haiku-5-5,ingredient.v1.run1 batch_001,A plant oil
 vegetable broth,true,,,,llm:claude-haiku-5-5,ingredient.v1.run1 batch_001,A broth named as vegetable.,2026-11-10,
 white beans,true,,,,llm:claude-haiku-5-5,ingredient.v1.run1 batch_001,A legume.,2026-11-10,
 ditalini pasta,true,,,,llm:claude-haiku-5-5,ingredient.v1.run1 batch_001,A dried durum wheat pasta.,2026-11-10,
-parmesan cheese,true,dairy,,cheese,llm:claude-haiku-5-5,ingredient.v1.run1 batch_001,A cow's milk cheese.,2026-11-10,
+parmesan cheese,true,dairy,other_animal,cheese,llm:claude-haiku-5-5,ingredient.v1.run1 batch_001,A cow's milk cheese; animal rennet may be used.,2026-11-10,
 brown lentils,true,,,,llm:claude-haiku-5-5,ingredient.v1.run1 batch_001,A legume.,2026-11-10,
 romaine,true,,,,llm:claude-haiku-5-5,ingredient.v1.run1 batch_001,A lettuce.,2026-11-10,
 cucumber,true,,,,llm:claude-haiku-5-5,ingredient.v1.run1 batch_001,A vegetable.,2026-11-10,
