@@ -633,12 +633,12 @@ Its verdict is stored in `dish_review` and overwrites nothing.
 | `det_vegetarian`, `det_vegan`, `det_basis`, `det_contains` | inferred | §6.5 |
 | `review_vegetarian`, `review_vegan` | inferred | the dish's review verdict, NULL if not reviewed |
 | `final_vegetarian`, `final_vegan` | inferred | `yes` / `no` / `varies` / `unknown`, by the rule below |
-| `final_basis` | derived | `owner` / `own_list` / `dish_lists` / `allergens` / `review` / `restrictive_of_two` / `published_tag` / `none` |
+| `final_vegetarian_basis`, `final_vegan_basis` | derived | `owner` / `own_list` / `dish_lists` / `allergens` / `review` / `restrictive_of_two` / `published_tag` / `none`. One per label, because the precedence below runs separately for each and the two often rest on different evidence (as built; the first draft had a single `final_basis`). `allergens` is reported wherever the codes, not the lists, made that label `no`. The catalog lists the two labels as `diet_vegetarian` and `diet_vegan`, each with its own evidence mix. |
 | `diet_conflict` | derived | VARCHAR[] of conflict codes (§6.8); `[]` if none |
 
 **Precedence**, applied separately to vegetarian and vegan:
 
-1. An owner decision for the dish → that value (`final_basis = owner`). Rows with this basis are the only `annotated` ones.
+1. An owner decision for the dish → that value (basis `owner`). Rows with this basis are the only `annotated` ones.
 2. Deterministic label `yes` or `no`, and the review is absent, `cannot_tell`, or agrees → the deterministic label (its `det_basis`).
 3. Deterministic label `yes` or `no`, and the review says the opposite → `no` (`restrictive_of_two`), with a conflict.
 4. Deterministic label `varies` → `varies`.
@@ -807,7 +807,7 @@ The last sentence of the review prompt's definitions restates the default policy
    - **200 dishes**: 60 untriggered with lists (the deterministic path), 60 `no_list` (review only), 50 triggered with lists, 30 from the conflict file.
    - What that supports: at 95% observed accuracy, a 95% Wilson interval of 91.0–97.3% on 200 dishes and 86–98% within a stratum of 60; at 97% on 150 terms, 92–99%. Report accuracy per stratum and re-weighted to offerings (the strata are not proportional).
 4. **Reliability of the model passes.** The second independent runs of §6.9 on a random 10%: report raw agreement and Cohen's κ on `contains` (as a set), `vegetarian` and `vegan`. Terms and dishes on which two runs disagree are listed for human review and are natural additions to the owner's sample.
-5. **Coverage report**: share of offerings by `final_basis` and by `final_*` value, per term, so the time-varying evidence mix is visible next to any trend.
+5. **Coverage report**: share of offerings by each label's basis column and by `final_*` value, per term, so the time-varying evidence mix is visible next to any trend.
 
 ## 7. Generic annotation framework (scaffold)
 

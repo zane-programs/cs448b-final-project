@@ -42,12 +42,12 @@ for label, expr in [("own ingredient list", "(ingredients is not null)"), ("vege
          f"pivot (select term_start, term, hall, round(100*avg({expr}::int)) p from menu where date >= '2024-03-26' group by all) "
          "on hall using max(p) order by term_start")
 if DIET:
-    show(con, "Diet labels: basis and unknown share by term (% of rows)", f"""
+    show(con, "Diet labels: unknown share, and the basis of the vegetarian label, by term (% of rows)", f"""
     select term, round(100*avg(({VEG}='unknown')::int),1) veg_unknown, round(100*avg(({VEGAN}='unknown')::int),1) vegan_unknown,
-      round(100*avg((final_basis='own_list')::int),1) basis_own_list,
-      round(100*avg((final_basis='dish_lists')::int),1) basis_dish_lists,
-      round(100*avg((final_basis in ('review','allergens','published_tag','restrictive_of_two','owner'))::int),1) basis_other,
-      round(100*avg((final_basis='none')::int),1) basis_none
+      round(100*avg((final_vegetarian_basis='own_list')::int),1) basis_own_list,
+      round(100*avg((final_vegetarian_basis='dish_lists')::int),1) basis_dish_lists,
+      round(100*avg((final_vegetarian_basis in ('review','allergens','published_tag','restrictive_of_two','owner'))::int),1) basis_other,
+      round(100*avg((final_vegetarian_basis='none')::int),1) basis_none
     from menu group by term, term_start order by term_start""")
 show(con, "Ingredients: own vs available for the same name in any source row, by term (% of rows)", """
 with w as (select distinct dish_key from source_rows where ingredients is not null)

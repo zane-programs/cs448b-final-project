@@ -113,6 +113,16 @@ data-check:
 data-agreement:
     {{ gentle }} uv run pipeline/checks/stanfood_agreement.py
 
+# Diet label checks into build/checks/diet.md (--draw-gold appends the remaining dish strata to the sample)
+[group('data')]
+diet-checks *ARGS:
+    {{ gentle }} uv run pipeline/checks/diet_checks.py {{ ARGS }}
+
+# Download the pinned Open Food Facts taxonomies and rewrite the seed table (the only networked data step)
+[group('data')]
+data-seed-off COMMIT:
+    uv run pipeline/annotate/seed_off.py {{ COMMIT }}
+
 # Run one analysis script against the built tables, e.g. just eda 02_coverage.py
 [group('data')]
 eda SCRIPT *ARGS:
@@ -152,6 +162,16 @@ label-ingredients *ARGS:
 [group('labelling')]
 label-dishes *ARGS:
     uv run pipeline/annotate/label_app/server.py dishes {{ ARGS }}
+
+# Turn a diet worklist into batch files for a model pass: just diet-batches ingredient  (--repeat: the 10% second run)
+[group('labelling')]
+diet-batches PASS *FLAGS:
+    uv run pipeline/annotate/make_batches.py {{ PASS }} {{ FLAGS }}
+
+# Check a run's model output and append it to the diet table: just diet-ingest ingredient v1 1
+[group('labelling')]
+diet-ingest PASS VERSION RUN:
+    uv run pipeline/annotate/ingest_model_output.py {{ PASS }} {{ VERSION }} {{ RUN }}
 
 # Rule on conflicts between published, ingredient-derived and reviewed labels
 [group('labelling')]

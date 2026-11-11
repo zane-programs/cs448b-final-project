@@ -25,7 +25,8 @@ con = connect()
 DIET = has_diet_labels(con)
 VEG = "final_vegetarian" if DIET else "NULL::VARCHAR"
 VEGAN = "final_vegan" if DIET else "NULL::VARCHAR"
-BASIS = "final_basis" if DIET else "NULL::VARCHAR"
+BASIS = "final_vegetarian_basis" if DIET else "NULL::VARCHAR"
+VEGAN_BASIS = "final_vegan_basis" if DIET else "NULL::VARCHAR"
 
 
 def kb(n: int) -> str:
@@ -60,12 +61,12 @@ report("arrow IPC zstd", arrow_bytes(full, "zstd"), compress=False)
 
 print("\n# B. Slim row-level table: date, hall, meal, dish, source, tags, allergens, labels, flags (no free text)")
 slim_sql = f"""select strftime(date, '%Y-%m-%d') date, hall, meal, dish_name dish, source, is_vegetarian, is_vegan, is_gluten_free, is_halal,
-  array_to_string(allergens, ';') allergens, {VEG} final_vegetarian, {VEGAN} final_vegan, {BASIS} final_basis, schedule_status,
+  array_to_string(allergens, ';') allergens, {VEG} final_vegetarian, {VEGAN} final_vegan, {BASIS} final_vegetarian_basis, {VEGAN_BASIS} final_vegan_basis, schedule_status,
   is_placeholder, is_always_on from menu order by date, hall_order(hall), meal_order(meal), position"""
 slim = con.sql(slim_sql).to_arrow_table()
 report("parquet zstd(19)", parquet_bytes(slim, compression="zstd", compression_level=19), compress=False)
 pdf = slim.to_pandas()
-STR_COLS = ["date", "hall", "meal", "dish", "source", "allergens", "final_vegetarian", "final_vegan", "final_basis", "schedule_status"]
+STR_COLS = ["date", "hall", "meal", "dish", "source", "allergens", "final_vegetarian", "final_vegan", "final_vegetarian_basis", "final_vegan_basis", "schedule_status"]
 dict_tbl = pa.Table.from_pandas(pdf.astype({c: "category" for c in STR_COLS}), preserve_index=False)
 report("arrow IPC zstd (dictionary-encoded strings)", arrow_bytes(dict_tbl, "zstd"), compress=False)
 report("arrow IPC uncompressed (dictionary-encoded strings)", arrow_bytes(dict_tbl), compress=False)

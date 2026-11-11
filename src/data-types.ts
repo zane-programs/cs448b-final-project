@@ -27,8 +27,8 @@ export interface ListingErasRow {
   end: string | null;
   /** What the official menu site started listing on the era's first date [annotated] */
   change: string;
-  /** Where the date comes from [annotated] */
-  evidence: string;
+  /** Where the era's first date comes from [annotated] */
+  date_evidence: string;
 }
 
 /** Table name → row type. */

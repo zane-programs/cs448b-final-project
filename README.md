@@ -44,6 +44,7 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just data-export` | `uv run pipeline/export.py` | Rewrite `public/data/` and `src/data-types.ts` from `build/` |
 | `just data-check` | `uv run pipeline/build.py --check` | Fail if the committed data files differ from what `build/` produces |
 | `just data-agreement` | `uv run pipeline/checks/stanfood_agreement.py` | Report: Stanfood against the official menus of the same services |
+| `just diet-checks` | `uv run pipeline/checks/diet_checks.py` | Report: the diet labels against the reference labels, into `build/checks/diet.md` |
 | `just eda SCRIPT` | `uv run eda/SCRIPT` | Run one exploratory analysis script against the built tables |
 | **Menu collector** ([`collector/README.md`](collector/README.md); runs three times a day as a GitHub Action) | | |
 | `just collect-official --out DIR` | `uv run collector/collect_official.py --out DIR` | Collect the official menus once, by hand |
@@ -53,6 +54,8 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | **Labelling** | | |
 | `just label-ingredients` | `uv run pipeline/annotate/label_app/server.py ingredients` | Review proposed labels for ingredient terms: agree or correct |
 | `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` | Review proposed vegetarian / vegan labels for dishes |
+| `just diet-batches PASS` | `uv run pipeline/annotate/make_batches.py PASS` | Turn a diet worklist into batch files for a model pass |
+| `just diet-ingest PASS VERSION RUN` | `uv run pipeline/annotate/ingest_model_output.py PASS VERSION RUN` | Check a run's model output and add it to the diet table |
 | `just label-conflicts` | `uv run pipeline/annotate/label_app/server.py conflicts` | Rule on label conflicts |
 | `just label-demo TASK` | the same, on made-up sample items | Try the review page |
 | **iOS capture app** ([`capture/ios/README.md`](capture/ios/README.md)) | | |
@@ -64,8 +67,7 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just capture-masks W` | `uv run capture/pipeline/mask_people.py --work W` | Mask people in the frames and write review sheets; nothing uploads until `--reviewed` |
 | `just capture-test` | `uv run --with pytest pytest capture/pipeline/tests` | Capture pipeline tests |
 | `just farmshare-upload W PROJECT` | `capture/pipeline/farmshare/upload.sh W PROJECT` | Copy a reviewed work folder to FarmShare |
-
-More shortcuts (diet labels) are added to this table as that part lands. The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
+ The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
 
 **Background priority.** On macOS the heavy shortcuts (builds, tests, and later splat training and
 data rebuilds) run at background priority, so the machine stays usable while they work. Add

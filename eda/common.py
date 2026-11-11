@@ -22,7 +22,7 @@ def connect():
 
 
 def has_diet_labels(con) -> bool:
-    """True once stage 5b has put the diet labels (final_vegetarian, final_vegan, final_basis) on menu.
+    """True once stage 5b has put the diet labels (final_vegetarian, final_vegan and a basis column for each) on menu.
 
     Before that, the scripts put NULL where a diet label would go, so they still run; the columns
     that depend on it come out empty.

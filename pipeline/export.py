@@ -275,13 +275,16 @@ def annotation_entries(con) -> list[dict]:
         folder = common.annotations_dir() / "diet"
         # the files the labels are built from; the gold sets and raw model runs are checks, not inputs
         paths = sorted([*folder.glob("*.csv"), *folder.glob("seed/*.csv")])
-        shares = con.execute("""SELECT coalesce(final_basis, 'none'), round(count(*) / sum(count(*)) OVER (), 4)
-                                FROM diet_offerings GROUP BY 1 ORDER BY 1""").fetchall()
-        entries.append({"variable": "diet", "files": annotation_files(folder, paths),
-                        # annotated only where the owner decided every label (§6.7)
-                        "class": "annotated" if [basis for basis, _ in shares] == ["owner"] else "inferred",
-                        "method_share_of_offerings": dict(shares),
-                        "attribution": OPEN_FOOD_FACTS_ATTRIBUTION if (folder / "seed" / "off_terms.csv").exists() else ""})
+        # One entry per label: the precedence of §6.7 runs separately for vegetarian and vegan, so
+        # each has its own basis column and its own mix of evidence.
+        for label in ("vegetarian", "vegan"):
+            shares = con.execute(f"""SELECT coalesce(final_{label}_basis, 'none'), round(count(*) / sum(count(*)) OVER (), 4)
+                                     FROM diet_offerings GROUP BY 1 ORDER BY 1""").fetchall()
+            entries.append({"variable": f"diet_{label}", "files": annotation_files(folder, paths),
+                            # annotated only where the owner decided every label (§6.7)
+                            "class": "annotated" if [basis for basis, _ in shares] == ["owner"] else "inferred",
+                            "method_share_of_offerings": dict(shares),
+                            "attribution": OPEN_FOOD_FACTS_ATTRIBUTION if (folder / "seed" / "off_terms.csv").exists() else ""})
     return sorted(entries, key=lambda entry: entry["variable"])
 
 

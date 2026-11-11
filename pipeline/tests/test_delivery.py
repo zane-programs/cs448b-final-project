@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from conftest import make_workspace, point_pipeline_at
+from test_diet import add_diet_annotations
 from pipeline import annotations, build, common, export
 
 PIPELINE = Path(__file__).parents[1]
@@ -160,6 +161,7 @@ def test_two_builds_write_identical_browser_files(tmp_path, monkeypatch):
     hashes = []
     for name in ["first", "second"]:
         workspace = make_workspace(tmp_path / name)
+        add_diet_annotations(workspace)  # a full build includes the diet stage, which needs its definitions
         point_pipeline_at(workspace, monkeypatch)
         monkeypatch.setenv("DINING_DATA_TYPES", str(tmp_path / name / "data-types.ts"))
         workspace.data_types = tmp_path / name / "data-types.ts"
@@ -327,8 +329,9 @@ def test_diet_labels_reach_the_menu_and_the_catalog_once_stage_5b_has_built_them
     # A stand-in for stage 5b's per-offering table (§6.7), so that this lane's code is tested
     # against the diet tables' contract without depending on that stage.
     con = common.connect()
-    con.execute(f"""COPY (SELECT date, hall, meal, dish_key, 'yes' AS final_vegetarian,
-                                 CASE WHEN position = 1 THEN 'own_list' ELSE 'none' END AS final_basis
+    con.execute(f"""COPY (SELECT date, hall, meal, dish_key, 'yes' AS final_vegetarian, 'unknown' AS final_vegan,
+                                 CASE WHEN position = 1 THEN 'own_list' ELSE 'none' END AS final_vegetarian_basis,
+                                 'none' AS final_vegan_basis
                           FROM offerings) TO '{site.build / "5_diet_offerings.parquet"}' (FORMAT parquet)""")
     con.close()
     (site.annotations / "diet" / "seed").mkdir(parents=True)
@@ -336,7 +339,9 @@ def test_diet_labels_reach_the_menu_and_the_catalog_once_stage_5b_has_built_them
     (site.annotations / "diet" / "seed" / "off_terms.csv").write_text("name_norm,off_id\nbutter,en:butter\negg,en:egg\n")
     export.run()
     assert "final_vegetarian" in [column for column, *_ in common.connect().execute("DESCRIBE menu").fetchall()]
-    [diet] = catalog(site)["snapshot"]["annotations"]
+    vegan, diet = catalog(site)["snapshot"]["annotations"]  # one entry per label, in name order
+    assert (vegan["variable"], diet["variable"]) == ("diet_vegan", "diet_vegetarian")
+    assert set(vegan["method_share_of_offerings"]) == {"none"}
     assert list(diet) == ANNOTATION_KEYS
     assert [(f["file"], f["rows"]) for f in diet["files"]] == [("policy.csv", 1), ("seed/off_terms.csv", 2)]
     assert set(diet["method_share_of_offerings"]) == {"own_list", "none"}
