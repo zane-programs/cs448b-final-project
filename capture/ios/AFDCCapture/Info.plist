@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  Only the keys this app needs to state itself are here. Xcode adds the standard ones at build
+  time (bundle identifier, version, executable name, scene manifest): the target has
+  GENERATE_INFOPLIST_FILE = YES and merges this file into the generated one.
+-->
+<dict>
+	<!-- Shown in the permission prompt the first time the camera starts. -->
+	<key>NSCameraUsageDescription</key>
+	<string>AFDCCapture records camera frames, device poses and LiDAR depth to build a 3D scan of a room.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>AFDCCapture records device motion alongside dual-lens video.</string>
+
+	<!-- Make Documents/ visible in Finder and the Files app, so sessions can be dragged off the phone. -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+
+	<!-- The App Store and Xcode refuse to install on devices without ARKit. -->
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arkit</string>
+	</array>
+
+	<!-- The interface is portrait only. Saved images and video are always in the sensor's landscape
+	     orientation, however the phone is held. -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+
+	<!-- An empty launch screen: required for the app to use the full screen. -->
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>
