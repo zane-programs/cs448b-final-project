@@ -1,6 +1,6 @@
 import { PerspectiveCamera } from "three";
 import { expect, test } from "vitest";
-import { LABEL_MAX_DISTANCE, projectLabel } from "./overlay";
+import { LABEL_MAX_DISTANCE, projectLabel } from "../../src/engine/Overlay";
 
 // A camera at the origin looking down -Z with a 90° vertical field of view and a square aspect:
 // a point at (1, 0, -1) is exactly on the right edge of the view, (0, 1, -1) on the top edge.

@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { parseManifest } from "./manifest";
+import { parseManifest } from "../../src/scenegraph/Manifest";
 
 const MANIFEST_URL = "https://site.example/scenes/test/scene.json";
 
 function readScene(id: string): unknown {
   return JSON.parse(
-    readFileSync(new URL(`../public/scenes/${id}/scene.json`, import.meta.url), "utf8"),
+    readFileSync(new URL(`../../public/scenes/${id}/scene.json`, import.meta.url), "utf8"),
   );
 }
 

@@ -1,14 +1,13 @@
 import { PerspectiveCamera } from "three";
 import { beforeEach, describe, expect, test } from "vitest";
-import { useD3Clock } from "../test/d3-clock";
-import { createNav } from "./nav";
-import { createState, initialState } from "./state";
-import type { SceneManifest, State } from "./types";
+import { Navigation } from "../../src/engine/Navigation";
+import type { SceneManifest } from "../../src/scenegraph/Manifest";
+import { useD3Clock } from "../helpers/d3-clock";
 
 const clock = useD3Clock();
 
 /**
- * The few members of a canvas that nav.ts uses, on Node's own EventTarget. focus() and blur()
+ * The few members of a canvas that Navigation.ts uses, on Node's own EventTarget. focus() and blur()
  * move the document's activeElement and fire the events a browser would.
  */
 class StandInCanvas extends EventTarget {
@@ -74,20 +73,21 @@ const manifest: SceneManifest = {
 
 let canvas: StandInCanvas;
 let camera: PerspectiveCamera;
-let state: State;
-let nav: ReturnType<typeof createNav>;
+let nav: Navigation;
+/** Every zone and focus nav announced, in order. */
+let announced: { zone: (string | null)[]; focus: (string | null)[] };
 
 /** Spawn facing yaw 0 (along -Z, towards the grill) unless a test says otherwise. */
 function setUp(spawn = { x: 0, z: 0, yaw: 0, pitch: 0 }) {
   canvas = new StandInCanvas();
   camera = new PerspectiveCamera();
-  state = createState(initialState());
-  nav = createNav(
-    canvas as unknown as HTMLCanvasElement,
-    camera,
-    { ...manifest, nav: { ...manifest.nav, spawn } },
-    state,
-  );
+  nav = new Navigation(canvas as unknown as HTMLCanvasElement, camera, {
+    ...manifest,
+    nav: { ...manifest.nav, spawn },
+  });
+  announced = { zone: [], focus: [] };
+  nav.on("zone", (zone) => announced.zone.push(zone));
+  nav.on("focus", (focus) => announced.focus.push(focus));
 }
 beforeEach(() => setUp());
 
@@ -291,42 +291,43 @@ describe("zone and focus", () => {
     canvas.focus();
     fire(canvas, "keydown", { code: "KeyW" });
     run(10);
-    expect(state.get()).toMatchObject({ zone: null, focus: null }); // 4.8 m away: too far
+    expect(nav).toMatchObject({ zone: null, focus: null }); // 4.8 m away: too far
+    expect(announced).toEqual({ zone: [], focus: [] });
 
     run(110); // about 3 m further: 1.9 m from the grill
-    expect(state.get()).toMatchObject({ zone: "grill", focus: "grill" });
+    expect(nav).toMatchObject({ zone: "grill", focus: "grill" });
+    expect(announced).toEqual({ zone: ["grill"], focus: ["grill"] });
 
     fire(canvas, "keyup", { code: "KeyW" });
     fire(canvas, "keydown", { code: "KeyS" });
     run(200);
-    expect(state.get()).toMatchObject({ zone: null, focus: null });
+    expect(nav).toMatchObject({ zone: null, focus: null });
+    expect(announced).toEqual({ zone: ["grill", null], focus: ["grill", null] });
   });
 
   test("turning away clears focus but not zone", () => {
     setUp({ x: 0, z: -3.5, yaw: 0, pitch: 0 });
     nav.update(0.016);
-    expect(state.get()).toMatchObject({ zone: "grill", focus: "grill" });
+    expect(nav).toMatchObject({ zone: "grill", focus: "grill" });
     canvas.focus();
     fire(canvas, "keydown", { code: "ArrowLeft" });
     run(20); // about 33°
-    expect(state.get()).toMatchObject({ zone: "grill", focus: null });
+    expect(nav).toMatchObject({ zone: "grill", focus: null });
+    expect(announced).toEqual({ zone: ["grill"], focus: ["grill", null] });
   });
 });
 
 describe("flyTo", () => {
-  test("flies to a view, guided for its duration, and ends free exactly on the view's pose", () => {
+  test("flies to a view over its duration and ends exactly on the view's pose", () => {
     nav.flyTo("corner", 1000);
-    expect(state.get().mode).toBe("guided");
 
     clock.advance(0);
     clock.advance(500);
-    expect(state.get().mode).toBe("guided");
     expect(nav.pose.x).toBeGreaterThan(0);
     expect(nav.pose.x).toBeLessThan(6);
 
     clock.advance(500);
     clock.advance(0); // d3 fires "end" on the tick after the last value
-    expect(state.get().mode).toBe("free");
     expect(nav.pose.x).toBeCloseTo(6, 9);
     expect(nav.pose.z).toBeCloseTo(6, 9);
     expect(nav.pose.yaw).toBeCloseTo(-3, 9);
@@ -347,14 +348,13 @@ describe("flyTo", () => {
     expect(() => nav.flyTo("nowhere")).toThrow(/nowhere/);
   });
 
-  test("movement input cancels a guided move and returns to free", () => {
+  test("movement input cancels a guided move", () => {
     nav.flyTo("corner", 1000);
     clock.advance(0);
     clock.advance(300);
     canvas.focus();
     fire(canvas, "keydown", { code: "ArrowLeft" });
     nav.update(0.016);
-    expect(state.get().mode).toBe("free");
 
     fire(canvas, "keyup", { code: "ArrowLeft" });
     const stopped = { ...nav.pose };
@@ -362,17 +362,15 @@ describe("flyTo", () => {
     expect(nav.pose).toEqual(stopped);
   });
 
-  test("a second flyTo replaces the first and stays guided until it ends", () => {
+  test("a second flyTo replaces the first", () => {
     nav.flyTo("corner", 1000);
     clock.advance(0);
     clock.advance(300);
     nav.flyTo({ x: -5, z: 0, yaw: 0, pitch: 0 }, 1000);
     clock.advance(0);
     clock.advance(500);
-    expect(state.get().mode).toBe("guided");
     clock.advance(500);
     clock.advance(0);
-    expect(state.get().mode).toBe("free");
     expect(nav.pose.x).toBeCloseTo(-5, 9);
   });
 });

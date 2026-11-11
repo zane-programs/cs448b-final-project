@@ -1,10 +1,10 @@
-// The geometry of the debug view (src/debug-math.ts): the outlines it draws and what the pick tool
+// The geometry of the debug view (src/engine/debug-math.ts): the outlines it draws and what the pick tool
 // copies. What it draws on a real GPU, and a real click, are tested in e2e/smoke.spec.ts.
 
 import { Quaternion, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
-import { edgesOf, formatPick, pickResult } from "./debug-math";
-import type { Vec2, Vec3 } from "./types";
+import { edgesOf, formatPick, pickResult } from "../../src/engine/debug-math";
+import type { Vec2, Vec3 } from "../../src/scenegraph/Manifest";
 
 describe("edgesOf", () => {
   // Not a rectangle, so that every side has its own length and heading.

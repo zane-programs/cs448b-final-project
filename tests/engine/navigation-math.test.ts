@@ -8,8 +8,8 @@ import {
   shortestArc,
   touchAxis,
   zoneAt,
-} from "./nav-math";
-import type { Anchor, NavSpec, Pose, Vec2 } from "./types";
+} from "../../src/engine/navigation-math";
+import type { Anchor, NavSpec, Pose, Vec2 } from "../../src/scenegraph/Manifest";
 
 // A 10 m square room, x and z from -5 to 5, with a 2 m square counter whose corners are (2, 2)
 // and (4, 4). The player's radius is 0.3 m.

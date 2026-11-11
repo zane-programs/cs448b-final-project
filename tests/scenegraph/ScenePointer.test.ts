@@ -2,14 +2,15 @@
 
 import * as THREE from "three";
 import { beforeEach, expect, test } from "vitest";
-import { createSceneDocument, type SceneNode } from "./scene-dom";
-import { createScenePointer } from "./scene-events";
-import type { SceneEvent, SceneSelection } from "./types";
+import { SceneDocument } from "../../src/scenegraph/SceneDocument";
+import type { SceneEvent } from "../../src/scenegraph/SceneEvent";
+import type { SceneNode, SceneSelection } from "../../src/scenegraph/SceneNode";
+import { ScenePointer } from "../../src/scenegraph/ScenePointer";
 
 const WIDTH = 400;
 const HEIGHT = 200;
 
-/** The few canvas members scene-events.ts uses, and a way to fire pointer events at it. */
+/** The few canvas members ScenePointer.ts uses, and a way to fire pointer events at it. */
 function standInCanvas() {
   const listeners = new Map<string, (event: PointerEvent) => void>();
   const element = {
@@ -43,7 +44,7 @@ beforeEach(() => {
   canvas = standInCanvas();
   camera = new THREE.PerspectiveCamera(60, WIDTH / HEIGHT, 0.05, 200);
   rootObject = new THREE.Group();
-  ({ root, scene } = createSceneDocument(rootObject, new Map()));
+  ({ root, selection: scene } = new SceneDocument(rootObject, new Map()));
   scene.attr("id", "root");
   const left = scene.append("group").attr("id", "left");
   const right = scene.append("group").attr("id", "right");
@@ -86,7 +87,7 @@ const sceneEvent = (event: unknown) => event as SceneEvent;
 
 test("pointerenter and pointerleave fire on exactly the nodes entered and left", () => {
   logEvents("pointerenter", "pointerleave");
-  const pointer = createScenePointer(canvas.element, camera, root, null);
+  const pointer = new ScenePointer(canvas.element, camera, root, null);
   renderFrame();
 
   pointer.update();
@@ -122,7 +123,7 @@ test("pointerenter and pointerleave fire on exactly the nodes entered and left",
 
 test("hover follows marks that move under a still pointer, ignores hidden ones, and pauses during a drag", () => {
   logEvents("pointerenter", "pointerleave");
-  const pointer = createScenePointer(canvas.element, camera, root, null);
+  const pointer = new ScenePointer(canvas.element, camera, root, null);
   renderFrame();
   canvas.fire("pointermove", over("b"));
   pointer.update();
@@ -153,7 +154,7 @@ test("click fires on the node under the pointer and bubbles to the root", () => 
     const { target, point, sourceEvent } = sceneEvent(event);
     clicks.push({ datum: d, target, point, source: sourceEvent });
   });
-  const pointer = createScenePointer(canvas.element, camera, root, null);
+  const pointer = new ScenePointer(canvas.element, camera, root, null);
   renderFrame();
 
   canvas.fire("pointerdown", over("a"), 1);
@@ -203,7 +204,7 @@ test("a proxy hit in front suppresses the pick; a proxy behind does not", () => 
     return took();
   };
 
-  let pointer = createScenePointer(canvas.element, camera, root, wallAt(-3)); // in front of #b
+  let pointer = new ScenePointer(canvas.element, camera, root, wallAt(-3)); // in front of #b
   renderFrame();
   expect(hoverAndClick("b")).toEqual([]);
   expect(hoverAndClick("a")).toEqual([
@@ -216,7 +217,7 @@ test("a proxy hit in front suppresses the pick; a proxy behind does not", () => 
   ]);
   pointer.dispose();
 
-  pointer = createScenePointer(canvas.element, camera, root, wallAt(-7)); // behind #b
+  pointer = new ScenePointer(canvas.element, camera, root, wallAt(-7)); // behind #b
   expect(hoverAndClick("b")).toEqual([
     "pointerenter root",
     "pointerenter left",

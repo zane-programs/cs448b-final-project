@@ -10,7 +10,7 @@
 import { existsSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import type { TestHooks } from "../src/app";
-import type { Vec3 } from "../src/types";
+import type { Vec3 } from "../src/scenegraph/Manifest";
 
 declare global {
   interface Window {
@@ -144,7 +144,7 @@ test("the dev scene loads (needs `just assets-pull` before the build)", async ({
   await expect.poll(async () => (await pixel(page, [0.3, 0.8, -1.6]))[0]).toBeGreaterThan(150);
 });
 
-// ---- The ?debug view and the anchor pick tool (Lane E, src/debug.ts)
+// ---- The ?debug view and the anchor pick tool (Lane E, src/engine/DebugView.ts)
 //
 // Known places in the test scene (public/scenes/test/scene.json, scripts/make-test-scene.mjs):
 // the anchor "warmer-2" sits on the counter at (0, 0.9, -3); the debug model "calibration" is a

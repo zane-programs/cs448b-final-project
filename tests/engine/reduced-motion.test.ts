@@ -1,9 +1,9 @@
 import * as d3 from "d3";
 import * as THREE from "three";
 import { expect, test } from "vitest";
-import { useD3Clock } from "../test/d3-clock";
-import { installReducedMotion } from "./reduced-motion";
-import { createSceneDocument } from "./scene-dom";
+import { installReducedMotion } from "../../src/engine/reduced-motion";
+import { SceneDocument } from "../../src/scenegraph/SceneDocument";
+import { useD3Clock } from "../helpers/d3-clock";
 
 const clock = useD3Clock();
 
@@ -11,7 +11,7 @@ let reduced = false;
 installReducedMotion(() => reduced);
 
 function box() {
-  const { scene } = createSceneDocument(new THREE.Group(), new Map());
+  const scene = new SceneDocument(new THREE.Group(), new Map()).selection;
   return scene.append("box").attr("height", 0);
 }
 
