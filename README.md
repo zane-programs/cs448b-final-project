@@ -102,12 +102,49 @@ three.js objects in `src/scene-dom.ts`, and the visualization itself lives in `s
 | `docs/` | Specs and research: architecture, data pipeline, capture tooling |
 | `justfile` | The one list of command shortcuts (see "Commands" above) |
 
-## When the foundation is in place (Zane's to-do)
+## What's next (Zane's to-do, written 2026-11-10)
 
-- [ ] **Test scan of your own room**, to prove the scanning infrastructure end to end before the
-  hall: three short captures, then the pipeline, then the room opens in the renderer. Needs no
-  visualization design. Steps and pass criteria: `docs/capture-tooling.md` §5.1. First: the capture
-  app's on-device checklist in [`capture/ios/README.md`](capture/ios/README.md).
+The foundation is in place: the web app, the data pipeline and diet labels, the capture tooling
+and the menu collector. What remains is yours, most important first.
+
+- [ ] **Design the visualization.** The single most important part, and nobody else's: what to
+  show, the argument, and why. The engine draws whatever you design; on the data side a view needs
+  one table file in `pipeline/tables/` (`pipeline/README.md`). To see the engine working today,
+  see "Try it" below.
+- [ ] **Phone evening** (planned for 11–12 November, to be picked up in a new session): sign the
+  capture app (`just ios-open`: set your team and replace the placeholder bundle identifier), then
+  run the 12-step on-device checklist in [`capture/ios/README.md`](capture/ios/README.md) and
+  write down what you see at each step.
+- [ ] **Test scan of your own room**, right after the checklist, to prove the scanning
+  infrastructure end to end before the hall: three short captures, then the pipeline, then the room
+  opens in the renderer. Needs no visualization design. Steps and pass criteria:
+  `docs/capture-tooling.md` §5.1; the numbered run is in `capture/pipeline/README.md`.
+- [ ] **FarmShare first login**, needed before the hall scan can be trained: put your SUNet ID in
+  `capture/pipeline/farmshare/env.sh`, run `first_login_check.sh` there and paste its output into
+  `FACTS.md`, then run `setup_env.sh` (`capture/pipeline/README.md`, "FarmShare").
+- [ ] **Cloudflare R2**, needed before the hall scene can be published: create an R2 bucket and an
+  S3 API token, and an `rclone` remote named `r2` with those keys (`capture/pipeline/publish.sh`).
+- [ ] **Filming permission.** Stanford policy requires advance written permission to film in a
+  dining hall; ask R&DE before the hall capture (`docs/research/02-3d-capture.md` §4).
+- [ ] **Rule on the diet label conflicts**, as soon as you can: `just label-conflicts` walks the
+  211 dishes where published tags, ingredient lists, allergen codes and the model's review
+  disagree. Your rulings override everything else.
+
+### Try it
+
+```sh
+just dev
+```
+
+then open the address it prints with one of:
+
+- `?scene=test`: a small synthetic room with five placeholder bars on a counter and the same five
+  as a 2D chart. Walk with W A S D or the arrow keys, drag to look, hover or click a bar: the 3D bar
+  and the 2D bar highlight together. The bars are placeholders, not a design.
+- `?scene=test&debug`: the same with the debug view (anchors, floor plan, collision proxy); click a
+  surface to copy an anchor position, click twice to measure a distance.
+- `?scene=dev`, after `just assets-pull`: a real scanned scene (a public sample), to see what a
+  Gaussian splat looks like in this renderer.
 
 ## Before submission (Zane's to-do)
 
