@@ -7,13 +7,47 @@ CS 448B (Data Visualization), Fall 2026.
 
 ## Run it
 
-Needs Node 24 and pnpm 10.
+Needs Node 24 and pnpm 10 for the web app, and [uv](https://docs.astral.sh/uv/) for the Python
+tools. Everything can be run through [`just`](https://just.systems) (`brew install just`), a small
+command runner: type `just` in the repository to list every shortcut. `just` is a convenience and
+never a requirement. Each shortcut wraps one ordinary command, shown beside it below and readable
+in the single [`justfile`](justfile).
 
 ```sh
-pnpm install
-pnpm dev        # local dev server
-pnpm check      # lint, type-check, unit tests, production build
+just install    # pnpm install --frozen-lockfile
+just dev        # pnpm dev        local dev server
+just check      # pnpm check      lint, type-check, unit tests, production build
 ```
+
+### Commands
+
+| Shortcut | What it runs | What it does |
+|---|---|---|
+| **Web app** | | |
+| `just install` | `pnpm install --frozen-lockfile` | Install dependencies |
+| `just dev` | `pnpm dev` | Run the site locally with live reload |
+| `just check` | `pnpm check` | Lint, type-check, unit tests, production build |
+| `just test` | `pnpm test` | Unit tests only |
+| `just e2e` | `pnpm e2e` | Browser smoke tests (headless Chromium) |
+| `just build` | `pnpm build` | Production build into `dist/` |
+| `just preview` | `pnpm preview` | Serve the production build locally |
+| `just format` | `pnpm format` | Auto-format and apply safe lint fixes |
+| **Scenes** | | |
+| `just validate-scene PATH` | `pnpm validate-scene PATH` | Check a `scene.json` against the schema |
+| `just assets-pull` | `pnpm assets:pull` | Download the development scan files |
+| `just build-rad INPUT` | `scripts/build-rad.sh INPUT` | Convert a trained splat into a streamable `.rad` |
+| **Labelling** | | |
+| `just label-ingredients` | `uv run pipeline/annotate/label_app/server.py ingredients` | Hand-label ingredient terms |
+| `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` | Hand-label dishes |
+| `just label-conflicts` | `uv run pipeline/annotate/label_app/server.py conflicts` | Rule on label conflicts |
+| `just label-demo TASK` | the same, on made-up sample items | Try the labelling page |
+
+More shortcuts (data pipeline, capture processing, the iOS capture app) are added to this table as
+those parts land.
+
+**Background priority.** On macOS the heavy shortcuts (builds, tests, and later splat training and
+data rebuilds) run at background priority, so the machine stays usable while they work. Add
+`fast=1` to run at normal priority: `just fast=1 check`. On other systems this does nothing.
 
 ## Read it
 
@@ -33,6 +67,7 @@ three.js objects in `src/scene-dom.ts`, and the visualization itself lives in `s
 | `eda/` | Exploratory analysis scripts |
 | `scripts/` | Small command-line tools (`validate-scene`, `build-rad.sh`, `assets:pull`) |
 | `docs/` | Specs and research: architecture, data pipeline, capture tooling |
+| `justfile` | The one list of command shortcuts (see "Commands" above) |
 
 ## Credits and AI use
 

@@ -2,13 +2,16 @@
 
 One item at a time, keyboard first. Every label is appended to the output CSV the moment you make it; restarting resumes at the first unlabelled item. Python standard library only; serves on 127.0.0.1.
 
-```
-uv run pipeline/annotate/label_app/server.py ingredients [--in PATH] [--out PATH] [--annotator NAME] [--port 8765]
-uv run pipeline/annotate/label_app/server.py dishes
-uv run pipeline/annotate/label_app/server.py conflicts
-```
+| Shortcut | What it runs |
+|---|---|
+| `just label-ingredients` | `uv run pipeline/annotate/label_app/server.py ingredients` |
+| `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` |
+| `just label-conflicts` | `uv run pipeline/annotate/label_app/server.py conflicts` |
+| `just label-demo dishes` | the same on made-up items from `fixtures/`, writing to `build/label-demo/` |
 
-To try it before real data exists, point `--in` at a file in `fixtures/` (`ingredients_sample.jsonl`, `dishes_sample.jsonl`, `conflicts_sample.csv`) and `--out` at a scratch file inside the repo, e.g. `build/try.csv`. Paths outside the repo are refused.
+Options, after the shortcut or the raw command: `[--in PATH] [--out PATH] [--annotator NAME] [--port 8765] [--no-open]`.
+
+To try it before real data exists, use `just label-demo ingredients` (or `dishes`, `conflicts`). By hand: point `--in` at a file in `fixtures/` (`ingredients_sample.jsonl`, `dishes_sample.jsonl`, `conflicts_sample.csv`) and `--out` at a scratch file inside the repo, e.g. `build/try.csv`. Paths outside the repo are refused.
 
 ## Keys
 - All tasks: `Z`/Backspace back one (redo) | `N` note (Enter returns) | `T` table of labelled items (click a row to reopen; filter by label) | `?` legend. Buttons mirror every key.
