@@ -1,0 +1,13 @@
+{
+  "pass": "dish_review",
+  "version": "v1",
+  "run": 1,
+  "model": "claude-haiku-5-5",
+  "prompt": "diet/prompts/dish_review.v1.md",
+  "prompt_sha256": "539ff3092e1004be91b46be7d48382aa41a38ff8f4e5855390e8decdfacc4ba8",
+  "repeat_of_run": null,
+  "items": 1559,
+  "batch_size": 25,
+  "batches": 63,
+  "made_on": "2026-11-10"
+}
