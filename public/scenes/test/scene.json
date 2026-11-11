@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "test",
+  "splats": [],
+  "splatRender": { "antialiased": true, "maxSh": { "desktop": 0, "phone": 0 } },
+  "cutouts": [],
+  "models": [],
+  "anchors": [
+    {
+      "id": "warmer-1",
+      "type": "tray_well",
+      "station": "line",
+      "label": "Placeholder warmer 1",
+      "position": [-1.2, 0.9, -3],
+      "quaternion": [0, 0, 0, 1],
+      "surface": { "width": 0.5, "depth": 0.3 }
+    },
+    {
+      "id": "warmer-2",
+      "type": "tray_well",
+      "station": "line",
+      "label": "Placeholder warmer 2",
+      "position": [0, 0.9, -3],
+      "quaternion": [0, 0, 0, 1],
+      "surface": { "width": 0.5, "depth": 0.3 }
+    },
+    {
+      "id": "warmer-3",
+      "type": "tray_well",
+      "station": "line",
+      "label": "Placeholder warmer 3",
+      "position": [1.2, 0.9, -3],
+      "quaternion": [0, 0, 0, 1],
+      "surface": { "width": 0.5, "depth": 0.3 }
+    },
+    {
+      "id": "line",
+      "type": "station",
+      "label": "Placeholder serving line",
+      "position": [0, 0.9, -3],
+      "quaternion": [0, 0, 0, 1],
+      "trigger": { "radius": 2 }
+    }
+  ],
+  "views": [{ "id": "start", "label": "Start", "pose": { "x": 0, "z": 3, "yaw": 0, "pitch": 0 } }],
+  "nav": {
+    "eyeHeight": 1.6,
+    "radius": 0.3,
+    "walkable": [[[-4, -2.2], [4, -2.2], [4, 4], [-4, 4]]],
+    "obstacles": [],
+    "spawn": { "x": 0, "z": 3, "yaw": 0, "pitch": 0 }
+  },
+  "capture": { "note": "Hand-made test scene. Lane A adds a small generated splat." }
+}
