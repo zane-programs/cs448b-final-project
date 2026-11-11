@@ -25,7 +25,7 @@ collector_slots,date,DATE,observed,Menu date
 collector_slots,hall,VARCHAR,observed,Canonical hall name
 collector_slots,slot,VARCHAR,observed,The site's meal slot: Breakfast / Brunch / Lunch / Dinner
 collector_slots,status,VARCHAR,observed,ok / empty at the latest capture; closed_notice when the only item is the notice Dining Hall Closed
-collector_slots,n_items,INTEGER,observed,Items listed at the latest capture
+collector_slots,n_items,INTEGER,observed,Dishes listed at the latest capture (the closed notice is not a dish)
 collector_slots,n_captures,INTEGER,derived,Number of collection days on which this slot was captured
 collector_slots,n_distinct_versions,INTEGER,observed,Number of different menu contents seen across the captures
 collector_slots,first_capture,DATE,observed,First collection day
@@ -100,7 +100,7 @@ dishes,n_ingredient_lists,INTEGER,derived,Distinct ingredient strings seen for t
 dishes,recipe_codes,VARCHAR[],observed,Distinct R&DE item codes seen with this name
 dishes,stanfood_first_seen,DATE,derived,First date of the name's Stanfood foodId(s); NULL if Stanfood never lists it
 dishes,photo_url,VARCHAR,observed,Stanfood photo URL if any. Build tables only: never on the menu view and never exported
-dishes,is_placeholder,BOOLEAN,inferred,"The name stands for an unspecified item (Chef's Choice, Assorted, Seasonal Fruit ...)"
+dishes,is_placeholder,BOOLEAN,inferred,"The name stands for an unspecified item (Chef's Choice ..., Assorted ..., Seasonal Fruit): dish_key matches common.PLACEHOLDER"
 dishes,ever_always_on,BOOLEAN,derived,"Always-on in at least one hall, term and meal (dish_presence)"
 dish_presence,dish_key,VARCHAR,derived,Normalized dish name
 dish_presence,hall,VARCHAR,observed,Canonical hall name

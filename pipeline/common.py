@@ -254,8 +254,9 @@ def name_marker(key: str) -> str | None:
 
 
 # Names that stand for "whatever the kitchen chose", not for a dish. The old pipeline's pattern,
-# unchanged. Written without Unicode-only syntax so that DuckDB's regexp_matches reads it the
-# same way (the is_placeholder() SQL macro below).
+# unchanged; it is used through the SQL macro is_placeholder(), which stages apply to dish_key
+# so that "Chef's" spelled with a curly apostrophe is treated like the straight one. On the real
+# data this gives the old pipeline's flag on every row (checked by checks/compare_to_old.py).
 PLACEHOLDER = (r"(?i)^\s*(?:chef'?s'?\s+choice|assorted\b|seasonal fruit\b|allergy[- ]friendly items|"
                r"please refer|to be announced|tba\b|menu coming soon)")
 
@@ -281,6 +282,59 @@ def _term_macros() -> list[str]:
                      for name, m, day in latest_first)
     return [f"CREATE OR REPLACE MACRO term(d) AS year(d)::VARCHAR || ' ' || CASE {label} END",
             f"CREATE OR REPLACE MACRO term_start(d) AS CASE {start} END"]
+
+
+# ---------------------------------------------------------------------------------------------
+# Stage 1 helpers: the common row (§3.2) and the one correction shared by several adapters.
+# ---------------------------------------------------------------------------------------------
+NO_TAGS = {"is_vegetarian": None, "is_vegan": None, "is_gluten_free": None, "is_halal": None}
+
+
+def source_row(halls: dict, *, source, source_file, date, hall_label, meal_label, position, dish_name,
+               ingredients=None, allergens=None, trace_allergens=None, tags=NO_TAGS, recipe_code=None,
+               stanfood_food_id=None, photo_url=None, captured_on=None, adjustments=()) -> dict:
+    """One dish listed in one service by one source. Adapters pass what their source has; the
+    rest stays NULL. Keys are in schema.csv order."""
+    name = str(dish_name).strip()
+    if not name:
+        fail(f"{source_file}: a dish with an empty name ({date}, {hall_label}, {meal_label})")
+    return {
+        "source": source, "source_file": source_file, "date": date,
+        "hall": canonical_hall(hall_label, halls, source_file), "meal": canonical_meal(meal_label, source_file),
+        "hall_label_raw": str(hall_label), "meal_label_raw": str(meal_label),
+        "position": position, "dish_name": name, "dish_key": dish_key(name),
+        "ingredients": collapse_spaces(ingredients), "allergens": allergens, "trace_allergens": trace_allergens,
+        **tags, "recipe_code": recipe_code or None, "stanfood_food_id": stanfood_food_id, "photo_url": photo_url,
+        "captured_on": captured_on, "adjustments": sorted(adjustments),
+    }
+
+
+HALAL_MIN_ROWS = 20
+
+
+def halal_not_emitted(rows: list[dict]) -> None:
+    """Defect halal_not_emitted, applied by every adapter of an official-site scrape.
+
+    R&DE stopped emitting the halal icon on 2026-10-20 (and one scraper never captured it). A
+    full day of menus with not one halal dish therefore means "the tag was not published", not
+    "nothing was halal": is_halal becomes NULL on every row of that source-date.
+    """
+    by_date = {}
+    for row in rows:
+        by_date.setdefault(row["date"], []).append(row)
+    for day_rows in by_date.values():
+        if len(day_rows) >= HALAL_MIN_ROWS and not any(row["is_halal"] for row in day_rows):
+            for row in day_rows:
+                row["is_halal"] = None
+                row["adjustments"] = sorted([*row["adjustments"], "halal_not_emitted"])
+
+
+def write_source_rows(source: str, rows: list[dict]) -> None:
+    """Write one adapter's rows to build/1_source_rows/<source>.parquet in a fixed order."""
+    hall_order = {row["hall"]: int(row["sort_order"]) for row in read_reference("halls")}
+    rows.sort(key=lambda r: (r["date"], hall_order[r["hall"]], MEALS.index(r["meal"]), r["position"], r["dish_key"]))
+    write_rows("source_rows", f"1_source_rows/{source}.parquet", rows)
+    print(f"  {source:<14} {len(rows):>7,} rows")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -371,7 +425,11 @@ def write_text(path: Path, text: str) -> None:
 # The DuckDB connection (§4.7): in-memory, with read-only views over build/ and reference/.
 # Stages, checks, exports and EDA scripts all start from here.
 # ---------------------------------------------------------------------------------------------
-THREADS = 2  # the tables are small; this keeps a build from taking over a laptop someone is using
+# Gentle mode: DuckDB is held to GENTLE_THREADS so a build does not take over a laptop someone is
+# using (the tables are small, so it costs little). It is on by default and whenever the GENTLE
+# environment variable is non-empty, which is what the root justfile exports; an empty GENTLE
+# (`just fast=1 ...`, or `GENTLE= uv run ...`) lifts the cap. Results do not depend on it.
+GENTLE_THREADS = 2
 
 # Reference columns that are not text. Everything else is read as VARCHAR, blank = NULL.
 REFERENCE_TYPES = {
@@ -403,12 +461,24 @@ LEFT JOIN dish_presence p ON p.dish_key = o.dish_key AND p.hall = o.hall AND p.t
 """
 
 
-def connect() -> duckdb.DuckDBPyConnection:
+def connect(before_stage: int | None = None) -> duckdb.DuckDBPyConnection:
+    """In-memory DuckDB with a view per build table and per reference CSV.
+
+    A stage passes its own number as `before_stage` and gets views of earlier stages' tables
+    only, so that it can never read what a previous run of itself (or of a later stage) left on
+    disk. Checks, exports and EDA scripts pass nothing and see everything that has been built.
+    """
     con = duckdb.connect(":memory:")
-    con.execute(f"SET threads = {THREADS}")
+    if os.environ.get("GENTLE", "1"):
+        con.execute(f"SET threads = {GENTLE_THREADS}")
     for macro in _term_macros():
         con.execute(macro)
     con.execute(f"CREATE MACRO is_placeholder(name) AS regexp_matches(name, '{PLACEHOLDER.replace(chr(39), chr(39) * 2)}')")
+    # Sort keys, so that every table can be written in the same order: halls as in halls.csv,
+    # meals in the order of the day.
+    hall_names = [row["hall"] for row in sorted(read_reference("halls"), key=lambda row: int(row["sort_order"]))]
+    con.execute(f"CREATE MACRO hall_order(hall) AS list_position({hall_names}, hall)")
+    con.execute(f"CREATE MACRO meal_order(meal) AS list_position({MEALS}, meal)")
 
     # ref_halls, ref_sources, ...: the curated CSVs, typed.
     for name, types in REFERENCE_TYPES.items():
@@ -417,9 +487,11 @@ def connect() -> duckdb.DuckDBPyConnection:
         con.execute(f"CREATE VIEW ref_{name} AS SELECT * {replace} "
                     f"FROM read_csv('{reference_dir() / (name + '.csv')}', header = true, all_varchar = true)")
 
-    # One view per build table that exists so far (a stage only needs the stages before it).
+    # One view per build table that exists (file names start with the number of their stage).
     built = set()
     for table, pattern in TABLES.items():
+        if before_stage is not None and int(pattern[0]) >= before_stage:
+            continue
         if sorted(build_dir().glob(pattern)):
             con.execute(f"CREATE VIEW {table} AS SELECT * FROM read_parquet('{build_dir() / pattern}')")
             built.add(table)
@@ -460,12 +532,12 @@ def run_statements(con: duckdb.DuckDBPyConnection, statements: list[tuple[str, s
         con.execute(f"CREATE OR REPLACE TABLE {name} AS {select}")
 
 
-def must_be_empty(con: duckdb.DuckDBPyConnection, table: str, message: str) -> None:
-    """Fail, showing the rows, if a table that lists violations of a rule is not empty."""
-    rows = con.execute(f"SELECT * FROM {table} LIMIT 10").fetchall()
+def must_be_empty(con: duckdb.DuckDBPyConnection, query: str, message: str) -> None:
+    """Fail, showing the first rows, if a query that lists violations of a rule returns any."""
+    rows = con.execute(f"SELECT * FROM ({query}) ORDER BY ALL LIMIT 10").fetchall()
     if rows:
         fail(f"{message}: " + "; ".join(str(row) for row in rows))
 
 
 def count(con: duckdb.DuckDBPyConnection, table: str) -> int:
-    return con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+    return con.execute(f"SELECT count(*) FROM {table}").fetchall()[0][0]
