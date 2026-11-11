@@ -29,8 +29,8 @@
 | People | `personmask`, a ~100-line Swift command-line tool using Apple Vision on the Mac. It writes masks, and the masked pixels are blacked out **before** any upload. |
 | Train (test clip) | **Brush** `brush-cli`, built with `cargo install` from a pinned commit; flags verified from source [V]. Runs on the Mac with Metal. |
 | Train (hall) | **gsplat** `examples/simple_trainer.py mcmc` at a pinned commit, on FarmShare in a **venv with modules** (owner's conventions). Needs a ~15-line dataset patch to load our masks (§3.4). |
-| `.rad` | Spark `build-lod` v2.4.0, called through the renderer's `scripts/build-rad.sh` (Lane E of architecture.md). |
-| `scene.json` | `write_scene.py` writes a starter manifest. It is validated by the renderer's `scripts/validate-scene.ts` (`pnpm validate-scene`). |
+| `.rad` | Spark `build-lod` v2.4.0, called through the renderer's `tools/scripts/build-rad.sh` (Lane E of architecture.md). |
+| `scene.json` | `write_scene.py` writes a starter manifest. It is validated by the renderer's `tools/scripts/validate-scene.ts` (`pnpm validate-scene`). |
 | Hosting | Local `public/scenes/<id>/` for tests. Cloudflare R2 via `rclone` for the real scan (architecture.md §9.3). |
 
 ---
@@ -105,7 +105,7 @@ All times are in seconds on the **host clock**, which is the same timebase as `A
 }
 ```
 
-**Details fixed by the app as built** (implemented in `capture/ios/CaptureCore/Sources/CaptureCore/SessionFormat.swift`; the pipeline reads these):
+**Details fixed by the app as built** (implemented in `tools/capture/ios/CaptureCore/Sources/CaptureCore/SessionFormat.swift`; the pipeline reads these):
 
 - `dual_lens.streams[].complete` is `false` when that movie's writer failed (for example the app was sent to the background mid-recording): the `.mov` then holds only its finished 10-second fragments, and its frame CSV may list frames the movie lacks. The pipeline must not trust that CSV's tail. A stream that recorded no frames is left out of `streams` and its file deleted.
 - Absent values are an explicit `null`, not a missing key: `arkit` / `dual_lens`, `ended_at_utc` and `stop_reason` in a session that was not closed, and a frame's `depth`, `confidence`, `exif_exposure_s`, `exif_iso`. `camera_lock` is `{}` when the cameras were not locked.
@@ -180,12 +180,12 @@ Setup: `K = [1000, 1000, 960, 540]` for a 1920×1080 image. Camera centre `c = (
 
 ---
 
-## 2. iOS app (`capture/ios/`)
+## 2. iOS app (`tools/capture/ios/`)
 
 ### 2.1 Project layout
 
 ```
-capture/ios/
+tools/capture/ios/
   AFDCCapture.xcodeproj
   AFDCCapture/                      # app target, SwiftUI, iOS 26 deployment target, iPhone only
     AFDCCaptureApp.swift            # @main
@@ -344,7 +344,7 @@ From top to bottom:
 
 ### 2.7 Getting data off the phone
 
-- **Primary:** `capture/pipeline/pull_from_phone.sh`, a wrapper around Xcode's `devicectl`. Over USB-C it needs no app UI and is scriptable.
+- **Primary:** `tools/capture/pipeline/pull_from_phone.sh`, a wrapper around Xcode's `devicectl`. Over USB-C it needs no app UI and is scriptable.
   - `xcrun devicectl device info files --device <name> --domain-type appDataContainer --domain-identifier <bundle-id>` lists the sessions.
   - `xcrun devicectl device copy from --device <name> --domain-type appDataContainer --domain-identifier <bundle-id> --source Documents/sessions/<id> --destination raw/<id>` copies one [V, `--help` on Xcode 27.2].
   - It skips sessions already present locally (by name) and verifies file counts against `session.json`.
@@ -356,15 +356,15 @@ From top to bottom:
 ### 2.8 Verification
 
 **Without a device** (builder lane, required before handing over):
-1. `cd capture/ios/CaptureCore && swift test` passes. It covers:
+1. `cd tools/capture/ios/CaptureCore && swift test` passes. It covers:
    - the §1.4 vectors;
    - a table of `FrameGate` cases (still, slow, fast, rotated, limited tracking);
    - a table of `Warnings` cases;
    - `ExposureMath` (ISO scaling and clamping);
    - a `session.json` encode → decode round trip;
    - `frames.jsonl` append.
-2. `xcodebuild -project capture/ios/AFDCCapture.xcodeproj -scheme AFDCCapture -destination 'generic/platform=iOS' build` succeeds, with code signing allowed to be skipped (`CODE_SIGNING_ALLOWED=NO`).
-3. A unit test writes a **fake ARKit session** (3 frames, synthetic image, depth and confidence) through the same `SessionWriter` code. The checked-in output under `capture/pipeline/tests/fixtures/fake_arkit_session/` is what the pipeline's tests ingest. **This fixture is the cross-lane contract test.**
+2. `xcodebuild -project tools/capture/ios/AFDCCapture.xcodeproj -scheme AFDCCapture -destination 'generic/platform=iOS' build` succeeds, with code signing allowed to be skipped (`CODE_SIGNING_ALLOWED=NO`).
+3. A unit test writes a **fake ARKit session** (3 frames, synthetic image, depth and confidence) through the same `SessionWriter` code. The checked-in output under `tools/capture/pipeline/tests/fixtures/fake_arkit_session/` is what the pipeline's tests ingest. **This fixture is the cross-lane contract test.**
 
 **On-device checklist** (the owner runs it; expected results in brackets):
 
@@ -373,8 +373,8 @@ From top to bottom:
 | 1 | Install from Xcode on the iPhone 15 Pro Max; open ARKit mode | Preview runs. `session.json` shows `video_format` = 3840×2160 at 30 and `depth_semantic: sceneDepth`. **If 4K + depth fails, note which format the app chose.** |
 | 2 | Point at a lit counter, tap Lock | Readout shows 1/120 s and an ISO within the format's range |
 | 3 | Record 60 s walking slowly around a room, then stop | About 120–180 frames kept; `dropped_queue` = 0; trail shows the loop |
-| 4 | `pull_from_phone.sh`, then `uv run capture/pipeline/check_session.py raw/<id>` | Reports: all files present; **EXIF exposure and ISO constant (spread < 5%)**; lens position constant; depth PNG size printed (expect 256×192 [U]); fraction of high-confidence depth |
-| 5 | `uv run capture/pipeline/inspect_session.py raw/<id>` → open `points.ply` in any viewer (or SuperSplat) | The fused LiDAR points form a clean room: walls are flat, not doubled or smeared. **This proves the §1.4 pose and intrinsics conventions on real data.** |
+| 4 | `pull_from_phone.sh`, then `uv run tools/capture/pipeline/check_session.py raw/<id>` | Reports: all files present; **EXIF exposure and ISO constant (spread < 5%)**; lens position constant; depth PNG size printed (expect 256×192 [U]); fraction of high-confidence depth |
+| 5 | `uv run tools/capture/pipeline/inspect_session.py raw/<id>` → open `points.ply` in any viewer (or SuperSplat) | The fused LiDAR points form a clean room: walls are flat, not doubled or smeared. **This proves the §1.4 pose and intrinsics conventions on real data.** |
 | 6 | Walk fast on purpose | "Too fast" banner shows; `skipped_motion` rises |
 | 7 | Cover the lens / go dark | "Low light" banner when ISO hits max |
 | 8 | Switch to Dual-lens. Read the format list in `session.json` | Record the max multicam resolution per lens **and send it to the coordinator** (settles the open question) |
@@ -385,12 +385,12 @@ From top to bottom:
 
 ---
 
-## 3. Processing pipeline (`capture/pipeline/`)
+## 3. Processing pipeline (`tools/capture/pipeline/`)
 
 ### 3.1 Layout and conventions
 
 ```
-capture/pipeline/
+tools/capture/pipeline/
   README.md                 # the stage table below, copied, plus "run the test clip" in 10 commands
   pull_from_phone.sh
   check_session.py  inspect_session.py
@@ -402,7 +402,7 @@ capture/pipeline/
   tests/  fixtures/fake_arkit_session/  test_poses.py  test_ingest.py  test_align.py  test_write_scene.py
 ```
 
-- **Every Python script** is a standalone `uv run` script with inline dependencies (`# /// script` block), matching `eda/`. Allowed dependencies: `numpy`, `pillow`, `opencv-python-headless`, `pycolmap==4.2.1` (Mac) / `pycolmap-cuda12==4.2.1` (FarmShare), `plyfile`.
+- **Every Python script** is a standalone `uv run` script with inline dependencies (`# /// script` block), matching `tools/eda/`. Allowed dependencies: `numpy`, `pillow`, `opencv-python-headless`, `pycolmap==4.2.1` (Mac) / `pycolmap-cuda12==4.2.1` (FarmShare), `plyfile`.
 - **Every script:**
   - takes `--work <dir>`;
   - prints what it read and wrote;
@@ -429,7 +429,7 @@ work/
 
 ### 3.2 Installing on the Mac (once)
 
-- `uv` is used by `eda/` already; ffmpeg, Rust and Xcode are installed.
+- `uv` is used by `tools/eda/` already; ffmpeg, Rust and Xcode are installed.
 - **pycolmap:** no install step; it comes through `uv`'s inline dependencies.
   - Wheels exist for macOS arm64 on Python 3.10–3.13. Scripts pin `requires-python = ">=3.12,<3.14"`, because the local Python is 3.14 and there is no cp314 wheel [V].
 - **Brush:**
@@ -439,11 +439,11 @@ work/
   - That commit is `main` as of 2026-10-03. It includes training in metres, masks and the max-splat cap.
   - The binary is `~/.cargo/bin/brush-cli` [V, `apps/brush-cli/Cargo.toml`].
   - The v0.3.0 release binary (Sep 2025) predates several flags; do not use it.
-- **build-lod:** provided by the renderer's `scripts/build-rad.sh` (Lane E). Before that exists, use the existing build at `<scratchpad>/architecture/ref/spark-src/rust/target/release/build-lod`, or `cargo build --release` in Spark v2.4.0's `rust/build-lod`.
+- **build-lod:** provided by the renderer's `tools/scripts/build-rad.sh` (Lane E). Before that exists, use the existing build at `<scratchpad>/architecture/ref/spark-src/rust/target/release/build-lod`, or `cargo build --release` in Spark v2.4.0's `rust/build-lod`.
 
 ### 3.3 Stages
 
-All commands are run from the repo root as `uv run capture/pipeline/<script> --work W …`.
+All commands are run from the repo root as `uv run tools/capture/pipeline/<script> --work W …`.
 
 **Stage 1. `pull_from_phone.sh`**
 - In: the device and a bundle ID. Out: `raw/<id>/`.
@@ -520,7 +520,7 @@ All commands are run from the repo root as `uv run capture/pipeline/<script> --w
 
 **Stage 10. `build_rad.sh`**
 - In: `clean.ply`. Out: `splat/hall.rad`.
-- Command: `build_rad.sh W [--max-sh 2] [--cluster-sh]`. It calls `scripts/build-rad.sh` if present, otherwise `build-lod --quality --max-sh=N [--cluster-sh]`.
+- Command: `build_rad.sh W [--max-sh 2] [--cluster-sh]`. It calls `tools/scripts/build-rad.sh` if present, otherwise `build-lod --quality --max-sh=N [--cluster-sh]`.
 - Worked if: it prints the size in MB, the splat count and MB per million. The file stays under the budget in architecture.md §13.1.
 
 **Stage 11. `write_scene.py`**
@@ -602,7 +602,7 @@ cp W/train/brush/splat_30000.ply W/splat/master.ply
 
 ---
 
-## 4. FarmShare scripts (`capture/pipeline/farmshare/`)
+## 4. FarmShare scripts (`tools/capture/pipeline/farmshare/`)
 
 These follow the owner's known-good conventions from Feb 2026. **No containers**, unless the gsplat CUDA build fails with the module toolchain; in that case use Apptainer with `docker://pytorch/pytorch:2.9.1-cuda12.8-cudnn9-devel` [V, tag exists]. Only that one dependency would justify a container.
 
@@ -611,7 +611,7 @@ These follow the owner's known-good conventions from Feb 2026. **No containers**
 | `env.sh` | Mac (sourced) | `FARMSHARE_USER` (required), `FS_LOGIN=rice.stanford.edu`, `FS_DTN=dtn.farmshare.stanford.edu`, `FS_ROOT=/farmshare/user_data/$FARMSHARE_USER/capture` |
 | `first_login_check.sh` | FarmShare login node | Prints the facts the docs no longer state (below), then submits a 5-minute GPU job that prints the GPU-side facts |
 | `setup_env.sh` | FarmShare (once, inside `srun -p gpu --gres=gpu:1 --time=1:00:00 --pty bash`) | Loads `python/3.13.5` and `cuda/12.x` (the highest 12.x that `module avail cuda` lists; record it). Creates venv `~/venvs/capture`. Installs: `pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128` (a cp313 manylinux wheel exists [V]), `pycolmap-cuda12==4.2.1` [V], `numpy opencv-python-headless pillow plyfile`. Clones gsplat at the pin into `~/gsplat`, `git apply gsplat_masks.patch`, then `TORCH_CUDA_ARCH_LIST=8.9 pip install ~/gsplat` and `pip install -r ~/gsplat/examples/requirements.txt`. Ends with `python -c "import gsplat, pycolmap, torch; print(torch.cuda.get_device_name(), pycolmap.has_cuda)"`. |
-| `upload.sh` | Mac | `rsync -avP --partial` of `W/{images,masks,arkit,clips.json,frame.json}` plus `sparse/` and `colmap/` if they exist → `$FARMSHARE_USER@$FS_DTN:$FS_ROOT/<project>/`. Also copies `capture/pipeline/*.py` to `$FS_ROOT/pipeline/`. |
+| `upload.sh` | Mac | `rsync -avP --partial` of `W/{images,masks,arkit,clips.json,frame.json}` plus `sparse/` and `colmap/` if they exist → `$FARMSHARE_USER@$FS_DTN:$FS_ROOT/<project>/`. Also copies `tools/capture/pipeline/*.py` to `$FS_ROOT/pipeline/`. |
 | `sfm.sbatch` | FarmShare | `sfm.py --gpu` then `align.py` on the uploaded work dir (the same Python files, copied by `upload.sh`) |
 | `train.sbatch` | FarmShare | gsplat `simple_trainer.py mcmc --data_dir $FS_ROOT/<project> --data_factor 1 --normalize_world_space False --antialiased --strategy.cap-max $CAP --max_steps $STEPS --save_ply --result_dir $FS_ROOT/<project>/train/$SLURM_JOB_ID` (check flag spellings with `--help` once; tyro booleans [U]) |
 | `submit.sh` | FarmShare | `sbatch sfm.sbatch`, then `sbatch --dependency=afterok:<id> train.sbatch` |
@@ -643,7 +643,7 @@ The GPU job prints:
 - `nvcc --version` after `module load cuda`;
 - `df -h /tmp`.
 
-Paste the output into `capture/pipeline/farmshare/FACTS.md` (by hand).
+Paste the output into `tools/capture/pipeline/farmshare/FACTS.md` (by hand).
 
 **Data volume [U]:**
 - Hall: about 10k frames × ~0.6 MB ≈ 6 GB of frames, plus masks, about 10–20 GB in total.
@@ -665,7 +665,7 @@ Paste the output into `capture/pipeline/farmshare/FACTS.md` (by hand).
 - Mirrors, windows at night and screens that are switched on reconstruct badly. Cover or avoid them, and note which were in view.
 - The starter walkable polygon is small; the acceptance test is that walking stays inside it, not that there is room to roam.
 
-**Privacy:** this is a private room. `capture/raw/` and `capture/work/` are git-ignored, and the scene is published with `publish.sh local room-test` only: it is never uploaded to R2 or deployed. Before the optional FarmShare run below, put away anything that should not be in an upload (mail, IDs, a lit screen); FarmShare is not approved for personal information.
+**Privacy:** this is a private room. `data/capture/raw/` and `data/capture/work/` are git-ignored, and the scene is published with `publish.sh local room-test` only: it is never uploaded to R2 or deployed. Before the optional FarmShare run below, put away anything that should not be in an upload (mail, IDs, a lit screen); FarmShare is not approved for personal information.
 
 **Optional fourth run, to prove the cluster path before the hall:** run capture A's training stage on FarmShare with the scripts of §4 (`first_login_check.sh`, `setup_env.sh`, submit, fetch) and compare its splat with the Mac's. It is optional for §5.1's "done", but it is the only rehearsal of the cluster scripts before the real capture.
 
@@ -689,7 +689,7 @@ Paste the output into `capture/pipeline/farmshare/FACTS.md` (by hand).
    - walking stays inside the starter polygon.
 2. The tape distance measured in the splat (two picked points in `?debug`) is within **2%**.
 3. `reports/sfm.json`: ≥ 95% of images registered in one model, for runs 1 and 2.
-4. **Comparison table** in `capture/pipeline/README.md`, for A / A+B / C:
+4. **Comparison table** in `tools/capture/pipeline/README.md`, for A / A+B / C:
 
    | Metric | A | A+B | C |
    |---|---|---|---|
@@ -708,11 +708,11 @@ Paste the output into `capture/pipeline/farmshare/FACTS.md` (by hand).
 
 | Lane | Model | Owns | Done when |
 |---|---|---|---|
-| **F. iOS capture app** | **Strongest.** On-device-only failure modes: ARKit plus AVFoundation interplay, multi-cam limits, real-time encoding back-pressure, and no simulator coverage for cameras. | `capture/ios/**`, `capture/pipeline/tests/fixtures/fake_arkit_session/**` (generated by its test) | §2.8 "without a device" items 1–3 pass. The owner completes the §2.8 device checklist with expected results, or with the open items (4K + depth, multicam max resolution, thermal) answered and the fallback paths working. |
-| **G. Pipeline + FarmShare** | Standard. Prescriptive; `align.py` and `poses.py` are pure and tested. Ask the lead to review `align.py`. | `capture/pipeline/**` except the fixture | `uv run --with pytest pytest capture/pipeline/tests` passes. It covers: the §1.4 vectors; ingest of the fixture; `align.py` on a synthetic SfM model made by applying a known Sim(3) + yaw to fixture poses (recovers it within 1e-6); and `write_scene.py` output passing `validate-scene.mjs` when it exists (a Python structural check of §12.1 required keys until then). The §5.1 test clip runs end to end on the Mac. FarmShare scripts pass `bash -n` and `shellcheck`. The owner runs `first_login_check.sh` and `setup_env.sh` successfully. |
+| **F. iOS capture app** | **Strongest.** On-device-only failure modes: ARKit plus AVFoundation interplay, multi-cam limits, real-time encoding back-pressure, and no simulator coverage for cameras. | `tools/capture/ios/**`, `tools/capture/pipeline/tests/fixtures/fake_arkit_session/**` (generated by its test) | §2.8 "without a device" items 1–3 pass. The owner completes the §2.8 device checklist with expected results, or with the open items (4K + depth, multicam max resolution, thermal) answered and the fallback paths working. |
+| **G. Pipeline + FarmShare** | Standard. Prescriptive; `align.py` and `poses.py` are pure and tested. Ask the lead to review `align.py`. | `tools/capture/pipeline/**` except the fixture | `uv run --with pytest pytest tools/capture/pipeline/tests` passes. It covers: the §1.4 vectors; ingest of the fixture; `align.py` on a synthetic SfM model made by applying a known Sim(3) + yaw to fixture poses (recovers it within 1e-6); and `write_scene.py` output passing `validate-scene.mjs` when it exists (a Python structural check of §12.1 required keys until then). The §5.1 test clip runs end to end on the Mac. FarmShare scripts pass `bash -n` and `shellcheck`. The owner runs `first_login_check.sh` and `setup_env.sh` successfully. |
 
 - **Order:** Lane G can start immediately against the §1 contract and the fixture. Until Lane F lands the fixture, Lane G writes its own fixture from §1.3 and swaps it in.
-- **Dependencies on the renderer:** `scripts/build-rad.sh` and `pnpm validate-scene` (both on `main`), and `?scene=<id>` loading (Lane A).
+- **Dependencies on the renderer:** `tools/scripts/build-rad.sh` and `pnpm validate-scene` (both on `main`), and `?scene=<id>` loading (Lane A).
 
 **What the owner does by hand:**
 1. Set the bundle ID and signing team in Xcode, and run on the phone.

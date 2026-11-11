@@ -3,7 +3,7 @@
 A graded, solo course project (Stanford CS 448B, final due 2026-12-10): an interactive
 visualization of Stanford dining-hall menu data, shown inside a walkable Gaussian-splat scan of a
 dining hall. Three parts: the web app (`src/`: TypeScript, D3, three.js, Spark, Vite), the data
-pipeline (`pipeline/`: Python, DuckDB), and the capture tooling (`capture/`: an iOS app and
+pipeline (`tools/pipeline/`: Python, DuckDB), and the capture tooling (`tools/capture/`: an iOS app and
 processing scripts).
 
 ## The points that matter most
@@ -42,5 +42,5 @@ processing scripts).
   `docs/research/` (the reports the project started from).
 - **`agents/` is for you**: the build specs for each area and the decisions behind them. Read
   `agents/README.md`, then the file for the area you are about to change.
-- Area READMEs: `pipeline/README.md`, `collector/README.md`, `capture/ios/README.md`,
-  `capture/pipeline/README.md`.
+- Area READMEs: `tools/pipeline/README.md`, `tools/collector/README.md`, `tools/capture/ios/README.md`,
+  `tools/capture/pipeline/README.md`.

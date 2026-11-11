@@ -18,12 +18,13 @@ __pycache__/
 .pytest_cache/
 
 # Data pipeline build outputs (rebuilt from the raw data directory; see agents/data-pipeline.md)
-/build/
-/collected/
+/data/build/
+/data/collected/
 
-# Capture: raw sessions and working files never go in git (tens of GB; may contain people)
-/capture/work/
-/capture/raw/
+# Capture: raw sessions and working files never go in git (tens of GB; may contain people).
+# Every capture stage takes its work folder as an argument; these cover a folder kept in data/.
+/data/capture/work/
+/data/capture/raw/
 
 # Swift / Xcode
 .build/
@@ -41,4 +42,4 @@ xcuserdata/
 .claude/
 
 # Per-batch task files for the model passes hold absolute local paths; HOW_RUN.md records their text
-/annotations/diet/runs/*/batch_*.task.md
+/data/annotations/diet/runs/*/batch_*.task.md

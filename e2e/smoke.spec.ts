@@ -194,7 +194,7 @@ test("the dev scene loads (needs `just assets-pull` before the build)", async ({
 
 // ---- The ?debug view and the anchor pick tool (src/engine/DebugView.ts)
 //
-// Known places in the test scene (public/scenes/test/scene.json, scripts/make-test-scene.mjs):
+// Known places in the test scene (public/scenes/test/scene.json, tools/scripts/make-test-scene.mjs):
 // the anchor "warmer-2" sits on the counter at (0, 0.9, -3); the debug model "calibration" is a
 // magenta block on the counter, x -0.7…-0.5, y 0.9…1.1, z -3.1…-2.9; the collision proxy's counter
 // top is at y = 0.9; the walkable polygon's back side runs along z = -2.2.

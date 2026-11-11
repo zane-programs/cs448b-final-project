@@ -20,8 +20,8 @@ Numbers marked "measured" were computed today by applying the rules of this spec
 ### 2.1 Layout
 
 ```
-pyproject.toml  uv.lock        one Python environment for pipeline/ and eda/ (duckdb, pyarrow, pytest; pandas, matplotlib, numpy, brotli for eda/)
-pipeline/
+pyproject.toml  uv.lock        one Python environment for tools/pipeline/ and tools/eda/ (duckdb, pyarrow, pytest; pandas, matplotlib, numpy, brotli for tools/eda/)
+tools/pipeline/
   build.py                     entry point: runs the stages in order
   common.py                    paths, read-only guard, DuckDB connection + views, name normalizers, term(), writers
   ingest/                      stage 1, one adapter per source
@@ -42,31 +42,31 @@ pipeline/
     stanfood_agreement.py      Stanfood vs official scrapes (§5)
     diet_checks.py             gold-set, old-classifier agreement, run-to-run agreement (§6.10)
   tests/                       pytest + fixtures (§9.2)
-annotations/                   versioned annotation tables, prompts, raw model output, gold sets (§6, §7)
-build/                         intermediate tables and worklists; git-ignored
+data/annotations/              versioned annotation tables, prompts, raw model output, gold sets (§6, §7)
+data/build/                    intermediate tables and worklists; git-ignored
 public/data/                   browser files + catalog.json; committed
-eda/                           analysis scripts; same environment, same connection helper (§11)
+tools/eda/                     analysis scripts; same environment, same connection helper (§11)
 ```
 
-`pipeline/` is the directory `agents/web-app-spec.md` currently calls `data/` (§8.4 lists the edits that document needs).
+`tools/pipeline/` is the directory `agents/web-app-spec.md` currently calls `data/` (§8.4 lists the edits that document needs).
 
 ### 2.2 Stages
 
-| # | file | reads | writes (`build/`) | language |
+| # | file | reads | writes (`data/build/`) | language |
 |---|---|---|---|---|
 | 1 | `ingest/<source>.py` | raw files of one source | `1_source_rows/<source>.parquet`, `1_inputs.json`; collector also `1_collector_slots.parquet` | Python |
 | 2 | `reconcile.py` | all `1_source_rows`, `sources.csv`, `known_defects.csv` | `2_offerings.parquet`, `2_source_coverage.parquet` | SQL |
 | 3 | `services.py` | `2_offerings`, `1_source_rows`, `hall_schedule.csv`, `calendar_periods.csv`, `listing_eras.csv` | `3_services.parquet`, `3_source_runs.parquet` | SQL |
 | 4 | `dishes.py` | `2_offerings`, `3_services`, `1_source_rows` | `4_dishes.parquet`, `4_dish_presence.parquet` | SQL + one Python name function |
-| 5 | `annotations.py` | `annotations/` (generic variables), `4_dishes` | `5_annotations.parquet`, `5_annotation_eval.json` | Python |
-| 5b | `diet.py` | `1_source_rows`, `2_offerings`, `4_dishes`, `annotations/diet/` | `5_diet_lists.parquet`, `5_diet_dishes.parquet`, `5_diet_offerings.parquet`, `worklists/*.jsonl`, `conflicts_for_owner.csv` | Python (parsing) + SQL (roll-up) |
+| 5 | `annotations.py` | `data/annotations/` (generic variables), `4_dishes` | `5_annotations.parquet`, `5_annotation_eval.json` | Python |
+| 5b | `diet.py` | `1_source_rows`, `2_offerings`, `4_dishes`, `data/annotations/diet/` | `5_diet_lists.parquet`, `5_diet_dishes.parquet`, `5_diet_offerings.parquet`, `worklists/*.jsonl`, `conflicts_for_owner.csv` | Python (parsing) + SQL (roll-up) |
 | 6 | `export.py` | everything above through the views of §4.7, `tables/*.sql` | `public/data/*.json`, `public/data/catalog.json` | SQL per table + Python writer |
 
-- **Python where the work is parsing or text**: reading JSON/CSV into rows, Unicode name normalization, splitting ingredient strings, hashing files, writing JSON. Adapters build a list of dicts and write it with `pyarrow` under an explicit schema. No pandas in `pipeline/`.
+- **Python where the work is parsing or text**: reading JSON/CSV into rows, Unicode name normalization, splitting ingredient strings, hashing files, writing JSON. Adapters build a list of dicts and write it with `pyarrow` under an explicit schema. No pandas in `tools/pipeline/`.
 - **SQL (DuckDB) where the work is relational**: choosing a source per service, counting, joining to reference CSVs, flags, shares, the diet roll-up, every exported table. Stages 2–4 are a Python file holding a short ordered list of commented SQL statements, each creating one named table; nothing else.
-- Every stage file has `run()` and `if __name__ == "__main__": run()`. `uv run pipeline/reconcile.py` re-runs one stage from the files on disk.
-- `uv run pipeline/build.py` runs all stages. `--from N` starts at stage N. `--check` runs stage 6 in memory and exits non-zero if `public/data/` differs (needs the raw data, so it is a local command, not a CI step).
-- **Stages 5 and 5b work with empty `annotations/`**: they write empty or all-`unknown` tables plus the worklists of what is missing. The unified tables (stages 1–4) never depend on an annotation.
+- Every stage file has `run()` and `if __name__ == "__main__": run()`. `uv run tools/pipeline/reconcile.py` re-runs one stage from the files on disk.
+- `uv run tools/pipeline/build.py` runs all stages. `--from N` starts at stage N. `--check` runs stage 6 in memory and exits non-zero if `public/data/` differs (needs the raw data, so it is a local command, not a CI step).
+- **Stages 5 and 5b work with empty `data/annotations/`**: they write empty or all-`unknown` tables plus the worklists of what is missing. The unified tables (stages 1–4) never depend on an annotation.
 - After each stage, `common.check_schema(table)` compares the written file with `reference/schema.csv` (column names, order, types) and fails on any difference. `schema.csv` (`table,column,type,provenance,description`) is transcribed from §4 and §6 and is the single place column metadata lives; stage 6 reads provenance and descriptions from it.
 - Target: full build under two minutes on a laptop.
 
@@ -94,7 +94,7 @@ Tier 1 is anything scraped from the official Stanford menu site, tier 2 is entre
 | `entree_today` | 2 | 6 | `external-datasets/entree.today/FoodsFinal.csv` | Arrillaga 2022-05-11 → 2024-12-12: names, ingredients, 3 explicit tags |
 | `stanfood` | 3 | 7 | `external-datasets/stanfood/raw/*.json` | 9 halls 2024-03-27 → 2026-11-01: names, allergens, positive-only tags, photos |
 
-**A second archive, from a GitHub Action.** The laptop collector only captures a day while the laptop is on, and the official site cannot serve a past day. So a scheduled GitHub Action (`.github/workflows/collect-menus.yml`, `collector/README.md`) also collects the official site and Stanfood, three times a day, onto a `collected-data` branch, in the same file formats. `collector/pull_collected.sh` copies that branch into `collected/` (git-ignored; `DINING_COLLECTED_DIR` overrides it). When `collected/` is absent the build is exactly what it was without it. When present, the `collector` adapter also reads `collected/official/menus/*.json` and the `stanfood` adapter `collected/stanfood/raw/*.json`; their `source_file` and `1_inputs.json` paths start with `collected/`. The merge rule, each in one commented function:
+**A second archive, from a GitHub Action.** The laptop collector only captures a day while the laptop is on, and the official site cannot serve a past day. So a scheduled GitHub Action (`.github/workflows/collect-menus.yml`, `tools/collector/README.md`) also collects the official site and Stanfood, three times a day, onto a `collected-data` branch, in the same file formats. `tools/collector/pull_collected.sh` copies that branch into `data/collected/` (git-ignored; `DINING_COLLECTED_DIR` overrides it). When `data/collected/` is absent the build is exactly what it was without it. When present, the `collector` adapter also reads `data/collected/official/menus/*.json` and the `stanfood` adapter `data/collected/stanfood/raw/*.json`; their `source_file` and `1_inputs.json` paths start with `data/collected/`. The merge rule, each in one commented function:
 
 - **`collector`** (`slot_rank()`): where both archives have a date, each hall × slot is taken whole (menu, `captures[]`, counts) from one archive: a capture made on the menu's own date beats a forecast; then the later capture date; then, between two same-day captures, the later capture time. The Action's files record that time (`captures[].collected_at`, a key the laptop's files lack); for a laptop capture it is the modification time of the raw page the capture names, which the laptop collector rewrites at every capture. This is the one place the build reads a file time, and it only matters when both archives captured the same slot on its day. Ties go to the laptop.
 - **`stanfood`** (`day_files()`): the mirror covers dates through 2026-11-01, the Action's archive the dates after. Where both have a date the later retrieval wins, which is always the Action's (the mirror was retrieved once, before the Action existed); the mirror's file for that date is not opened. `captured_on` for an Action file is its own date or the snapshot date, whichever is later, because the Action fetches each day on the day.
@@ -247,7 +247,7 @@ A column built from several inputs takes the weakest (`observed` < `derived` < `
 ### 4.2 Dish identity
 
 - **`dish_key`**: `NFKC(name)`, then `“ ” → "` and `’ → '`, whitespace collapsed, trimmed, lower-cased. This is the old pipeline's key, kept unchanged so that the regression join is exact. It means "the same published name". It is the identity across days, halls and sources.
-- **`dish_base_key`**: a looser key for grouping variants. Start from `dish_key`; remove `*…*` segments; remove a parenthetical that starts with a hall alias or `not halal`; strip accents (NFKD); `&` → ` and `; every non-alphanumeric run → one space; remove the words `not halal`, `non halal`, `halal`; collapse spaces. This is function `n2` in `eda/05_dish_identity.py`; move it to `common.py`. Measured on the old table: 3,288 keys → 3,213 base keys.
+- **`dish_base_key`**: a looser key for grouping variants. Start from `dish_key`; remove `*…*` segments; remove a parenthetical that starts with a hall alias or `not halal`; strip accents (NFKD); `&` → ` and `; every non-alphanumeric run → one space; remove the words `not halal`, `non halal`, `halal`; collapse spaces. This is function `n2` in `tools/eda/05_dish_identity.py`; move it to `common.py`. Measured on the old table: 3,288 keys → 3,213 base keys.
 - **`name_marker`**: `not_halal` if the name carried a NOT HALAL marker, `hall_variant` if it carried a `(Hall)` suffix, else NULL. The marker is information ("(Branner)" items are the allergen-free variants), which is why `dish_key` keeps it.
 - **`recipe_code`** is kept per offering where a source has it (from 2026-09-15). It is not the identity: nothing before that date has one, and within Fall 2026 it maps one-to-one to names for 1,255 of 1,261 codes.
 - One name can hide several recipes, and one dish can have several names. §6 handles the first openly (a dish whose ingredient lists disagree is labelled `varies`). Reviewed merges or splits, if the owner wants them, are an annotation variable keyed by `dish_key` (§7), never a change to `dish_key`.
@@ -434,7 +434,7 @@ An analysis accounts for the listing changes by (a) splitting or labelling by `l
 
 ### 4.7 Views (`common.connect()`)
 
-In-memory DuckDB with read-only views over `build/`: `source_rows` (union of stage 1), `offerings`, `source_coverage`, `services`, `source_runs`, `dishes`, `dish_presence`, `collector_slots`, `annotations`, `diet_lists`, `diet_dishes`, `diet_offerings`, and
+In-memory DuckDB with read-only views over `data/build/`: `source_rows` (union of stage 1), `offerings`, `source_coverage`, `services`, `source_runs`, `dishes`, `dish_presence`, `collector_slots`, `annotations`, `diet_lists`, `diet_dishes`, `diet_offerings`, and
 
 **`menu`** = `offerings` ⋈ `services` (date, hall, meal) ⋈ `dishes` (dish_key) ⟕ `dish_presence` (dish_key, hall, term, meal) ⟕ `diet_offerings` (offering key): every offering column, plus `source_tier, source_run_length, weekday, is_weekend, term, term_start, listing_era, schedule_period, schedule_status, schedule_basis, schedule_confidence, meal_label_suspect, is_fragment, in_default_scope`, plus `dish_base_key, name_marker, is_placeholder, seen_in_official`, plus `is_always_on` (False when no presence row), plus the diet columns of §6.7, plus `<variable>` and `<variable>_method` for each active generic annotation variable (§7). `photo_url` is not on this view. Exports and EDA scripts query `menu`.
 
@@ -457,7 +457,7 @@ In-memory DuckDB with read-only views over `build/`: `source_rows` (union of sta
 | Service validity from `hours.csv` (nearest capture run in the same quarter), NeilMin config, matmat202 hours, overrides | **rewritten** as the curated `hall_schedule.csv` + `calendar_periods.csv` | The old algorithm is about 150 lines over a 997-row scraped table with capture gaps, and it applied one weekly pattern to summers. The curated table reproduces its definite academic-year answers (§4.4), states summers and breaks separately, says `unknown` where nothing is established, and carries basis and confidence per row. The override facts become rows with their evidence |
 | `validate_stanfood.py` (per-row classes A/B1/B2/C/D/U), `official_match`, `official_reference_day` | **rewritten** as `checks/stanfood_agreement.py`, not part of the build | Reports same-service agreement by month, hall and meal, and the tag confusion by foodId cohort (EDA §3.2–3.3) from `1_source_rows`, plus maleeka from the old `all_source_rows.parquet`. Per-row columns dropped; `dishes.seen_in_official` covers the one filter people used |
 | Stanfood rotation heuristic (breakfast staples under Lunch) | **rewritten** as `meal_label_suspect` | old rule flagged 37 of 404 affected weekday breakfasts |
-| `coverage.csv`, `gaps_by_hall.csv`, README auto-section | **rewritten / dropped** | `2_source_coverage`; gaps are one query in `eda/02`; the catalog and `compare_to_old` report replace the generated README |
+| `coverage.csv`, `gaps_by_hall.csv`, README auto-section | **rewritten / dropped** | `2_source_coverage`; gaps are one query in `tools/eda/02`; the catalog and `compare_to_old` report replace the generated README |
 | `dishes.csv` (133 MiB) | **dropped** | Parquet only |
 | Diet classifier: 132-rule lexicon with overrides, contexts and deferral; ingredient borrowing by nearest date; confidence constants | **replaced** by §6 | A rule engine is hard to grade. §6 is two tables (ingredient → animal-source categories; dish review verdicts) and a three-line roll-up. Its parsing idea (top-level split, nested sub-lists) and its "unknown is a valid answer" stance are kept |
 | Dish-name model (`train_name_model.py`, `models/`) | **dropped** | its job (dishes with no ingredient list) is done by the review pass of §6.6 with a written justification per dish |
@@ -492,7 +492,7 @@ The build reads these committed files and never calls a model. With none of them
 
 ### 6.2 Categories and policy
 
-`annotations/diet/categories.csv` (`category, kind, definition`):
+`data/annotations/diet/categories.csv` (`category, kind, definition`):
 
 | category | kind | includes |
 |---|---|---|
@@ -512,7 +512,7 @@ Everything else (plant, fungal, mineral, microbial, synthetic, water, salt) is t
 
 `policy_class` (optional, one per term) marks terms whose status is a convention rather than a fact: `cheese` (rennet unknown), `refined_sugar` (bone char), `natural_flavor`, `mono_diglycerides`, `other_additive` (L-cysteine, vitamin D3, lactic acid, stearates), `alcohol` (wine, beer, mirin, liquor; used only by the halal check).
 
-`annotations/diet/policy.csv` (`key, value, options, meaning`) — the switchable conventions. Defaults are the old pipeline's:
+`data/annotations/diet/policy.csv` (`key, value, options, meaning`) — the switchable conventions. Defaults are the old pipeline's:
 
 | key | default | meaning |
 |---|---|---|
@@ -564,7 +564,7 @@ So the database settles about a third of the vocabulary and three quarters of al
 
 **USDA FoodData Central, not used.** Tested with SR Legacy (7,793 foods) and generous key forms ("Oil, canola" → "canola oil"): 115 of the 1,680 unresolved terms match (6.8%; 9.9% of unresolved occurrences), and the matched food category does not answer the question ("mayonnaise" → Fats and Oils; "pasta" → Cereal Grains and Pasta; "Worcestershire sauce" → Soups, Sauces, and Gravies).
 
-**Vendoring.** `uv run pipeline/annotate/seed_off.py` downloads the two files from `raw.githubusercontent.com` at a commit hash given on the command line, checks the SHA-256 values recorded in `annotations/diet/seed/SOURCE.md`, and writes `annotations/diet/seed/off_terms.csv` (`name_norm, off_id, taxonomy, vegetarian, vegan, anchor, contains, policy_class`; about 9,400 rows, well under 1 MB). The flat CSV and `SOURCE.md` (URL, commit, hashes, retrieval date, licence, the attribution line "Ingredient taxonomy © Open Food Facts contributors, ODbL 1.0") are committed; the raw taxonomy files are not. The CSV is a derived database, so it stays under ODbL; the catalog repeats the attribution. This is the only script in the repo that touches the network and `build.py` never runs it.
+**Vendoring.** `uv run tools/pipeline/annotate/seed_off.py` downloads the two files from `raw.githubusercontent.com` at a commit hash given on the command line, checks the SHA-256 values recorded in `data/annotations/diet/seed/SOURCE.md`, and writes `data/annotations/diet/seed/off_terms.csv` (`name_norm, off_id, taxonomy, vegetarian, vegan, anchor, contains, policy_class`; about 9,400 rows, well under 1 MB). The flat CSV and `SOURCE.md` (URL, commit, hashes, retrieval date, licence, the attribution line "Ingredient taxonomy © Open Food Facts contributors, ODbL 1.0") are committed; the raw taxonomy files are not. The CSV is a derived database, so it stays under ODbL; the catalog repeats the attribution. This is the only script in the repo that touches the network and `build.py` never runs it.
 
 ### 6.4 Parsing ingredient strings (`diet.py`, about 40 lines)
 
@@ -650,11 +650,11 @@ Its verdict is stored in `dish_review` and overwrites nothing.
 
 `diet_conflict` codes: `det_vs_review` (rule 3), `final_vs_published` (final `yes`/`no` from rules 2–5 disagrees with an explicit published tag), `allergen_mismatch`, `halal_pork` (published `is_halal` True, or "halal" in the name without a NOT HALAL marker, and `pork` in `det_contains` or `review_contains`), `halal_alcohol` (same, and a term with `policy_class = alcohol` in the row's own list), `halal_name_marker` (`is_halal` True and `name_marker = not_halal`). Halal cannot be established from ingredients; these are contradiction checks only.
 
-Stage 5b writes `build/conflicts_for_owner.csv`, one row per dish × variable × conflict code: `dish_key, dish_name, variable (vegetarian | vegan | halal), conflict, published_tag, det_label, det_basis, det_contains, review_label, review_justification, example_ingredients, n_offerings, halls, first_date, last_date`. The owner rules on these rows in the labelling app (`just label-conflicts`, `pipeline/annotate/label_app/`), which appends to `annotations/diet/owner_decisions.csv` (`dish_key, variable (vegetarian | vegan | halal), value (yes | no | varies | unknown), decided_by, date, note`). Those rows are `annotated` and take precedence 1. The ten dishes the old pipeline's review confirmed as mislabeled (Chicken Tinga Tostada tagged vegetarian, honey glazes tagged vegan, …) must appear in the conflict file; that is an acceptance check.
+Stage 5b writes `data/build/conflicts_for_owner.csv`, one row per dish × variable × conflict code: `dish_key, dish_name, variable (vegetarian | vegan | halal), conflict, published_tag, det_label, det_basis, det_contains, review_label, review_justification, example_ingredients, n_offerings, halls, first_date, last_date`. The owner rules on these rows in the labelling app (`just label-conflicts`, `tools/pipeline/annotate/label_app/`), which appends to `data/annotations/diet/owner_decisions.csv` (`dish_key, variable (vegetarian | vegan | halal), value (yes | no | varies | unknown), decided_by, date, note`). Those rows are `annotated` and take precedence 1. The ten dishes the old pipeline's review confirmed as mislabeled (Chicken Tinga Tostada tagged vegetarian, honey glazes tagged vegan, …) must appear in the conflict file; that is an acceptance check.
 
 ### 6.9 The annotation steps (explicit, outside the build)
 
-Files, all under `annotations/diet/` and all committed (they are the cache):
+Files, all under `data/annotations/diet/` and all committed (they are the cache):
 
 ```
 categories.csv  policy.csv  owner_decisions.csv
@@ -684,7 +684,7 @@ gold/ingredient_gold.v1.csv  gold/dish_gold.v1.csv  gold/old_gold_267.csv
 
 A `human` row is never replaced; a `lookup` row is replaced only by `human`; an `llm` row is replaced by `human` or by a later run under a new file version.
 
-**Step 1, worklists.** Every build writes `build/worklists/ingredient_terms.todo.jsonl` (terms used by any list and absent from the table, with their occurrence counts, most frequent first) and `build/worklists/dish_review.todo.jsonl` (triggered dishes without a verdict, in the form of §6.6).
+**Step 1, worklists.** Every build writes `data/build/worklists/ingredient_terms.todo.jsonl` (terms used by any list and absent from the table, with their occurrence counts, most frequent first) and `data/build/worklists/dish_review.todo.jsonl` (triggered dishes without a verdict, in the form of §6.6).
 
 **Step 2, model passes.** There is no API key on this machine, so the lead runs them as in-session Claude Haiku 5.5 subagents: one subagent call per batch file, given the committed prompt followed by the batch, returning JSON Lines that the lead saves unedited as the matching `.out.jsonl`. The same files can be sent through the API from a script later (model id `claude-haiku-5-5`, one request per batch, the output schema below as a structured-output format) with no change to any file format.
 
@@ -704,7 +704,7 @@ Output line schemas (key order is part of the schema: the justification is writt
 {"dish_key": "pasta bolognese", "justification": "Bolognese is a meat sauce, normally beef and often pork; the only listed ingredient is pasta, so the list is incomplete.", "contains": ["beef"], "vegetarian": "no", "vegan": "no", "list_problem": "incomplete"}
 ```
 
-**Step 3, ingest.** `uv run pipeline/annotate/ingest_model_output.py <pass> <version> <run>` validates every `.out.jsonl` against its `.in.jsonl` and refuses the whole batch on any failure: valid JSON per line; the same keys in the same order; every input key answered exactly once and nothing extra; every category and enum value in the vocabulary; `contains` and `may_contain` disjoint; `is_ingredient = false` implies both sets empty; justification present and at most 400 characters. Accepted lines are appended to `ingredient_terms.v1.csv` or `dish_review.v1.csv` with `method`, prompt version, run id and date. A failed batch is re-run; nothing is hand-edited in `runs/`.
+**Step 3, ingest.** `uv run tools/pipeline/annotate/ingest_model_output.py <pass> <version> <run>` validates every `.out.jsonl` against its `.in.jsonl` and refuses the whole batch on any failure: valid JSON per line; the same keys in the same order; every input key answered exactly once and nothing extra; every category and enum value in the vocabulary; `contains` and `may_contain` disjoint; `is_ingredient = false` implies both sets empty; justification present and at most 400 characters. Accepted lines are appended to `ingredient_terms.v1.csv` or `dish_review.v1.csv` with `method`, prompt version, run id and date. A failed batch is re-run; nothing is hand-edited in `runs/`.
 
 **Prompts** (committed verbatim; changing a prompt means a new version file and a new run).
 
@@ -798,11 +798,11 @@ vegan ("yes" | "no" | "cannot_tell"), list_problem ("none" | "incomplete" |
 
 The last sentence of the review prompt's definitions restates the default policy; if the owner changes `policy.csv`, the review prompt is re-versioned to match.
 
-### 6.10 Validation (`checks/diet_checks.py` → `build/checks/diet.md`)
+### 6.10 Validation (`checks/diet_checks.py` → `data/build/checks/diet.md`)
 
 1. **Old gold set as a regression check.** `gold/old_gold_267.csv` is the old pipeline's 267 hand-labelled dishes (labels and rationale copied; ingredient text is read from `1_source_rows`). Report `det_*` and `final_*` against it: precision and recall of "no", exact agreement, by stratum. Stated limits: it was labelled by an agent, not the owner, and four of its disagreements were used to tune the old lexicon, so it is a regression check and not an accuracy claim. Expectation: no gold "no" becomes "yes".
 2. **Agreement with the old classifier.** Join the old `dishes.parquet` on the offering key: crosstab of old `inferred_vegetarian` / `inferred_vegan` × new `final_*`, by evidence level, and the full list of disagreeing dishes with both sides' evidence. Disagreements are read, not assumed to be errors on either side.
-3. **A reference sample**, drawn with a fixed seed. **Status as of 2026-11-10 (owner's decision):** the 150 ingredient terms and the 60 `no_list` dishes are already drawn (`pipeline/annotate/draw_early_samples.py`) and labelled blind by a Sonnet agent, with a justification per label (`pipeline/annotate/gold_by_model.py`; files and their standing are described in `annotations/diet/gold/README.md`). The owner has **provisionally accepted Sonnet's labels wholesale**, hand-labelled 52 of the terms blind before that, and may upgrade items one by one in the review app. So `diet_checks.py` reports three things separately and never pools them: agreement with the owner's 52 blind hand labels (the only human-accuracy figure), agreement with the Sonnet reference labels (model-to-model agreement), and agreement with any owner-reviewed rows. The remaining dish strata are drawn by `diet_checks.py --draw-gold`, appended to the existing sample file without re-drawing it, and labelled the same way. Original design, kept for the strata definitions: a fresh sample for the owner to hand-label, drawn by `diet_checks.py --draw-gold` with a fixed seed and labelled before looking at any model output. The draw writes the two input files of the labelling app (`pipeline/annotate/label_app/`, already built; its README gives the formats): `annotations/diet/gold/ingredient_sample.v1.jsonl` with one object per term (`term`, `n_occurrences`, `examples` — up to two ingredient lists containing the term — and `stratum`), and `annotations/diet/gold/dish_sample.v1.jsonl` with one object per dish in the reviewer's form of §6.6 plus `stratum`. The app hides `stratum`, shows no tags or model output, and writes `gold/ingredient_gold.v1.csv` (`term,is_ingredient,contains,may_contain,unsure,annotator,date,stratum,note`) and `gold/dish_gold.v1.csv` (`dish_key,vegetarian,vegan,contains,annotator,date,stratum,note`; values `yes`, `no`, `cannot_tell`, `varies`). Samples:
+3. **A reference sample**, drawn with a fixed seed. **Status as of 2026-11-10 (owner's decision):** the 150 ingredient terms and the 60 `no_list` dishes are already drawn (`tools/pipeline/annotate/draw_early_samples.py`) and labelled blind by a Sonnet agent, with a justification per label (`tools/pipeline/annotate/gold_by_model.py`; files and their standing are described in `data/annotations/diet/gold/README.md`). The owner has **provisionally accepted Sonnet's labels wholesale**, hand-labelled 52 of the terms blind before that, and may upgrade items one by one in the review app. So `diet_checks.py` reports three things separately and never pools them: agreement with the owner's 52 blind hand labels (the only human-accuracy figure), agreement with the Sonnet reference labels (model-to-model agreement), and agreement with any owner-reviewed rows. The remaining dish strata are drawn by `diet_checks.py --draw-gold`, appended to the existing sample file without re-drawing it, and labelled the same way. Original design, kept for the strata definitions: a fresh sample for the owner to hand-label, drawn by `diet_checks.py --draw-gold` with a fixed seed and labelled before looking at any model output. The draw writes the two input files of the labelling app (`tools/pipeline/annotate/label_app/`, already built; its README gives the formats): `data/annotations/diet/gold/ingredient_sample.v1.jsonl` with one object per term (`term`, `n_occurrences`, `examples` — up to two ingredient lists containing the term — and `stratum`), and `data/annotations/diet/gold/dish_sample.v1.jsonl` with one object per dish in the reviewer's form of §6.6 plus `stratum`. The app hides `stratum`, shows no tags or model output, and writes `gold/ingredient_gold.v1.csv` (`term,is_ingredient,contains,may_contain,unsure,annotator,date,stratum,note`) and `gold/dish_gold.v1.csv` (`dish_key,vegetarian,vegan,contains,annotator,date,stratum,note`; values `yes`, `no`, `cannot_tell`, `varies`). Samples:
    - **150 ingredient terms**: the 50 most frequent model-classified terms, 50 random model-classified, 30 random lookup-classified (tests the Open Food Facts mapping), 20 with an analogue or negation marker.
    - **200 dishes**: 60 untriggered with lists (the deterministic path), 60 `no_list` (review only), 50 triggered with lists, 30 from the conflict file.
    - What that supports: at 95% observed accuracy, a 95% Wilson interval of 91.0–97.3% on 200 dishes and 86–98% within a stratum of 60; at 97% on 150 terms, 92–99%. Report accuracy per stratum and re-weighted to offerings (the strata are not proportional).
@@ -814,7 +814,7 @@ The last sentence of the review prompt's definitions restates the default policy
 For variables other than diet (cuisine, dish role, reviewed name merges). Nothing is produced until the owner names a variable. Stage 5 with no generic variables writes empty outputs and passes. §6 follows the same conventions (versioned files, method columns, justification, gold sets, immutability) with table shapes of its own.
 
 ```
-annotations/
+data/annotations/
   variables.csv                      registry (diet's files are listed here too)
   <variable>/taxonomy.v<N>.csv       allowed values
   <variable>/labels.v<N>.csv         the annotation table
@@ -840,7 +840,7 @@ Upstream of `public/data/` is this pipeline. Downstream (loading: `src/engine/Da
 
 ### 8.1 Tables
 
-`pipeline/tables/<name>.sql`: one file per browser table, in the format already in `agents/web-app-spec.md` §7.2 — a header of `-- grain:`, `-- shape: rows|columns`, optional `-- scope:` (what is filtered), one `-- col <name> <class> <description>` per result column, then one `SELECT` over the views of §4.7, ending in `ORDER BY`. Adding a table is adding a file.
+`tools/pipeline/tables/<name>.sql`: one file per browser table, in the format already in `agents/web-app-spec.md` §7.2 — a header of `-- grain:`, `-- shape: rows|columns`, optional `-- scope:` (what is filtered), one `-- col <name> <class> <description>` per result column, then one `SELECT` over the views of §4.7, ending in `ORDER BY`. Adding a table is adding a file.
 
 Stage 6 fails if: a result column has no `-- col` line or the reverse; a class is not one of the four; a column passed through unchanged from a view carries a different class than `schema.csv` gives it; a result has a floating column that is not rounded; the result is not ordered; any rule of §8.3 is broken.
 
@@ -860,7 +860,7 @@ Two starter tables ship with the build so the contract is exercised. They are ne
   "snapshot": {
     "id": "<first 12 hex chars of inputs_sha256>",
     "inputs_sha256": "<§2.3>",
-    "reference_sha256": "<sha256 over pipeline/reference/*.csv, sorted by name>",
+    "reference_sha256": "<sha256 over tools/pipeline/reference/*.csv, sorted by name>",
     "sources": [
       {"source": "stanfood", "tier": 3, "kind": "third_party", "priority": 7,
        "files": 967, "bytes": 0, "first_date": "2024-03-27", "last_date": "2026-11-01",
@@ -908,13 +908,13 @@ Two starter tables ship with the build so the contract is exercised. They are ne
 
 - This pipeline is the only writer of `public/data/` and of `src/engine/data-types.ts` (lead's decision, 2026-11-10). `export.py` writes both in one run; `agents/web-app-spec.md` §8 fixes the format of `src/engine/data-types.ts` (`<PascalName>Row` interfaces plus a `Tables` map). The file carries a header saying it is generated and must not be edited by hand.
 - The web app's loader (`src/engine/Data.ts`) reads `catalog.json` and the table files and nothing else. Its `Catalog` type in `src/engine/Data.ts` mirrors §8.2 field for field; a change to §8.2 is a change to that type in the same commit.
-- Commands are exposed through the repo's single `justfile` (owned by the lead): `data-build`, `data-test`, `data-compare`, and for the later lanes `data-check`, `data-seed-off`, `diet-ingest`, `diet-checks`. Lanes document the shortcut beside the raw command in `pipeline/README.md` and do not create justfiles.
+- Commands are exposed through the repo's single `justfile` (owned by the lead): `data-build`, `data-test`, `data-compare`, and for the later lanes `data-check`, `data-seed-off`, `diet-ingest`, `diet-checks`. Lanes document the shortcut beside the raw command in `tools/pipeline/README.md` and do not create justfiles.
 
 ## 9. Validation of the unified tables
 
 ### 9.1 Regression against the old table (`checks/compare_to_old.py`)
 
-`uv run pipeline/checks/compare_to_old.py` reads `build/` and the old `data/unified/dishes.parquet` and writes `build/checks/compare_to_old.md`. The old table is a reference to diff against, not ground truth. Window: dates ≤ 2026-11-01. The old table's later rows are not compared: its 2026-11-02 rows were captured before that day's services and 11-03 → 11-08 are forecasts (2,399 rows). Join key `(date, hall, meal, dish_key)`.
+`uv run tools/pipeline/checks/compare_to_old.py` reads `data/build/` and the old `data/unified/dishes.parquet` and writes `data/build/checks/compare_to_old.md`. The old table is a reference to diff against, not ground truth. Window: dates ≤ 2026-11-01. The old table's later rows are not compared: its 2026-11-02 rows were captured before that day's services and 11-03 → 11-08 are forecasts (2,399 rows). Join key `(date, hall, meal, dish_key)`.
 
 The report has five parts.
 
@@ -948,7 +948,7 @@ Totals in the window: old 216,074; 215,690 in both; 384 old only; 379 new only; 
 
 Pass: `unexplained` is empty, or each of at most 50 rows is explained in writing by the builder; (c), (d) and (e) match or each deviation is explained.
 
-### 9.2 Invariant tests (`pipeline/tests/`, pytest)
+### 9.2 Invariant tests (`tools/pipeline/tests/`, pytest)
 
 Fixtures: `tests/fixtures/dining_data/` is a tiny synthetic tree in the real layout and formats, with invented dish names (no raw data is copied into the repo): 3 Stanfood days, a 40-line entree CSV spanning 2024-11-02 → 11-05, 1 NeilMin archive file, 3 collector files (one served, one forecast-only, one with an empty slot and a "Dining Hall Closed" item), 2 FlammingFrost files, 2 kevintran snapshots with overlapping windows, 1 Deanbarrow file; and `tests/fixtures/annotations/` with a 30-row ingredient table, 3 review verdicts and 1 owner decision. Tests run the whole build with `DINING_DATA_DIR` pointing there and output directories in `tmp_path`. No network, no clock, no sleeps.
 
@@ -962,32 +962,32 @@ Fixtures: `tests/fixtures/dining_data/` is a tiny synthetic tree in the real lay
 8. A service present in several sources keeps only the lowest-priority-number source's rows; the others appear in `other_sources`. `source_run_length` equals the hand-counted run in the fixture.
 9. Branner Breakfast is `unscheduled`; Casper Saturday Dinner is `scheduled` on 2025-05-03 and `unscheduled` on 2025-10-04; Stern Sunday Breakfast is `weekend_breakfast`; a Stern service on 2025-07-15 has `schedule_period = summer` and `schedule_status = unknown` with the seed, and `scheduled` once a fixture summer row with `status = served` is added; a service with no matching row is `unknown` and in the default scope; two overlapping schedule rows fail the build. `listing_era` changes exactly at 2024-06-24, 2025-09-20, 2026-01-29.
 10. An unknown hall label, an unknown tag token and a truncated JSON file each make the build fail with a message naming the file.
-11. Running the build twice gives byte-identical `public/data/` and identical row content in every `build/` table.
-12. The build leaves the fixture tree unchanged (file list and hashes before and after); `common.write_*` refuses a path inside `DINING_DATA_DIR`; no module under `pipeline/` except `annotate/seed_off.py` imports a network library.
+11. Running the build twice gives byte-identical `public/data/` and identical row content in every `data/build/` table.
+12. The build leaves the fixture tree unchanged (file list and hashes before and after); `common.write_*` refuses a path inside `DINING_DATA_DIR`; no module under `tools/pipeline/` except `annotate/seed_off.py` imports a network library.
 13. Every written table matches `schema.csv`; every `schema.csv` row names an existing column.
 14. Catalog: each table's `row_count` and `sha256` match its file; every column has one of the four classes; no key named like a timestamp; no exported string contains `convex.cloud`.
-15. Generic annotations: a labels file with a value outside the taxonomy, a duplicate key, an unknown method, or a changed hash for an active version fails stage 5; an empty `annotations/` passes.
+15. Generic annotations: a labels file with a value outside the taxonomy, a duplicate key, an unknown method, or a changed hash for an active version fails stage 5; an empty `data/annotations/` passes.
 16. Diet parsing: `"a, b (c, d), e (gluten-free)"` yields terms `a`, `c`, `d`, `e (gluten-free)`; a leading `"contains 2% or less of:"` label is dropped; unbalanced brackets do not raise.
 17. Diet roll-up, using the fixture ingredient table: a list with a `poultry` term is `no`/`no`; a list with only `dairy` is `yes`/`no`; an unclassified term gives `unknown`; flipping `honey_is_vegan` in a fixture policy file changes exactly the honey dish.
 18. Evidence levels: a dish with two lists that disagree is `varies` at level 2; the same dish on a row whose allergens exclude one list takes the other's label; a `no_list` dish with `MILK` is `det_vegan = no`, `det_vegetarian = unknown`.
 19. Precedence: owner decision beats everything; opposite deterministic and review labels give `no` with `det_vs_review`; a published tag is used only when both are silent; a `pork` dish tagged halal produces `halal_pork`.
-20. With no files under `annotations/diet/`, the build passes, every `final_*` is `unknown` or `published_tag`-based, and both worklists are non-empty.
+20. With no files under `data/annotations/diet/`, the build passes, every `final_*` is `unknown` or `published_tag`-based, and both worklists are non-empty.
 21. `ingest_model_output.py` rejects: a missing key, an extra line, a category outside the vocabulary, overlapping `contains`/`may_contain`, keys out of order; and it never overwrites a `human` row.
 
 ## 10. Build plan
 
 Size: about 2,100 lines of Python and SQL including tests (old pipeline: about 3,450). Rough budget: `common.py` 140; seven adapters 40–90 each (≈450); `reconcile.py` 80; `services.py` 150; `dishes.py` 100; `annotations.py` 110; `diet.py` 220; `annotate/` 200; `export.py` 150; `build.py` 40; checks 330; tests 400.
 
-**Lane A — unified tables.** Owns `pyproject.toml`, `uv.lock`, `pipeline/common.py`, `pipeline/reference/`, `pipeline/ingest/`, `reconcile.py`, `services.py`, `dishes.py`, `build.py`, `checks/compare_to_old.py`, the data fixtures and tests 1–13. Needs no annotation and starts immediately.
-Acceptance: `uv run pipeline/build.py` completes on the real data; `compare_to_old` passes (§9.1); tests pass; expected counts of §3.3 and §4 hold or are explained; no file under `DINING_DATA_DIR` changed.
+**Lane A — unified tables.** Owns `pyproject.toml`, `uv.lock`, `tools/pipeline/common.py`, `tools/pipeline/reference/`, `tools/pipeline/ingest/`, `reconcile.py`, `services.py`, `dishes.py`, `build.py`, `checks/compare_to_old.py`, the data fixtures and tests 1–13. Needs no annotation and starts immediately.
+Acceptance: `uv run tools/pipeline/build.py` completes on the real data; `compare_to_old` passes (§9.1); tests pass; expected counts of §3.3 and §4 hold or are explained; no file under `DINING_DATA_DIR` changed.
 The hall schedule starts as the 59 seed rows of §4.4. When `docs/research/04-hall-schedule-proposed.csv` lands, this lane copies it into `reference/hall_schedule.csv`, adds the report's summer and break dates to `calendar_periods.csv`, re-runs stage 3 and reports the change in `schedule_status` counts.
 **Use the strongest model.** This lane is correctness-critical: a wrong date shift, join or priority rule changes every number on the site and nothing crashes. It also needs judgment when the regression report shows a difference.
 
-**Lane B — delivery and EDA.** Owns `pipeline/annotations.py`, `annotations/variables.csv`, `pipeline/export.py`, `pipeline/tables/`, `public/data/`, the generated `src/engine/data-types.ts`, `checks/stanfood_agreement.py`, tests 14–15, and the `eda/` re-pointing of §11. Starts when lane A has committed `common.py`, `schema.csv` and the fixtures (first commit of lane A), and integrates when stage 4 exists.
+**Lane B — delivery and EDA.** Owns `tools/pipeline/annotations.py`, `data/annotations/variables.csv`, `tools/pipeline/export.py`, `tools/pipeline/tables/`, `public/data/`, the generated `src/engine/data-types.ts`, `checks/stanfood_agreement.py`, tests 14–15, and the `tools/eda/` re-pointing of §11. Starts when lane A has committed `common.py`, `schema.csv` and the fixtures (first commit of lane A), and integrates when stage 4 exists.
 Acceptance: adding a `.sql` file yields a JSON file and a catalog entry; `--check` detects a hand-edited output; the catalog validates against §8.2; no photo URL can be exported; the EDA scripts run against the new tables.
 A capable standard model is enough.
 
-**Lane C — diet.** Owns `pipeline/diet.py`, `pipeline/annotate/` (except `pipeline/annotate/label_app/`, which exists and is not this lane's to change), `annotations/diet/` (categories, policy, seed, prompts, the empty tables), `checks/diet_checks.py`, the annotation fixtures and tests 16–21. Starts when lane A's stage 2 exists; it can be the lane B builder's second job.
+**Lane C — diet.** Owns `tools/pipeline/diet.py`, `tools/pipeline/annotate/` (except `tools/pipeline/annotate/label_app/`, which exists and is not this lane's to change), `data/annotations/diet/` (categories, policy, seed, prompts, the empty tables), `checks/diet_checks.py`, the annotation fixtures and tests 16–21. Starts when lane A's stage 2 exists; it can be the lane B builder's second job.
 Code acceptance (no model needed): tests 16–21 pass; on the real data the worklists are produced and the ingredient worklist has about 1,680 terms after the seed is applied (§6.3); the lookup reproduces the measured coverage within a few terms; with empty annotations the build passes.
 Then, in order, as explicit steps: (1) lead runs the ingredient pass (34 batches) and its 10% second run, ingests; (2) build; lead runs the dish review (60–66 batches) and its second run, ingests; (3) build; `diet_checks.py` report; (4) owner hand-labels the fresh sample and works through `conflicts_for_owner.csv`.
 Annotation acceptance: every worklist empty or explained; gold-267 check shows no gold "no" turned "yes"; the ten known mislabeled dishes are in the conflict file; run-to-run agreement reported; owner-sample accuracy reported with intervals.
@@ -995,12 +995,12 @@ Annotation acceptance: every worklist empty or explained; gold-267 check shows n
 
 **Out of scope for all lanes**: any other adapter (maleeka, matmat202, mayahg); reading git history; network access outside `annotate/seed_off.py`; calling a model from code in this pass (the API route of §6.9 is specified, not built); changes to the collector; generic annotation variables beyond the scaffold; nutrition; the web app's loader (`src/engine/Data.ts`); choosing or designing aggregates beyond the two starter tables; editing `agents/web-app-spec.md`.
 
-## 11. What happens to `eda/`
+## 11. What happens to `tools/eda/`
 
-One toolchain: `eda/` uses the same environment (`pyproject.toml`; the inline `# /// script` headers are removed) and the same connection helper.
+One toolchain: `tools/eda/` uses the same environment (`pyproject.toml`; the inline `# /// script` headers are removed) and the same connection helper.
 
 - **Until lane A passes regression**: unchanged. The twelve scripts and `docs/research/03-eda.md` stay as the dated record of the old table (built 2026-11-02).
-- **Then, in lane B**: `eda/common.py` shrinks to a shim that imports `pipeline/common.py` (`data_dir`, `out_dir`, `connect`, `term`) and keeps only what is EDA-specific (`show`, the crude `name_protein` tagger). The scripts are re-pointed at the new views. Main renames: `d` → `menu`; `a` → `source_rows`; `cov` → `source_coverage`; `dish` → `dish_name`; `placeholder_like` → `is_placeholder`; `service_validity` → `schedule_status`; `provisional` gone; `own_collector` → `collector`; `date` is a DATE (`strftime` instead of `substr`); the ad-hoc "≥ 1,000 rows" high-frequency list in `06`, `09`, `12` → `is_always_on`; `inferred_vegetarian` / `inferred_vegan` → `final_vegetarian` / `final_vegan` (available once lane C's annotation steps have run; `det_*` before that).
+- **Then, in lane B**: `tools/eda/common.py` shrinks to a shim that imports `tools/pipeline/common.py` (`data_dir`, `out_dir`, `connect`, `term`) and keeps only what is EDA-specific (`show`, the crude `name_protein` tagger). The scripts are re-pointed at the new views. Main renames: `d` → `menu`; `a` → `source_rows`; `cov` → `source_coverage`; `dish` → `dish_name`; `placeholder_like` → `is_placeholder`; `service_validity` → `schedule_status`; `provisional` gone; `own_collector` → `collector`; `date` is a DATE (`strftime` instead of `substr`); the ad-hoc "≥ 1,000 rows" high-frequency list in `06`, `09`, `12` → `is_always_on`; `inferred_vegetarian` / `inferred_vegan` → `final_vegetarian` / `final_vegan` (available once lane C's annotation steps have run; `det_*` before that).
 - **Absorbed and deleted**: `04_stanfood.py` → `checks/stanfood_agreement.py`; `10_data_problems.py` → the defects table, the tests and `compare_to_old`; `11_collector_archive.py` → the collector adapter and `collector_slots` (a short query script may remain).
 - The numbers in `03-eda.md` are not regenerated; the report gets one line stating which build it describes.
 

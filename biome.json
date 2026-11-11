@@ -10,7 +10,7 @@
       "src/**",
       "tests/**",
       "e2e/**",
-      "scripts/**",
+      "tools/scripts/**",
       "public/scenes/**/*.json",
       "index.html",
       "*.ts",
