@@ -1,42 +1,39 @@
-# /// script
-# requires-python = ">=3.10"
-# dependencies = ["duckdb", "pandas", "pyarrow", "matplotlib"]
-# ///
 """Feasibility probe (NOT a finding): share of offerings that contain meat/fish, by month.
 
 Three definitions side by side, each for all halls and for Arrillaga only, with coverage:
-  A  pipeline `inferred_vegetarian = 'no'` over rows whose status is known (no + consistent_yes)
-  B  same as A, but dropping the high-frequency items (dish names with >= 1,000 rows overall)
+  A  pipeline `final_vegetarian = 'no'` over rows whose label is yes or no
+  B  same as A, but leaving out always-on rows (is_always_on: station items and staples)
   C  crude name-only tagger (common.name_protein) over the same rows as B
 Rows = offerings (one dish listed at one date x hall x meal); not servings, not consumption.
-Excluded everywhere: placeholder_like rows, provisional rows, services flagged hall_closed_per_hours /
-outside_published_hours.
+Rows: the default scope (in_default_scope), placeholders left out. A and B are empty until stage 5b
+has built the diet labels.
 
-    uv run eda/06_meat_first_pass.py [DATA_DIR]      # writes CSV + PNG to eda/out/ (or $EDA_OUT_DIR)
+    uv run eda/06_meat_first_pass.py      # writes CSV + PNG to build/eda/ (or $EDA_OUT_DIR)
 """
+import matplotlib
 import pandas as pd
 
-from common import connect, name_protein, out_dir, show
+from common import connect, has_diet_labels, name_protein, out_dir, show
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402  (after the backend is chosen)
 
 con = connect()
-con.execute("""
+VEG = "final_vegetarian" if has_diet_labels(con) else "NULL::VARCHAR"
+con.execute(f"""
 create temp table base as
-select date, substr(date,1,7) ym, hall, meal, dish, dish_key, source, inferred_vegetarian iv, vegetarian_basis vb
-from d
-where not placeholder_like and not provisional
-  and service_validity not in ('hall_closed_per_hours','outside_published_hours')
+select date, strftime(date, '%Y-%m') ym, hall, meal, dish_name dish, dish_key, source, {VEG} iv,
+       ingredients is not null own_ingredients, is_always_on is_hf
+from menu
+where not is_placeholder and in_default_scope
 """)
-con.execute("create temp table hf as select dish_key from d group by 1 having count(*) >= 1000")
-show(con, "High-frequency items (>= 1,000 rows overall) and their share of the pipeline's not-vegetarian rows", """
-select count(*) hf_names,
-       (select count(*) from base where dish_key in (select * from hf)) hf_rows,
-       (select count(*) from base) base_rows,
-       (select count(*) from base where iv='no' and dish_key in (select * from hf)) hf_notveg_rows,
-       (select count(*) from base where iv='no') notveg_rows
-from hf""")
-show(con, "The high-frequency items that the pipeline marks not vegetarian", """
+show(con, "Always-on rows and their share of the pipeline's not-vegetarian rows", """
+select count(distinct dish_key) filter (where is_hf) always_on_names, count(*) filter (where is_hf) always_on_rows, count(*) base_rows,
+       count(*) filter (where iv='no' and is_hf) always_on_notveg_rows, count(*) filter (where iv='no') notveg_rows
+from base""")
+show(con, "Always-on dishes that the pipeline marks not vegetarian", """
 select dish_key, count(*) n_rows, min(date) first_seen, max(date) last_seen
-from base where iv='no' and dish_key in (select * from hf) group by 1 order by 2 desc""")
+from base where iv='no' and is_hf group by 1 order by 2 desc, 1""")
 
 names = con.execute("select distinct dish from base").df()
 names["np"] = names.dish.map(name_protein)
@@ -47,13 +44,13 @@ sql = """
 select ym, {scope} scope,
   count(*) n_rows, count(distinct hall) halls, count(distinct date) dates,
   round(100.0*avg((source='stanfood')::int),1) pct_rows_stanfood,
-  round(100.0*avg((vb='ingredients')::int),1) pct_rows_own_ingredients,
+  round(100.0*avg(own_ingredients::int),1) pct_rows_own_ingredients,
   round(100.0*avg((iv='unknown')::int),1) pct_unknown,
-  round(100.0*sum((iv='no')::int)/nullif(sum((iv<>'unknown')::int),0),1) A_pipeline,
-  round(100.0*sum((iv='no' and not is_hf)::int)/nullif(sum((iv<>'unknown' and not is_hf)::int),0),1) B_pipeline_no_hf,
-  round(100.0*sum((name_meat and not is_hf)::int)/nullif(sum((not is_hf)::int),0),1) C_name_only_no_hf,
-  round(100.0*avg(is_hf::int),1) pct_rows_high_freq
-from (select b.*, n.name_meat, (b.dish_key in (select * from hf)) is_hf from base b join names n using (dish)) t
+  round(100.0*sum((iv='no')::int)/nullif(sum((iv in ('yes','no'))::int),0),1) A_pipeline,
+  round(100.0*sum((iv='no' and not is_hf)::int)/nullif(sum((iv in ('yes','no') and not is_hf)::int),0),1) B_pipeline_no_always_on,
+  round(100.0*sum((name_meat and not is_hf)::int)/nullif(sum((not is_hf)::int),0),1) C_name_only_no_always_on,
+  round(100.0*avg(is_hf::int),1) pct_rows_always_on
+from (select b.*, n.name_meat from base b join names n using (dish)) t
 {where} group by all order by 1
 """
 allh = con.execute(sql.format(scope="'all halls'", where="")).df()
@@ -66,14 +63,10 @@ print("\n## Monthly series (percent of offerings)\n", res.to_string(index=False)
 
 # name-only tagger vs the pipeline on rows that carry their OWN ingredient list (closest thing to truth)
 show(con, "Name-only tagger vs pipeline label on own-ingredient rows (rows)", """
-select (b.dish_key in (select * from hf)) high_freq_item, n.name_meat, b.iv, count(*) n_rows
-from base b join names n using (dish) where b.vb='ingredients' and b.iv<>'unknown' group by all order by 1,2,3""")
+select b.is_hf always_on, n.name_meat, b.iv, count(*) n_rows
+from base b join names n using (dish) where b.own_ingredients and b.iv in ('yes','no') group by all order by 1,2,3""")
 
 # ---- diagnostic figure: small multiples, one y-scale per panel, no dual axes
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
 BLUE, ORANGE, AQUA, INK, MUTED, SURFACE = "#2a78d6", "#eb6834", "#1baf7a", "#0b0b0b", "#52514e", "#fcfcfb"
 plt.rcParams.update({"font.size": 8, "axes.edgecolor": "#c9c8c2", "axes.labelcolor": MUTED, "xtick.color": MUTED,
                      "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
@@ -82,8 +75,8 @@ fig, axes = plt.subplots(3, 2, figsize=(10, 7.2), sharex=True)
 for j, (label, df) in enumerate([("All halls", allh), ("Arrillaga only", arr)]):
     x = pd.to_datetime(df.ym + "-15")
     ax = axes[0, j]
-    for col, c, lab in [("A_pipeline", BLUE, "A pipeline not-vegetarian"), ("B_pipeline_no_hf", ORANGE, "B same, minus high-frequency items"),
-                        ("C_name_only_no_hf", AQUA, "C name-only tagger, minus high-frequency items")]:
+    for col, c, lab in [("A_pipeline", BLUE, "A pipeline not-vegetarian"), ("B_pipeline_no_always_on", ORANGE, "B same, minus always-on rows"),
+                        ("C_name_only_no_always_on", AQUA, "C name-only tagger, minus always-on rows")]:
         ax.plot(x, df[col], color=c, lw=1.4, marker="o", ms=2.2, label=lab)
     ax.set_title(f"{label}: % of offerings classed as containing meat/fish", loc="left", color=INK, fontsize=9)
     ax.set_ylim(0, 45); ax.grid(axis="y", color="#e6e5df", lw=0.6)
@@ -91,7 +84,7 @@ for j, (label, df) in enumerate([("All halls", allh), ("Arrillaga only", arr)]):
     ax = axes[1, j]
     ax.plot(x, df.pct_rows_stanfood, color=BLUE, lw=1.4, label="rows from Stanfood")
     ax.plot(x, df.pct_rows_own_ingredients, color=ORANGE, lw=1.4, label="rows with own ingredient list")
-    ax.plot(x, df.pct_rows_high_freq, color=AQUA, lw=1.4, label="rows that are high-frequency items")
+    ax.plot(x, df.pct_rows_always_on, color=AQUA, lw=1.4, label="always-on rows")
     ax.set_title("What the rows are made of (% of rows)", loc="left", color=INK, fontsize=9)
     ax.set_ylim(0, 105); ax.grid(axis="y", color="#e6e5df", lw=0.6)
     if j == 0: ax.legend(frameon=False, fontsize=7, loc="center left")

@@ -52,6 +52,13 @@ def public_dir() -> Path:
     return _dir("DINING_PUBLIC_DIR", REPO / "public" / "data")
 
 
+def out_dir() -> Path:
+    """Where the EDA scripts write figures and CSVs: build/eda/, or the folder EDA_OUT_DIR names."""
+    directory = _dir("EDA_OUT_DIR", build_dir() / "eda")
+    output_path(directory).mkdir(exist_ok=True)
+    return directory
+
+
 def fail(message: str):
     """Stop the build. Anything unexpected ends here rather than being skipped."""
     raise SystemExit(f"BUILD FAILED: {message}")

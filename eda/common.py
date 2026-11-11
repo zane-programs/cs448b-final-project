@@ -1,56 +1,36 @@
-"""Shared helpers for the EDA scripts.
+"""Helpers for the EDA scripts: the pipeline's own connection and paths, plus what only the EDA uses.
 
-Every script in this folder is read-only over the data directory: it opens the parquet/CSV/JSON
-files in place and never writes there. Data directory = first CLI argument that is a directory,
-else $DINING_DATA_DIR, else ~/stanford-dining-data-exploration.
+The scripts query the tables the pipeline built in build/ (run `uv run pipeline/build.py` first),
+mostly the `menu` view: one row per offering (a dish listed at one date x hall x meal) with the
+facts of its service and its dish (docs/data-pipeline.md §4.7). They never write to the data
+directory; figures and CSVs go to out_dir(), which is build/eda/ unless EDA_OUT_DIR says otherwise.
+
+    uv run eda/02_coverage.py
 """
-from __future__ import annotations
-
-import os
 import re
-import sys
-from pathlib import Path
 
-import duckdb
-
-
-def data_dir() -> Path:
-    for arg in sys.argv[1:]:
-        if not arg.startswith("-") and Path(arg).expanduser().is_dir():
-            return Path(arg).expanduser()
-    return Path(os.environ.get("DINING_DATA_DIR", "~/stanford-dining-data-exploration")).expanduser()
+from pipeline import common
+from pipeline.common import build_dir, data_dir, out_dir, public_dir, term  # noqa: F401  (for the scripts)
 
 
-def out_dir(default: str = "out") -> Path:
-    """Where a script may write (figures, CSVs). Never inside the data directory."""
-    here = Path(__file__).resolve().parent
-    out = Path(os.environ.get("EDA_OUT_DIR", here / default)).expanduser().resolve()
-    if data_dir().resolve() in [out, *out.parents]:
-        raise SystemExit(f"refusing to write inside the data directory: {out}")
-    out.mkdir(parents=True, exist_ok=True)
-    return out
-
-
-# Academic term, same boundaries as pipeline/build_unified.py `academic_quarter`:
-# Fall Sep 15-Dec 31, Winter Jan 1-Mar 25, Spring Mar 26-Jun 15, Summer Jun 16-Sep 14.
-TERM_SQL = """
-create or replace macro term(dt) as (case
-  when substr(dt,6,5) >= '09-15' then substr(dt,1,4) || '-4Fall'
-  when substr(dt,6,5) <= '03-25' then substr(dt,1,4) || '-1Win'
-  when substr(dt,6,5) <= '06-15' then substr(dt,1,4) || '-2Spr'
-  else substr(dt,1,4) || '-3Sum' end)
-"""
-
-
-def connect() -> duckdb.DuckDBPyConnection:
-    """In-memory DuckDB with read-only views: d = dishes, a = all_source_rows, cov = coverage."""
-    u = data_dir() / "data" / "unified"
-    con = duckdb.connect(":memory:")
-    con.execute(f"create view d as select * from read_parquet('{u / 'dishes.parquet'}')")
-    con.execute(f"create view a as select * from read_parquet('{u / 'all_source_rows.parquet'}')")
-    con.execute(f"create view cov as select * from read_csv_auto('{u / 'coverage.csv'}')")
-    con.execute(TERM_SQL)
+def connect():
+    """common.connect(), after checking that the build has produced the menu view."""
+    con = common.connect()
+    if not con.execute("SELECT count(*) FROM information_schema.tables WHERE table_name = 'menu'").fetchall()[0][0]:
+        raise SystemExit(f"no built tables in {build_dir()}: run `uv run pipeline/build.py` first")
     return con
+
+
+def has_diet_labels(con) -> bool:
+    """True once stage 5b has put the diet labels (final_vegetarian, final_vegan, final_basis) on menu.
+
+    Before that, the scripts put NULL where a diet label would go, so they still run; the columns
+    that depend on it come out empty.
+    """
+    present = "final_vegetarian" in [column for column, *_ in con.execute("DESCRIBE menu").fetchall()]
+    if not present:
+        print("(diet labels not built yet, so the diet columns below are empty: stage 5b, pipeline/diet.py, builds them)")
+    return present
 
 
 def show(con, title: str, sql: str) -> None:
