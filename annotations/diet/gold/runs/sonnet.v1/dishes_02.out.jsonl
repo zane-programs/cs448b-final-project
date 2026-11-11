@@ -1,0 +1,20 @@
+{"dish_key": "honey mint lemonade", "justification": "Honey is named in the drink.", "contains": ["honey"], "vegetarian": "yes", "vegan": "no"}
+{"dish_key": "beef chili", "justification": "Beef is the named meat and the MILK code suggests a cheese or sour cream topping.", "contains": ["beef", "dairy"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "creamy corn & mushroom polenta", "justification": "Vegetable polenta with the MILK code for the creamy part.", "contains": ["dairy"], "vegetarian": "yes", "vegan": "no"}
+{"dish_key": "porchetta", "justification": "Porchetta is roast pork.", "contains": ["pork"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "\"chicken\" tinga", "justification": "Quotation marks around chicken mark a plant substitute, and there is no milk or egg code.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "blackened catfish", "justification": "Catfish is fish, as the FISH code confirms.", "contains": ["fish"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "cheddar cheese cornbread", "justification": "Cheese and a baked batter, with EGG and MILK codes.", "contains": ["dairy", "egg"], "vegetarian": "yes", "vegan": "no"}
+{"dish_key": "fried egg station", "justification": "Eggs are the product, with nothing meat named.", "contains": ["egg"], "vegetarian": "yes", "vegan": "no"}
+{"dish_key": "adalu", "justification": "Adalu is a Nigerian beans and sweet corn porridge, traditionally vegetarian, though cooks sometimes add dried fish or crayfish; no FISH or SHELLFISH code is recorded.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "pineapple mint agua fresca", "justification": "A fruit drink with sugar at most.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "spinach frittata", "justification": "A baked egg dish, with EGG and MILK codes.", "contains": ["egg", "dairy"], "vegetarian": "yes", "vegan": "no"}
+{"dish_key": "tofu shoyu poke", "justification": "Tofu replaces fish, with soy and sesame codes only.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "jamaican jackfruit", "justification": "Jackfruit is a plant, used as a meat substitute.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "italian braised beef", "justification": "Beef is the named meat.", "contains": ["beef"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "blat sandwich", "justification": "BLAT is bacon, lettuce, avocado and tomato, with EGG and MILK codes from mayonnaise and cheese or bread.", "contains": ["pork", "egg", "dairy"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "sliced tomato", "justification": "A raw vegetable.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "salmon meuniere", "justification": "Salmon is fish, and meuniere is floured and cooked in butter, matching the MILK and WHEAT codes.", "contains": ["fish", "dairy"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "arepas de choclo", "justification": "Sweet corn arepas, typically with cheese, matching the MILK code.", "contains": ["dairy"], "vegetarian": "yes", "vegan": "no"}
+{"dish_key": "plant-forward jerk tenders", "justification": "Plant-forward marks a plant-based tender, with soy and wheat from the protein.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "braised pork belly with eggs", "justification": "Pork belly and eggs are both named.", "contains": ["pork", "egg"], "vegetarian": "no", "vegan": "no"}

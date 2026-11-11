@@ -1,0 +1,50 @@
+{"term": "vermicelli noodles", "justification": "Vermicelli in a stir-fry with curry powder and sesame oil reads as rice vermicelli, a plant food.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "alternative milk", "justification": "A plant-based milk substitute, so no dairy.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "steamed broccoli", "justification": "A cooked vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chicken meat", "justification": "Chicken meat is poultry by name.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "unsure": false}
+{"term": "hot fudge sauce", "justification": "Hot fudge is normally made with butter or cream but the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy"], "unsure": false}
+{"term": "artificial flavors", "justification": "Synthetic flavouring, treated as nothing animal under the policy defaults.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "plant-forward chick’n", "justification": "Plant-forward and the spelling chick'n mark a plant-based chicken substitute.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "white rice pilaf", "justification": "Rice dish whose list shows vegetable base and oil; the name alone names nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chia seed puddings", "justification": "Chia puddings listed among allergen-free options and made with alternative milk, so nothing animal named.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "tamarind concentrate", "justification": "A fruit paste.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "capers", "justification": "Pickled flower buds, a plant.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "sauce mix", "justification": "A generic sauce mix inside a stock made from veal bones; neither the term nor the example says what the mix holds, so I cannot decide.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": true}
+{"term": "meatless \"beef\" strips", "justification": "Meatless and quoted beef mark a plant substitute.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "mirin", "justification": "Rice wine seasoning, an alcohol but not animal.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "caramel sauce", "justification": "Caramel sauce is usually made with cream or butter but the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy"], "unsure": false}
+{"term": "carrot extractives", "justification": "A vegetable colour extract.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "red pepper flakes", "justification": "A dried spice.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "vegetarian base", "justification": "A base labelled vegetarian, so no meat; dairy is not implied by the name.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "strawberries", "justification": "A fruit.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "natural flavor", "justification": "Natural flavours count as nothing animal under the policy defaults.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "tomato paste", "justification": "Concentrated tomato.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "mixed tocopherols", "justification": "Vitamin E antioxidant, plant-derived.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "pectin", "justification": "A fruit-derived gelling agent.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "five spice powder", "justification": "A spice blend.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chef's choice soup of the day", "justification": "A menu placeholder for a soup, not an ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "telera roll", "justification": "A bread roll; enriched breads can include milk or egg and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "unsure": false}
+{"term": "hummus", "justification": "Chickpea and tahini spread.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chef's choice composed salad", "justification": "A menu placeholder for a salad, not an ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chef's line gluten-free bread", "justification": "A bread; gluten-free breads often use egg or milk and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "unsure": false}
+{"term": "whole cuminseed", "justification": "A spice.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "fermented flavor powder", "justification": "A flavour powder listed beside yeast extract; counted with natural flavours as nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "marinara sauce", "justification": "Marinara is a tomato sauce that is meatless by definition.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "fd&c yellow no 5", "justification": "A synthetic dye.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "soy sauce powder", "justification": "Dried soy sauce, soy and wheat.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "jalapeno", "justification": "A chili pepper.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "cultured wheat flour", "justification": "Wheat flour fermented with bacterial culture as a preservative, plant based.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "carrots julienne", "justification": "Cut carrots.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "granola", "justification": "Granola is often bound with honey and sometimes has dairy, and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["honey"], "unsure": false}
+{"term": "mushroom seasoning", "justification": "A mushroom-based seasoning, plant or fungal.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "leavings", "justification": "Looks like a misspelling of leavening agents, which are mineral or microbial.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "beef pork salami", "justification": "Salami named for both beef and pork.", "is_ingredient": true, "contains": ["beef", "pork"], "may_contain": [], "unsure": false}
+{"term": "olive/canola oil blend", "justification": "Vegetable oils.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "and onions", "justification": "A sentence fragment from a list of sandwich fixings.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "pasta", "justification": "Pasta is plant based but some types contain egg and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["egg"], "unsure": false}
+{"term": "such as ramps. ** no root vegetables/tubers: this includes potatoes of any variety", "justification": "A fragment of an allergen-free note, not an ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "mixed vegetables", "justification": "Vegetables.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "green olive", "justification": "A fruit.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "sub \"butter\"", "justification": "Sub and quoted butter mark a butter substitute.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "poblano chili", "justification": "A chili pepper.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "provolone", "justification": "A cheese, made from milk.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "unsure": false}
