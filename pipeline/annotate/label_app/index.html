@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Label</title>
+<title>Review</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   body { font: 18px/1.4 system-ui, sans-serif; color: #111; background: #fff; margin: 0; }
@@ -25,7 +25,10 @@
   table { border-collapse: collapse; width: 100%; text-align: left; font-size: 15px; }
   td, th { border-bottom: 1px solid #ddd; padding: 4px 8px; }
   tr.row { cursor: pointer; } tr.row:hover { background: #eef; }
-  .hidden { display: none; }
+  .proposed { font-size: 30px; font-weight: 700; margin: 22px 0 4px; padding: 8px; background: #eef4ff; }
+  .why { font-size: 14px; color: #555; margin: 2px 0; }
+  .earlier { font-size: 16px; color: #804000; margin: 6px 0; }
+  .corrected { background: #fff0e0; }
 </style>
 </head>
 <body>
@@ -50,7 +53,7 @@ const VALUE_CHOICES = { "1": ["yes", "yes"], "2": ["no", "no"], "3": ["varies", 
 
 let task, items = [], labels = {}, skipped = new Set();
 let idx = 0, view = "item", contains = new Set(), may = new Set(), variable = null;
-let draftNote = "", showLegend = false, busy = false, filter = "";
+let draftNote = "", showLegend = false, busy = false, filter = "", touched = false;
 
 const $ = (id) => document.getElementById(id);
 
@@ -58,7 +61,7 @@ const $ = (id) => document.getElementById(id);
 async function load() {
   const state = await (await fetch("/api/state")).json();
   task = state.task; items = state.items; labels = state.labels;
-  document.title = "Label: " + task;
+  document.title = "Review: " + task;
   idx = firstUnlabelled(0);
   view = idx >= items.length ? "end" : "item";
   openItem(idx);
@@ -73,13 +76,15 @@ function firstUnlabelled(from) {
 function openItem(i) {
   idx = i;
   const saved = labels[i];
-  draftNote = saved ? saved.note : "";
-  contains = new Set(); may = new Set(); variable = items[i] ? items[i].variable : null;
-  if (saved && task === "ingredients") {
-    split(saved.contains).forEach((c) => contains.add(c));
-    split(saved.may_contain).forEach((c) => may.add(c));
+  const item = items[i];
+  draftNote = saved ? (saved.reason || saved.note || "") : "";
+  contains = new Set(); may = new Set(); variable = item ? item.variable : null; touched = false;
+  // Toggles start from the saved final label, else from the model's proposal.
+  const start = saved || (item && item.proposal);
+  if (start && task !== "conflicts") {
+    split(start.contains).forEach((c) => contains.add(c));
+    split(start.may_contain).forEach((c) => may.add(c));
   }
-  if (saved && task === "dishes") split(saved.contains).forEach((c) => contains.add(c));
   if (saved && task === "conflicts") variable = saved.variable;
   render();
 }
@@ -116,24 +121,39 @@ function render() {
   if (task === "ingredients") renderIngredient(root, item);
   if (task === "dishes") renderDish(root, item);
   if (task === "conflicts") renderConflict(root, item);
+  else renderProposal(root, item);
   root.append(savedLine());
   root.append(buttonRow());
-  const note = el("input"); note.id = "note"; note.placeholder = "note (N), Enter to return";
+  const note = el("input"); note.id = "note"; note.placeholder = task === "conflicts" ? "note (N), Enter to return" : "why (optional)  (N), Enter to return";
   note.value = draftNote;
   note.oninput = () => { draftNote = note.value; };
   root.append(note);
 }
 
+function renderProposal(root, item) {
+  const p = item.proposal;
+  if (!p) {
+    root.append(el("div", "No proposal: label this one from scratch.", "why"));
+  } else {
+    root.append(el("div", "Proposed: " + describe(p), "proposed"));
+    root.append(el("div", "by " + p.proposed_by + (p.justification ? ": " + p.justification : ""), "why"));
+  }
+  if (item.earlier) root.append(el("div", "Your earlier label: " + describe(item.earlier), "earlier"));
+}
+
 function savedLine() {
-  const d = el("div", labels[idx] ? "Already saved: " + summary(labels[idx]) + "  (press a key to change)" : "");
+  const d = el("div", labels[idx] ? `Already saved (${labels[idx].verdict || "ruled"}): ${describe(labels[idx])}. Enter or the right arrow moves on.` : "");
   d.id = "saved";
   return d;
 }
 
 function progressText() {
-  if (view === "table") return Object.keys(labels).length + " labelled of " + items.length;
-  return Math.min(idx + 1, items.length) + " / " + items.length;
+  if (view === "table") return Object.keys(labels).length + " reviewed of " + items.length;
+  const n = Math.min(idx + 1, items.length) + " / " + items.length;
+  return task === "conflicts" ? n : n + " \u00b7 " + countVerdict("corrected") + " corrected";
 }
+
+function countVerdict(v) { return Object.values(labels).filter((r) => r.verdict === v).length; }
 
 function renderIngredient(root, item) {
   root.append(big(item.term));
@@ -184,10 +204,11 @@ function catButton(letter, id, label) {
 
 function buttonRow() {
   const row = el("div");
+  if (task !== "conflicts") row.append(button("A  agree", agree), el("br"));
   if (task !== "conflicts") for (const [l, id, label] of CATS) row.append(catButton(l, id, label));
   if (task === "ingredients") {
     row.append(el("br"), button("Space  nothing animal", saveNothingAnimal),
-      button("Enter  save", () => saveIngredient(true, false, true)),
+      button("Enter  save (agree if unchanged)", enter),
       button("X  not an ingredient", () => saveIngredient(false, false)),
       button("U  unsure", () => saveIngredient(true, true)));
   }
@@ -201,7 +222,7 @@ function buttonRow() {
     for (const k of ["1", "2", "3", "4"]) row.append(button(k + "  " + VALUE_CHOICES[k][0], () => saveConflict(k)));
     row.append(button("0  skip", skip));
   }
-  row.append(el("br"), button("Z  back", back), button("N  note", () => $("note").focus()),
+  row.append(el("br"), button("Z  back", back), button("\u2192  next", next), button("N  why", () => $("note").focus()),
              button("T  table", () => setView("table")), button("?  legend", toggleLegend));
   return row;
 }
@@ -209,6 +230,7 @@ function buttonRow() {
 // ---------- actions ----------
 function toggle(id, isMay) {
   if (task === "conflicts") return;
+  touched = true;
   const [keep, other] = isMay && task === "ingredients" ? [may, contains] : [contains, may];
   other.delete(id);
   keep.has(id) ? keep.delete(id) : keep.add(id);
@@ -252,6 +274,26 @@ function saveIngredient(isIngredient, unsure, needsToggle) {
   post({ is_ingredient: isIngredient, unsure, contains: [...contains], may_contain: [...may] });
 }
 
+// A or Enter on an unchanged card: the proposal becomes the final label.
+function agree() {
+  if (task === "conflicts" || !items[idx].proposal) return;
+  post({ agree: true });
+}
+
+function enter() {
+  const item = items[idx];
+  if (labels[idx] && !touched) return next();       // already saved and unchanged: just move on
+  if (item.proposal && !touched) return agree();
+  if (task === "ingredients") return saveIngredient(true, false, true);
+  if (task === "dishes") return agree();
+}
+
+function next() {
+  view = "item";
+  if (idx + 1 >= items.length) { idx = items.length; view = "end"; render(); }
+  else openItem(idx + 1);
+}
+
 // Space always means "contains nothing animal", even if toggles are on (e.g. when redoing an item).
 function saveNothingAnimal() {
   post({ is_ingredient: true, unsure: false, contains: [], may_contain: [] });
@@ -275,25 +317,31 @@ function setView(v) {
 function toggleLegend() { showLegend = !showLegend; render(); }
 
 // ---------- text ----------
-function summary(row) {
+function pretty(list) { return split(list).map((c) => c.replace(/_/g, " ")).join("; "); }
+
+// One plain phrase for a label: works for proposals, saved rows and earlier hand labels.
+function describe(row, prefix) {
+  prefix = prefix || "";
+  const get = (f) => row[prefix + f];
   if (task === "ingredients") {
-    if (row.is_ingredient === "false") return "not an ingredient";
-    let s = row.contains || "nothing animal";
-    if (row.may_contain) s += " (may: " + row.may_contain + ")";
-    return row.unsure === "true" ? s + " [unsure]" : s;
+    if (get("is_ingredient") === "false") return "not an ingredient";
+    let s = get("contains") ? "contains " + pretty(get("contains")) : "contains nothing animal";
+    if (get("may_contain")) s += "; may contain " + pretty(get("may_contain"));
+    return get("unsure") === "true" ? s + " (unsure)" : s;
   }
   if (task === "dishes") {
-    const s = `veg=${row.vegetarian} vegan=${row.vegan}`;
-    return row.contains ? s + " contains " + row.contains : s;
+    const hit = Object.values(DISH_CHOICES).find((c) => c[1] === get("vegetarian") && c[2] === get("vegan"));
+    const s = hit ? hit[0] : `vegetarian ${get("vegetarian")}, vegan ${get("vegan")}`;
+    return get("contains") ? s + " \u2014 contains " + pretty(get("contains")) : s;
   }
   return `${row.variable}: ${row.value}`;
 }
 
 function legendText() {
-  const common = "Z/Backspace back | N note | T table | ? help";
+  const common = "Z/Backspace back | arrow-right next | N " + (task === "conflicts" ? "note" : "why") + " | T table | ? help";
   let keys = "";
-  if (task === "ingredients") keys = "Space nothing animal | letters toggle (Shift = may contain) then Enter save | X not an ingredient | U unsure | ";
-  if (task === "dishes") keys = "1 vegan | 2 veg | 3 veg, vegan unclear | 4 not veg | 5 cannot tell | 6 varies | letters = contains | ";
+  if (task === "ingredients") keys = "A/Enter agree | to correct: letters toggle (Shift = may contain) then Enter | Space nothing animal | X not an ingredient | U unsure | ";
+  if (task === "dishes") keys = "A/Enter agree | to correct: 1 vegan | 2 veg | 3 veg, vegan unclear | 4 not veg | 5 cannot tell | 6 varies (letters first = contains) | ";
   if (task === "conflicts") keys = "V vegetarian / G vegan (if asked) | 1 yes | 2 no | 3 varies | 4 unknown | 0 skip | ";
   let text = keys + common;
   if (showLegend) text += "   ||   " + CATS.map(([l, , n]) => l.toUpperCase() + "=" + n).join(", ");
@@ -303,20 +351,26 @@ function legendText() {
 // ---------- table view ----------
 function renderTable(root) {
   const rows = Object.keys(labels).map(Number).sort((a, b) => a - b);
-  const kinds = [...new Set(rows.map((i) => summary(labels[i])))].sort();
+  const review = task !== "conflicts";
+  const kinds = review ? ["agree", "corrected", "labelled"] : [...new Set(rows.map((i) => describe(labels[i])))].sort();
   const sel = el("select");
-  sel.append(new Option("(all labels)", ""));
+  sel.append(new Option(review ? "(all verdicts)" : "(all labels)", ""));
   for (const k of kinds) sel.append(new Option(k, k));
   sel.value = filter;
   sel.onchange = () => { filter = sel.value; render(); };
   root.append(sel, button("T  back", () => setView(idx >= items.length ? "end" : "item")));
   const table = el("table");
   for (const i of rows) {
-    const s = summary(labels[i]);
-    if (filter && s !== filter) continue;
-    const tr = el("tr", undefined, "row");
+    const row = labels[i];
+    if (filter && (review ? row.verdict : describe(row)) !== filter) continue;
+    const tr = el("tr", undefined, "row" + (row.verdict === "corrected" ? " corrected" : ""));
     const name = items[i].term || items[i].dish_name;
-    tr.append(el("td", name), el("td", s), el("td", labels[i].note || ""));
+    if (review) {
+      const text = row.verdict === "corrected" ? describe(row, "proposed_") + "  \u2192  " + describe(row) : describe(row);
+      tr.append(el("td", name), el("td", row.verdict), el("td", text), el("td", row.reason || ""));
+    } else {
+      tr.append(el("td", name), el("td", describe(row)), el("td", row.note || ""));
+    }
     tr.onclick = () => { view = "item"; openItem(i); };
     table.append(tr);
   }
@@ -336,7 +390,9 @@ document.addEventListener("keydown", (e) => {
   if (k === "?" ) return toggleLegend();
   if (view === "table") return;
   if (k === "z" || e.key === "Backspace") return back();
+  if (e.key === "ArrowLeft") return back();
   if (view === "end" || idx >= items.length) return;
+  if (e.key === "ArrowRight") return next();
   if (k === "n") { e.preventDefault(); return $("note").focus(); }
   if (task === "ingredients") return ingredientKey(e, k);
   if (task === "dishes") return dishKey(e, k);
@@ -348,8 +404,9 @@ function categoryFor(k) { const c = CATS.find((c) => c[0] === k); return c && c[
 function ingredientKey(e, k) {
   const cat = categoryFor(k);
   if (cat) return toggle(cat, e.shiftKey);
-  if (e.key === " ") { e.preventDefault(); saveNothingAnimal(); }
-  else if (e.key === "Enter") saveIngredient(true, false, true);
+  if (k === "a") agree();
+  else if (e.key === " ") { e.preventDefault(); saveNothingAnimal(); }
+  else if (e.key === "Enter") enter();
   else if (k === "x") saveIngredient(false, false);
   else if (k === "u") saveIngredient(true, true);
 }
@@ -357,7 +414,9 @@ function ingredientKey(e, k) {
 function dishKey(e, k) {
   const cat = categoryFor(k);
   if (cat) return toggle(cat, false);
-  if (DISH_CHOICES[k]) saveDish(k);
+  if (k === "a") agree();
+  else if (e.key === "Enter") enter();
+  else if (DISH_CHOICES[k]) saveDish(k);
 }
 
 function conflictKey(k) {

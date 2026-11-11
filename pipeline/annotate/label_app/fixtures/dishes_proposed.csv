@@ -1,0 +1,8 @@
+dish_key,vegetarian,vegan,contains,method,justification,confidence
+pasta bolognese,no,no,beef,sonnet-demo,Ground beef is listed.,high
+garden salad,yes,yes,,sonnet-demo,Only vegetables listed.,high
+mystery stew,cannot_tell,cannot_tell,,sonnet-demo,No ingredient list.,low
+mac and cheese,yes,no,dairy,sonnet-demo,Cheese and butter but no meat.,high
+tofu stir fry,yes,yes,,sonnet-demo,Tofu and vegetables.,medium
+minestrone,yes,cannot_tell,,sonnet-demo,Soup base may contain animal products.,medium
+clam chowder,yes,no,dairy,sonnet-demo,Cream-based soup.,medium

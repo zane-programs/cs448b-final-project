@@ -1,0 +1,9 @@
+term,is_ingredient,contains,may_contain,unsure,annotator,date,stratum,note
+vegetable soup base,true,,dairy,false,sonnet-demo,2026-11-01,,Plant stock but some bases contain milk solids.
+natural flavors,true,,meat_unspecified;dairy,true,sonnet-demo,2026-11-01,,Source of the flavour is not stated.
+gelatin,true,other_animal,,false,sonnet-demo,2026-11-01,,Gelatin comes from animal collagen.
+chicken stock,true,beef,,false,sonnet-demo,2026-11-01,,Stock is a meat product.
+see label for details,false,,,false,sonnet-demo,2026-11-01,,A fragment not an ingredient.
+butter,true,dairy,,false,sonnet-demo,2026-11-01,,Butter is milk fat.
+carmine,true,,,false,sonnet-demo,2026-11-01,,A food colouring.
+tofu,true,,,false,sonnet-demo,2026-11-01,,Soy curd.
