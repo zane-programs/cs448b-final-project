@@ -1,4 +1,4 @@
-// The geometry of the debug view (src/engine/debug-math.ts): the outlines it draws and what the pick tool
+// The geometry of the debug view (lib/debug/debug-math.ts): the outlines it draws and what the pick tool
 // copies. What it draws on a real GPU, and a real click, are tested in e2e/smoke.spec.ts.
 
 import { Quaternion, Vector3 } from "three";

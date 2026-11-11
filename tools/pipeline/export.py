@@ -8,7 +8,7 @@ the contract below and writes public/data/<name>.json. Then it writes
     public/data/catalog.json   what the data is: the snapshot it was built from, every source with
                                its credit line, the annotation files, and each table's columns with
                                type, nullability, provenance class and description
-    src/engine/data-types.ts          one TypeScript row interface per table, made from the same catalog,
+    src/data/data-types.ts          one TypeScript row interface per table, made from the same catalog,
                                so the web app's types and the files cannot drift apart
 
 A table file (the format of agents/web-app-spec.md §7.2):
@@ -31,7 +31,7 @@ contains the Stanfood photo host (owner decision: photos never leave the build t
 
 Reads   the build tables through common.connect(), data/build/1_inputs.json, data/build/5_annotation_eval.json,
         tools/pipeline/reference/, data/annotations/, tools/pipeline/tables/*.sql
-Writes  public/data/<table>.json, public/data/catalog.json, src/engine/data-types.ts
+Writes  public/data/<table>.json, public/data/catalog.json, src/data/data-types.ts
 """
 import csv
 import hashlib
@@ -72,7 +72,7 @@ def tables_dir() -> Path:
 
 
 def data_types_path() -> Path:
-    return Path(os.environ.get("DINING_DATA_TYPES", common.REPO / "src" / "engine" / "data-types.ts")).resolve()
+    return Path(os.environ.get("DINING_DATA_TYPES", common.REPO / "src" / "data" / "data-types.ts")).resolve()
 
 
 def json_text(value) -> str:
@@ -311,7 +311,7 @@ def snapshot(con) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------
-# src/engine/data-types.ts, in the format of agents/web-app-spec.md §8.
+# src/data/data-types.ts, in the format of agents/web-app-spec.md §8.
 # ---------------------------------------------------------------------------------------------
 def typescript(catalog: dict) -> str:
     def doc(text: str) -> str:  # text inside /** ... */

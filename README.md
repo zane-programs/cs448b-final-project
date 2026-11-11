@@ -41,7 +41,7 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just data-build` | `uv run tools/pipeline/build.py` | Rebuild the unified dining tables into `data/build/` (reads the raw data, never writes it) |
 | `just data-test` | `uv run pytest tools/pipeline/tests` | Pipeline tests on small committed fixtures |
 | `just data-compare` | `uv run tools/pipeline/checks/compare_to_old.py` | Regression report against the old pipeline's table |
-| `just data-export` | `uv run tools/pipeline/export.py` | Rewrite `public/data/` and `src/engine/data-types.ts` from `data/build/` |
+| `just data-export` | `uv run tools/pipeline/export.py` | Rewrite `public/data/` and `src/data/data-types.ts` from `data/build/` |
 | `just data-check` | `uv run tools/pipeline/build.py --check` | Fail if the committed data files differ from what `data/build/` produces |
 | `just data-agreement` | `uv run tools/pipeline/checks/stanfood_agreement.py` | Report: Stanfood against the official menus of the same services |
 | `just diet-checks` | `uv run tools/pipeline/checks/diet_checks.py` | Report: the diet labels against the reference labels, into `data/build/checks/diet.md` |
