@@ -17,7 +17,7 @@ The official menu site (<https://rdeapps.stanford.edu/dininghallmenu/>) shows to
 | `just collect-pull` | `collector/pull_collected.sh` | Copies the `collected-data` branch into `collected/` for the next `just data-build` |
 | `just collect-official --out DIR` | `uv run collector/collect_official.py --out DIR` | One sweep of the official site into `DIR` (add `--only-hall Arrillaga`, `--only-meal Lunch`, `--only-date 2026-11-10`; each repeatable) |
 | `just collect-stanfood --out DIR` | `uv run collector/collect_stanfood.py --out DIR` | Today's Stanfood menu into `DIR` (`--date D`, repeatable, or `--from D` for every day from `D` to today) |
-| | `uv run --with requests --with beautifulsoup4 python -m pytest collector/tests` | The collectors' tests |
+| `just collect-test` | `uv run --with requests --with beautifulsoup4 python -m pytest collector/tests` | The collectors' tests |
 
 The scripts declare their two libraries inline, so `uv` is all they need. You rarely run them by hand: the Action does. A local run is for checking something, into a scratch folder, never into `collected/` (the next pull replaces that folder).
 
