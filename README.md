@@ -37,10 +37,10 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just assets-pull` | `pnpm assets:pull` | Download the development scan files |
 | `just build-rad INPUT` | `scripts/build-rad.sh INPUT` | Convert a trained splat into a streamable `.rad` |
 | **Labelling** | | |
-| `just label-ingredients` | `uv run pipeline/annotate/label_app/server.py ingredients` | Hand-label ingredient terms |
-| `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` | Hand-label dishes |
+| `just label-ingredients` | `uv run pipeline/annotate/label_app/server.py ingredients` | Review proposed labels for ingredient terms: agree or correct |
+| `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` | Review proposed vegetarian / vegan labels for dishes |
 | `just label-conflicts` | `uv run pipeline/annotate/label_app/server.py conflicts` | Rule on label conflicts |
-| `just label-demo TASK` | the same, on made-up sample items | Try the labelling page |
+| `just label-demo TASK` | the same, on made-up sample items | Try the review page |
 
 More shortcuts (data pipeline, capture processing, the iOS capture app) are added to this table as
 those parts land.

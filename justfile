@@ -78,12 +78,12 @@ build-rad INPUT *FLAGS:
 
 # ---------------------------------------------------------------------------------------------
 
-# Hand-label ingredient terms (keyboard-driven local page; labels save as you go)
+# Review proposed labels for ingredient terms: one key to agree, or correct (saves as you go)
 [group('labelling')]
 label-ingredients *ARGS:
     uv run pipeline/annotate/label_app/server.py ingredients {{ ARGS }}
 
-# Hand-label dishes as vegetarian / vegan
+# Review proposed vegetarian / vegan labels for dishes
 [group('labelling')]
 label-dishes *ARGS:
     uv run pipeline/annotate/label_app/server.py dishes {{ ARGS }}
@@ -93,9 +93,11 @@ label-dishes *ARGS:
 label-conflicts *ARGS:
     uv run pipeline/annotate/label_app/server.py conflicts {{ ARGS }}
 
-# Try the labelling page on made-up items: just label-demo dishes  (or ingredients, conflicts)
+# Try the review page on made-up items: just label-demo dishes  (or ingredients, conflicts)
 [group('labelling')]
 label-demo TASK="ingredients":
     uv run pipeline/annotate/label_app/server.py {{ TASK }} \
       --in pipeline/annotate/label_app/fixtures/{{ TASK }}_sample.{{ if TASK == "conflicts" { "csv" } else { "jsonl" } }} \
+      --proposed pipeline/annotate/label_app/fixtures/{{ TASK }}_proposed.csv \
+      --earlier pipeline/annotate/label_app/fixtures/{{ TASK }}_earlier.csv \
       --out build/label-demo/{{ TASK }}.csv

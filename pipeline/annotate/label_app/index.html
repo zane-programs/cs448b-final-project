@@ -301,7 +301,12 @@ function saveNothingAnimal() {
 
 function saveDish(k) {
   const [, vegetarian, vegan] = DISH_CHOICES[k];
-  post({ vegetarian, vegan, contains: [...contains] });
+  // The category toggles start from the proposal. If the reviewer picks a different verdict
+  // without touching them, the proposal's "contains" no longer describes their answer, so it is
+  // dropped rather than saved as, say, "vegan, contains poultry".
+  const start = labels[idx] || (items[idx] && items[idx].proposal);
+  const sameVerdict = start && start.vegetarian === vegetarian && start.vegan === vegan;
+  post({ vegetarian, vegan, contains: touched || sameVerdict ? [...contains] : [] });
 }
 
 function saveConflict(k) {
