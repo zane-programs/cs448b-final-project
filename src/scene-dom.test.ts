@@ -5,7 +5,7 @@ import type * as d3 from "d3";
 import * as THREE from "three";
 import { beforeEach, describe, expect, test } from "vitest";
 import { createSceneDocument, type SceneNode } from "./scene-dom";
-import type { SceneSelection } from "./types";
+import type { Anchor, SceneSelection } from "./types";
 
 interface Row {
   id: string;
@@ -31,6 +31,32 @@ function expectObjectsToMirrorNodes(node: SceneNode) {
 }
 
 describe("joins and structure", () => {
+  test("the anchor join in app.ts makes one positioned, selectable group per anchor", () => {
+    const anchors: Pick<Anchor, "id" | "type" | "position" | "quaternion">[] = [
+      { id: "S03", type: "station", position: [4.2, 0.9, -2.5], quaternion: [0, 0, 0, 1] },
+      { id: "S03-W2", type: "tray_well", position: [4, 1, -2], quaternion: [0, 1, 0, 0] },
+    ];
+    const join = () =>
+      scene
+        .selectAll<d3.BaseType, (typeof anchors)[number]>("group.anchor")
+        .data(anchors, (d) => d.id)
+        .join("group")
+        .attr("id", (d) => d.id)
+        .attr("class", (d) => `anchor ${d.type}`)
+        .attr("position", (d) => d.position)
+        .attr("quaternion", (d) => d.quaternion);
+    join();
+    join(); // a second run finds the same nodes and adds none
+
+    expect(childIds()).toEqual(["S03", "S03-W2"]);
+    const well = scene.select("#S03-W2");
+    expect(well.datum()).toBe(anchors[1]);
+    expect(scene.selectAll(".tray_well").nodes()).toEqual([well.node()]);
+    expect(nodeOf(well).object.position.toArray()).toEqual([4, 1, -2]);
+    expect(nodeOf(well).object.quaternion.toArray()).toEqual([0, 1, 0, 0]);
+    expect(nodeOf(well).object.parent).toBe(root.object);
+  });
+
   test("a keyed join enters, updates, exits and reorders, and the three.js scene follows", () => {
     const draw = (data: Row[]) =>
       scene
