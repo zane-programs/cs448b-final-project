@@ -3,20 +3,21 @@ import { defineConfig } from "@playwright/test";
 // Browser tests (docs/architecture.md §11), in two projects:
 //
 //   smoke     e2e/smoke.spec.ts: the whole app, mounted by index.html, from the production build.
-//   harness   e2e/harness.spec.ts: the renderer and scene loader alone, on the dev-only page
-//             e2e/harness/, which the production build does not contain, so it uses the dev server.
+//   dev       pages the production build does not contain, so they use the dev server:
+//             e2e/harness.spec.ts, the renderer and scene loader alone (e2e/harness/), and
+//             e2e/embed.spec.ts, two instances on a scrolling page (e2e/embed/).
 //
 // Each project has its own server on a fixed port. strictPort and reuseExistingServer: false make
 // a busy port an error, never a silent test of some other checkout's server.
 const SMOKE_PORT = 4310;
-const HARNESS_PORT = 4311;
+const DEV_PORT = 4311;
 
 export default defineConfig({
   testDir: "e2e",
   // One browser at a time: the GPU tests share the machine with whoever is using it.
   workers: 1,
-  // Spark builds its levels of detail in a worker before it draws anything, which takes seconds
-  // at background priority. Tests poll for pixels, so these are ceilings, not waits.
+  // Spark draws nothing until a worker has sorted the splats, which can take seconds at background
+  // priority. Tests poll for pixels, so these are ceilings, not waits.
   timeout: 90_000,
   expect: { timeout: 30_000 },
   use: {
@@ -33,9 +34,9 @@ export default defineConfig({
       use: { baseURL: `http://localhost:${SMOKE_PORT}/` },
     },
     {
-      name: "harness",
-      testMatch: "harness.spec.ts",
-      use: { baseURL: `http://localhost:${HARNESS_PORT}/` },
+      name: "dev",
+      testMatch: ["harness.spec.ts", "embed.spec.ts"],
+      use: { baseURL: `http://localhost:${DEV_PORT}/` },
     },
   ],
   webServer: [
@@ -46,8 +47,8 @@ export default defineConfig({
       timeout: 180_000,
     },
     {
-      command: `pnpm dev --port ${HARNESS_PORT} --strictPort`,
-      url: `http://localhost:${HARNESS_PORT}/`,
+      command: `pnpm dev --port ${DEV_PORT} --strictPort`,
+      url: `http://localhost:${DEV_PORT}/`,
       reuseExistingServer: false,
     },
   ],
