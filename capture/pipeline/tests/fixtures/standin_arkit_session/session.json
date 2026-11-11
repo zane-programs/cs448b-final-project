@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "session_id": "20261112T061403Z_room-standin_arkit",
+  "mode": "arkit",
+  "zone": "room-standin",
+  "note": "stand-in",
+  "app_version": "1.0 (1)",
+  "device": {
+    "model": "iPhone16,2",
+    "system_version": "26.1"
+  },
+  "started_at_utc": "2026-11-12T06:14:03Z",
+  "ended_at_utc": "2026-11-12T06:14:05Z",
+  "stop_reason": "user",
+  "camera_lock": {
+    "wide": {
+      "exposure_duration_s": 0.008333,
+      "iso": 640,
+      "wb_gains": [
+        2.01,
+        1.0,
+        1.73
+      ],
+      "wb_temperature_k": 3600,
+      "wb_tint": 0,
+      "lens_position": 0.82,
+      "geometric_distortion_correction": true
+    }
+  },
+  "arkit": {
+    "world_id": "6F1C2A4E-0000-4000-8000-000000000001",
+    "world_alignment": "gravity",
+    "video_format": {
+      "width": 640,
+      "height": 360,
+      "fps": 30
+    },
+    "depth_semantic": "sceneDepth",
+    "video_hdr": false,
+    "gating": {
+      "min_translation_m": 0.15,
+      "min_rotation_deg": 7,
+      "min_interval_s": 0.2,
+      "max_speed_m_s": 0.8,
+      "max_angular_deg_s": 45
+    },
+    "image": {
+      "format": "jpeg",
+      "quality": 0.9
+    }
+  },
+  "dual_lens": null,
+  "counts": {
+    "frames_seen": 60,
+    "frames_kept": 3,
+    "skipped_motion": 50,
+    "skipped_tracking": 7,
+    "dropped_queue": 0
+  },
+  "warnings": {
+    "too_fast_s": 0.0,
+    "low_light_s": 0.0,
+    "settings_drift_events": 0,
+    "thermal_max": "nominal"
+  }
+}
