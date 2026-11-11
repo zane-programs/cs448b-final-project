@@ -52,10 +52,13 @@ def check(ok: bool, label: str) -> bool:
     return ok
 
 
-def be_gentle() -> int:
-    """Background priority on macOS (what `taskpolicy -b` does: the efficiency cores only), so the laptop stays
-    usable while a long stage runs. Returns the thread cap callers should use."""
-    if sys.platform == "darwin":
-        os.setpriority(os.PRIO_DARWIN_PROCESS, 0, os.PRIO_DARWIN_BG)
-        print("gentle: background priority (efficiency cores), 2 threads")
-    return 2
+def gentle_threads() -> int | None:
+    """2 when the GENTLE environment variable is non-empty, else None (use every core).
+
+    GENTLE is the repo's one switch for running heavy work while the laptop is in use: the justfile sets it and runs
+    the command under `taskpolicy -b` (background priority, efficiency cores). Without just:
+    `GENTLE=1 taskpolicy -b uv run capture/pipeline/sfm.py --work W`."""
+    if os.environ.get("GENTLE"):
+        print("GENTLE is set: 2 threads")
+        return 2
+    return None
