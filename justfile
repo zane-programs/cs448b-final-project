@@ -160,3 +160,87 @@ ios-build:
 [group('ios capture app')]
 ios-open:
     open capture/ios/AFDCCapture.xcodeproj
+
+# ---------------------------------------------------------------------------------------------
+# Capture pipeline: one recipe per stage, in run order. W is a work folder (outside git).
+# Stages, inputs, outputs and what "worked" looks like: capture/pipeline/README.md.
+
+# Copy capture sessions from the iPhone (set DEVICE and BUNDLE_ID; see the pipeline README)
+[group('capture')]
+capture-pull WORK *ARGS:
+    capture/pipeline/pull_from_phone.sh {{ WORK }} {{ ARGS }}
+
+# Report on one raw session: files, exposure and focus constancy, depth
+[group('capture')]
+capture-check SESSION:
+    uv run capture/pipeline/check_session.py {{ SESSION }}
+
+# Fuse one session's LiDAR depth into a point cloud, to see that poses and depth agree
+[group('capture')]
+capture-inspect SESSION:
+    uv run capture/pipeline/inspect_session.py {{ SESSION }}
+
+# Register sessions (or SplatKing zips, or image folders) as clips of a work folder
+[group('capture')]
+capture-ingest WORK *SOURCES:
+    uv run capture/pipeline/ingest.py --work {{ WORK }} {{ SOURCES }}
+
+# Extract the training frames of every clip
+[group('capture')]
+capture-frames WORK:
+    {{ gentle }} uv run capture/pipeline/extract_frames.py --work {{ WORK }}
+
+# Mask people, write the review sheets; then --drop NAME..., --strict, or --reviewed
+[group('capture')]
+capture-masks WORK *ARGS:
+    {{ gentle }} uv run capture/pipeline/mask_people.py --work {{ WORK }} {{ ARGS }}
+
+# Structure from motion (COLMAP) on the masked frames
+[group('capture')]
+capture-sfm WORK:
+    {{ gentle }} uv run capture/pipeline/sfm.py --work {{ WORK }}
+
+# Put the model in the renderer's frame: metres, +Y up, floor at 0 (first run: --init-frame)
+[group('capture')]
+capture-align WORK *ARGS:
+    uv run capture/pipeline/align.py --work {{ WORK }} {{ ARGS }}
+
+# Train a splat on this Mac with Brush (small scenes; the hall trains on FarmShare)
+[group('capture')]
+capture-train WORK *ARGS:
+    {{ gentle }} capture/pipeline/train_brush.sh {{ WORK }} {{ ARGS }}
+
+# Crop the trained splat to frame.json's box and remove stray splats
+[group('capture')]
+capture-cleanup WORK:
+    uv run capture/pipeline/cleanup.py --work {{ WORK }}
+
+# Convert the cleaned splat to a streamable .rad
+[group('capture')]
+capture-rad WORK:
+    {{ gentle }} capture/pipeline/build_rad.sh {{ WORK }}
+
+# Write a starter scene.json for the renderer into public/scenes/ID/
+[group('capture')]
+capture-scene WORK ID:
+    uv run capture/pipeline/write_scene.py --work {{ WORK }} --id {{ ID }} --out public/scenes/{{ ID }}/
+
+# Publish a scene: `local ID` for this machine, `r2 ID vN` to upload
+[group('capture')]
+capture-publish TARGET ID *VERSION:
+    capture/pipeline/publish.sh {{ TARGET }} {{ ID }} {{ VERSION }}
+
+# Capture pipeline tests (small fixtures; no camera, no cluster)
+[group('capture')]
+capture-test:
+    {{ gentle }} uv run --with pytest pytest capture/pipeline/tests
+
+# Copy a reviewed work folder to FarmShare (refuses until the mask review is confirmed)
+[group('capture')]
+farmshare-upload WORK PROJECT:
+    capture/pipeline/farmshare/upload.sh {{ WORK }} {{ PROJECT }}
+
+# Fetch a finished training job's splat from FarmShare
+[group('capture')]
+farmshare-download WORK PROJECT JOB:
+    capture/pipeline/farmshare/download.sh {{ WORK }} {{ PROJECT }} {{ JOB }}

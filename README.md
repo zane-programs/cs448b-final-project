@@ -55,8 +55,12 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just ios-build` | `xcodebuild -project capture/ios/AFDCCapture.xcodeproj -scheme AFDCCapture -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build` | Compile the app for a device, unsigned |
 | `just ios-open` | `open capture/ios/AFDCCapture.xcodeproj` | Open the app in Xcode |
 
-More shortcuts (data export and diet labels, capture processing, the menu collector) are added to
-this table as those parts land. The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
+| **Capture pipeline** (one shortcut per stage, `capture-pull` to `capture-publish`; the full table with each raw command is in [`capture/pipeline/README.md`](capture/pipeline/README.md)) | | |
+| `just capture-masks W` | `uv run capture/pipeline/mask_people.py --work W` | Mask people in the frames and write review sheets; nothing uploads until `--reviewed` |
+| `just capture-test` | `uv run --with pytest pytest capture/pipeline/tests` | Capture pipeline tests |
+| `just farmshare-upload W PROJECT` | `capture/pipeline/farmshare/upload.sh W PROJECT` | Copy a reviewed work folder to FarmShare |
+
+More shortcuts (diet labels, the menu collector) are added to this table as those parts land. The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
 
 **Background priority.** On macOS the heavy shortcuts (builds, tests, and later splat training and
 data rebuilds) run at background priority, so the machine stays usable while they work. Add

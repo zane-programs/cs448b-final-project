@@ -29,8 +29,8 @@
 | People | `personmask`, a ~100-line Swift command-line tool using Apple Vision on the Mac. It writes masks, and the masked pixels are blacked out **before** any upload. |
 | Train (test clip) | **Brush** `brush-cli`, built with `cargo install` from a pinned commit; flags verified from source [V]. Runs on the Mac with Metal. |
 | Train (hall) | **gsplat** `examples/simple_trainer.py mcmc` at a pinned commit, on FarmShare in a **venv with modules** (owner's conventions). Needs a ~15-line dataset patch to load our masks (§3.4). |
-| `.rad` | Spark `build-lod` v2.4.0, called through the renderer's `scripts/scene/build-rad.sh` (Lane E of architecture.md). |
-| `scene.json` | `write_scene.py` writes a starter manifest. It is validated by the renderer's `scripts/scene/validate-scene.mjs`. |
+| `.rad` | Spark `build-lod` v2.4.0, called through the renderer's `scripts/build-rad.sh` (Lane E of architecture.md). |
+| `scene.json` | `write_scene.py` writes a starter manifest. It is validated by the renderer's `scripts/validate-scene.ts` (`pnpm validate-scene`). |
 | Hosting | Local `public/scenes/<id>/` for tests. Cloudflare R2 via `rclone` for the real scan (architecture.md §9.3). |
 
 ---
@@ -439,7 +439,7 @@ work/
   - That commit is `main` as of 2026-10-03. It includes training in metres, masks and the max-splat cap.
   - The binary is `~/.cargo/bin/brush-cli` [V, `apps/brush-cli/Cargo.toml`].
   - The v0.3.0 release binary (Sep 2025) predates several flags; do not use it.
-- **build-lod:** provided by the renderer's `scripts/scene/build-rad.sh` (Lane E). Before that exists, use the existing build at `<scratchpad>/architecture/ref/spark-src/rust/target/release/build-lod`, or `cargo build --release` in Spark v2.4.0's `rust/build-lod`.
+- **build-lod:** provided by the renderer's `scripts/build-rad.sh` (Lane E). Before that exists, use the existing build at `<scratchpad>/architecture/ref/spark-src/rust/target/release/build-lod`, or `cargo build --release` in Spark v2.4.0's `rust/build-lod`.
 
 ### 3.3 Stages
 
@@ -473,7 +473,13 @@ All commands are run from the repo root as `uv run capture/pipeline/<script> --w
 - What `personmask` does:
   - Uses `VNGeneratePersonInstanceMaskRequest` (macOS 14+) [V] on every frame.
   - If that request returns nothing, it uses `VNGeneratePersonSegmentationRequest` with `.accurate` quality (macOS 12+) [V].
-- Worked if: the report lists frames containing people and the mask fraction per clip. Spot-check the 10 highest-fraction frames (written to `reports/mask_contact.jpg`).
+- **As built (2026-11-10), after a smoke run and the lead's review:**
+  - Vision's mask requests invent people on pipes and blank walls, so by default a frame is masked only if Vision also finds a body box or a face in it (the mask itself is not cropped to those boxes). The price: a person both detectors miss gets no mask.
+  - `--strict` skips that gate and masks whatever the requests return. Use it for any clip shot while people were around, where a lost patch of wall is the cheaper error.
+  - Every frame is then reviewed by a person: `reports/mask_review/NNN.jpg` shows all frames in capture order, 80 to a sheet, masked area tinted. `--drop NAME …` removes a frame that shows someone; `--reviewed` records that the sheets were looked at (it goes stale when any image or mask changes).
+  - `farmshare/upload.sh` refuses to run until every frame has a mask and the review is recorded. This is the project's privacy gate: FarmShare is not approved for personal information.
+  - What this promises: every frame went through Vision and was seen by a person before upload. What it cannot: that Vision found everyone, or that the reviewer noticed every miss.
+- Worked if: the report lists frames containing people per clip, and the review sheets show people covered and nothing else.
 
 **Stage 6. `sfm.py`**
 - In: `images/`, `masks/`. Out: `colmap/sparse/0` and `reports/sfm.json`.
@@ -514,13 +520,13 @@ All commands are run from the repo root as `uv run capture/pipeline/<script> --w
 
 **Stage 10. `build_rad.sh`**
 - In: `clean.ply`. Out: `splat/hall.rad`.
-- Command: `build_rad.sh W [--max-sh 2] [--cluster-sh]`. It calls `scripts/scene/build-rad.sh` if present, otherwise `build-lod --quality --max-sh=N [--cluster-sh]`.
+- Command: `build_rad.sh W [--max-sh 2] [--cluster-sh]`. It calls `scripts/build-rad.sh` if present, otherwise `build-lod --quality --max-sh=N [--cluster-sh]`.
 - Worked if: it prints the size in MB, the splat count and MB per million. The file stays under the budget in architecture.md §13.1.
 
 **Stage 11. `write_scene.py`**
 - In: `hall.rad`, the aligned cameras, `frame.json`. Out: `<scene-dir>/scene.json`.
 - Command: `write_scene.py --work W --id room-test --out public/scenes/room-test/`.
-- Worked if: `node scripts/scene/validate-scene.mjs public/scenes/room-test/scene.json` passes (renderer Lane E).
+- Worked if: `pnpm validate-scene public/scenes/room-test/scene.json` passes (renderer Lane E).
 
 **Stage 12. `publish.sh`**
 - In: the scene dir. Out: R2 objects, or a local copy.
@@ -706,7 +712,7 @@ Paste the output into `capture/pipeline/farmshare/FACTS.md` (by hand).
 | **G. Pipeline + FarmShare** | Standard. Prescriptive; `align.py` and `poses.py` are pure and tested. Ask the lead to review `align.py`. | `capture/pipeline/**` except the fixture | `uv run --with pytest pytest capture/pipeline/tests` passes. It covers: the §1.4 vectors; ingest of the fixture; `align.py` on a synthetic SfM model made by applying a known Sim(3) + yaw to fixture poses (recovers it within 1e-6); and `write_scene.py` output passing `validate-scene.mjs` when it exists (a Python structural check of §12.1 required keys until then). The §5.1 test clip runs end to end on the Mac. FarmShare scripts pass `bash -n` and `shellcheck`. The owner runs `first_login_check.sh` and `setup_env.sh` successfully. |
 
 - **Order:** Lane G can start immediately against the §1 contract and the fixture. Until Lane F lands the fixture, Lane G writes its own fixture from §1.3 and swaps it in.
-- **Dependencies on the renderer:** `scripts/scene/build-rad.sh` and `validate-scene.mjs` (Lane E), and `?scene=<id>` loading (Lane A).
+- **Dependencies on the renderer:** `scripts/build-rad.sh` and `pnpm validate-scene` (both on `main`), and `?scene=<id>` loading (Lane A).
 
 **What the owner does by hand:**
 1. Set the bundle ID and signing team in Xcode, and run on the phone.
