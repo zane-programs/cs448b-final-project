@@ -66,6 +66,14 @@ More shortcuts (diet labels, the menu collector) are added to this table as thos
 data rebuilds) run at background priority, so the machine stays usable while they work. Add
 `fast=1` to run at normal priority: `just fast=1 check`. On other systems this does nothing.
 
+### The debug view
+
+Add `debug` to the address, for example `http://localhost:5173/?scene=test&debug`. It draws each
+anchor's axes, surface outline and id, the cutouts, the walkable area and obstacles, and the
+collision proxy, each switchable in a panel, with the current pose and frame time. A click on a
+surface (not a drag) copies that point as `position` and `quaternion`, ready to paste into an anchor
+in `scene.json`; a second click also shows the distance from the first, in metres.
+
 ## Read it
 
 Start with [`docs/architecture.md`](docs/architecture.md), §1 "How to read this codebase". In short:

@@ -307,7 +307,17 @@ export function installDebug(app: {
     showPick(pickResult(hit.point.toArray(), normal.toArray(), camera.position.toArray()));
   }
 
+  // The previous pick, so that two clicks measure a distance: the check of a scan's scale against a
+  // tape measure (docs/capture-tooling.md §5.1).
+  let previousPick: Vec3 | null = null;
+
   function showPick(result: Pick) {
+    const [dx, dy, dz] = result.position.map((value, i) => value - (previousPick?.[i] ?? value));
+    const distance = previousPick ? Math.hypot(dx ?? 0, dy ?? 0, dz ?? 0) : null;
+    previousPick = result.position;
+    const measured =
+      distance === null ? "" : ` Distance from the previous pick: ${distance.toFixed(3)} m.`;
+
     // The spot, with the axes an anchor placed there would have.
     const marker = layers.pick
       .selectAll<d3.BaseType, Pick>("group")
@@ -334,9 +344,10 @@ export function installDebug(app: {
         () =>
           pickNote.text(
             "Copied to the clipboard. Paste position and quaternion into a scene.json anchor; " +
-              "the quaternion's +Y is the normal, its +Z points to where you stood.",
+              `the quaternion's +Y is the normal, its +Z points to where you stood.${measured}`,
           ),
-        () => pickNote.text("The browser would not copy it; select the text below instead."),
+        () =>
+          pickNote.text(`The browser would not copy it; select the text below instead.${measured}`),
       );
   }
 
