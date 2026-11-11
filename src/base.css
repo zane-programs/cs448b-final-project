@@ -1,1 +1,86 @@
-/* Canvas and container layout (docs/architecture.md §4.4). Lane A. */
+/* Canvas and container layout (docs/architecture.md §4.4).
+   Everything is sized by the container that mount() was given: nothing here refers to the
+   viewport, and nothing is position: fixed, so the app can sit in any box on any page. */
+
+/* mount() adds this class to its container. The canvas, the overlay layers and the panels are
+   absolutely positioned inside it, so it must be a positioning context. :where() gives the rule
+   no specificity, so a host page that positions the container itself (absolute, fixed, sticky)
+   keeps its own rule. isolation keeps the layers' z-index values from mixing with the page's. */
+:where(.app-container) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.app-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  /* On iOS a long press on the canvas would otherwise select text or open a callout menu. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* touch-action is set by nav.ts: "none" only while the canvas has focus, so until then a finger
+     on the canvas scrolls the page as usual. */
+}
+
+.app-canvas:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: -2px;
+}
+
+/* Loading, "enter" and error panels (app.ts) and the no-WebGL2 panel (main.ts). A panel covers
+   the whole container, so the scene behind it cannot be clicked until the panel is gone. */
+.app-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  overflow: auto;
+  pointer-events: auto;
+  background: rgb(17 17 17 / 0.8);
+  color: #eee;
+  font:
+    1rem / 1.4 system-ui,
+    sans-serif;
+  text-align: center;
+}
+
+.app-panel p {
+  margin: 0;
+  max-width: 40rem;
+}
+
+/* Error text can be several lines of "path: reason" from scene.json validation. */
+.app-panel .app-detail {
+  font:
+    0.85rem / 1.4 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  color: #ffb4a9;
+}
+
+.app-panel button {
+  padding: 0.6rem 1.6rem;
+  border: 1px solid #eee;
+  border-radius: 999px;
+  background: #eee;
+  color: #111;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.app-panel button:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: 2px;
+}
