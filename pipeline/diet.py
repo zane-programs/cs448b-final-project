@@ -397,12 +397,19 @@ STATEMENTS = [
     # --- The deterministic label of each offering (§6.5) -----------------------------------------
     # 8. Level 2, for offerings without a list of their own: the dish's lists, less those the
     #    offering's allergen codes contradict (if they contradict all of them, all are kept). One
-    #    label if the remaining lists agree; otherwise "varies". The lists are evidence that the
-    #    kitchen alternates recipes; nothing here can know which one was served on a given day.
+    #    label if the remaining lists agree. "varies" only if they give both yes and no: that is
+    #    evidence that the kitchen alternates recipes, and nothing here can know which one was served
+    #    on a given day. A definite list beside an unknown one is "unknown" (owner's decision,
+    #    2026-11-10): one list was hard to classify, which is not variation, and the dish review or
+    #    the published tag may still settle it.
     ("dish_lists_for_allergens", """
         SELECT dish_key, allergens,
-               CASE WHEN count(DISTINCT list_vegetarian) = 1 THEN any_value(list_vegetarian) ELSE 'varies' END AS vegetarian,
-               CASE WHEN count(DISTINCT list_vegan) = 1 THEN any_value(list_vegan) ELSE 'varies' END AS vegan,
+               CASE WHEN count(DISTINCT list_vegetarian) = 1 THEN any_value(list_vegetarian)
+                    WHEN bool_or(list_vegetarian = 'yes') AND bool_or(list_vegetarian = 'no') THEN 'varies'
+                    ELSE 'unknown' END AS vegetarian,
+               CASE WHEN count(DISTINCT list_vegan) = 1 THEN any_value(list_vegan)
+                    WHEN bool_or(list_vegan = 'yes') AND bool_or(list_vegan = 'no') THEN 'varies'
+                    ELSE 'unknown' END AS vegan,
                list_sort(list_distinct(flatten(list(contains)))) AS contains
         FROM (
             SELECT k.dish_key, k.allergens, l.list_vegetarian, l.list_vegan, l.contains,
@@ -599,10 +606,10 @@ INPUT_CHECKS = [
             OR {_categories_outside('contains')} OR {_categories_outside('may_contain')}
             OR policy_class {_not_in(POLICY_CLASSES)}
             OR NOT (method = 'human' OR method LIKE 'llm:%')"""),
-    (f"{INGREDIENT_TERMS}: contains and may_contain overlap, or a non-ingredient has categories",
+    # (A note that is not an ingredient may still carry a category: "served with fried egg" says egg.)
+    (f"{INGREDIENT_TERMS}: contains and may_contain overlap",
      """SELECT term, contains, may_contain FROM ingredient_terms
-        WHERE list_has_any(categories_of(contains), categories_of(may_contain))
-           OR (is_ingredient = 'false' AND (contains IS NOT NULL OR may_contain IS NOT NULL))"""),
+        WHERE list_has_any(categories_of(contains), categories_of(may_contain))"""),
     (f"{DISH_REVIEW}: a dish that is repeated, not in the dishes table, or has a value outside the vocabulary",
      f"""SELECT dish_key, vegetarian, vegan, contains, list_problem, method FROM dish_review
          WHERE dish_key IN (SELECT dish_key FROM dish_review GROUP BY dish_key HAVING count(*) > 1)

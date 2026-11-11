@@ -9,7 +9,7 @@ refused on any failure:
     (the justification comes before the labels, so that it is written first);
   - every input key is answered exactly once, and nothing else is answered;
   - every category, policy class and verdict is in the vocabulary; contains and may_contain do not
-    overlap; a term that is not an ingredient has no categories; a dish called vegetarian contains
+    overlap (a note that is not an ingredient may still name a category); a dish called vegetarian contains
     no meat category, and one called vegan contains no category at all;
   - the justification is present and at most 400 characters.
 A refused batch is re-run (delete its .out.jsonl and ask again); nothing in runs/ is edited by hand.
@@ -68,8 +68,8 @@ def check_line(pass_name: str, line: dict) -> None:
             raise Refused("is_ingredient is not true or false")
         if both := sorted(set(line["contains"]) & set(line["may_contain"])):
             raise Refused(f"contains and may_contain overlap: {both}")
-        if not line["is_ingredient"] and (line["contains"] or line["may_contain"]):
-            raise Refused("is_ingredient is false but categories are given")
+        # A note may carry a category (owner's decision, 2026-11-10): "served with fried egg" is not
+        # an ingredient term, yet it does say egg.
         if line["policy_class"] is not None and line["policy_class"] not in diet.POLICY_CLASSES:
             raise Refused(f"policy_class {line['policy_class']!r} is not null or one of {diet.POLICY_CLASSES}")
     else:

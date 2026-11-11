@@ -185,6 +185,40 @@ def test_a_dish_whose_lists_disagree_varies_at_level_2(dcon):
     assert labels(dcon, "jade fried rice", "ingredients IS NULL AND allergens IS NULL") == {("yes", "varies", "dish_lists")}
 
 
+def test_a_definite_list_beside_an_unknown_one_is_unknown_not_varies(workspace):
+    # Twilight Succotash is listed three times: as 'corn' (a plant), as 'mystery spice blend' (which
+    # nobody has classified), and with no list at all. One list being hard to classify is not the
+    # kitchen alternating recipes, so the third offering is unknown, not varies.
+    path = workspace.data / "external-datasets" / "entree.today" / "FoodsFinal.csv"
+    # (Three different services before 2024-11-04: from that date the adapter shifts entree.today's
+    # dates back a day, which would fold two of these rows into one.)
+    path.write_text(path.read_text() + "corn,Twilight Succotash,lunch,2024-11-02,8,False,False,False\n"
+                    "mystery spice blend,Twilight Succotash,dinner,2024-11-02,8,False,False,False\n"
+                    ",Twilight Succotash,dinner,2024-11-03,8,False,False,False\n")
+    add_diet_annotations(workspace)
+    build_with_diet(workspace)
+    con = common.connect()
+    assert rows(con, "SELECT list_vegetarian FROM diet_lists WHERE dish_key = 'twilight succotash' ORDER BY 1") \
+        == [("unknown",), ("yes",)]
+    assert labels(con, "twilight succotash", "ingredients IS NULL") == {("unknown", "unknown", "dish_lists")}
+    con.close()
+
+
+def test_a_note_that_is_not_an_ingredient_can_still_carry_a_category(workspace):
+    # "served with fried egg" is a note, not an ingredient term, yet it does say egg.
+    path = workspace.data / "external-datasets" / "entree.today" / "FoodsFinal.csv"
+    path.write_text(path.read_text() + "corn,Sunrise Corn Cakes,dinner,2024-11-02,9,False,False,False\n"
+                    "served with fried egg,Sunrise Corn Cakes,dinner,2024-11-02,9,False,False,False\n")
+    folder = add_diet_annotations(workspace)
+    table = folder / "ingredient_terms.v1.csv"
+    table.write_text(table.read_text() + "served with fried egg,false,egg,,,llm:claude-haiku-5-5,fx,A serving note that names egg.,2026-11-10,\n")
+    build_with_diet(workspace)
+    con = common.connect()
+    assert rows(con, "SELECT list_vegetarian, list_vegan, contains FROM diet_lists WHERE dish_key = 'sunrise corn cakes'") \
+        == [("yes", "no", ["egg"])]
+    con.close()
+
+
 def test_allergen_codes_choose_among_a_dishs_lists(dcon):
     # Garden Minestrone's lists disagree on vegan (one adds parmesan). A row declaring WHEAT but not
     # MILK rules out the parmesan list, so it takes the other lists' label.
