@@ -43,6 +43,13 @@ struct DualLensError: Error, CustomStringConvertible {
     var description: String
 }
 
+/// How one movie ended, as reported by `endRecording`.
+enum MovieOutcome: Sendable, Equatable {
+    case complete
+    case failed(String)   // the writer failed: the movie holds only its completed 10-second fragments
+    case empty            // no frame was appended: there is no movie (the file is deleted)
+}
+
 // `@unchecked Sendable`: see "Threads" above. Each `var` is marked with the one queue that may
 // touch it. The `let` properties are created in `init` and never replaced; the AVFoundation
 // objects among them are used the way Apple's multi-camera sample uses them (configured on the
@@ -70,6 +77,7 @@ final class DualLensRecorder: NSObject, AVCaptureVideoDataOutputSampleBufferDele
 
     // Output queue only.
     private var recording: Recording?
+    private var finishingWriters: [Lens: AVAssetWriter] = [:]   // between `finishWriting` and its result
 
     /// The recording in progress.
     private struct Recording {
@@ -127,6 +135,10 @@ final class DualLensRecorder: NSObject, AVCaptureVideoDataOutputSampleBufferDele
     func stop(then completion: @escaping @MainActor @Sendable () -> Void) {
         sessionQueue.async {
             if self.session.isRunning { self.session.stopRunning() }
+            // ARKit mode configures the same wide camera; a lock left on here would follow it there.
+            for device in self.devices.values {
+                try? CameraLock.release(device)
+            }
             self.lockToKeep = nil
             self.status.isReady = false
             DispatchQueue.main.async { completion() }
@@ -233,8 +245,9 @@ final class DualLensRecorder: NSObject, AVCaptureVideoDataOutputSampleBufferDele
         }
     }
 
-    /// Finishes both movies and reports the final counts on the main thread once the files are closed.
-    func endRecording(completion: @escaping @MainActor @Sendable (Counts) -> Void) {
+    /// Finishes both movies and reports the final counts, and how each movie ended, on the main
+    /// thread once the files are closed.
+    func endRecording(completion: @escaping @MainActor @Sendable (Counts, [Lens: MovieOutcome]) -> Void) {
         // Through the session queue first, exactly like `beginRecording`, so that a stop tapped
         // right after a start cannot overtake it.
         sessionQueue.async {
@@ -243,9 +256,11 @@ final class DualLensRecorder: NSObject, AVCaptureVideoDataOutputSampleBufferDele
     }
 
     /// Output queue.
-    private func finishRecording(completion: @escaping @MainActor @Sendable (Counts) -> Void) {
+    private func finishRecording(completion: @escaping @MainActor @Sendable (Counts, [Lens: MovieOutcome]) -> Void) {
         guard let recording else {
-            DispatchQueue.main.async { completion(Counts()) }
+            // `beginRecording` failed, so no movie was started.
+            let none = Dictionary(uniqueKeysWithValues: Lens.allCases.map { ($0, MovieOutcome.empty) })
+            DispatchQueue.main.async { completion(Counts(), none) }
             return
         }
         self.recording = nil   // from here on the frame callbacks do nothing
@@ -255,23 +270,45 @@ final class DualLensRecorder: NSObject, AVCaptureVideoDataOutputSampleBufferDele
         motionManager.stopDeviceMotionUpdates()
         motionQueue.waitUntilAllOperationsAreFinished()
 
+        var outcomes: [Lens: MovieOutcome] = [:]
         let allFinished = DispatchGroup()
         for lens in Lens.allCases {
             guard let assetWriter = recording.assetWriters[lens] else { continue }
-            if assetWriter.status == .failed {
-                log("error", "\(SessionLayout.videoFile(lens)): \(assetWriter.error?.localizedDescription ?? "writer failed")")
-            } else if recording.sessionStart == nil {
-                assetWriter.cancelWriting()   // no frame ever arrived; there is nothing to finish
-                log("error", "\(SessionLayout.videoFile(lens)): no frames were recorded")
+            let file = SessionLayout.videoFile(lens)
+            if recording.frameIndex[lens, default: 0] == 0 {
+                // No frame was appended, so there is no movie. cancelWriting deletes the file, but
+                // does nothing to a writer that has already failed, hence the explicit removal.
+                assetWriter.cancelWriting()
+                try? FileManager.default.removeItem(at: assetWriter.outputURL)
+                log("error", "\(file): no frames were recorded")
+                outcomes[lens] = .empty
+            } else if assetWriter.status == .failed {
+                let reason = assetWriter.error?.localizedDescription ?? "writer failed"
+                log("error", "\(file): \(reason); the movie holds only its completed fragments")
+                outcomes[lens] = .failed(reason)
             } else {
                 recording.inputs[lens]?.markAsFinished()
+                finishingWriters[lens] = assetWriter
                 allFinished.enter()
                 assetWriter.finishWriting { allFinished.leave() }
             }
         }
         let counts = recording.counts
+        let decided = outcomes
         allFinished.notify(queue: outputQueue) {
-            DispatchQueue.main.async { completion(counts) }
+            // Finishing can fail too (for example, when the app is suspended mid-way).
+            var outcomes = decided
+            for (lens, assetWriter) in self.finishingWriters {
+                if assetWriter.status == .completed {
+                    outcomes[lens] = .complete
+                } else {
+                    let reason = assetWriter.error?.localizedDescription ?? "finishing failed"
+                    self.log("error", "\(SessionLayout.videoFile(lens)): \(reason); the movie holds only its completed fragments")
+                    outcomes[lens] = .failed(reason)
+                }
+            }
+            self.finishingWriters = [:]
+            DispatchQueue.main.async { completion(counts, outcomes) }
         }
     }
 
@@ -476,6 +513,7 @@ final class DualLensRecorder: NSObject, AVCaptureVideoDataOutputSampleBufferDele
         observers.append(center.addObserver(forName: AVCaptureSession.wasInterruptedNotification, object: session, queue: nil) { [weak self] note in
             let reason = (note.userInfo?[AVCaptureSessionInterruptionReasonKey] as? NSNumber)?.intValue
             self?.closeRecording()
+            self?.markNotReady()
             self?.log("interruption_began", "capture session interrupted (AVCaptureSession.InterruptionReason \(reason.map(String.init) ?? "unknown"))")
             self?.send(.interrupted)
         })
@@ -486,6 +524,7 @@ final class DualLensRecorder: NSObject, AVCaptureVideoDataOutputSampleBufferDele
         observers.append(center.addObserver(forName: AVCaptureSession.runtimeErrorNotification, object: session, queue: nil) { [weak self] note in
             let message = (note.userInfo?[AVCaptureSessionErrorKey] as? NSError)?.localizedDescription ?? "unknown error"
             self?.closeRecording()
+            self?.markNotReady()   // ready again only after Restart (startAuthorized)
             self?.log("error", "capture session runtime error: \(message)")
             self?.send(.failed("The cameras stopped: \(message). Switch mode and back to restart them."))
         })
@@ -495,10 +534,21 @@ final class DualLensRecorder: NSObject, AVCaptureVideoDataOutputSampleBufferDele
         outputQueue.async { self.recording?.acceptsFrames = false }
     }
 
+    /// The cameras are not delivering frames: say so, so the Record button turns off. Without this,
+    /// `requestStatus` would keep reporting the session as ready.
+    private func markNotReady() {
+        sessionQueue.async {
+            self.status.isReady = false
+            self.send(.status(self.status))
+        }
+    }
+
     /// The session resumes by itself. Whether the manual settings survive an interruption is not
     /// documented, so the lock is put back and the fact is logged.
     private func interruptionEnded() {
         log("interruption_ended", "capture session resumed")
+        status.isReady = session.isRunning   // ready again only if the cameras really are running
+        send(.status(status))
         guard let locks = lockToKeep else { return }
         do {
             for lens in Lens.allCases {

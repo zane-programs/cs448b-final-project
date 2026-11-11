@@ -95,7 +95,10 @@ private func keys(_ object: Any?) -> Set<String> {
         #expect(keys(dual["camera_lock"]) == ["wide", "ultrawide"])
         #expect(keys(dual["dual_lens"]) == ["streams", "multicam_formats", "hardware_cost", "system_pressure_cost", "stabilization"])
         let dualBlock = try #require(dual["dual_lens"] as? [String: Any])
-        #expect(keys((dualBlock["streams"] as? [Any])?.first) == ["lens", "file", "width", "height", "fps", "codec", "bitrate_bps"])
+        // "complete" is the one key beyond §1.2: whether the movie writer finished (README, session format details).
+        #expect(keys((dualBlock["streams"] as? [Any])?.first) == ["lens", "file", "width", "height", "fps", "codec", "bitrate_bps",
+                                                                 "complete"])
+        #expect((dualBlock["streams"] as? [[String: Any]])?.allSatisfy { $0["complete"] as? Bool == true } == true)
         #expect(keys(dualBlock["multicam_formats"]) == ["wide", "ultrawide"])
     }
 

@@ -40,7 +40,7 @@ struct ContentView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            model.appIsInBackground(phase == .background)
+            model.scenePhaseChanged(isActive: phase == .active, isInBackground: phase == .background)
         }
         .sheet(isPresented: $showsSessions) {
             SessionListView(model: model)

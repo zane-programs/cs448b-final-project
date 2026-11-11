@@ -73,6 +73,10 @@ final class CaptureModel {
         var info: SessionInfo
         let startedAtUptime: Double
         var lastSavedAtUptime: Double
+        /// Held from Record until the files are closed. iOS fails a movie writer that is still
+        /// writing when the app reaches the background unless a background task is already running
+        /// (AVAssetWriter.h, `startWriting`); begun only at Stop, it would come too late.
+        let backgroundTask: UIBackgroundTaskIdentifier
     }
 
     private enum Keys {
@@ -126,11 +130,12 @@ final class CaptureModel {
         }
     }
 
-    /// Called when the app enters or leaves the background. In the background the cameras are
-    /// taken away, so a recording in progress ends there (`stop_reason: interrupted`).
-    func appIsInBackground(_ inBackground: Bool) {
-        ImageEncoding.setGPUAllowed(!inBackground)
-        if inBackground { stopRecording(reason: .interrupted) }
+    /// Called when the scene phase changes. In the background the cameras are taken away, so a
+    /// recording in progress ends there (`stop_reason: interrupted`). The GPU is given up already
+    /// when the app stops being active, the step before the background (see ImageEncoding).
+    func scenePhaseChanged(isActive: Bool, isInBackground: Bool) {
+        ImageEncoding.setGPUAllowed(isActive)
+        if isInBackground { stopRecording(reason: .interrupted) }
     }
 
     // MARK: - Modes
@@ -447,7 +452,8 @@ final class CaptureModel {
             writer.appendEvent(event)
         }
         pendingEvents.removeAll()
-        open = OpenSession(writer: writer, info: info, startedAtUptime: now, lastSavedAtUptime: now)
+        open = OpenSession(writer: writer, info: info, startedAtUptime: now, lastSavedAtUptime: now,
+                           backgroundTask: UIApplication.shared.beginBackgroundTask(withName: "capture session"))
         isRecording = true
         elapsedS = 0
         framesKept = 0
@@ -479,27 +485,49 @@ final class CaptureModel {
     func stopRecording(reason: StopReason) {
         guard isRecording, !isStopping else { return }
         isStopping = true
-        // If the stop was caused by the app going to the background, this asks iOS for the few
-        // seconds needed to encode the queued frames and write the final session.json.
-        let backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "finish capture session")
-        let finish: @MainActor @Sendable (Counts) -> Void = { [weak self] counts in
-            self?.finishSession(counts: counts, reason: reason, backgroundTask: backgroundTask)
+        // If this stop was caused by the app going to the background, the session's background task
+        // (see OpenSession) gives the few seconds needed to encode the queued frames and close the files.
+        let finish: @MainActor @Sendable (Counts, [Lens: MovieOutcome]) -> Void = { [weak self] counts, movies in
+            self?.finishSession(counts: counts, movies: movies, reason: reason)
         }
         switch mode {
-        case .arkit: arkit.endClip(completion: finish)
+        case .arkit: arkit.endClip { counts in finish(counts, [:]) }
         case .dualLens: dualLens.endRecording(completion: finish)
         }
     }
 
     /// The recorder has stopped feeding the writer; write the final session.json and close.
-    private func finishSession(counts: Counts, reason: StopReason, backgroundTask: UIBackgroundTaskIdentifier) {
+    /// `movies` is empty in ARKit mode.
+    private func finishSession(counts: Counts, movies: [Lens: MovieOutcome], reason: StopReason) {
         guard let session = open else { return }
         var info = session.info
         info.counts = counts
         info.warnings = tracker.totals
         info.endedAtUTC = SessionNaming.utcTimestamp(Date())
         info.stopReason = reason
+        if var dualLens = info.dualLens {
+            // session.json lists only movies that exist, and marks one whose writer failed, so the
+            // pipeline does not trust that movie's frame CSV. (The details are in events.jsonl.)
+            var problems: [String] = []
+            dualLens.streams = dualLens.streams.compactMap { stream in
+                var stream = stream
+                switch movies[stream.lens] {
+                case .empty?:
+                    problems.append("\(stream.file): no frames recorded")
+                    return nil
+                case .failed(let why)?:
+                    stream.complete = false
+                    problems.append("\(stream.file) is cut short (\(why))")
+                case .complete?, nil:
+                    break
+                }
+                return stream
+            }
+            info.dualLens = dualLens
+            if !problems.isEmpty { errorMessage = "Video not fully recorded: " + problems.joined(separator: "; ") }
+        }
         record("session_stop", reason.rawValue)
+        let backgroundTask = session.backgroundTask
         session.writer.finish(info) { [weak self] in
             // On the writer queue, after the last file is closed.
             DispatchQueue.main.async {

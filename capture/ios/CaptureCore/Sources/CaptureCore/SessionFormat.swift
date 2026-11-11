@@ -240,8 +240,13 @@ public struct VideoStreamInfo: Codable, Equatable, Sendable {
     public var fps: Int
     public var codec: String     // "hevc"
     public var bitrateBps: Int   // requested average bitrate, bits per second
+    /// false when the movie writer failed (for example, the app was killed in the background):
+    /// the movie then holds only its completed 10-second fragments, and its frame CSV can list
+    /// frames that are not in it. A stream that recorded no frame at all is left out of `streams`.
+    public var complete: Bool
 
-    public init(lens: Lens, file: String, width: Int, height: Int, fps: Int, codec: String, bitrateBps: Int) {
+    public init(lens: Lens, file: String, width: Int, height: Int, fps: Int, codec: String, bitrateBps: Int,
+                complete: Bool = true) {
         self.lens = lens
         self.file = file
         self.width = width
@@ -249,10 +254,11 @@ public struct VideoStreamInfo: Codable, Equatable, Sendable {
         self.fps = fps
         self.codec = codec
         self.bitrateBps = bitrateBps
+        self.complete = complete
     }
 
     enum CodingKeys: String, CodingKey {
-        case lens, file, width, height, fps, codec
+        case lens, file, width, height, fps, codec, complete
         case bitrateBps = "bitrate_bps"
     }
 }
@@ -301,7 +307,9 @@ public struct DualLensInfo: Codable, Equatable, Sendable {
 /// - `framesKept`: frames written to disk; always equals the number of lines in `frames.jsonl`.
 /// - `skippedMotion`: frames that had moved far enough to be kept but were moving too fast (FrameGate `.tooFast`).
 /// - `skippedTracking`: frames delivered while ARKit tracking was not `.normal`.
-/// - `droppedQueue`: frames the gate kept but the writer queue had no room for (§2.6).
+/// - `droppedQueue`: stalls of the writer queue (§2.6): times the gate wanted a frame and the queue
+///   was full. A stall counts once however many frames it turns away, because the gate asks again
+///   on every following frame until one is accepted.
 /// Frames skipped only because they are too close to the previous kept frame are not counted
 /// separately: they are `framesSeen` minus all the others.
 ///

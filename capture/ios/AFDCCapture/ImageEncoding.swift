@@ -54,11 +54,13 @@ enum ImageEncoding {
 
     /// iOS does not let an app use the GPU once it is in the background. When a recording is
     /// stopped BY the app going to the background, a few frames are usually still waiting to be
-    /// encoded; those are rendered on the CPU instead (slower, same result). Created on first use.
+    /// encoded; those are rendered on the CPU instead (slower, same result). The switch happens as
+    /// soon as the app stops being active, one step before the background, so no frame can reach
+    /// the GPU after the app has left the foreground. Created on first use.
     private static let cpuContext = CIContext(options: [.cacheIntermediates: false, .useSoftwareRenderer: true])
     private static let gpuIsAllowed = Atomic<Bool>(true)
 
-    /// Called from the main thread when the app enters or leaves the background.
+    /// Called from the main thread when the app becomes active (true) or stops being active (false).
     static func setGPUAllowed(_ allowed: Bool) {
         gpuIsAllowed.store(allowed, ordering: .relaxed)
     }

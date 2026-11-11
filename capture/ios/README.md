@@ -59,7 +59,8 @@ From `docs/capture-tooling.md` §2.8. Tick each step and write down what you saw
       Saw: ___
 - [ ] **10. A 20-minute ARKit recording in a warm room.** Note the thermal state over time (`events.jsonl` has a `thermal` line at each change) and `dropped_queue`. No crash; `session.json` is complete.
       Saw: ___
-- [ ] **11. Send the app to the background mid-recording, then return.** The recording has stopped with `stop_reason: interrupted`; no error banner; the next clip has a new `world_id`; the lock readout is still the locked values (`events.jsonl` of the next clip starts with `lock_reapplied`).
+- [ ] **11. Send the app to the background mid-recording, then return.** The recording has stopped with `stop_reason: interrupted`; no error banner; the next clip has a new `world_id`; the lock readout is still the locked values (`events.jsonl` of the next clip starts with `lock_reapplied`). The last few `images/*.jpg` are normal pictures, not black.
+      **Then the same in dual-lens mode** (lock the phone with the side button mid-recording, then return). The recording has stopped with `stop_reason: interrupted`; no error banner; both streams in `session.json` have `"complete": true`; each movie's duration matches the last `pts_s` of its frame CSV (± one frame).
       Saw: ___
 - [ ] **12. Lock, record, stop, then Unlock, then Reuse last lock, and record again.** The same `camera_lock` values in both `session.json` files.
       Saw: ___
@@ -68,7 +69,10 @@ From `docs/capture-tooling.md` §2.8. Tick each step and write down what you saw
 
 - **4K together with LiDAR depth** (step 1). If the 4K format delivers no depth within three seconds, or ARKit rejects it, the app moves to the next smaller format and tries again; the trail of attempts is in `events.jsonl` (`world_reset` and `video_format` lines).
 - **The depth map's size and what it covers** (steps 4 and 5). ARKit's depth map is 256×192 with the default 4:3 video format. What it is with the 16:9 4K format is not documented. The app saves whatever arrives, and the fixture assumes the depth map covers the same field of view as the image (intrinsics scaled by `depth_w / w` and `depth_h / h`). If step 5 shows a room stretched vertically, that assumption is wrong for 4K and the pipeline needs the depth map's own crop.
-- **Whether ARKit keeps the manual camera settings** (steps 2, 4, 11). Watch for the red "Not locked" or "Settings drift" banners coming back by themselves.
+- **Whether ARKit keeps the manual camera settings** (steps 2, 4, 11). Watch for the red "Not locked" or "Settings drift" banners coming back by themselves. ARKit runs with autofocus enabled, so it may move the focus back after Lock: `lens_position` in `frames.jsonl` should be the same on every line, and so should `exposure_s`, `exif_exposure_s` and `exif_iso`.
+- **Whether a "Settings drift" right after Lock is real** (step 2). The warning compares the frame's EXIF values with the lock. If it appears right after Lock, compare `exif_iso` with `iso` (and `exif_exposure_s` with `exposure_s`) in `frames.jsonl`: if they differ by a constant factor while neither moves, EXIF uses a different scale and the warning is a false alarm.
+- **Whether the cameras are free right after switching from ARKit to dual-lens** (step 8). If dual-lens mode says it cannot start, tap **Restart**, and note it.
+- **Whether backgrounding loses video** (step 11). Do not lock the phone or leave the app during a dual-lens recording until step 11 has been checked in dual-lens mode too. If a movie writer fails anyway, the error banner says so and `session.json` marks that stream `"complete": false`.
 - **The largest multi-cam format** (step 8).
 
 ## How to read this code
@@ -122,7 +126,7 @@ The three classes that cross queues (`SessionWriter`, `ARKitRecorder`, `DualLens
 3. Every third frame a row goes to `trail.csv` and an `ARKitStatus` is posted to the main thread, where `CaptureModel` updates the trail map, the readout and the warnings.
 4. If a recording is open, `FrameGate.decide` says keep or skip. A skip only increments a counter.
 5. For a kept frame, `keep(...)` checks the writer has room, deep-copies the camera image (`ImageEncoding.copy`) and copies the depth and confidence values into arrays. Nothing after this refers to the `ARFrame`.
-6. `SessionWriter.enqueueFrame` queues a closure. If more than 8 frames are already queued it refuses, and the frame is counted in `dropped_queue`.
+6. `SessionWriter.enqueueFrame` queues a closure. If more than 8 frames are already queued it refuses, and the stall is counted in `dropped_queue` (once, however many frames it turns away).
 7. **Writer queue.** The closure converts the image to sRGB and encodes the JPEG (`ImageEncoding.jpeg` → `ImageFiles.jpeg`), encodes the two PNGs, measures sharpness, and builds the `FrameRecord`.
 8. `SessionWriter.write` writes `images/NNNNNN.jpg`, `depth/NNNNNN.png` and `confidence/NNNNNN.png`, then appends the record as one line of `frames.jsonl`. The line comes last, so every line refers to files that exist.
 
@@ -136,6 +140,8 @@ These are implemented in `SessionFormat.swift` and are what the pipeline should 
 - **`camera_lock` is `{}`** when the cameras were not locked at the start of the recording.
 - **`motion.csv`:** `qx,qy,qz,qw` is the attitude quaternion (reference frame: Z vertical, X arbitrary); `gx,gy,gz` is the gyroscope's rotation rate in rad/s; `ax,ay,az` is total acceleration in g (gravity plus user acceleration, what an accelerometer reads).
 - **`counts` in dual-lens mode** are for both cameras together: `frames_kept` equals the number of data rows in the two frame CSVs.
+- **`dropped_queue` in ARKit mode** counts stalls of the writer queue, not frames: one stall counts once, however many frames it turned away.
+- **`dual_lens.streams[].complete`** (a key §1.2 does not have): `false` when that movie's writer failed, for example because the app was suspended. The movie then holds only its completed 10-second fragments, and its frame CSV can list frames that are not in it. A stream that recorded no frame at all is left out of `streams`, and its movie file does not exist. Either case also shows an error banner and has an `error` line in `events.jsonl`.
 - **`tracking`** is `normal`, `not_available`, or `limited:` followed by `initializing`, `excessive_motion`, `insufficient_features` or `relocalizing`.
 
 ## The fixture

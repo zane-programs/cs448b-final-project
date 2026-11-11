@@ -75,6 +75,8 @@ final class ARKitRecorder: NSObject, ARSessionDelegate, @unchecked Sendable {
         var acceptsFrames = true   // false from the moment the session is interrupted or fails
         var lastKept: (t: Double, pose: Pose)?
         var counts = Counts()
+        /// True from a frame the writer queue turned away until the next frame is accepted.
+        var isStalled = false
     }
 
     /// LiDAR depth does not arrive with the very first frames. Wait this many frames (3 s) before
@@ -302,6 +304,15 @@ final class ARKitRecorder: NSObject, ARSessionDelegate, @unchecked Sendable {
                 lockToKeep = nil
                 log("error", "could not re-apply the camera lock: \(Self.lockError(error))")
             }
+        } else if let device = captureDevice, CameraLock.readout(of: device).isLocked {
+            // No lock is wanted, but the camera is still locked (by dual-lens mode, which shares
+            // this camera). Release it, so the readout and session.json agree with the camera.
+            do {
+                try CameraLock.release(device)
+                log("lock_released", "a lock left from the other mode")
+            } catch {
+                log("error", "could not release a lock left from the other mode: \(Self.lockError(error))")
+            }
         }
         return true
     }
@@ -377,9 +388,13 @@ final class ARKitRecorder: NSObject, ARSessionDelegate, @unchecked Sendable {
                 if keep(frame, t: t, pose: pose, tracking: tracking, speed: speed, camera: camera, exif: exif, into: clip.writer) {
                     clip.lastKept = (t, pose)
                     clip.counts.framesKept += 1
+                    clip.isStalled = false
                     status.newKeptPositions.append(centre)
-                } else {
+                } else if !clip.isStalled {
+                    // `dropped_queue` counts stalls, not frames: `lastKept` is unchanged, so the gate
+                    // asks again on every following frame until the queue has room.
                     clip.counts.droppedQueue += 1
+                    clip.isStalled = true
                 }
             case .skip(.tracking):
                 clip.counts.skippedTracking += 1
