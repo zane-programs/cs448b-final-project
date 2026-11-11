@@ -12,6 +12,7 @@
       "tests/**",
       "e2e/**",
       "tools/scripts/**",
+      "tools/vscode-d3-scene/**",
       "public/scenes/**/*.json",
       "index.html",
       "*.ts",

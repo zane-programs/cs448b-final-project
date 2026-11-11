@@ -24,7 +24,11 @@
     "tests",
     "e2e",
     "tools/scripts",
+    "tools/vscode-d3-scene/src",
     "vite.config.ts",
     "playwright.config.ts"
-  ]
+  ],
+  // The extension's VS Code glue needs the "vscode" types, which only the extension installs; it
+  // is type-checked by tools/vscode-d3-scene/tsconfig.json when the extension is built.
+  "exclude": ["tools/vscode-d3-scene/src/extension.ts"]
 }

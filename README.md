@@ -32,6 +32,9 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just build` | `pnpm build` | Production build into `dist/` |
 | `just preview` | `pnpm preview` | Serve the production build locally |
 | `just format` | `pnpm format` | Auto-format and apply safe lint fixes |
+| **Editor** | | |
+| `just vscode-build` | `cd tools/vscode-d3-scene && pnpm install --frozen-lockfile && pnpm run package` | Package the VS Code extension for `d3` fences as a `.vsix` |
+| `just vscode-install` | the same, then `code --install-extension vscode-d3-scene.vsix` | Build the extension and install it into your VS Code |
 | **Scenes** | | |
 | `just validate-scene PATH` | `pnpm validate-scene PATH` | Check a `scene.json` against the schema |
 | `just assets-pull` | `pnpm assets:pull` | Download the development scan files |
@@ -102,6 +105,7 @@ composes elements (`src/elements/`), each of which is one D3 join; the frame loo
 | `tools/capture/` | The capture app and the processing pipeline that turns a scan into a scene |
 | `tools/eda/` | Exploratory analysis scripts |
 | `tools/scripts/` | Small command-line tools (`validate-scene`, `build-rad.sh`, `assets:pull`) |
+| `tools/vscode-d3-scene/` | The VS Code extension for `d3` fences in Markdown explainers |
 | `docs/` | For people: how the web app is put together, and the research reports |
 | `agents/` | For coding agents: the build specs for the web app, the data pipeline and the capture tooling |
 | `CLAUDE.md` (`AGENTS.md`) | The short brief coding agents read first |

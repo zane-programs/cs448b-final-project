@@ -11,6 +11,9 @@ playwright-report/
 test-results/
 .playwright-mcp/
 
+# The VS Code extension's package (just vscode-build)
+*.vsix
+
 # Python
 __pycache__/
 *.pyc

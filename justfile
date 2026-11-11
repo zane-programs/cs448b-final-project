@@ -60,6 +60,21 @@ format:
     pnpm format
 
 # ---------------------------------------------------------------------------------------------
+# The VS Code extension for d3 fences in Markdown explainers (tools/vscode-d3-scene/README.md).
+
+# Install the extension's own dependencies and package it as tools/vscode-d3-scene/vscode-d3-scene.vsix
+[group('editor')]
+[working-directory('tools/vscode-d3-scene')]
+vscode-build:
+    pnpm install --frozen-lockfile && pnpm run package
+
+# Build the extension as above, then install it into your VS Code
+[group('editor')]
+[working-directory('tools/vscode-d3-scene')]
+vscode-install:
+    pnpm install --frozen-lockfile && pnpm run package && code --install-extension vscode-d3-scene.vsix
+
+# ---------------------------------------------------------------------------------------------
 
 # Check a scene manifest against the schema, e.g. just validate-scene public/scenes/test/scene.json
 [group('scenes')]
