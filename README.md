@@ -143,8 +143,9 @@ then open the address it prints with one of:
   and the 2D bar highlight together. The bars are placeholders, not a design.
 - `?scene=test&debug`: the same with the debug view (anchors, floor plan, collision proxy); click a
   surface to copy an anchor position, click twice to measure a distance.
-- `?scene=dev`, after `just assets-pull`: a real scanned scene (a public sample), to see what a
-  Gaussian splat looks like in this renderer.
+- `?scene=dev`, after `just assets-pull` (a 4 MB download): a real Gaussian splat, the Spark
+  project's public fireplace sample, to see what a splat looks like in this renderer. It has no
+  counter anchor, so the placeholder bars appear only in the 2D chart there.
 
 ## Before submission (Zane's to-do)
 
