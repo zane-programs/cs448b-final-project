@@ -1,0 +1,20 @@
+{"dish_key": "sweet potato waffle fries", "justification": "A fried vegetable side with no codes.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "garden southwest quinoa salad", "justification": "A vegetable and grain salad with only a soy code.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "creamy garlic sauce", "justification": "A sauce with no meat named, but creamy may mean dairy, mayonnaise or a plant base and no code is recorded, so veganism is not settled.", "contains": [], "vegetarian": "yes", "vegan": "cannot_tell"}
+{"dish_key": "chicha morada", "justification": "A purple corn and fruit drink.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "chicken pho bowl", "justification": "Chicken is the named meat.", "contains": ["poultry"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "spiced rice", "justification": "Seasoned rice with no meat named and no codes, though stock cannot be ruled out.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "smoked jackfruit & king oysters", "justification": "Jackfruit and king oyster mushrooms are plants.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "tender smoked pork", "justification": "Pork is the named meat.", "contains": ["pork"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "ruffled potato chips", "justification": "A packaged potato snack with a soy code.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "chicken fried chicken", "justification": "Breaded chicken, with EGG and WHEAT codes from the breading.", "contains": ["poultry", "egg"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "mole michoacano con pollo", "justification": "Con pollo means with chicken.", "contains": ["poultry"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "ghanaian stew", "justification": "West African stews are often made with meat or fish but also exist as vegetable stews, and the only code is soy.", "contains": [], "vegetarian": "cannot_tell", "vegan": "cannot_tell"}
+{"dish_key": "pani puri", "justification": "A street snack of crisp shells with potato, chickpea and spiced water, with a wheat code only.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "california veggie cobb salad", "justification": "Veggie marks no meat; EGG and MILK codes match boiled egg and cheese.", "contains": ["egg", "dairy"], "vegetarian": "yes", "vegan": "no"}
+{"dish_key": "chicken gyro wrap", "justification": "Chicken is the named meat.", "contains": ["poultry"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "ratatouille plate", "justification": "A vegetable stew with no codes.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "plant-forward garlic \"butter\" tofu", "justification": "Plant-forward and quoted butter mark a plant dish with tofu.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "falafel & garbanzo salad", "justification": "Chickpea dishes, with the MILK code matching feta or a yogurt dressing.", "contains": ["dairy"], "vegetarian": "yes", "vegan": "no"}
+{"dish_key": "chicken flautas", "justification": "Chicken is the filling and the MILK code suggests cheese.", "contains": ["poultry", "dairy"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "neighborhood bbq", "justification": "A barbecue offering whose protein is not named; it could be meat or a plant option.", "contains": [], "vegetarian": "cannot_tell", "vegan": "cannot_tell"}

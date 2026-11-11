@@ -1,0 +1,50 @@
+{"term": "vegetable soup base", "justification": "A soup base named as vegetable, so nothing animal is implied.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "yukon gold or russet potatoes", "justification": "Two potato varieties.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "galanga", "justification": "A rhizome spice.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "seasonal roasted vegetables with olive/canola oil blend", "justification": "Vegetables roasted in vegetable oil.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "pasilla chili", "justification": "A dried chili pepper.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "vegan eggs", "justification": "Vegan marks an egg substitute.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "smoke flavoring", "justification": "Smoke flavouring is a flavouring, counted as nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "serrano chile", "justification": "A chili pepper.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "gummy bears", "justification": "Gummy candy is usually set with gelatin though vegan versions exist, so the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["other_animal"], "unsure": false}
+{"term": "refined vegetable oil", "justification": "Vegetable oil.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "sliced bread", "justification": "A bread; sandwich breads can include milk or egg and the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "unsure": false}
+{"term": "vegan mozzarella cheese", "justification": "Vegan marks a plant-based cheese.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "pasilla", "justification": "A dried chili pepper.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "dried chipotle peppers", "justification": "Smoked dried jalapenos, plant.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "cajun spice seasoning", "justification": "A spice blend.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "cultured whole wheat", "justification": "Wheat fermented with bacterial culture as a preservative, plant based.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "mizuna greens", "justification": "A leafy green.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "plant-based egg substitute", "justification": "Plant-based and substitute mark an egg replacement.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "transglutaminase", "justification": "A binding enzyme produced by microbial fermentation, counted as nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "lemongrass", "justification": "A herb.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chinese five-spice", "justification": "A spice blend.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "turmeric extractives", "justification": "A plant colour extract.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "snow peas", "justification": "A vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "seasonal assortment of fresh vegetables", "justification": "Fresh vegetables; the eggs and chicken in the example are separate list items.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "raspberry flavor", "justification": "A flavouring, counted as nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "vegetable acetate", "justification": "A vinegar-derived additive, plant based.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "garlic spice", "justification": "A garlic seasoning.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "chermoula spice", "justification": "A North African herb and spice blend.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "beef with mushrooms", "justification": "A prepared item named for its meat.", "is_ingredient": true, "contains": ["beef"], "may_contain": [], "unsure": false}
+{"term": "cucumber salad", "justification": "Cucumbers in a dressing; the example lists tzatziki separately, so nothing animal is named.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "wood ear mushroom mix", "justification": "A fungus mix.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "and fresh turmeric root. ** no mushrooms/fungi of any kind", "justification": "A fragment of an allergen-free note, not an ingredient.", "is_ingredient": false, "contains": [], "may_contain": [], "unsure": false}
+{"term": "nori", "justification": "Seaweed, a plant-like alga and not an animal.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "beyond ground \"beef\"", "justification": "Beyond and quoted beef mark a plant-based substitute.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "soy bean", "justification": "A legume.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "artificial flavor", "justification": "Synthetic flavouring, counted as nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "no soy tamari sauce", "justification": "A soy-free tamari substitute, plant based.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "expeller pressed palm fruit oil", "justification": "A vegetable oil.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "tamari", "justification": "A soy sauce.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "enzymes", "justification": "Dough enzymes in a flour list; counted as nothing animal under the additive defaults.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "plant-forward mozzarella cheese (contains coconut)", "justification": "Plant-forward and a coconut base mark a plant cheese.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "sundried tomato garlic and pesto sauce", "justification": "Pesto normally contains parmesan, but the term does not settle it.", "is_ingredient": true, "contains": [], "may_contain": ["dairy"], "unsure": false}
+{"term": "mono glycerides", "justification": "An emulsifier that can be animal or plant derived, counted as nothing animal under the policy defaults.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "fd&c yellow no.5", "justification": "A synthetic dye.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "tamari sauce", "justification": "A soy sauce.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "organic thyme", "justification": "A herb.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "instant coffee", "justification": "Dried coffee.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "whole oat flour", "justification": "A grain flour.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "cuminseed", "justification": "A spice.", "is_ingredient": true, "contains": [], "may_contain": [], "unsure": false}
+{"term": "cheeses", "justification": "Cheeses are dairy.", "is_ingredient": true, "contains": ["dairy"], "may_contain": [], "unsure": false}

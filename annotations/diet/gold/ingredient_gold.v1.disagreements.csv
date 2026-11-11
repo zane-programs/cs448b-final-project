@@ -1,0 +1,13 @@
+term,field,owner_value,sonnet_value,owner_unsure,sonnet_justification
+hot fudge sauce,may_contain,,dairy,true,Hot fudge is normally made with butter or cream but the term does not settle it.
+caramel sauce,may_contain,,dairy,true,Caramel sauce is usually made with cream or butter but the term does not settle it.
+chef's choice soup of the day,is_ingredient,true,false,true,"A menu placeholder for a soup, not an ingredient."
+telera roll,may_contain,,dairy;egg,true,A bread roll; enriched breads can include milk or egg and the term does not settle it.
+chef's choice composed salad,is_ingredient,true,false,true,"A menu placeholder for a salad, not an ingredient."
+chef's line gluten-free bread,may_contain,,dairy;egg,true,A bread; gluten-free breads often use egg or milk and the term does not settle it.
+carrots julienne,is_ingredient,false,true,false,Cut carrots.
+granola,is_ingredient,false,true,false,"Granola is often bound with honey and sometimes has dairy, and the term does not settle it."
+granola,may_contain,,honey,false,"Granola is often bound with honey and sometimes has dairy, and the term does not settle it."
+and onions,is_ingredient,true,false,false,A sentence fragment from a list of sandwich fixings.
+pasta,may_contain,,egg,true,Pasta is plant based but some types contain egg and the term does not settle it.
+"sub ""butter""",is_ingredient,false,true,false,Sub and quoted butter mark a butter substitute.

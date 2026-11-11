@@ -1,0 +1,151 @@
+term,is_ingredient,contains,may_contain,unsure,annotator,date,stratum,note
+vermicelli noodles,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"Vermicelli in a stir-fry with curry powder and sesame oil reads as rice vermicelli, a plant food."
+alternative milk,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A plant-based milk substitute, so no dairy."
+steamed broccoli,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A cooked vegetable.
+chicken meat,true,poultry,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,Chicken meat is poultry by name.
+hot fudge sauce,true,,dairy,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Hot fudge is normally made with butter or cream but the term does not settle it.
+artificial flavors,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"Synthetic flavouring, treated as nothing animal under the policy defaults."
+plant-forward chick’n,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,Plant-forward and the spelling chick'n mark a plant-based chicken substitute.
+white rice pilaf,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Rice dish whose list shows vegetable base and oil; the name alone names nothing animal.
+chia seed puddings,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"Chia puddings listed among allergen-free options and made with alternative milk, so nothing animal named."
+tamarind concentrate,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A fruit paste.
+capers,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,"Pickled flower buds, a plant."
+sauce mix,true,,,true,llm:claude-sonnet-5-5,2026-11-10,model_random,"A generic sauce mix inside a stock made from veal bones; neither the term nor the example says what the mix holds, so I cannot decide."
+"meatless ""beef"" strips",true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,Meatless and quoted beef mark a plant substitute.
+mirin,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"Rice wine seasoning, an alcohol but not animal."
+caramel sauce,true,,dairy,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Caramel sauce is usually made with cream or butter but the term does not settle it.
+carrot extractives,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A vegetable colour extract.
+red pepper flakes,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A dried spice.
+vegetarian base,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,"A base labelled vegetarian, so no meat; dairy is not implied by the name."
+strawberries,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A fruit.
+natural flavor,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Natural flavours count as nothing animal under the policy defaults.
+tomato paste,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Concentrated tomato.
+mixed tocopherols,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,"Vitamin E antioxidant, plant-derived."
+pectin,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A fruit-derived gelling agent.
+five spice powder,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A spice blend.
+chef's choice soup of the day,false,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A menu placeholder for a soup, not an ingredient."
+telera roll,true,,dairy;egg,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A bread roll; enriched breads can include milk or egg and the term does not settle it.
+hummus,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Chickpea and tahini spread.
+chef's choice composed salad,false,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A menu placeholder for a salad, not an ingredient."
+chef's line gluten-free bread,true,,dairy;egg,false,llm:claude-sonnet-5-5,2026-11-10,marker,A bread; gluten-free breads often use egg or milk and the term does not settle it.
+whole cuminseed,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A spice.
+fermented flavor powder,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,A flavour powder listed beside yeast extract; counted with natural flavours as nothing animal.
+marinara sauce,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Marinara is a tomato sauce that is meatless by definition.
+fd&c yellow no 5,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,A synthetic dye.
+soy sauce powder,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"Dried soy sauce, soy and wheat."
+jalapeno,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A chili pepper.
+cultured wheat flour,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"Wheat flour fermented with bacterial culture as a preservative, plant based."
+carrots julienne,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Cut carrots.
+granola,true,,honey,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"Granola is often bound with honey and sometimes has dairy, and the term does not settle it."
+mushroom seasoning,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A mushroom-based seasoning, plant or fungal."
+leavings,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"Looks like a misspelling of leavening agents, which are mineral or microbial."
+beef pork salami,true,beef;pork,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Salami named for both beef and pork.
+olive/canola oil blend,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Vegetable oils.
+and onions,false,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A sentence fragment from a list of sandwich fixings.
+pasta,true,,egg,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Pasta is plant based but some types contain egg and the term does not settle it.
+such as ramps. ** no root vegetables/tubers: this includes potatoes of any variety,false,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A fragment of an allergen-free note, not an ingredient."
+mixed vegetables,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,Vegetables.
+green olive,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A fruit.
+"sub ""butter""",true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,Sub and quoted butter mark a butter substitute.
+poblano chili,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A chili pepper.
+provolone,true,dairy,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,"A cheese, made from milk."
+vegetable soup base,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A soup base named as vegetable, so nothing animal is implied."
+yukon gold or russet potatoes,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,Two potato varieties.
+galanga,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A rhizome spice.
+seasonal roasted vegetables with olive/canola oil blend,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Vegetables roasted in vegetable oil.
+pasilla chili,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A dried chili pepper.
+vegan eggs,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,Vegan marks an egg substitute.
+smoke flavoring,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,"Smoke flavouring is a flavouring, counted as nothing animal."
+serrano chile,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A chili pepper.
+gummy bears,true,,other_animal,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"Gummy candy is usually set with gelatin though vegan versions exist, so the term does not settle it."
+refined vegetable oil,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Vegetable oil.
+sliced bread,true,,dairy;egg,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A bread; sandwich breads can include milk or egg and the term does not settle it.
+vegan mozzarella cheese,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,Vegan marks a plant-based cheese.
+pasilla,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A dried chili pepper.
+dried chipotle peppers,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"Smoked dried jalapenos, plant."
+cajun spice seasoning,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A spice blend.
+cultured whole wheat,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"Wheat fermented with bacterial culture as a preservative, plant based."
+mizuna greens,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A leafy green.
+plant-based egg substitute,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,Plant-based and substitute mark an egg replacement.
+transglutaminase,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A binding enzyme produced by microbial fermentation, counted as nothing animal."
+lemongrass,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A herb.
+chinese five-spice,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A spice blend.
+turmeric extractives,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A plant colour extract.
+snow peas,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A vegetable.
+seasonal assortment of fresh vegetables,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Fresh vegetables; the eggs and chicken in the example are separate list items.
+raspberry flavor,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,"A flavouring, counted as nothing animal."
+vegetable acetate,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"A vinegar-derived additive, plant based."
+garlic spice,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A garlic seasoning.
+chermoula spice,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A North African herb and spice blend.
+beef with mushrooms,true,beef,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A prepared item named for its meat.
+cucumber salad,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"Cucumbers in a dressing; the example lists tzatziki separately, so nothing animal is named."
+wood ear mushroom mix,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A fungus mix.
+and fresh turmeric root. ** no mushrooms/fungi of any kind,false,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A fragment of an allergen-free note, not an ingredient."
+nori,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,"Seaweed, a plant-like alga and not an animal."
+"beyond ground ""beef""",true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,Beyond and quoted beef mark a plant-based substitute.
+soy bean,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A legume.
+artificial flavor,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"Synthetic flavouring, counted as nothing animal."
+no soy tamari sauce,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,"A soy-free tamari substitute, plant based."
+expeller pressed palm fruit oil,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A vegetable oil.
+tamari,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A soy sauce.
+enzymes,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Dough enzymes in a flour list; counted as nothing animal under the additive defaults.
+plant-forward mozzarella cheese (contains coconut),true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,Plant-forward and a coconut base mark a plant cheese.
+sundried tomato garlic and pesto sauce,true,,dairy,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"Pesto normally contains parmesan, but the term does not settle it."
+mono glycerides,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"An emulsifier that can be animal or plant derived, counted as nothing animal under the policy defaults."
+fd&c yellow no.5,true,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,A synthetic dye.
+tamari sauce,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A soy sauce.
+organic thyme,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A herb.
+instant coffee,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,Dried coffee.
+whole oat flour,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A grain flour.
+cuminseed,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A spice.
+cheeses,true,dairy,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Cheeses are dairy.
+dehydrated potato,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Dried potato.
+banana,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A fruit.
+radish,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A vegetable.
+lamb,true,other_red_meat,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,Lamb is red meat other than beef or pork.
+deli meats,true,meat_unspecified,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Sliced meats whose species the term does not give.
+scallions/ green onions,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"An allium vegetable, here inside an allergen-free note's list but still a plant."
+(assorted) breads,true,,dairy;egg,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Breads in a sandwich-bar list; breads can include milk or egg and the term does not settle it.
+summer squash,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A vegetable.
+red bell peppers,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A vegetable.
+sodium carbonate,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A mineral leavening salt.
+vegan yogurt,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Vegan marks a plant-based yogurt.
+chef's choice grilled vegan option,false,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,"A menu placeholder, not an ingredient."
+red 3,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A synthetic dye.
+salsa roja,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"A red chili and tomato salsa, plant based."
+pea,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A legume.
+sodium tripolyphosphate,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A mineral phosphate salt.
+and any similar wild varieties,false,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A fragment of an allergen-free note, not an ingredient."
+catfish,true,fish,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Catfish is a finfish.
+organic expeller pressed palm fruit oil,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A vegetable oil.
+overnight oats,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"Oats soaked in liquid; in this allergen-free list the liquid is the alternative milk, so nothing animal is named."
+butternut squash,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A vegetable; the name only sounds dairy.
+diced potatoes,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Cut potatoes.
+chow mein noodles,true,,egg,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Chow mein noodles are often egg noodles but the term does not settle it.
+soy oil,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A vegetable oil.
+rice milk,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A plant milk.
+vegan pesto sauce,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Vegan marks a pesto without cheese.
+seasonal vegetables,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Vegetables.
+tomato puree,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,Pureed tomato.
+or sunflower oil,false,,,false,llm:claude-sonnet-5-5,2026-11-10,marker,A fragment split from a list of oil options; nothing animal either way.
+ancho chipotle powder,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A ground chili spice.
+shallots,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,An allium vegetable.
+salt and pepper,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Seasonings.
+baked chicken,true,poultry,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A prepared item named for its meat.
+natural flavors,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Natural flavours count as nothing animal under the policy defaults.
+chili guajillo,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A dried chili pepper.
+chicken soup base,true,poultry,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,A soup base named for chicken.
+tomato sauce,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A tomato sauce, plant based."
+whole grains,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Grains.
+banana leaves,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Plant leaves used for wrapping.
+seed bars,true,,honey,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Seed bars are often bound with honey and the term does not settle it.
+white corn,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A grain.
+this includes garlic,false,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,"A fragment of an allergen-free note, not an ingredient."
+canola/olive oil blend,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_frequent,Vegetable oils.
+chicken fat,true,poultry,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,Chicken fat is poultry by name.
+plantains,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,A fruit.
+flame-roasted corn,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,Roasted corn.
+green chilis,true,,,false,llm:claude-sonnet-5-5,2026-11-10,lookup_random,Chili peppers.
+and olive oils,false,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,A fragment of an oil list; nothing animal.
+assorted meat and vegetarian pizzas,true,,meat_unspecified;dairy,false,llm:claude-sonnet-5-5,2026-11-10,marker,"An assortment that by name includes meat pizzas (species unknown) which normally carry cheese, but which is served varies."
+mochi bites,true,,,false,llm:claude-sonnet-5-5,2026-11-10,model_random,"Small rice cakes, plant based as named."

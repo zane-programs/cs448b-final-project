@@ -1,0 +1,61 @@
+dish_key,vegetarian,vegan,contains,annotator,date,stratum,note
+cheese ravioli with sundried tomatoes,yes,no,dairy;egg,llm:claude-sonnet-5-5,2026-11-10,no_list,"Cheese ravioli is vegetarian by name and the EGG and MILK codes fit pasta and cheese, so it is not vegan."
+chicken gyro plate,no,no,poultry,llm:claude-sonnet-5-5,2026-11-10,no_list,Chicken is the named protein.
+garlic hong kong noodle,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"A noodle dish with only soy and wheat codes and no milk or egg; nothing animal is named, though the stock or sauce cannot be seen."
+roasted baby carrots,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,Plain roasted vegetable with no allergen codes.
+gyudon beef,no,no,beef,llm:claude-sonnet-5-5,2026-11-10,no_list,Gyudon is a beef rice bowl.
+gochujang roasted zucchini,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Roasted vegetable in a chili paste, with sesame and wheat codes only."
+kalua pork sliders,no,no,pork;dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,Kalua pork is the filling and the MILK code suggests cheese or a buttered bun.
+niislel salat,cannot_tell,no,egg,llm:claude-sonnet-5-5,2026-11-10,no_list,"Niislel salat is the Mongolian capital salad, a mayonnaise potato salad that is usually made with ham, beef or sausage; the EGG code is the mayonnaise, but whether this version has meat is not settled."
+gluten-free pepperoni pizza,no,no,meat_unspecified;dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,Pepperoni is cured meat and the MILK code is the cheese.
+jerk pork belly roti,no,no,pork,llm:claude-sonnet-5-5,2026-11-10,no_list,Pork belly is the filling.
+teriyaki tofu & veggie fried rice,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Tofu and vegetables with only a soy code, so no egg in the fried rice is recorded."
+turkey pesto & cheese panini,no,no,poultry;dairy;egg,llm:claude-sonnet-5-5,2026-11-10,no_list,"Turkey is the meat, with cheese and pesto for the MILK code and EGG likely from the bread or spread."
+corned beef,no,no,beef,llm:claude-sonnet-5-5,2026-11-10,no_list,Corned beef is cured beef.
+lemongrass salmon,no,no,fish;shellfish;dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,"Salmon is fish; FISH, MILK and SHELLFISH codes show a sauce with dairy and a shellfish or fish-sauce component."
+roasted kabocha squash,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,Plain roasted squash with no codes.
+tostada de hongos,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"A mushroom tostada with no codes, so no cheese or crema is recorded."
+linguine & clams,no,no,shellfish;dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,Clams are shellfish and the MILK code suggests butter or cream.
+popcorn,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,A plain snack with no codes.
+greens & potato bistek,cannot_tell,cannot_tell,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Bistek is a Filipino beef steak dish, but this name shows greens and potato and a coconut code, so it may be a plant version; the name does not settle it."
+korean bbq tofu,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Tofu in a soy and sesame sauce, with no milk or egg code."
+honey mint lemonade,yes,no,honey,llm:claude-sonnet-5-5,2026-11-10,no_list,Honey is named in the drink.
+beef chili,no,no,beef;dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,Beef is the named meat and the MILK code suggests a cheese or sour cream topping.
+creamy corn & mushroom polenta,yes,no,dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,Vegetable polenta with the MILK code for the creamy part.
+porchetta,no,no,pork,llm:claude-sonnet-5-5,2026-11-10,no_list,Porchetta is roast pork.
+"""chicken"" tinga",yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Quotation marks around chicken mark a plant substitute, and there is no milk or egg code."
+blackened catfish,no,no,fish,llm:claude-sonnet-5-5,2026-11-10,no_list,"Catfish is fish, as the FISH code confirms."
+cheddar cheese cornbread,yes,no,dairy;egg,llm:claude-sonnet-5-5,2026-11-10,no_list,"Cheese and a baked batter, with EGG and MILK codes."
+fried egg station,yes,no,egg,llm:claude-sonnet-5-5,2026-11-10,no_list,"Eggs are the product, with nothing meat named."
+adalu,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Adalu is a Nigerian beans and sweet corn porridge, traditionally vegetarian, though cooks sometimes add dried fish or crayfish; no FISH or SHELLFISH code is recorded."
+pineapple mint agua fresca,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,A fruit drink with sugar at most.
+spinach frittata,yes,no,dairy;egg,llm:claude-sonnet-5-5,2026-11-10,no_list,"A baked egg dish, with EGG and MILK codes."
+tofu shoyu poke,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Tofu replaces fish, with soy and sesame codes only."
+jamaican jackfruit,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Jackfruit is a plant, used as a meat substitute."
+italian braised beef,no,no,beef,llm:claude-sonnet-5-5,2026-11-10,no_list,Beef is the named meat.
+blat sandwich,no,no,pork;dairy;egg,llm:claude-sonnet-5-5,2026-11-10,no_list,"BLAT is bacon, lettuce, avocado and tomato, with EGG and MILK codes from mayonnaise and cheese or bread."
+sliced tomato,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,A raw vegetable.
+salmon meuniere,no,no,fish;dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,"Salmon is fish, and meuniere is floured and cooked in butter, matching the MILK and WHEAT codes."
+arepas de choclo,yes,no,dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,"Sweet corn arepas, typically with cheese, matching the MILK code."
+plant-forward jerk tenders,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Plant-forward marks a plant-based tender, with soy and wheat from the protein."
+braised pork belly with eggs,no,no,pork;egg,llm:claude-sonnet-5-5,2026-11-10,no_list,Pork belly and eggs are both named.
+sweet potato waffle fries,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,A fried vegetable side with no codes.
+garden southwest quinoa salad,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,A vegetable and grain salad with only a soy code.
+creamy garlic sauce,yes,cannot_tell,,llm:claude-sonnet-5-5,2026-11-10,no_list,"A sauce with no meat named, but creamy may mean dairy, mayonnaise or a plant base and no code is recorded, so veganism is not settled."
+chicha morada,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,A purple corn and fruit drink.
+chicken pho bowl,no,no,poultry,llm:claude-sonnet-5-5,2026-11-10,no_list,Chicken is the named meat.
+spiced rice,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"Seasoned rice with no meat named and no codes, though stock cannot be ruled out."
+smoked jackfruit & king oysters,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,Jackfruit and king oyster mushrooms are plants.
+tender smoked pork,no,no,pork,llm:claude-sonnet-5-5,2026-11-10,no_list,Pork is the named meat.
+ruffled potato chips,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,A packaged potato snack with a soy code.
+chicken fried chicken,no,no,poultry;egg,llm:claude-sonnet-5-5,2026-11-10,no_list,"Breaded chicken, with EGG and WHEAT codes from the breading."
+mole michoacano con pollo,no,no,poultry,llm:claude-sonnet-5-5,2026-11-10,no_list,Con pollo means with chicken.
+ghanaian stew,cannot_tell,cannot_tell,,llm:claude-sonnet-5-5,2026-11-10,no_list,"West African stews are often made with meat or fish but also exist as vegetable stews, and the only code is soy."
+pani puri,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,"A street snack of crisp shells with potato, chickpea and spiced water, with a wheat code only."
+california veggie cobb salad,yes,no,dairy;egg,llm:claude-sonnet-5-5,2026-11-10,no_list,Veggie marks no meat; EGG and MILK codes match boiled egg and cheese.
+chicken gyro wrap,no,no,poultry,llm:claude-sonnet-5-5,2026-11-10,no_list,Chicken is the named meat.
+ratatouille plate,yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,A vegetable stew with no codes.
+"plant-forward garlic ""butter"" tofu",yes,yes,,llm:claude-sonnet-5-5,2026-11-10,no_list,Plant-forward and quoted butter mark a plant dish with tofu.
+falafel & garbanzo salad,yes,no,dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,"Chickpea dishes, with the MILK code matching feta or a yogurt dressing."
+chicken flautas,no,no,poultry;dairy,llm:claude-sonnet-5-5,2026-11-10,no_list,Chicken is the filling and the MILK code suggests cheese.
+neighborhood bbq,cannot_tell,cannot_tell,,llm:claude-sonnet-5-5,2026-11-10,no_list,A barbecue offering whose protein is not named; it could be meat or a plant option.
