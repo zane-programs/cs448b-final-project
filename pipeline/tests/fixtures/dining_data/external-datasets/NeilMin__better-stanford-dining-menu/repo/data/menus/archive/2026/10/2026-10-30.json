@@ -1,0 +1,416 @@
+{
+ "date": "2026-10-30",
+ "scraped_at": "2026-10-30T22:15:25-07:00",
+ "halls": {
+  "arrillaga": {
+   "Breakfast": [
+    {
+     "name": "Copper Kettle Oatmeal",
+     "description": "",
+     "ingredients": "steel cut oats, water, salt",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 0,
+     "recipe_id": "901001"
+    },
+    {
+     "name": "Sunrise Scramble",
+     "description": "",
+     "ingredients": "eggs, butter, chives, salt",
+     "allergens": [
+      "EGG",
+      "MILK"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "vegetarian",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 1,
+     "recipe_id": "901002"
+    },
+    {
+     "name": "Seasonal Fruit",
+     "description": "",
+     "ingredients": "",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 2,
+     "recipe_id": "901003"
+    },
+    {
+     "name": "Buttermilk Griddle Cakes",
+     "description": "",
+     "ingredients": "wheat flour, buttermilk, eggs, sugar, baking powder",
+     "allergens": [
+      "EGG",
+      "MILK",
+      "WHEAT"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "vegetarian"
+     ],
+     "order": 3,
+     "recipe_id": "901004"
+    }
+   ],
+   "Lunch": [
+    {
+     "name": "Moonlight Lentil Stew",
+     "description": "",
+     "ingredients": "brown lentils, onions, carrots, mystery spice blend, vegetable broth",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 0,
+     "recipe_id": "902006"
+    },
+    {
+     "name": "Jade Fried Rice",
+     "description": "",
+     "ingredients": "jasmine rice, peas, eggs, soy sauce, sesame oil",
+     "allergens": [
+      "EGG",
+      "SESAME",
+      "SOY",
+      "WHEAT"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "vegetarian",
+      "halal"
+     ],
+     "order": 1,
+     "recipe_id": "902012"
+    },
+    {
+     "name": "Composed Garden Salad",
+     "description": "",
+     "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 2,
+     "recipe_id": "902014"
+    },
+    {
+     "name": "Penne Pomodoro",
+     "description": "",
+     "ingredients": "penne pasta (gluten-free), tomato sauce (tomatoes, garlic, basil), contains 2% or less of: salt",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free"
+     ],
+     "order": 3,
+     "recipe_id": "902007"
+    },
+    {
+     "name": "Orchard Honey Carrots",
+     "description": "",
+     "ingredients": "carrots, honey, thyme, salt",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 4,
+     "recipe_id": "902003"
+    },
+    {
+     "name": "Composed Garden Salad",
+     "description": "",
+     "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 5,
+     "recipe_id": "902014"
+    }
+   ],
+   "Dinner": [
+    {
+     "name": "Harbor Chicken Skewers",
+     "description": "",
+     "ingredients": "chicken thigh, garlic, lemon juice, olive oil, salt",
+     "allergens": [],
+     "trace_allergens": [
+      "COCONUT",
+      "EGG",
+      "FISH",
+      "PEANUTS",
+      "SESAME",
+      "SHELLFISH",
+      "SOY",
+      "TREENUTS"
+     ],
+     "tags": [
+      "gluten-free",
+      "halal"
+     ],
+     "order": 0,
+     "recipe_id": "902001"
+    },
+    {
+     "name": "Buttered Sweet Corn",
+     "description": "",
+     "ingredients": "corn, butter, salt",
+     "allergens": [
+      "MILK"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "vegetarian",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 1,
+     "recipe_id": "902002"
+    },
+    {
+     "name": "Hearthstone Cheese Pizza",
+     "description": "",
+     "ingredients": "pizza dough (wheat flour, water, yeast), mozzarella cheese, tomato sauce",
+     "allergens": [
+      "MILK",
+      "WHEAT"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "vegetarian",
+      "halal"
+     ],
+     "order": 2,
+     "recipe_id": "902015"
+    },
+    {
+     "name": "Composed Garden Salad",
+     "description": "",
+     "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 3,
+     "recipe_id": "902014"
+    }
+   ]
+  },
+  "stern": {
+   "Lunch": [
+    {
+     "name": "Garden Minestrone",
+     "description": "",
+     "ingredients": "vegetable broth, tomatoes, white beans, ditalini pasta, parmesan cheese",
+     "allergens": [
+      "MILK",
+      "WHEAT"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "vegetarian"
+     ],
+     "order": 0,
+     "recipe_id": "902004"
+    },
+    {
+     "name": "Crispy Sesame Tofu",
+     "description": "",
+     "ingredients": "tofu, sesame seeds, cornstarch, canola oil, tamari",
+     "allergens": [
+      "SESAME",
+      "SOY"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 1,
+     "recipe_id": "902013"
+    },
+    {
+     "name": "Toastie Station",
+     "description": "",
+     "ingredients": "sourdough bread, cheddar cheese, turkey, tomato",
+     "allergens": [
+      "MILK",
+      "WHEAT"
+     ],
+     "trace_allergens": [],
+     "tags": [],
+     "order": 2,
+     "recipe_id": "ToastieSt1"
+    },
+    {
+     "name": "Chef's Choice Soup",
+     "description": "",
+     "ingredients": "",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [],
+     "order": 3
+    }
+   ],
+   "Dinner": [
+    {
+     "name": "Smoky Pork Bao",
+     "description": "",
+     "ingredients": "pork shoulder, bao bun (wheat flour, water, yeast, sugar), hoisin sauce, scallions",
+     "allergens": [
+      "SOY",
+      "WHEAT"
+     ],
+     "trace_allergens": [
+      "COCONUT",
+      "EGG",
+      "FISH",
+      "PEANUTS",
+      "SESAME",
+      "SHELLFISH",
+      "SOY",
+      "TREENUTS"
+     ],
+     "tags": [
+      "halal"
+     ],
+     "order": 0,
+     "recipe_id": "902005"
+    },
+    {
+     "name": "Ember Beef Stew *NOT HALAL*",
+     "description": "",
+     "ingredients": "beef, red wine, potatoes, carrots, beef stock",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free"
+     ],
+     "order": 1,
+     "recipe_id": "902008"
+    },
+    {
+     "name": "Composed Garden Salad",
+     "description": "",
+     "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 2,
+     "recipe_id": "902014"
+    },
+    {
+     "name": "Garden Minestrone",
+     "description": "",
+     "ingredients": "vegetable broth, tomatoes, white beans, ditalini pasta, parmesan cheese",
+     "allergens": [
+      "MILK",
+      "WHEAT"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "vegetarian"
+     ],
+     "order": 3,
+     "recipe_id": "902004"
+    }
+   ]
+  },
+  "branner": {
+   "Lunch": [
+    {
+     "name": "Toastie Station (Branner)",
+     "description": "",
+     "ingredients": "gluten-free bread, vegan cheese, tomato",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free"
+     ],
+     "order": 0,
+     "recipe_id": "ToastieSt2"
+    },
+    {
+     "name": "Moonlight Lentil Stew",
+     "description": "",
+     "ingredients": "brown lentils, onions, carrots, mystery spice blend, vegetable broth",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 1,
+     "recipe_id": "902006"
+    },
+    {
+     "name": "Composed Garden Salad",
+     "description": "",
+     "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "vegan",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 2,
+     "recipe_id": "902014"
+    },
+    {
+     "name": "Buttered Sweet Corn",
+     "description": "",
+     "ingredients": "corn, butter, salt",
+     "allergens": [
+      "MILK"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "vegetarian",
+      "gluten-free",
+      "halal"
+     ],
+     "order": 3,
+     "recipe_id": "902002"
+    }
+   ]
+  }
+ }
+}

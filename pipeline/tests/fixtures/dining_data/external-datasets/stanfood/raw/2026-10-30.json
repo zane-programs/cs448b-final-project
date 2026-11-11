@@ -1,0 +1,168 @@
+{
+ "status": "success",
+ "value": {
+  "favorites": [],
+  "foods": {
+   "fx0015len": {
+    "allergens": [
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Moonlight Lentil Stew",
+    "photo": null
+   },
+   "fx0010rice": {
+    "allergens": [
+     "EGG",
+     "SESAME",
+     "SOY",
+     "WHEAT",
+     "vegetarian",
+     "halal"
+    ],
+    "name": "Jade Fried Rice",
+    "photo": null
+   },
+   "fx0007sal": {
+    "allergens": [
+     "vegan",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Composed Garden Salad",
+    "photo": null
+   },
+   "fx0016pas": {
+    "allergens": [
+     "vegan",
+     "gluten-free"
+    ],
+    "name": "Penne Pomodoro",
+    "photo": null
+   },
+   "fx0019grain": {
+    "allergens": [],
+    "name": "Craveable Grain Bowl",
+    "photo": null
+   },
+   "fx0021bao": {
+    "allergens": [
+     "SOY",
+     "WHEAT",
+     "halal"
+    ],
+    "name": "Smoky Pork Bao",
+    "photo": null
+   },
+   "fx0009min": {
+    "allergens": [
+     "WHEAT",
+     "vegetarian"
+    ],
+    "name": "Garden Minestrone",
+    "photo": null
+   },
+   "fx0020noodle": {
+    "allergens": [
+     "SOY",
+     "WHEAT"
+    ],
+    "name": "Lantern Noodle Soup",
+    "photo": null
+   },
+   "fx0005chk": {
+    "allergens": [
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Harbor Chicken Skewers",
+    "photo": null
+   },
+   "fx0014corn": {
+    "allergens": [
+     "MILK",
+     "vegetarian",
+     "gluten-free",
+     "halal"
+    ],
+    "name": "Buttered Sweet Corn",
+    "photo": null
+   },
+   "fx0008pud": {
+    "allergens": [
+     "MILK"
+    ],
+    "name": "Vanilla Cloud Pudding",
+    "photo": null
+   }
+  },
+  "rows": [
+   [
+    "fx0015len",
+    "arrillaga",
+    "lunch"
+   ],
+   [
+    "fx0010rice",
+    "arrillaga",
+    "lunch"
+   ],
+   [
+    "fx0007sal",
+    "arrillaga",
+    "lunch"
+   ],
+   [
+    "fx0016pas",
+    "arrillaga",
+    "lunch"
+   ],
+   [
+    "fx0019grain",
+    "arrillaga",
+    "lunch"
+   ],
+   [
+    "fx0021bao",
+    "stern",
+    "dinner"
+   ],
+   [
+    "fx0007sal",
+    "stern",
+    "dinner"
+   ],
+   [
+    "fx0009min",
+    "stern",
+    "dinner"
+   ],
+   [
+    "fx0020noodle",
+    "stern",
+    "dinner"
+   ],
+   [
+    "fx0005chk",
+    "wilbur",
+    "lunch"
+   ],
+   [
+    "fx0014corn",
+    "wilbur",
+    "lunch"
+   ],
+   [
+    "fx0007sal",
+    "wilbur",
+    "lunch"
+   ],
+   [
+    "fx0008pud",
+    "wilbur",
+    "lunch"
+   ]
+  ]
+ }
+}

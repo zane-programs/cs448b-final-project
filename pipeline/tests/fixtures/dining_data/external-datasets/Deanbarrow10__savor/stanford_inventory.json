@@ -1,0 +1,71 @@
+{
+ "source_url": "https://rdeapps.stanford.edu/dininghallmenu/",
+ "fetched_at": "2026-02-15T02:05:28.066762",
+ "location": {
+  "value": "Wilbur",
+  "label": "Wilbur Dining"
+ },
+ "day": {
+  "value": "2/15/2026",
+  "label": "2/15/2026 - Sunday",
+  "iso_date": "2026-02-15"
+ },
+ "meal": "Lunch",
+ "item_count": 4,
+ "items": [
+  {
+   "name": "Harbor Chicken Skewers",
+   "ingredients": "chicken thigh, garlic, lemon juice, olive oil, salt",
+   "allergens": [],
+   "shared_equipment_allergens": [
+    "COCONUT",
+    "EGG",
+    "FISH",
+    "PEANUTS",
+    "SESAME",
+    "SHELLFISH",
+    "SOY",
+    "TREENUTS"
+   ],
+   "dietary_tags": [
+    "Gluten Free",
+    "Halal"
+   ]
+  },
+  {
+   "name": "Buttered Sweet Corn",
+   "ingredients": "corn, butter, salt",
+   "allergens": [
+    "MILK"
+   ],
+   "shared_equipment_allergens": [],
+   "dietary_tags": [
+    "Vegetarian",
+    "Gluten Free",
+    "Halal"
+   ]
+  },
+  {
+   "name": "Composed Garden Salad",
+   "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+   "allergens": [],
+   "shared_equipment_allergens": [],
+   "dietary_tags": [
+    "Vegan",
+    "Gluten Free",
+    "Halal"
+   ]
+  },
+  {
+   "name": "Orchard Honey Carrots",
+   "ingredients": "carrots, honey, thyme, salt",
+   "allergens": [],
+   "shared_equipment_allergens": [],
+   "dietary_tags": [
+    "Vegan",
+    "Gluten Free",
+    "Halal"
+   ]
+  }
+ ]
+}

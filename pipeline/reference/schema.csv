@@ -1,0 +1,112 @@
+table,column,type,provenance,description
+source_rows,source,VARCHAR,derived,Adapter that produced the row (a row of sources.csv)
+source_rows,source_file,VARCHAR,derived,"Path of the raw file the row was read from, relative to the data directory"
+source_rows,date,DATE,observed,Service date (after the entree_date_minus_1 correction where it applies)
+source_rows,hall,VARCHAR,observed,"Canonical hall name, by exact lookup of the source's label in halls.csv"
+source_rows,meal,VARCHAR,observed,Breakfast / Lunch / Dinner; a source's Brunch is Lunch
+source_rows,hall_label_raw,VARCHAR,observed,The source's own hall label
+source_rows,meal_label_raw,VARCHAR,observed,The source's own meal label
+source_rows,position,INTEGER,derived,"1-based rank of the dish within its service, in the source's order"
+source_rows,dish_name,VARCHAR,observed,"Dish name as published, trimmed"
+source_rows,dish_key,VARCHAR,derived,"Normalized name (NFKC, straight quotes, single spaces, lower case): the identity of a dish"
+source_rows,ingredients,VARCHAR,observed,"Ingredient string with whitespace collapsed; NULL if the source has none for this row"
+source_rows,allergens,VARCHAR[],observed,Sorted allergen codes; [] = the source declares none; NULL = the source has no allergen field
+source_rows,trace_allergens,VARCHAR[],observed,"Allergens ""made on shared equipment with""; NULL if the source has no such field"
+source_rows,is_vegetarian,BOOLEAN,observed,Published vegetarian tag (true also when tagged vegan); NULL where the source cannot say
+source_rows,is_vegan,BOOLEAN,observed,Published vegan tag; NULL where the source cannot say
+source_rows,is_gluten_free,BOOLEAN,observed,Published gluten-free tag; NULL where the source cannot say
+source_rows,is_halal,BOOLEAN,observed,Published halal tag; NULL where the source cannot say or did not emit the tag that day
+source_rows,recipe_code,VARCHAR,observed,R&DE item code; NULL if the source has none
+source_rows,stanfood_food_id,VARCHAR,observed,Stanfood's per-dish id; Stanfood rows only
+source_rows,photo_url,VARCHAR,observed,Stanfood photo URL; Stanfood rows only. Never exported
+source_rows,captured_on,DATE,observed,Date the content was captured; NULL if the source does not record it
+source_rows,adjustments,VARCHAR[],derived,Ids from known_defects.csv applied to this row; [] if none
+collector_slots,date,DATE,observed,Menu date
+collector_slots,hall,VARCHAR,observed,Canonical hall name
+collector_slots,slot,VARCHAR,observed,The site's meal slot: Breakfast / Brunch / Lunch / Dinner
+collector_slots,status,VARCHAR,observed,ok / empty at the latest capture; closed_notice when the only item is the notice Dining Hall Closed
+collector_slots,n_items,INTEGER,observed,Items listed at the latest capture
+collector_slots,n_captures,INTEGER,derived,Number of collection days on which this slot was captured
+collector_slots,n_distinct_versions,INTEGER,observed,Number of different menu contents seen across the captures
+collector_slots,first_capture,DATE,observed,First collection day
+collector_slots,latest_capture,DATE,observed,Last collection day
+collector_slots,is_forecast,BOOLEAN,derived,"latest_capture < date: the slot has not been captured on its own day, so its content is a forecast"
+collector_slots,had_menu_earlier,BOOLEAN,derived,The latest capture is empty but an earlier capture listed at least 2 items (a forecast menu that vanished)
+offerings,date,DATE,observed,Service date
+offerings,hall,VARCHAR,observed,Canonical hall name
+offerings,meal,VARCHAR,observed,Breakfast / Lunch / Dinner (weekend brunch is Lunch)
+offerings,dish_key,VARCHAR,derived,Normalized dish name: the identity of a dish across days and halls
+offerings,dish_name,VARCHAR,observed,Dish name as published by the kept source
+offerings,position,INTEGER,derived,"1-based rank within the service, in the kept source's order"
+offerings,source,VARCHAR,derived,The one source this service's menu was taken from
+offerings,ingredients,VARCHAR,observed,Ingredient string; NULL unless the kept source lists one
+offerings,allergens,VARCHAR[],observed,Sorted allergen codes; [] = none declared; NULL = the kept source has no allergen field
+offerings,trace_allergens,VARCHAR[],observed,"Allergens ""made on shared equipment with""; NULL if the kept source has no such field"
+offerings,is_vegetarian,BOOLEAN,observed,Published vegetarian tag (true also when tagged vegan); read a non-true value with diet_tag_coverage
+offerings,is_vegan,BOOLEAN,observed,Published vegan tag; read a non-true value with diet_tag_coverage
+offerings,is_gluten_free,BOOLEAN,observed,Published gluten-free tag
+offerings,is_halal,BOOLEAN,observed,Published halal tag; NULL where the source did not emit it
+offerings,diet_tag_coverage,VARCHAR,derived,"How to read a non-true vegetarian/vegan tag: explicit (the source states false), positive_only (Stanfood foodId first seen before 2025-01-25: a missing tag is very likely false), none (later Stanfood foodId, or kevintran: a missing tag means unknown)"
+offerings,attributes_as_of,DATE,derived,"Date the tags and allergens describe: the capture date if known, else the service date. 2026-11-01 for every Stanfood row"
+offerings,recipe_code,VARCHAR,observed,R&DE item code (official scrapes from 2026-09-15)
+offerings,adjustments,VARCHAR[],derived,Ids from known_defects.csv applied to this row; [] if none
+source_coverage,date,DATE,observed,Service date
+source_coverage,hall,VARCHAR,observed,Canonical hall name
+source_coverage,meal,VARCHAR,observed,Breakfast / Lunch / Dinner
+source_coverage,source,VARCHAR,derived,A source that lists this service
+source_coverage,n_rows,INTEGER,derived,Distinct dishes this source lists for the service
+source_coverage,outcome,VARCHAR,derived,"selected (its menu is the one in offerings), lower_priority (another source won), forecast (captured before the day), excluded_defect"
+source_coverage,defect_id,VARCHAR,derived,The known_defects.csv id behind a forecast or excluded_defect outcome; NULL otherwise
+services,date,DATE,observed,Service date
+services,hall,VARCHAR,observed,Canonical hall name
+services,meal,VARCHAR,observed,Breakfast / Lunch / Dinner
+services,source,VARCHAR,derived,The source this service's menu was taken from
+services,source_tier,INTEGER,derived,"Tier of that source: 1 official site, 2 entree.today, 3 Stanfood"
+services,source_run_length,INTEGER,derived,Number of consecutive services of this hall and meal (in date order) that share this service's source tier; small values mark short source switches
+services,other_sources,VARCHAR[],derived,Sources that also list this service and lost on priority
+services,n_offerings,INTEGER,derived,Dishes listed
+services,n_placeholders,INTEGER,inferred,Dishes whose name matches the placeholder pattern
+services,weekday,VARCHAR,derived,Day of the week
+services,is_weekend,BOOLEAN,derived,Saturday or Sunday
+services,term,VARCHAR,derived,"Academic term by fixed approximate boundaries, e.g. 2025 Fall (Winter Jan 1, Spring Mar 26, Summer Jun 16, Fall Sep 15)"
+services,term_start,DATE,derived,First day of that term
+services,listing_era,VARCHAR,annotated,E0-E3: which generic station items the official site was listing on this date (listing_eras.csv)
+services,schedule_period,VARCHAR,annotated,academic_year / summer / break (calendar_periods.csv)
+services,schedule_status,VARCHAR,annotated,"What the hall's published schedule implies for this service: scheduled, unscheduled, weekend_breakfast (likely brunch filed under Breakfast) or unknown (hall_schedule.csv)"
+services,schedule_basis,VARCHAR,annotated,Basis of the schedule row that decided the status: documented / menu_cadence / owner_report; NULL when no row matched
+services,schedule_confidence,VARCHAR,annotated,Confidence of that schedule row: high / medium / low; NULL when no row matched
+services,meal_label_suspect,BOOLEAN,inferred,Stanfood hall-day whose meal labels look rotated (its Breakfast lists lunch and dinner dishes); false for other sources
+services,is_fragment,BOOLEAN,derived,The service lists 3 or fewer dishes
+services,in_default_scope,BOOLEAN,annotated,schedule_status is not unscheduled and the service is not a fragment: the shared default filter
+source_runs,hall,VARCHAR,observed,Canonical hall name
+source_runs,meal,VARCHAR,observed,Breakfast / Lunch / Dinner
+source_runs,source_tier,INTEGER,derived,Source tier shared by every service of the run
+source_runs,sources,VARCHAR[],derived,Sources that supply the run's services
+source_runs,first_date,DATE,derived,Date of the run's first service
+source_runs,last_date,DATE,derived,Date of the run's last service
+source_runs,n_services,INTEGER,derived,Services in the run
+dishes,dish_key,VARCHAR,derived,Normalized dish name: the identity of a dish
+dishes,dish_name,VARCHAR,observed,Most frequent published spelling
+dishes,dish_base_key,VARCHAR,derived,"Looser key that groups variants: hall suffixes, NOT HALAL markers, accents and punctuation removed"
+dishes,name_marker,VARCHAR,derived,not_halal / hall_variant if the name carries that marker; NULL otherwise
+dishes,n_offerings,INTEGER,derived,Offerings of this dish
+dishes,n_dates,INTEGER,derived,Dates on which it is listed
+dishes,n_halls,INTEGER,derived,Halls that list it
+dishes,first_date,DATE,derived,First date listed (the data starts 2022-05-11 at Arrillaga and 2024-03-27 elsewhere)
+dishes,last_date,DATE,derived,Last date listed
+dishes,sources,VARCHAR[],derived,Kept sources it appears under
+dishes,seen_in_official,BOOLEAN,derived,"The name appears in a row of an official-site or entree.today source, kept or not"
+dishes,n_ingredient_lists,INTEGER,derived,Distinct ingredient strings seen for this name in any source row; 0 = none
+dishes,recipe_codes,VARCHAR[],observed,Distinct R&DE item codes seen with this name
+dishes,stanfood_first_seen,DATE,derived,First date of the name's Stanfood foodId(s); NULL if Stanfood never lists it
+dishes,photo_url,VARCHAR,observed,Stanfood photo URL if any. Build tables only: never on the menu view and never exported
+dishes,is_placeholder,BOOLEAN,inferred,"The name stands for an unspecified item (Chef's Choice, Assorted, Seasonal Fruit ...)"
+dishes,ever_always_on,BOOLEAN,derived,"Always-on in at least one hall, term and meal (dish_presence)"
+dish_presence,dish_key,VARCHAR,derived,Normalized dish name
+dish_presence,hall,VARCHAR,observed,Canonical hall name
+dish_presence,term,VARCHAR,derived,Academic term
+dish_presence,meal,VARCHAR,observed,Breakfast / Lunch / Dinner
+dish_presence,n_services_listed,INTEGER,derived,"Services of this hall, term and meal that list the dish"
+dish_presence,n_services,INTEGER,derived,"All services of this hall, term and meal"
+dish_presence,share,DOUBLE,derived,"n_services_listed / n_services, rounded to 4 places"
+dish_presence,is_always_on,BOOLEAN,derived,At least 20 services and listed on at least half of them: a station item or staple

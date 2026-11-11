@@ -1,0 +1,486 @@
+{
+ "schema_version": 1,
+ "date": "2026-11-01",
+ "weekday": "Sunday",
+ "source": "https://rdeapps.stanford.edu/dininghallmenu/",
+ "n_items": 13,
+ "halls": {
+  "Arrillaga": {
+   "name": "Arrillaga Family Dining Commons",
+   "meals": {
+    "Breakfast": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-01",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-01/Arrillaga__Breakfast__c2026-11-01.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Brunch": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-01",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-01/Arrillaga__Brunch__c2026-11-01.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Lunch": {
+     "status": "ok",
+     "header": "2026-11-01 | Lunch at Arrillaga",
+     "latest_capture": "2026-11-01",
+     "n_distinct_versions": 1,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "ok",
+       "n_items": 5,
+       "fingerprint": "9309674c0000",
+       "raw": "raw/2026-11-01/Arrillaga__Lunch__c2026-11-01.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": [
+      {
+       "order": 0,
+       "name": "Composed Garden Salad",
+       "item_id": "902014",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 1,
+       "name": "Hearthstone Cheese Pizza",
+       "item_id": "902015",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "pizza dough (wheat flour, water, yeast), mozzarella cheese, tomato sauce",
+       "allergens": [
+        "MILK",
+        "WHEAT"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": true,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 2,
+       "name": "Jade Fried Rice",
+       "item_id": "902012",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "jasmine rice, peas, eggs, soy sauce, sesame oil",
+       "allergens": [
+        "EGG",
+        "SESAME",
+        "SOY",
+        "WHEAT"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": true,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 3,
+       "name": "Seasonal Fruit",
+       "item_id": "901003",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 4,
+       "name": "Crispy Sesame Tofu",
+       "item_id": "902013",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "tofu, sesame seeds, cornstarch, canola oil, tamari",
+       "allergens": [
+        "SESAME",
+        "SOY"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      }
+     ]
+    },
+    "Dinner": {
+     "status": "ok",
+     "header": "2026-11-01 | Dinner at Arrillaga",
+     "latest_capture": "2026-11-01",
+     "n_distinct_versions": 1,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "ok",
+       "n_items": 4,
+       "fingerprint": "160e9d650000",
+       "raw": "raw/2026-11-01/Arrillaga__Dinner__c2026-11-01.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": [
+      {
+       "order": 0,
+       "name": "Harbor Chicken Skewers",
+       "item_id": "902001",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "chicken thigh, garlic, lemon juice, olive oil, salt",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 1,
+       "name": "Buttered Sweet Corn",
+       "item_id": "902002",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "corn, butter, salt",
+       "allergens": [
+        "MILK"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": true,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 2,
+       "name": "Moonlight Lentil Stew",
+       "item_id": "902006",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "brown lentils, onions, carrots, mystery spice blend, vegetable broth",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 3,
+       "name": "Penne Pomodoro",
+       "item_id": "902007",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "penne pasta (gluten-free), tomato sauce (tomatoes, garlic, basil), contains 2% or less of: salt",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      }
+     ]
+    }
+   }
+  },
+  "FlorenceMoore": {
+   "name": "Florence Moore Dining",
+   "meals": {
+    "Breakfast": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-01",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-01/FlorenceMoore__Breakfast__c2026-11-01.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Brunch": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-01",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-01/FlorenceMoore__Brunch__c2026-11-01.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    },
+    "Lunch": {
+     "status": "ok",
+     "header": "2026-11-01 | Lunch at FlorenceMoore",
+     "latest_capture": "2026-11-01",
+     "n_distinct_versions": 1,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "ok",
+       "n_items": 4,
+       "fingerprint": "c9c03cbd0000",
+       "raw": "raw/2026-11-01/FlorenceMoore__Lunch__c2026-11-01.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": [
+      {
+       "order": 0,
+       "name": "Toastie Station",
+       "item_id": "ToastieSt1",
+       "item_id_kind": "named",
+       "description": "",
+       "ingredients": "sourdough bread, cheddar cheese, turkey, tomato",
+       "allergens": [
+        "MILK",
+        "WHEAT"
+       ],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": false,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 1,
+       "name": "Composed Garden Salad",
+       "item_id": "902014",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "romaine, cucumber, tomatoes, lemon vinaigrette",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 2,
+       "name": "Chef's Choice Soup",
+       "item_id": "902011",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": false,
+        "vegetarian": false,
+        "vegan": false,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      },
+      {
+       "order": 3,
+       "name": "Orchard Honey Carrots",
+       "item_id": "902003",
+       "item_id_kind": "numeric",
+       "description": "",
+       "ingredients": "carrots, honey, thyme, salt",
+       "allergens": [],
+       "trace_allergens": [],
+       "mindful": "",
+       "diet": {
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
+        "halal": false,
+        "kosher": false
+       },
+       "diet_combo": "",
+       "icons": [],
+       "css_classes": [
+        "clsMenuItem"
+       ],
+       "hidden_text": {}
+      }
+     ]
+    },
+    "Dinner": {
+     "status": "empty",
+     "header": null,
+     "latest_capture": "2026-11-01",
+     "n_distinct_versions": 0,
+     "captures": [
+      {
+       "collected_on": "2026-11-01",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": "raw/2026-11-01/FlorenceMoore__Dinner__c2026-11-01.html.gz"
+      }
+     ],
+     "page_notes": [],
+     "items": []
+    }
+   }
+  }
+ }
+}
