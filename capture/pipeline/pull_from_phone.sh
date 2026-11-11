@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
 # Stage 1: copy capture sessions off the iPhone over USB-C with Xcode's devicectl (docs/capture-tooling.md §2.7).
 #
-#   DEVICE="Zane's iPhone" BUNDLE_ID=edu.stanford.<owner>.afdccapture capture/pipeline/pull_from_phone.sh W [--only <id>]
+#   DEVICE="<iPhone name>" BUNDLE_ID=<bundle id> capture/pipeline/pull_from_phone.sh W [--only <id>]
 #
 # W is the work folder (<project>/work); sessions land in its sibling <project>/raw/<session_id>/, untouched.
 # Sessions already present locally (by name) are skipped. After each copy the file counts are checked against
 # session.json. Worked if: every session prints "counts match".
 #
-# Environment: DEVICE = device name or UDID (`xcrun devicectl list devices`), BUNDLE_ID = the app's bundle ID.
+# Environment: DEVICE = device name or UDID (`xcrun devicectl list devices`); BUNDLE_ID = the bundle ID the owner set
+# in Xcode (the project ships with the placeholder edu.stanford.CHANGEME.afdccapture).
 # Manual fallback: Finder -> the iPhone -> Files -> AFDCCapture, drag the session folders into <project>/raw/.
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-  echo "usage: DEVICE=<name|udid> BUNDLE_ID=<id> $0 W [--only <session_id>]" >&2
+  echo "usage: DEVICE=<name|udid> BUNDLE_ID=<bundle id set in Xcode> $0 W [--only <session_id>]" >&2
   exit 2
 fi
 : "${DEVICE:?set DEVICE to the iPhone name or UDID (xcrun devicectl list devices)}"
@@ -35,7 +36,8 @@ while IFS= read -r id; do SESSIONS+=("$id"); done < <(
   grep -oE '[0-9]{8}T[0-9]{6}Z_[A-Za-z0-9-]+_(arkit|dual_lens)' "$LISTING" | sort -u)
 echo "read ${#SESSIONS[@]} session(s) on $DEVICE"
 
-# Number of files a session should contain, from its session.json and frames.jsonl.
+# Number of files a session should contain, from its session.json and frames.jsonl. A frame may have no depth
+# ("depth": null), and a lens that recorded nothing is left out of dual_lens.streams.
 expected_files() {
   local dir="$1" mode kept
   mode="$(plutil -extract mode raw -o - "$dir/session.json")"
@@ -43,9 +45,11 @@ expected_files() {
     kept="$(plutil -extract counts.frames_kept raw -o - "$dir/session.json")"
     echo "images $kept $(find "$dir/images" -type f | wc -l | tr -d ' ')"
     echo "frames.jsonl $kept $(grep -c . "$dir/frames.jsonl" || true)"
-    if [[ -d "$dir/depth" ]]; then echo "depth $kept $(find "$dir/depth" -type f | wc -l | tr -d ' ')"; fi
+    if [[ -d "$dir/depth" ]]; then
+      echo "depth $(grep -cE '"depth" *: *"' "$dir/frames.jsonl" || true) $(find "$dir/depth" -type f | wc -l | tr -d ' ')"
+    fi
   else
-    echo "videos 2 $(find "$dir" -maxdepth 1 -name 'video_*.mov' | wc -l | tr -d ' ')"
+    echo "videos $(plutil -extract dual_lens.streams raw -o - "$dir/session.json") $(find "$dir" -maxdepth 1 -name 'video_*.mov' | wc -l | tr -d ' ')"
   fi
 }
 

@@ -112,9 +112,10 @@ The owner runs these; they need a password and Duo. Set `FARMSHARE_USER` in `far
   and the gsplat patch (`farmshare/gsplat_masks.patch`) all find them by that name.
 - **`personmask`** (Apple Vision) is compiled into `tools/` on first use (git-ignored). ARKit frames are shown to
   Vision upright, using gravity from their pose, since the app stores frames in the sensor's landscape orientation.
-- **Tests:** `just capture-test`, i.e. `uv run --with pytest pytest capture/pipeline/tests`. The tests ingest the ARKit session named by
-  `FIXTURE` in `tests/conftest.py`: a stand-in written by `tests/make_standin_fixture.py` until the iOS lane's
-  `fake_arkit_session` lands.
+- **Tests:** `just capture-test`, i.e. `uv run --with pytest pytest capture/pipeline/tests`. They ingest the ARKit
+  session named by `FIXTURE` in `tests/conftest.py`: `fake_arkit_session`, written by the iOS app's own encoders.
+  `inspect_session.py` on that fixture is a quick cross-check of the pose conventions: every LiDAR point lands on
+  the wall plane z = −3 its `note` describes, with the red disc where the note puts it.
 
 ## Comparison (§5.1; fill in after the test room)
 

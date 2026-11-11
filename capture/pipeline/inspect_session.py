@@ -39,6 +39,7 @@ def main(argv=None) -> None:
         die("only ARKit sessions have depth")
     frames = [json.loads(ln) for ln in (src / "frames.jsonl").read_text().splitlines() if ln.strip()]
     print(f"read {src}: {len(frames)} frames, using every {EVERY_FRAME}th")
+    frames = [f for f in frames if f.get("depth") and f.get("confidence")]  # null when the frame had no depth
 
     chunks, colours, aspect_warned = [], [], False
     for f in frames[::EVERY_FRAME]:

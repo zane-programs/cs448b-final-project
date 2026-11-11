@@ -29,6 +29,8 @@ from common import die, read_json, write_json
 
 WALKABLE_INSET_M = 0.5
 NAV_RADIUS_M = 0.3  # nav.radius: the player is a 0.3 m disc
+SPAWN_CLEARANCE_M = NAV_RADIUS_M + 0.1  # a margin over the radius, so rounding cannot put the spawn too close
+PLACEHOLDER_HALF_SIZE_M = 1.0
 
 
 def manifest(scene_id: str, max_sh: int, start: dict, walkable: list, capture: dict) -> dict:
@@ -134,14 +136,18 @@ def main(argv=None) -> None:
     xz = np.array([c[[0, 2]] for c, _ in cameras.values()])
     hull = convex_hull(xz)
     walkable = inset(hull, WALKABLE_INSET_M) if len(hull) >= 3 else hull
-    if len(walkable) < 3:
-        print(f"  warning: the camera hull is too small to shrink by {WALKABLE_INSET_M} m; using it unshrunk")
-        walkable = hull
-    # The spawn must be inside the walkable area with room for the player's radius. Perimeter loops start on the
-    # hull's edge, so walk the spawn towards the middle until it is.
-    roomy = inset(walkable, NAV_RADIUS_M) if len(walkable) >= 3 else walkable
-    roomy = roomy if len(roomy) >= 3 else walkable
-    if len(roomy) >= 3 and not inside(roomy, (start["x"], start["z"])):
+    # The player is a disc of nav.radius: the spawn must sit at least that far from every edge (the renderer's
+    # validator checks this), so look for room a little further in.
+    roomy = inset(walkable, SPAWN_CLEARANCE_M) if len(walkable) >= 3 else walkable
+    if len(roomy) < 3:
+        # Cameras too close together for a shrunk hull with room to stand (a test clip): a square placeholder.
+        c, half = xz.mean(axis=0), PLACEHOLDER_HALF_SIZE_M
+        walkable = np.array([c + [-half, -half], c + [half, -half], c + [half, half], c + [-half, half]])
+        roomy = inset(walkable, SPAWN_CLEARANCE_M)
+        print(f"  warning: the cameras span too little floor for a walkable polygon; using a "
+              f"{2 * half:.0f} m square around them as a placeholder")
+    if not inside(roomy, (start["x"], start["z"])):
+        # Perimeter loops start on the hull's edge: walk the spawn towards the middle until it has room.
         middle = roomy.mean(axis=0)
         for t in np.linspace(0, 1, 101):
             p = (1 - t) * np.array([start["x"], start["z"]]) + t * middle

@@ -78,6 +78,8 @@ def photo_clip(clip: dict, work: Path) -> dict:
 
 
 def video_clip(clip: dict, work: Path, threads: int | None) -> dict:
+    # Frames come from the movie itself, never from its frame CSV: when a movie's writer failed (complete: false)
+    # the CSV can list frames the movie does not hold.
     with tempfile.TemporaryDirectory() as tmp:
         cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", clip["video"], "-vf", f"fps={VIDEO_FPS}",
                "-q:v", "2", f"{tmp}/%06d.jpg"]

@@ -14,8 +14,8 @@ import pytest
 PIPELINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PIPELINE))
 
-# The ARKit session every test ingests. Swap to "fake_arkit_session" once the iOS lane commits its fixture.
-FIXTURE = Path(__file__).resolve().parent / "fixtures" / "standin_arkit_session"
+# The ARKit session every test ingests: written by the iOS app's own SessionWriter (CaptureCore FakeARKitSessionTests).
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "fake_arkit_session"
 
 DEPENDENCIES = ["pytest", "numpy", "opencv-python-headless", "pycolmap==4.2.1", "plyfile"]
 

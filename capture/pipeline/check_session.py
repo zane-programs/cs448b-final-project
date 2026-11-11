@@ -53,7 +53,7 @@ def check_arkit(src: Path, session: dict) -> dict:
     if (src / "events.jsonl").exists():
         for ln in (src / "events.jsonl").read_text().splitlines():
             if ln.strip():
-                events[json.loads(ln).get("type", "?")] += 1
+                events[json.loads(ln).get("event", "?")] += 1  # lines are {"t", "event", "detail"}
     r = {
         "frames": len(frames),
         "frames_kept_in_session_json": session["counts"]["frames_kept"],
@@ -84,7 +84,8 @@ def check_arkit(src: Path, session: dict) -> dict:
     check(r["exif_exposure_spread"] < 0.05, f"EXIF exposure constant (spread {r['exif_exposure_spread']:.1%} < 5%)")
     check(r["exif_iso_spread"] < 0.05, f"EXIF ISO constant (spread {r['exif_iso_spread']:.1%} < 5%)")
     check((r["lens_position_range"] or 0) < 0.01, f"lens position constant (range {r['lens_position_range']})")
-    check(session["counts"]["dropped_queue"] == 0, f"dropped_queue = {session['counts']['dropped_queue']}")
+    check(session["counts"]["dropped_queue"] == 0,
+          f"no writer-queue stalls (dropped_queue = {session['counts']['dropped_queue']})")
     return r
 
 
@@ -98,32 +99,41 @@ def ffprobe(video: Path) -> dict:
 
 
 def check_dual_lens(src: Path, session: dict) -> dict:
+    """A lens that recorded nothing is absent from `streams`; `complete: false` means its writer failed, so the movie
+    holds only its finished fragments and its frame CSV may list frames the movie lacks (§1.2, as built)."""
     r = {}
-    for stream in session["dual_lens"]["streams"]:
+    streams = session["dual_lens"]["streams"]
+    for stream in streams:
         video = src / stream["file"]
         if not video.exists():
             r[stream["lens"]] = {"missing": str(video)}
             continue
         p = ffprobe(video)
         csv = src / f"video_{stream['lens']}_frames.csv"
-        rows = max(0, len(csv.read_text().splitlines()) - 1) if csv.exists() else None
-        r[stream["lens"]] = {"codec": p.get("codec_name"), "size": f"{p.get('width')}x{p.get('height')}",
+        rows = max(0, len(csv.read_text().splitlines()) - 1) if csv.exists() else None  # minus the header row
+        r[stream["lens"]] = {"complete": stream.get("complete", True), "codec": p.get("codec_name"),
+                             "size": f"{p.get('width')}x{p.get('height')}",
                              "bitrate_bps": int(p.get("bit_rate", 0) or 0), "frames": int(p.get("nb_frames", 0) or 0),
                              "duration_s": float(p.get("duration", 0) or 0), "csv_rows": rows,
                              "expected": f"{stream['width']}x{stream['height']} {stream['codec']} {stream['bitrate_bps']} bps"}
         print(f"  {stream['lens']}: {r[stream['lens']]}")
     print(f"  multicam formats: {session['dual_lens'].get('multicam_formats')}")
     print("Worked if:")
+    check(len(streams) == 2, f"both lenses recorded ({', '.join(s['lens'] for s in streams) or 'none'})")
     for lens, s in r.items():
         check("missing" not in s, f"{lens} video present")
-        if "missing" not in s:
-            check(s["codec"] == "hevc", f"{lens} is HEVC ({s['codec']})")
+        if "missing" in s:
+            continue
+        check(s["complete"], f"{lens} movie complete" + ("" if s["complete"] else
+              " (writer failed: frames are taken from the movie, the CSV's extra rows are ignored)"))
+        check(s["codec"] == "hevc", f"{lens} is HEVC ({s['codec']})")
+        if s["complete"]:
             check(s["csv_rows"] is not None and abs(s["csv_rows"] - s["frames"]) <= 1,
                   f"{lens} frame CSV rows {s['csv_rows']} = video frames {s['frames']}")
-    durations = [s["duration_s"] for s in r.values() if "duration_s" in s]
-    fps = session["dual_lens"]["streams"][0].get("fps", 30)
-    if len(durations) == 2:
-        check(abs(durations[0] - durations[1]) <= 1 / fps, f"equal durations {durations} (within one frame)")
+    complete = [s["duration_s"] for s in r.values() if s.get("complete")]
+    if len(complete) == 2:
+        fps = streams[0].get("fps", 30)
+        check(abs(complete[0] - complete[1]) <= 1 / fps, f"equal durations {complete} (within one frame)")
     return r
 
 

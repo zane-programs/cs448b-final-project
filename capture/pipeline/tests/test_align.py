@@ -15,7 +15,7 @@ import poses
 # ARKit world -> "SfM" frame: what an SfM run with arbitrary scale, rotation and origin would produce.
 AXIS_ANGLE = np.array([0.3, -1.1, 0.4])
 SFM_FROM_ARKIT = poses.sim3_matrix(0.37, pycolmap.Rotation3d(AXIS_ANGLE).matrix(), [4.0, -2.0, 7.5])
-FLOOR_Y = -1.4  # the stand-in fixture's floor, in its ARKit world
+FLOOR_Y = -1.4  # the synthetic floor's height in the ARKit world (the app fixture's floor is there too)
 
 
 def make_sfm_model(work, frames) -> None:
