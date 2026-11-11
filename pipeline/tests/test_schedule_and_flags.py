@@ -80,6 +80,15 @@ def test_schedule_value_outside_the_vocabulary_stops_the_build(workspace):
         build_unified_tables()
 
 
+def test_summer_row_outside_every_summer_window_stops_the_build(workspace):
+    # A service's period comes from calendar_periods.csv, so a summer row dated outside the
+    # calendar's summers could never apply to anything. The seed's summer 2025 starts on 06-16.
+    add_schedule_row(workspace, hall="Stern", day_type="weekday", meal="Lunch", valid_from="2025-06-10", valid_to="2025-09-14",
+                     period="summer", status="served", basis="documented", confidence="high", evidence="test row")
+    with pytest.raises(SystemExit, match="outside the calendar's windows.*Stern.*summer"):
+        build_unified_tables()
+
+
 def test_listing_era_changes_on_its_three_dates(workspace):
     boundaries = {"2024-06-23": "E0", "2024-06-24": "E1", "2025-09-19": "E1", "2025-09-20": "E2",
                   "2026-01-28": "E2", "2026-01-29": "E3"}

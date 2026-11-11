@@ -269,7 +269,12 @@ def run() -> None:
                                 FROM same_source WHERE source = 'entree_today' GROUP BY old_enriched ORDER BY 1"""))
 
     # ---- (d) flags
-    out.append("## (d) Flags\n\n### Old `service_validity` against new `schedule_status`, services in both tables\n\n" + table(con, """
+    out.append("## (d) Flags\n\n### Old `service_validity` against new `schedule_status`, services in both tables\n\n"
+               "The old flag came from scraped hours pages and applied one weekly pattern to summers and breaks. The new "
+               "one reads `reference/hall_schedule.csv`, which states summers and breaks separately, so services the old "
+               "pipeline called `ok` are `unscheduled` here wherever the researched schedule says the hall was closed. "
+               "(With the spec's seed schedule, which has academic-year rows only, no old `ok` service was `unscheduled` "
+               "and every summer service was `unknown`.)\n\n" + table(con, """
         WITH o AS (SELECT date, hall, meal, any_value(service_validity) AS old_service_validity FROM old_in_window GROUP BY ALL)
         SELECT s.schedule_status, s.schedule_period, o.old_service_validity, count(*) AS services
         FROM services s JOIN o USING (date, hall, meal)

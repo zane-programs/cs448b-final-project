@@ -177,6 +177,12 @@ CHECKS = [
         JOIN (SELECT *, row_number() OVER (ORDER BY hall, day_type, meal, period, from_date, to_date, status) AS n FROM schedule) b
           ON a.hall = b.hall AND a.day_type = b.day_type AND a.meal = b.meal AND a.period = b.period
          AND a.from_date <= b.to_date AND b.from_date <= a.to_date AND a.n < b.n"""),
+    # A service's period comes from the calendar, so such a row could never apply on those dates.
+    ("hall_schedule.csv has a summer or break row that reaches outside the calendar's windows for that period",
+     """SELECT r.hall, r.day_type, r.meal, r.period, r.from_date, r.to_date FROM schedule r
+        WHERE r.period <> 'academic_year'
+          AND NOT EXISTS (SELECT 1 FROM ref_calendar_periods p
+                          WHERE p.period = r.period AND r.from_date >= p.start AND r.to_date <= p."end")"""),
     ("a service date that is not in exactly one listing era",
      "SELECT date, count(*) AS n FROM service_calendar GROUP BY date, hall, meal HAVING count(*) <> 1 OR any_value(listing_era) IS NULL"),
     ("a service with more than one source",

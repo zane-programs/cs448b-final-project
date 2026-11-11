@@ -203,8 +203,10 @@ def split_list(text: str) -> list[str]:
 
 
 def collapse_spaces(text) -> str | None:
-    """Whitespace collapsed and trimmed; None when nothing is left."""
-    return re.sub(r"\s+", " ", str(text)).strip() or None if text is not None else None
+    """Whitespace collapsed and trimmed; None when there is no text."""
+    if text is None:
+        return None
+    return re.sub(r"\s+", " ", str(text)).strip() or None
 
 
 # ---------------------------------------------------------------------------------------------
