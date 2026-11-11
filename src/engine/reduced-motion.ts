@@ -1,5 +1,5 @@
 // The one place transition durations are zeroed for prefers-reduced-motion
-// (docs/architecture.md §3.6).
+// (agents/web-app-spec.md §3.6).
 
 import { selection, transition } from "d3";
 
@@ -11,14 +11,14 @@ let installed = false;
  * moves) gets delay 0 and duration 0: it jumps to its end state on the next tick and still fires
  * its "start" and "end" events, so code that waits for a transition keeps working.
  *
- * Why this patches d3's prototypes: exhibits are ordinary D3 and call .transition().duration(600)
+ * Why this patches d3's prototypes: elements are ordinary D3 and call .transition().duration(600)
  * themselves. These three methods are the only places a transition's timing is set, so wrapping
  * them covers every transition in the app; the alternative is a check at each call site, and one
  * forgotten check is an animation that ignores the user's setting.
  */
 export function installReducedMotion(isReduced: () => boolean): void {
   isReducedNow = isReduced;
-  if (installed) return; // mount() can run more than once on a page; wrap only once
+  if (installed) return; // a page can hold several views; wrap only once
   installed = true;
 
   const { duration, delay } = transition.prototype;

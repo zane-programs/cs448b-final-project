@@ -1,4 +1,4 @@
-// Writes the binary files of the committed test scene (docs/architecture.md §5.3):
+// Writes the binary files of the committed test scene (agents/web-app-spec.md §5.3):
 //
 //   public/scenes/test/splat.ply              a few thousand splats: floor, back wall, a counter,
 //                                             and one "scanned object" for the cutout to remove

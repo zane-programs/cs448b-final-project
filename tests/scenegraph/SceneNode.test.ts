@@ -35,7 +35,7 @@ function expectObjectsToMirrorNodes(node: SceneNode) {
 }
 
 describe("joins and structure", () => {
-  test("the anchor join in app.ts makes one positioned, selectable group per anchor", () => {
+  test("the anchor join in SceneView makes one positioned, selectable group per anchor", () => {
     const anchors: Pick<Anchor, "id" | "type" | "position" | "quaternion">[] = [
       { id: "S03", type: "station", position: [4.2, 0.9, -2.5], quaternion: [0, 0, 0, 1] },
       { id: "S03-W2", type: "tray_well", position: [4, 1, -2], quaternion: [0, 1, 0, 0] },

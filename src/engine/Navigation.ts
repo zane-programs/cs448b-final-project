@@ -1,8 +1,8 @@
-// Input, movement, zone and focus, guided moves (docs/architecture.md §6). Lane C.
+// Input, movement, zone and focus, guided moves (agents/web-app-spec.md §6).
 //
 // How this file reads: the event listeners only record what the reader is asking for, the
 // "intent" (keys held, mouse-drag pixels, wheel distance, the finger's offset). update(dt), called
-// once per frame by app.ts, turns that intent into a new pose, checks it against the floor plan,
+// once per frame by SceneView, turns that intent into a new pose, checks it against the floor plan,
 // writes the camera, and announces zone and focus when they change. flyTo() moves the pose with a
 // d3 transition instead, and any movement input cancels it.
 //

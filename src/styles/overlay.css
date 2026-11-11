@@ -1,4 +1,4 @@
-/* Overlay layers, panel slots and the narrow-container layout (docs/architecture.md §7).
+/* Overlay layers, panel slots and the narrow-container layout (agents/web-app-spec.md §7).
    Plumbing, not a look: the colours and type below are neutral defaults, meant to be replaced. */
 
 /* Every layer covers the container exactly. Absolute, never fixed: the app may be mounted in a
@@ -80,7 +80,7 @@
   line-height: 1.4;
 }
 .ov-panel:empty {
-  display: none; /* a slot no exhibit is using takes no space and hides no part of the scene */
+  display: none; /* a slot nothing is drawn in takes no space and hides no part of the scene */
 }
 .ov-panel-top {
   grid-area: top;

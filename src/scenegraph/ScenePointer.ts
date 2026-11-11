@@ -1,7 +1,7 @@
-// Picking, and pointer events on scene nodes (docs/architecture.md §3.5).
+// Picking, and pointer events on scene nodes (agents/web-app-spec.md §3.5).
 //
 // The browser gives the canvas pointer events. This file works out which scene node is under the
-// pointer and dispatches `click`, `pointerenter` and `pointerleave` on scene nodes, so an exhibit
+// pointer and dispatches `click`, `pointerenter` and `pointerleave` on scene nodes, so an element
 // writes selection.on("click", (event, d) => …) on a 3D mark exactly as it would on an SVG one.
 
 import { type Camera, type Object3D, Raycaster, Vector2 } from "three";

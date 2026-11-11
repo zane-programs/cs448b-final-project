@@ -1,5 +1,5 @@
 // The document a tree of scene nodes belongs to: it holds the tag table and creates the nodes
-// (docs/architecture.md §3).
+// (agents/web-app-spec.md §3).
 
 import { select } from "d3";
 import * as THREE from "three";

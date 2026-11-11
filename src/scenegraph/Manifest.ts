@@ -1,4 +1,4 @@
-// scene.json: its types and its validation (docs/architecture.md §5.2).
+// scene.json: its types and its validation (agents/web-app-spec.md §5.2).
 //
 // The types below are the definition of SceneManifest. The valibot schema after them must produce
 // something assignable to it; parseManifest returns the parsed value as a SceneManifest, so the
@@ -9,7 +9,7 @@
 
 import * as v from "valibot";
 
-// ---- What scene.json holds (docs/architecture.md §13.1)
+// ---- What scene.json holds
 
 export type Vec2 = readonly [number, number];
 export type Vec3 = readonly [number, number, number];

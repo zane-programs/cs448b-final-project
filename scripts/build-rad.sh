@@ -5,7 +5,7 @@
 #
 # Writes <input>-lod.rad next to the input. Runs `build-lod --quality`, adding --max-sh=2 unless
 # you pass a --max-sh flag yourself; any other flags (for example --cluster-sh) pass straight
-# through. See docs/architecture.md §10 and §14.1.
+# through. See agents/web-app-spec.md §10 and §14.1.
 #
 # Needs Rust (https://rustup.rs) and a Spark checkout at the tag below: the folder named by
 # SPARK_SRC, or else one this script clones on first use. The first run also compiles build-lod,

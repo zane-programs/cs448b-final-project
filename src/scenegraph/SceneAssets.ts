@@ -1,18 +1,17 @@
-// scene.json → splats, cutouts, models, collision proxy (docs/architecture.md §5.2).
-// Anchors are not created here: app.ts turns them into scene nodes with a D3 join.
+// scene.json → splats, cutouts, models, collision proxy (agents/web-app-spec.md §5.2).
+// Anchors are not created here: SceneView turns them into scene nodes with a D3 join.
 
 import {
-  SparkRenderer,
   SplatEdit,
   SplatEditRgbaBlendMode,
   SplatEditSdf,
   SplatEditSdfType,
   SplatMesh,
 } from "@sparkjsdev/spark";
-import type { Object3D, Scene } from "three";
+import type { Object3D, Scene as ThreeScene } from "three";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { isPhone } from "../engine/Renderer";
+import { isPhone, type Renderer } from "../engine/Renderer";
 import { type Cutout, parseManifest, type SceneManifest, type SplatAsset } from "./Manifest";
 
 const DEFAULT_SOFT_EDGE = 0.02; // metres
@@ -24,18 +23,19 @@ export class SceneAssets {
   readonly models: Map<string, Object3D>;
   readonly proxy: Object3D | null;
   private readonly cutouts: Map<string, SplatEdit>;
-  private readonly scene: Scene;
+  private readonly scene: ThreeScene;
 
   /**
-   * Loads everything a scene.json names and adds the splats and the enabled cutouts to `scene`,
-   * which must be the one Renderer made. Resolves when every file has loaded; `onProgress`
-   * is called with a short sentence for the loading panel as it goes.
+   * Loads everything a scene.json names and adds the splats and the enabled cutouts to the
+   * renderer's scene. Resolves when every file has loaded; `onProgress` is called with a short
+   * sentence for the loading panel as it goes.
    */
   static async load(
     manifestUrl: string,
-    scene: Scene,
+    renderer: Renderer,
     onProgress: (stage: string) => void,
   ): Promise<SceneAssets> {
+    const { scene, spark } = renderer;
     onProgress("Reading the scene description");
     const url = new URL(manifestUrl, document.baseURI).href;
     const response = await fetch(url);
@@ -50,8 +50,6 @@ export class SceneAssets {
     // Anti-aliasing is one setting for every splat in the scene, on the SparkRenderer.
     // A scan trained with anti-aliasing wants Spark's defaults; one trained without wants the
     // classic fixed blur instead.
-    const spark = scene.children.find((child) => child instanceof SparkRenderer);
-    if (!spark) throw new Error("SceneAssets.load needs the scene that Renderer made");
     spark.blurAmount = manifest.splatRender.antialiased ? 0.3 : 0;
     spark.preBlurAmount = manifest.splatRender.antialiased ? 0 : 0.3;
 
@@ -113,7 +111,7 @@ export class SceneAssets {
     models: Map<string, Object3D>,
     proxy: Object3D | null,
     cutouts: Map<string, SplatEdit>,
-    scene: Scene,
+    scene: ThreeScene,
   ) {
     this.manifest = manifest;
     this.models = models;

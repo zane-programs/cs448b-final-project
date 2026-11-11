@@ -1,4 +1,4 @@
-// The virtual DOM that D3 drives (docs/architecture.md §3).
+// The virtual DOM that D3 drives (agents/web-app-spec.md §3).
 //
 // This is where a D3 chain turns into pixels: selection.attr("height", 1.2) makes d3 call
 // node.setAttribute("height", 1.2), which writes object.scale.y on the node's three.js object.

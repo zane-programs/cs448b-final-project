@@ -1,4 +1,4 @@
-// WebGLRenderer, Spark, camera and resize (docs/architecture.md §2.4).
+// WebGLRenderer, Spark, camera and resize (agents/web-app-spec.md §2.4).
 //
 // How splats and ordinary three.js objects end up in one picture (§2.2, §2.3): Spark draws every
 // splat in the scene as ONE transparent mesh, the SparkRenderer added below, which tests depth but
@@ -36,8 +36,11 @@ export function isPhone(): boolean {
 
 export class Renderer {
   readonly webgl: WebGLRenderer;
+  /** The three.js scene everything is drawn from: the splats, the scene nodes, the lights. */
   readonly scene: ThreeScene;
   readonly camera: PerspectiveCamera;
+  /** Spark's renderer, which draws every splat in `scene`. Its settings apply to all of them. */
+  readonly spark: SparkRenderer;
 
   constructor(canvas: HTMLCanvasElement) {
     // No MSAA: it does nothing for splats, which are blended quads, and costs a great deal.
@@ -51,14 +54,14 @@ export class Renderer {
     this.webgl.setClearColor(CLEAR_COLOR);
 
     this.scene = new ThreeScene();
-    const spark = new SparkRenderer({
+    this.spark = new SparkRenderer({
       renderer: this.webgl,
       // Keep full float32 splat positions on the GPU. The default packing has 16-bit positions,
       // which step by about 1.6 cm at the far corners of a hall 30 m from the origin.
       pagedExtSplats: true,
       maxPagedSplats: isPhone() ? MAX_PAGED_SPLATS_PHONE : MAX_PAGED_SPLATS_DESKTOP,
     });
-    this.scene.add(spark);
+    this.scene.add(this.spark);
 
     // Only glTF models with ordinary (lit) materials see these. Scene-node primitives and splats
     // are unlit, so their colours do not depend on them.
@@ -83,7 +86,7 @@ export class Renderer {
 
   /**
    * The colour drawn at a world point, as [r, g, b] 0–255, averaged over a 5 × 5 pixel patch.
-   * For tests only (window.__app and the renderer harness): no assertion ever needs a screenshot.
+   * For the browser tests only: with it, no assertion ever needs a screenshot.
    */
   pixelAt(point: Vec3): [number, number, number] {
     const ndc = new Vector3(...point).project(this.camera);

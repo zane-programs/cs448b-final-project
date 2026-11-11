@@ -1,7 +1,7 @@
-// The ?debug view and the anchor pick tool (docs/architecture.md §12.1, Lane E).
+// The ?debug view and the anchor pick tool.
 //
-// With ?debug, mount() constructs a DebugView once the scene has loaded. It draws over the scan, in
-// layers that the left panel switches on and off:
+// With ?debug, SceneView constructs a DebugView once the scene has loaded. It draws over the scan,
+// in layers that the left panel switches on and off:
 //
 //   anchors     each anchor's axes (x red, y green, z blue), its surface outline (yellow), its id
 //   cutouts     each cutout's box or sphere, see-through (orange; grey if scene.json disables it)
@@ -14,8 +14,8 @@
 // spot with the axes an anchor placed there would have. The geometry behind both (outlines, the
 // copied numbers) is in debug-math.ts, with its tests.
 //
-// Without ?debug none of this exists: mount() does not construct a DebugView, and nothing in this
-// file runs when it is imported.
+// Without ?debug none of this exists: SceneView does not construct a DebugView, and nothing in
+// this file runs when it is imported.
 
 import * as d3 from "d3";
 import { Group, Matrix3, Mesh, MeshBasicMaterial, type Object3D, Raycaster, Vector2 } from "three";
@@ -101,7 +101,7 @@ export class DebugView {
     this.nav = nav;
 
     // The debug view has a scene DOM of its own, beside the app's rather than inside it, so that
-    // ScenePointer.ts never picks a debug mark: an axis must not take the hover from an exhibit.
+    // ScenePointer.ts never picks a debug mark: an axis must not take the hover from one of the scene's own marks.
     const rootObject = new Group();
     renderer.scene.add(rootObject);
     const debug = new SceneDocument(rootObject, this.models).selection;

@@ -1,5 +1,5 @@
-// A development-only page that runs the renderer and the scene loader on their own, without
-// mount(), so e2e/harness.spec.ts can test them on a real GPU: is the splat drawn, does a cutout
+// A development-only page that runs the renderer and the scene loader on their own, without a
+// SceneView, so e2e/harness.spec.ts can test them on a real GPU: is the splat drawn, does a cutout
 // remove splats, do meshes and splats hide each other correctly, does resize follow the container.
 //
 //   just dev (or pnpm dev), then open http://localhost:5173/e2e/harness/?scene=test
@@ -16,7 +16,7 @@ import { SceneAssets } from "../../src/scenegraph/SceneAssets";
 const stage = document.querySelector<HTMLElement>("#stage");
 if (!stage) throw new Error("no #stage element");
 const canvas = document.createElement("canvas");
-canvas.className = "app-canvas";
+canvas.className = "scene-canvas";
 stage.append(canvas);
 
 const renderer = new Renderer(canvas);
@@ -68,7 +68,7 @@ function frame() {
 
 const sceneId = new URLSearchParams(location.search).get("scene") ?? "test";
 try {
-  const assets = await SceneAssets.load(`/scenes/${sceneId}/scene.json`, scene, (stage) =>
+  const assets = await SceneAssets.load(`/scenes/${sceneId}/scene.json`, renderer, (stage) =>
     harness.stages.push(stage),
   );
   const { nav } = assets.manifest;

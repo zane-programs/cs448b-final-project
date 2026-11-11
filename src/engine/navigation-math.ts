@@ -1,5 +1,5 @@
 // Pure functions for navigation: collision against the walkable polygons, zone, focus, shortest
-// yaw arc (docs/architecture.md §6). Lane C. No DOM and no three.js here, so it unit-tests in Node.
+// yaw arc (agents/web-app-spec.md §6). No DOM and no three.js here, so it unit-tests in Node.
 //
 // Everything happens on the floor plane: a point is [x, z] in world metres (§5.1). Polygons are
 // lists of [x, z] corners; the last corner joins back to the first, and either winding works.

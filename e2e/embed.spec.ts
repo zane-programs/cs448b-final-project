@@ -1,29 +1,27 @@
-// Mounting into any container (docs/architecture.md §4.4), on the dev-only page e2e/embed/: two
-// instances in 600 × 400 boxes on a page that scrolls. Neither may take the wheel or the keyboard
+// A 3D view goes into any box (agents/web-app-spec.md §4.4). On the dev-only page e2e/embed/: two
+// views in 600 × 400 boxes on a page that scrolls. Neither may take the wheel or the keyboard
 // until it is clicked, and each must run on its own.
 
 import { expect, test } from "@playwright/test";
-import type { App } from "../src/types";
+import type { SceneView } from "../src/engine/SceneView";
 
 declare global {
   interface Window {
-    __apps?: App[];
+    __views?: SceneView[];
   }
 }
 
-test("two instances on a scrolling page run, and take input only once clicked", async ({
-  page,
-}) => {
+test("two views on a scrolling page run, and take input only once clicked", async ({ page }) => {
   await page.goto("e2e/embed/");
   await expect
-    .poll(() => page.evaluate(() => window.__apps?.map((app) => app.state.get().phase)))
+    .poll(() => page.evaluate(() => window.__views?.map((view) => view.phase)))
     .toEqual(["ready", "ready"]);
   for (const side of ["#left", "#right"]) {
     await page.locator(side).getByRole("button", { name: "Enter" }).click();
   }
   const left = page.locator("#left canvas");
   const right = page.locator("#right canvas");
-  const z = () => page.evaluate(() => window.__apps?.map((app) => app.nav.pose.z) ?? []);
+  const z = () => page.evaluate(() => window.__views?.map((view) => view.scene?.nav.pose.z) ?? []);
   const scrollY = () => page.evaluate(() => window.scrollY);
   const start = await z();
 
