@@ -47,16 +47,18 @@
       "label": "Placeholder serving line",
       "position": [0, 0.9, -3],
       "quaternion": [0, 0, 0, 1],
-      "trigger": { "radius": 2 }
+      "trigger": { "radius": 2.5 }
     }
   ],
-  "views": [{ "id": "start", "label": "Start", "pose": { "x": 0, "z": 3, "yaw": 0, "pitch": 0 } }],
+  "views": [
+    { "id": "start", "label": "Start", "pose": { "x": 0, "z": 0.5, "yaw": 0, "pitch": 0 } }
+  ],
   "nav": {
     "eyeHeight": 1.6,
     "radius": 0.3,
     "walkable": [[[-4, -2.2], [4, -2.2], [4, 4], [-4, 4]]],
     "obstacles": [],
-    "spawn": { "x": 0, "z": 3, "yaw": 0, "pitch": 0 },
+    "spawn": { "x": 0, "z": 0.5, "yaw": 0, "pitch": 0 },
     "proxy": "meshes/collision.glb"
   },
   "capture": {

@@ -14,8 +14,10 @@ import {
   NoToneMapping,
   PerspectiveCamera,
   Scene,
+  Vector3,
   WebGLRenderer,
 } from "three";
+import type { Vec3 } from "./types";
 
 const MAX_PIXEL_RATIO = 1.5;
 const CLEAR_COLOR = 0x111111;
@@ -75,4 +77,32 @@ export function createRenderer(canvas: HTMLCanvasElement): {
   }
 
   return { renderer, scene, camera, resize };
+}
+
+/**
+ * The colour drawn at a world point, as [r, g, b] 0–255, averaged over a 5 × 5 pixel patch.
+ * For tests only (window.__app and the renderer harness): no assertion ever needs a screenshot.
+ */
+export function pixelAt(
+  renderer: WebGLRenderer,
+  scene: Scene,
+  camera: PerspectiveCamera,
+  point: Vec3,
+): [number, number, number] {
+  const ndc = new Vector3(...point).project(camera);
+  const gl = renderer.getContext();
+  const x = Math.round((ndc.x * 0.5 + 0.5) * gl.drawingBufferWidth);
+  const y = Math.round((ndc.y * 0.5 + 0.5) * gl.drawingBufferHeight);
+  const patch = new Uint8Array(5 * 5 * 4);
+  // The browser clears the canvas once it has shown a frame, so reading it later gives nothing.
+  // Drawing and reading in the same call is the only reliable way to see what is on screen.
+  renderer.render(scene, camera);
+  gl.readPixels(x - 2, y - 2, 5, 5, gl.RGBA, gl.UNSIGNED_BYTE, patch);
+  const sum = [0, 0, 0];
+  patch.forEach((value, index) => {
+    const channel = index % 4;
+    if (channel < 3) sum[channel] = (sum[channel] ?? 0) + value;
+  });
+  const [r = 0, g = 0, b = 0] = sum.map((total) => Math.round(total / 25));
+  return [r, g, b];
 }
