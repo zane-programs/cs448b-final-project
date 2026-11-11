@@ -45,6 +45,11 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just data-check` | `uv run pipeline/build.py --check` | Fail if the committed data files differ from what `build/` produces |
 | `just data-agreement` | `uv run pipeline/checks/stanfood_agreement.py` | Report: Stanfood against the official menus of the same services |
 | `just eda SCRIPT` | `uv run eda/SCRIPT` | Run one exploratory analysis script against the built tables |
+| **Menu collector** ([`collector/README.md`](collector/README.md); runs three times a day as a GitHub Action) | | |
+| `just collect-official --out DIR` | `uv run collector/collect_official.py --out DIR` | Collect the official menus once, by hand |
+| `just collect-stanfood --out DIR` | `uv run collector/collect_stanfood.py --out DIR` | Fetch Stanfood for today (or `--from DATE`) |
+| `just collect-pull` | `collector/pull_collected.sh` | Copy what the Action collected into `collected/` for the pipeline |
+| `just collect-test` | `uv run --with requests --with beautifulsoup4 python -m pytest collector/tests` | Collector tests on saved pages |
 | **Labelling** | | |
 | `just label-ingredients` | `uv run pipeline/annotate/label_app/server.py ingredients` | Review proposed labels for ingredient terms: agree or correct |
 | `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` | Review proposed vegetarian / vegan labels for dishes |
@@ -60,7 +65,7 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just capture-test` | `uv run --with pytest pytest capture/pipeline/tests` | Capture pipeline tests |
 | `just farmshare-upload W PROJECT` | `capture/pipeline/farmshare/upload.sh W PROJECT` | Copy a reviewed work folder to FarmShare |
 
-More shortcuts (diet labels, the menu collector) are added to this table as those parts land. The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
+More shortcuts (diet labels) are added to this table as that part lands. The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
 
 **Background priority.** On macOS the heavy shortcuts (builds, tests, and later splat training and
 data rebuilds) run at background priority, so the machine stays usable while they work. Add
@@ -88,6 +93,7 @@ three.js objects in `src/scene-dom.ts`, and the visualization itself lives in `s
 | `public/scenes/` | Scene manifests (`scene.json`); the large scan files are hosted outside git |
 | `public/data/` | Data tables for the browser, written by the pipeline |
 | `pipeline/` | The data pipeline: raw menu sources → unified tables → `public/data/` |
+| `collector/` | The menu collector that runs as a GitHub Action, and the script that pulls what it collected |
 | `capture/` | The capture app and the processing pipeline that turns a scan into a scene |
 | `eda/` | Exploratory analysis scripts |
 | `scripts/` | Small command-line tools (`validate-scene`, `build-rad.sh`, `assets:pull`) |

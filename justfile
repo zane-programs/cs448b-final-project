@@ -119,6 +119,29 @@ eda SCRIPT *ARGS:
     {{ gentle }} uv run eda/{{ SCRIPT }} {{ ARGS }}
 
 # ---------------------------------------------------------------------------------------------
+# The menu collector that runs as a GitHub Action (collector/README.md). These run it by hand.
+
+# Collect the official menus once, e.g. just collect-official --out /tmp/menus --only-hall Arrillaga
+[group('collector')]
+collect-official *ARGS:
+    uv run collector/collect_official.py {{ ARGS }}
+
+# Fetch Stanfood days, e.g. just collect-stanfood --out /tmp/stanfood --from 2026-11-02
+[group('collector')]
+collect-stanfood *ARGS:
+    uv run collector/collect_stanfood.py {{ ARGS }}
+
+# Copy the Action's collected-data branch into collected/ for the pipeline
+[group('collector')]
+collect-pull:
+    collector/pull_collected.sh
+
+# Collector tests on saved pages (no network)
+[group('collector')]
+collect-test:
+    {{ gentle }} uv run --with requests --with beautifulsoup4 python -m pytest collector/tests
+
+# ---------------------------------------------------------------------------------------------
 
 # Review proposed labels for ingredient terms: one key to agree, or correct (saves as you go)
 [group('labelling')]
