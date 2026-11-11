@@ -13,7 +13,7 @@
 // or, for a longer description, a paragraph only screen readers see:
 //   d3.select(overlay.panel("right")).append("p").attr("class", "ov-sr-only").text("…");
 
-import "./overlay.css";
+import "./styles/overlay.css";
 import { type Camera, Vector3 } from "three";
 import type { Overlay, Slot, Vec3 } from "./types";
 

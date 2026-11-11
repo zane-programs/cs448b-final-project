@@ -3,7 +3,7 @@
 
 import type * as d3 from "d3";
 import type { Object3D } from "three";
-import type { Tables } from "./data-types";
+import type { Tables } from "./engine/data-types";
 
 // ---- 13.1 Scene manifest (scene.json)
 

@@ -1,7 +1,7 @@
 // Loads the tables the data pipeline wrote to public/data/ (docs/architecture.md §8). The catalog
 // says which file holds each table and whether it is stored as rows or as columns.
 
-import type { Tables } from "./data-types";
+import type { Tables } from "./engine/data-types";
 import type { Catalog, Data } from "./types";
 
 /**

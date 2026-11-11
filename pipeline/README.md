@@ -10,7 +10,7 @@ This folder turns raw copies of Stanford dining-hall menus into a small set of t
 | `just data-build --from 3` | `uv run pipeline/build.py --from 3` | Starts at stage 3, reusing the files earlier stages wrote (`--to N` stops after stage N) |
 | `just data-test` | `uv run pytest pipeline/tests` | Runs the tests on the small synthetic data tree in `tests/fixtures/`; needs no raw data |
 | `just data-compare` | `uv run pipeline/checks/compare_to_old.py` | Compares the tables with the previous pipeline's table and writes `build/checks/compare_to_old.md` |
-| `just data-export` | `uv run pipeline/export.py` | Rewrites the browser's files (`public/data/`, `src/data-types.ts`) from `build/` (stage 6 alone) |
+| `just data-export` | `uv run pipeline/export.py` | Rewrites the browser's files (`public/data/`, `src/engine/data-types.ts`) from `build/` (stage 6 alone) |
 | `just data-check` | `uv run pipeline/build.py --check` | Builds the browser's files in memory and fails if the committed ones differ (a hand edit, or a stale export) |
 | `just data-agreement` | `uv run pipeline/checks/stanfood_agreement.py` | Compares Stanfood with the official menus of the same services and writes `build/checks/stanfood_agreement.md` |
 | `just eda 02_coverage.py` | `uv run eda/02_coverage.py` | Runs one analysis script against the built tables (see [Analysis scripts](#analysis-scripts-eda)) |
@@ -44,7 +44,7 @@ Each stage is one file that reads top to bottom and writes named tables. Stages 
 | 4 | `dishes.py` | stages 1 to 3 | `4_dishes.parquet`: one row per dish name. `4_dish_presence.parquet`: how constantly each dish is listed in each hall, term and meal |
 | 5 | `annotations.py` | `annotations/`, stages 2 to 4 | `5_annotations.parquet`: the labels of every active annotation variable (none yet). `5_annotation_eval.json`: how much of the menu each variable labels, by which method, and how well against its gold set |
 | 5b | `diet.py` | stages 1, 2, 4 and `annotations/diet/` | `5_diet_lists.parquet`, `5_diet_dishes.parquet`, `5_diet_offerings.parquet`: vegetarian and vegan labels with the evidence behind each (see [Diet labels](#diet-labels-stage-5b) below) |
-| 6 | `export.py` | everything above, `tables/*.sql` | the browser's files: `public/data/<table>.json`, `public/data/catalog.json` and `src/data-types.ts` |
+| 6 | `export.py` | everything above, `tables/*.sql` | the browser's files: `public/data/<table>.json`, `public/data/catalog.json` and `src/engine/data-types.ts` |
 
 After each stage the written file is compared with `reference/schema.csv`, the one place where every column's name, type, provenance class and description live.
 
@@ -67,7 +67,7 @@ ORDER BY month, hall_order(hall), source
 
 The export stops, naming the table and the column, when a column has no `-- col` line (or a line has no column), when a class is unknown, when a column passed through from the build tables is given another class than `schema.csv` gives it (a computed column needs a name of its own), when a decimal is not `round()`ed, when a date is not cast to text, or when the query does not end in `ORDER BY`. **No photo URL can be exported**: Stanfood's photos stay in the build tables (the owner's decision), so the `menu` view has no `photo_url`, and the export fails if any column is named `photo_url` or any output contains Stanfood's photo host.
 
-`public/data/catalog.json` describes everything else: the snapshot the data was built from (its `id`, the first 12 characters of the hash of every input file, is what the site prints), each source with its credit line and link, the annotation files, and for each table its file, hash, row count and columns with type, nullability, class and description. `src/data-types.ts` is made from the catalog in the same run, so the files and their types cannot drift; it must not be edited by hand. The files are byte-for-byte the same on every build from the same inputs, and `just data-check` fails if the committed ones differ from what `build/` produces. When a build removes or retypes a column the web app may use, the export prints it.
+`public/data/catalog.json` describes everything else: the snapshot the data was built from (its `id`, the first 12 characters of the hash of every input file, is what the site prints), each source with its credit line and link, the annotation files, and for each table its file, hash, row count and columns with type, nullability, class and description. `src/engine/data-types.ts` is made from the catalog in the same run, so the files and their types cannot drift; it must not be edited by hand. The files are byte-for-byte the same on every build from the same inputs, and `just data-check` fails if the committed ones differ from what `build/` produces. When a build removes or retypes a column the web app may use, the export prints it.
 
 ## Annotations
 

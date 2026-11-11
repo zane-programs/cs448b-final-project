@@ -15,7 +15,7 @@
       "index.html",
       "*.ts",
       "*.json",
-      "!src/data-types.ts",
+      "!src/engine/data-types.ts",
       "!test/fixtures"
     ]
   },

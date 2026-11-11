@@ -5,7 +5,7 @@
 //   ?debug        the debug view
 //   ?test         window.__app, for the browser smoke tests
 
-import "./base.css";
+import "./styles/base.css";
 import { mount } from "./app";
 import { placeholderBars } from "./exhibits/placeholder";
 

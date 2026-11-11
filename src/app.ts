@@ -6,7 +6,7 @@
 // fails, an error panel instead. If the browser takes the GPU away later (the WebGL context is
 // lost), a panel with a Reload button: nothing is restored (§9).
 
-import "./base.css";
+import "./styles/base.css";
 import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
 import * as d3 from "d3";
 import { Group, type PerspectiveCamera, type Scene, Vector3, type WebGLRenderer } from "three";

@@ -1,6 +1,6 @@
 """The browser's data files and the annotation scaffold (spec tests 14 and 15; §7, §8).
 
-Each test builds the fixture tree in a private workspace. The table files and src/data-types.ts
+Each test builds the fixture tree in a private workspace. The table files and src/engine/data-types.ts
 are redirected into it as well, so no test ever writes to the repository's own files.
 """
 import csv
