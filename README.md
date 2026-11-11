@@ -36,14 +36,18 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just validate-scene PATH` | `pnpm validate-scene PATH` | Check a `scene.json` against the schema |
 | `just assets-pull` | `pnpm assets:pull` | Download the development scan files |
 | `just build-rad INPUT` | `scripts/build-rad.sh INPUT` | Convert a trained splat into a streamable `.rad` |
+| **Data** | | |
+| `just data-build` | `uv run pipeline/build.py` | Rebuild the unified dining tables into `build/` (reads the raw data, never writes it) |
+| `just data-test` | `uv run pytest pipeline/tests` | Pipeline tests on small committed fixtures |
+| `just data-compare` | `uv run pipeline/checks/compare_to_old.py` | Regression report against the old pipeline's table |
 | **Labelling** | | |
 | `just label-ingredients` | `uv run pipeline/annotate/label_app/server.py ingredients` | Review proposed labels for ingredient terms: agree or correct |
 | `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` | Review proposed vegetarian / vegan labels for dishes |
 | `just label-conflicts` | `uv run pipeline/annotate/label_app/server.py conflicts` | Rule on label conflicts |
 | `just label-demo TASK` | the same, on made-up sample items | Try the review page |
 
-More shortcuts (data pipeline, capture processing, the iOS capture app) are added to this table as
-those parts land.
+More shortcuts (data export and diet labels, capture processing, the iOS capture app) are added to
+this table as those parts land. The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
 
 **Background priority.** On macOS the heavy shortcuts (builds, tests, and later splat training and
 data rebuilds) run at background priority, so the machine stays usable while they work. Add

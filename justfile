@@ -78,6 +78,23 @@ build-rad INPUT *FLAGS:
 
 # ---------------------------------------------------------------------------------------------
 
+# Build the unified dining tables into build/ (pass --from N to start at stage N)
+[group('data')]
+data-build *ARGS:
+    {{ gentle }} uv run pipeline/build.py {{ ARGS }}
+
+# Pipeline tests on the committed fixtures (no raw data needed)
+[group('data')]
+data-test:
+    {{ gentle }} uv run pytest pipeline/tests
+
+# Compare the new tables with the old pipeline's; writes build/checks/compare_to_old.md
+[group('data')]
+data-compare:
+    {{ gentle }} uv run pipeline/checks/compare_to_old.py
+
+# ---------------------------------------------------------------------------------------------
+
 # Review proposed labels for ingredient terms: one key to agree, or correct (saves as you go)
 [group('labelling')]
 label-ingredients *ARGS:
