@@ -4,6 +4,7 @@
 //                                             and one "scanned object" for the cutout to remove
 //   public/scenes/test/meshes/collision.glb   the same floor, wall and counter as plain boxes
 //   public/scenes/test/meshes/tray.glb        a small replacement model, in an anchor's local frame
+//   public/scenes/test/meshes/calibration.glb a block on the counter that only ?debug shows
 //
 //   node scripts/make-test-scene.mjs        (run from the repository root)
 //
@@ -182,4 +183,14 @@ writeGlb("tray", [{ min: [-0.25, 0, -0.15], max: [0.25, 0.04, 0.15] }], {
   pbrMetallicRoughness: { baseColorFactor: [0.1, 0.1, 0.1, 1] },
   extensions: { KHR_materials_unlit: {} },
 });
-console.log(`wrote ${splats.length} splats, collision.glb and tray.glb to public/scenes/test/`);
+// A `debug: true` model, which only the ?debug view loads and shows, in world coordinates: a
+// 0.2 m magenta block standing on the counter between two anchors, for e2e/smoke.spec.ts to see
+// and to pick.
+writeGlb("calibration", [{ min: [-0.7, 0.9, -3.1], max: [-0.5, 1.1, -2.9] }], {
+  name: "calibration",
+  pbrMetallicRoughness: { baseColorFactor: [1, 0, 1, 1] },
+  extensions: { KHR_materials_unlit: {} },
+});
+console.log(
+  `wrote ${splats.length} splats, collision.glb, tray.glb and calibration.glb to public/scenes/test/`,
+);
