@@ -1,0 +1,29 @@
+{
+  "$comment": "Highlights the body of a ```d3 fence in Markdown as TypeScript. Injected into VS Code's Markdown grammar ahead of its own fenced-code rule (the L: prefix); the same shape VS Code's Markdown grammar uses for its built-in languages. Like lib/markdown/fence.ts, only backtick fences with the lowercase word d3 count.",
+  "scopeName": "markdown.d3.codeblock",
+  "injectionSelector": "L:text.html.markdown",
+  "patterns": [{ "include": "#d3-fence" }],
+  "repository": {
+    "d3-fence": {
+      "name": "markup.fenced_code.block.markdown",
+      "begin": "(^|\\G)(\\s*)(`{3,})\\s*(d3)((\\s+[^`]*)?$)",
+      "beginCaptures": {
+        "3": { "name": "punctuation.definition.markdown" },
+        "4": { "name": "fenced_code.block.language.markdown" },
+        "5": { "name": "fenced_code.block.language.attributes.markdown" }
+      },
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "endCaptures": {
+        "3": { "name": "punctuation.definition.markdown" }
+      },
+      "patterns": [
+        {
+          "begin": "(^|\\G)(\\s*)(.*)",
+          "while": "(^|\\G)(?!\\s*(`{3,})\\s*$)",
+          "contentName": "meta.embedded.block.d3.typescript",
+          "patterns": [{ "include": "source.ts" }]
+        }
+      ]
+    }
+  }
+}

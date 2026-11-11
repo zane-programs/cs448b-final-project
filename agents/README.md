@@ -8,10 +8,11 @@ number, so do not renumber sections.
 
 | File | Area | What it is |
 |---|---|---|
-| `web-app-rewrite.md` | `src/`, `tests/`, `e2e/` | The class-based design of the web app as approved on 2026-11-10: the rules, the classes, the demos, and the decisions the owner confirmed. The current word on how web-app code should be shaped. |
-| `web-app-spec.md` | `src/` | The first build's spec, kept for what it measured and decided: Spark, compositing, what D3 needs from a scene node, navigation, loading, `scene.json`. Its app-shape sections are superseded by the file above. |
-| `data-pipeline.md` | `pipeline/`, `annotations/`, `public/data/` | The data pipeline spec: sources, unified schema, diet labels, the browser's tables, validation. |
-| `capture-tooling.md` | `capture/` | The capture app and processing pipeline spec: session format, the iOS app, the Mac and FarmShare stages, acceptance. |
+| `d3-scene.md` | `lib/`, `src/`, `tests/`, `e2e/`, repo layout | **The current word on the web code.** One unified scene; a library (`d3-scene`) that extends D3; Markdown explainers; accessibility in the library layer; the `lib/` `src/` `tools/` `data/` layout. Approved by Zane on 2026-11-10 and built; §14 lists where the build differs. |
+| `web-app-rewrite.md` | (history) | The class-based design of 2026-11-10 (`Page`, `Element2D`, `Element3D`). Superseded the same day by `d3-scene.md`; kept for the reasoning behind decisions that carried over (state as fields, one `draw()`, no shared state object). |
+| `web-app-spec.md` | `lib/render/`, `lib/world/`, `lib/walk/` | The first build's spec, kept for what it measured and decided: Spark, compositing, what D3 needs from a 3D node, navigation, loading, `scene.json`. Source comments cite it by section. Its app-shape sections are superseded. File paths in it are the old ones. |
+| `data-pipeline.md` | `tools/pipeline/`, `data/annotations/`, `public/data/` | The data pipeline spec: sources, unified schema, diet labels, the browser's tables, validation. |
+| `capture-tooling.md` | `tools/capture/` | The capture app and processing pipeline spec: session format, the iOS app, the Mac and FarmShare stages, acceptance. |
 
 When a spec and the code disagree, the code and the owner's latest instruction win; fix the spec
 in the same change.

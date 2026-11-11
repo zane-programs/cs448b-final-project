@@ -1,5 +1,10 @@
 # Web app rewrite: classes, folders, and a smaller authoring surface
 
+> **Superseded on 2026-11-10 by `d3-scene.md`.** Zane reviewed the build this file describes and
+> asked for one unified scene (no page or article layer), a library split from the project, and a
+> surface much closer to D3 (no `Element2D` / `Element3D`; selections and `selection.call()`
+> components instead). Nothing below describes the code any more. It is kept for the reasoning.
+
 Status: **approved by Zane on 2026-11-10 ("that's just what I had in mind") and built the same
 day.** §1 to §12 below are the spec as approved. "As built" lists where the code ended up
 different, and wins where the two disagree. The guide for people is `docs/architecture.md`.

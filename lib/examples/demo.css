@@ -1,0 +1,153 @@
+/* The placeholder scene's furniture (DemoScene.ts). Placeholders, like the scene itself. */
+
+/* Axis text and lines follow the text colour of wherever the chart is put. */
+.demo-bar-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: inherit;
+}
+.demo-bar-chart rect {
+  cursor: pointer;
+}
+.demo-bar-chart rect:focus-visible {
+  outline: 2px solid var(--d3s-focus);
+  outline-offset: 1px;
+}
+
+.demo-button {
+  min-height: 1.5rem; /* WCAG 2.5.8: a target at least 24 px high */
+  padding: 0.3rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.demo-button:focus-visible,
+.demo-row:focus-visible {
+  outline: 2px solid var(--d3s-focus);
+  outline-offset: 2px;
+}
+
+/* The caption in the world, above the bars. It lets clicks through to the bars behind it. */
+.demo-caption {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  font:
+    0.85rem / 1.3 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The list of rows (demoRowList.ts): a pane that scrolls by itself (d3s-scroll). */
+.demo-row-list {
+  max-height: 14rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-row {
+  display: block;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 4px 8px;
+  border: none;
+  border-left: 4px solid;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.demo-row strong,
+.demo-row span {
+  display: block;
+}
+.demo-row span {
+  margin-top: 2px;
+  opacity: 0.85;
+}
+.demo-row.highlighted {
+  background: rgb(255 255 255 / 0.15);
+}
+.demo-row.selected strong::after {
+  content: " (selected)";
+  font-weight: normal;
+}
+
+/* A line of text placed by this rule alone, not by a panel: across the lower middle. */
+.demo-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  font:
+    600 1.1rem / 1.3 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms;
+}
+.demo-banner.shown {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-banner {
+    transition: none;
+  }
+}
+
+/* The explainer (demo-explainer.md) and its Back and Next buttons. */
+.demo-explainer h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+.demo-explainer p {
+  margin: 0 0 0.6rem;
+}
+.demo-explainer a {
+  color: #9cc7ff;
+}
+.demo-explainer a:focus-visible {
+  outline: 2px solid var(--d3s-focus);
+  outline-offset: 2px;
+}
+.demo-explainer figure {
+  margin: 0 0 0.6rem;
+}
+.demo-explainer figcaption {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.demo-dots {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.demo-steps {
+  display: flex;
+  gap: 0.5rem;
+}
+.demo-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* On a narrow view the panels fill the bottom, so the line of text moves up out of their way. */
+@container d3s (width < 720px) {
+  .demo-banner {
+    top: 22%;
+    bottom: auto;
+  }
+}

@@ -12,7 +12,23 @@
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "d3-scene": ["./lib/index.ts"],
+      "d3-scene/*": ["./lib/*"]
+    }
   },
-  "include": ["src", "tests", "e2e", "scripts", "vite.config.ts", "playwright.config.ts"]
+  "include": [
+    "lib",
+    "src",
+    "tests",
+    "e2e",
+    "tools/scripts",
+    "tools/vscode-d3-scene/src",
+    "vite.config.ts",
+    "playwright.config.ts"
+  ],
+  // The extension's VS Code glue needs the "vscode" types, which only the extension installs; it
+  // is type-checked by tools/vscode-d3-scene/tsconfig.json when the extension is built.
+  "exclude": ["tools/vscode-d3-scene/src/extension.ts"]
 }

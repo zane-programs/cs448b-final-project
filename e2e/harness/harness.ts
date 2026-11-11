@@ -1,22 +1,22 @@
 // A development-only page that runs the renderer and the scene loader on their own, without a
-// SceneView, so e2e/harness.spec.ts can test them on a real GPU: is the splat drawn, does a cutout
+// scene, so e2e/harness.spec.ts can test them on a real GPU: is the splat drawn, does a cutout
 // remove splats, do meshes and splats hide each other correctly, does resize follow the container.
 //
 //   just dev (or pnpm dev), then open http://localhost:5173/e2e/harness/?scene=test
 //
 // Everything the tests use is on window.__harness.
 
-import "../../src/styles/base.css";
+import "../../lib/styles/scene.css";
 import { SplatMesh } from "@sparkjsdev/spark";
 import { BoxGeometry, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "three";
-import { Renderer } from "../../src/engine/Renderer";
-import type { Vec3 } from "../../src/scenegraph/Manifest";
-import { SceneAssets } from "../../src/scenegraph/SceneAssets";
+import type { Vec3 } from "../../lib/render/Manifest";
+import { Renderer } from "../../lib/render/Renderer";
+import { SceneAssets } from "../../lib/render/SceneAssets";
 
 const stage = document.querySelector<HTMLElement>("#stage");
 if (!stage) throw new Error("no #stage element");
 const canvas = document.createElement("canvas");
-canvas.className = "scene-canvas";
+canvas.className = "d3s-canvas";
 stage.append(canvas);
 
 const renderer = new Renderer(canvas);

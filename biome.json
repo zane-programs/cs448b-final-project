@@ -7,15 +7,17 @@
   },
   "files": {
     "includes": [
+      "lib/**",
       "src/**",
       "tests/**",
       "e2e/**",
-      "scripts/**",
+      "tools/scripts/**",
+      "tools/vscode-d3-scene/**",
       "public/scenes/**/*.json",
       "index.html",
       "*.ts",
       "*.json",
-      "!src/engine/data-types.ts",
+      "!src/data/data-types.ts",
       "!tests/fixtures"
     ]
   },
@@ -29,5 +31,27 @@
     "rules": {
       "preset": "recommended"
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["lib/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/src/**", "**/src"],
+                    "message": "lib/ is the library: it must not import from src/, the project (agents/d3-scene.md section 3)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
