@@ -1,5 +1,6 @@
 # Collects the dining-hall menus three times a day and commits them to the collected-data branch
 # (never to main). What it collects and how to use the files: collector/README.md.
+# Scheduled runs happen only from the repository's default branch, so this file must be on main.
 name: Collect menus
 
 on:
