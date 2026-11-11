@@ -110,3 +110,9 @@ dish_presence,n_services_listed,INTEGER,derived,"Services of this hall, term and
 dish_presence,n_services,INTEGER,derived,"All services of this hall, term and meal"
 dish_presence,share,DOUBLE,derived,"n_services_listed / n_services, rounded to 4 places"
 dish_presence,is_always_on,BOOLEAN,derived,At least 20 services and listed on at least half of them: a station item or staple
+annotations,variable,VARCHAR,annotated,Annotation variable: a row of annotations/variables.csv
+annotations,version,VARCHAR,annotated,"The variable's active version (v1, v2, ...): the labels file these rows come from"
+annotations,key,VARCHAR,annotated,"What is labelled: a dish_key, dish_base_key, recipe_code or ingredient term, as the registry's key_type says"
+annotations,value,VARCHAR,inferred,"The label, a value of the variable's taxonomy. Annotated when every label of the variable is human or reviewed; the catalog gives the class per variable"
+annotations,method,VARCHAR,annotated,"How the label was produced: observed_from_source, rule, lookup:<database>, human or llm:<model id>"
+annotations,reviewed,BOOLEAN,derived,A person made the label (method human) or checked it (reviewed_by is filled)
