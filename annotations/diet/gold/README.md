@@ -4,6 +4,11 @@ These files are the check set for the automated diet labels (`docs/data-pipeline
 sample of 150 ingredient terms and 60 dishes with no published ingredient list, drawn with a fixed
 seed by `pipeline/annotate/draw_early_samples.py`. More dish strata are added by the diet lane.
 
+> **Reminder for Zane (left 2026-11-10 at your request):** go back through these labels yourself
+> when you have the time, with `just label-ingredients` and `just label-dishes`. Until then the
+> reference set is Sonnet's, provisionally accepted. The 11 terms where your hand label and
+> Sonnet's differ are in `ingredient_gold.v1.disagreements.csv`; start there.
+
 ## Who labelled what, and how much weight it carries
 
 | File | Labelled by | How | Status |

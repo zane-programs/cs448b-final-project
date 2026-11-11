@@ -69,6 +69,18 @@ three.js objects in `src/scene-dom.ts`, and the visualization itself lives in `s
 | `docs/` | Specs and research: architecture, data pipeline, capture tooling |
 | `justfile` | The one list of command shortcuts (see "Commands" above) |
 
+## Before submission (Zane's to-do)
+
+- [ ] **Go back through the reference labels yourself.** The check set for the diet labels
+  (150 ingredient terms, 60 dishes) is currently Claude Sonnet's labels, accepted provisionally
+  and wholesale on 2026-11-10. Run `just label-ingredients` and `just label-dishes`: each item shows
+  Sonnet's label; `A` agrees, or set the right label and add a reason. It resumes where you stop.
+  Start with the 11 terms where your own hand label and Sonnet's differ
+  (`annotations/diet/gold/ingredient_gold.v1.disagreements.csv`). Until this is done, any accuracy
+  figure in the write-up must be described as agreement with Sonnet's labels, apart from the 52
+  terms you labelled by hand. Details: `annotations/diet/gold/README.md`.
+- [ ] Complete the "Credits and AI use" section below.
+
 ## Credits and AI use
 
 Placeholder; to be completed before submission.
