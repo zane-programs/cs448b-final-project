@@ -1,0 +1,9 @@
+{"term": "vegetable soup base", "n_occurrences": 412, "examples": ["water, vegetable soup base, salt, pepper", "rice, vegetable soup base (salt, sugar, yeast extract), onion"], "stratum": "model_frequent"}
+{"term": "natural flavors", "n_occurrences": 1800, "examples": ["sugar, natural flavors, citric acid", "tomato paste, natural flavors, spices"], "stratum": "model_frequent"}
+{"term": "gelatin", "n_occurrences": 95, "examples": ["sugar, gelatin, citric acid, red 40", "water, gelatin, fruit juice"], "stratum": "rare"}
+{"term": "chicken stock", "n_occurrences": 310, "examples": ["rice, chicken stock, carrots, celery", "chicken stock, salt, thyme"], "stratum": "model_frequent"}
+{"term": "see label for details", "n_occurrences": 7, "examples": ["pasta, see label for details"], "stratum": "rare"}
+{"term": "butter", "n_occurrences": 2200, "examples": ["flour, butter, sugar, eggs", "potatoes, butter, milk, salt"], "stratum": "model_frequent"}
+{"term": "worcestershire sauce", "n_occurrences": 150, "examples": ["beef, worcestershire sauce, onion", "vinegar, molasses, worcestershire sauce"], "stratum": "rare"}
+{"term": "carmine", "n_occurrences": 12, "examples": ["sugar, carmine, water"], "stratum": "rare"}
+{"term": "tofu", "n_occurrences": 800, "examples": ["tofu, soy sauce, ginger", "water, tofu, scallion, miso"], "stratum": "model_frequent"}
