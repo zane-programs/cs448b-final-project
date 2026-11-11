@@ -19,6 +19,7 @@ __pycache__/
 
 # Data pipeline build outputs (rebuilt from the raw data directory; see docs/data-pipeline.md)
 /build/
+/collected/
 
 # Capture: raw sessions and working files never go in git (tens of GB; may contain people)
 /capture/work/

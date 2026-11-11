@@ -1,0 +1,117 @@
+# Collects the dining-hall menus three times a day and commits them to the collected-data branch
+# (never to main). What it collects and how to use the files: collector/README.md.
+name: Collect menus
+
+on:
+  schedule:
+    # Cron runs in UTC and ignores daylight saving. These are 11:00, 17:00 and 22:30 Pacific
+    # Standard Time (UTC-8, early November to mid March). From mid March to early November
+    # (PDT, UTC-7) each run comes an hour later: 12:00, 18:00, 23:30. GitHub may also start a
+    # scheduled run late; the official collector stops cleanly if a run reaches midnight.
+    - cron: "0 19 * * *"    # 11:00 PST: the full seven-day window
+    - cron: "0 1 * * *"     # 17:00 PST: today only
+    - cron: "30 6 * * *"    # 22:30 PST: today only, the last same-day capture
+  workflow_dispatch:         # Actions tab > Collect menus > Run workflow (always the full window)
+    inputs:
+      stanfood_from:
+        description: "Also fetch Stanfood for every day from this date (YYYY-MM-DD) to today"
+        required: false
+        default: ""
+
+permissions:
+  contents: write            # to push the collected-data branch
+
+concurrency:
+  group: collect-menus       # one run at a time; a run that starts meanwhile waits
+  cancel-in-progress: false
+
+env:
+  TZ: America/Los_Angeles    # `date` and the collectors' dates are Pacific
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out main (the collector scripts)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: main
+
+      - name: Open the collected-data branch in ./store (start it, empty, on the first run)
+        working-directory: main
+        run: |
+          # ls-remote exits 0 if the branch exists and 2 if it does not. Anything else (a network
+          # error) stops here, so a failed lookup can never start a second, empty branch.
+          found=0; git ls-remote --exit-code --heads origin collected-data > /dev/null || found=$?
+          if [ "$found" = 0 ]; then
+            git fetch --depth=1 origin collected-data
+            git worktree add -B collected-data ../store FETCH_HEAD
+          elif [ "$found" = 2 ]; then
+            # First run: an orphan branch, sharing no history with main, holding no files.
+            git worktree add --detach ../store
+            git -C ../store checkout --orphan collected-data
+            git -C ../store rm -rfq .
+          else
+            exit "$found"
+          fi
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          version: "0.7.22"
+          enable-cache: false
+
+      # Each collector may fail without stopping the job (continue-on-error), so the other one
+      # still runs and whatever either saved is committed. The last step then fails the job.
+      - name: Collect the official site
+        id: official
+        continue-on-error: true
+        env:
+          # The first run of the day sweeps the whole window; the later two re-capture only today,
+          # which is all the pipeline counts (a menu captured on the day it was served).
+          TODAY_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule != '0 19 * * *' }}
+        run: |
+          args=(--out store/official --summary "$RUNNER_TEMP/official.json")
+          if [ "$TODAY_ONLY" = true ]; then args+=(--only-date "$(date +%F)"); fi
+          uv run main/collector/collect_official.py "${args[@]}"
+
+      - name: Collect Stanfood
+        id: stanfood
+        continue-on-error: true
+        env:
+          FROM: ${{ inputs.stanfood_from }}
+        run: |
+          args=(--out store/stanfood --summary "$RUNNER_TEMP/stanfood.json")
+          if [ -n "$FROM" ]; then args+=(--from "$FROM"); fi
+          uv run main/collector/collect_stanfood.py "${args[@]}"
+
+      - name: Log the run, commit and push
+        working-directory: store
+        env:
+          OFFICIAL: ${{ steps.official.outcome }}
+          STANFOOD: ${{ steps.stanfood.outcome }}
+        run: |
+          # One line per run in runs.jsonl: the two collectors' summaries (or their outcome, if a
+          # collector stopped before writing one).
+          official=$(cat "$RUNNER_TEMP/official.json" 2>/dev/null || echo "{\"outcome\": \"$OFFICIAL\"}")
+          stanfood=$(cat "$RUNNER_TEMP/stanfood.json" 2>/dev/null || echo "{\"outcome\": \"$STANFOOD\"}")
+          jq -nc --arg at "$(date -Iseconds)" --arg run "$GITHUB_RUN_ID" --arg event "$GITHUB_EVENT_NAME" \
+            --argjson official "$official" --argjson stanfood "$stanfood" \
+            '{finished_at: $at, run_id: $run, event: $event, official: $official, stanfood: $stanfood}' >> runs.jsonl
+
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          message=$(jq -nr --arg day "$(date +%F)" --argjson o "$official" --argjson s "$stanfood" \
+            '"Collected \($day) (Pacific): official \($o.ok // 0) ok, \($o.empty // 0) empty, \($o.error // 0) error; stanfood \(($s.saved // []) | length) day(s), \($s.rows // 0) rows"')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "$message"
+          git push origin HEAD:collected-data
+          echo "$message"
+
+      - name: Fail the job if a collector failed
+        if: steps.official.outcome == 'failure' || steps.stanfood.outcome == 'failure'
+        run: |
+          echo "::error::official collector: ${{ steps.official.outcome }}; Stanfood collector: ${{ steps.stanfood.outcome }}. The step logs say why; what was collected is committed."
+          exit 1
