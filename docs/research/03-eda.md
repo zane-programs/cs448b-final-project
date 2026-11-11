@@ -2,6 +2,8 @@
 
 _EDA lane, 2026-11-10. Data read in place from `~/stanford-dining-data-exploration` (read-only; nothing there was created, changed or run). Every number below was computed today by a script in `eda/` (section 9) against `data/unified/dishes.parquet` as built on 2026-11-02 00:10, unless a different file is named._
 
+_Which build these numbers describe: the old pipeline's table above, not the rebuilt pipeline (`pipeline/`). The scripts in `eda/` have since been re-pointed at the rebuilt tables in `build/` (`04` and `10` were absorbed into `pipeline/`, `11` was shortened), so running them now gives that build's numbers; the numbers here were not regenerated._
+
 This report says what the data can and cannot support. It does not recommend questions, charts or a story. The three figures are diagnostics of the data.
 
 ## Units used in this report

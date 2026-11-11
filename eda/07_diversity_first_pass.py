@@ -1,18 +1,14 @@
-# /// script
-# requires-python = ">=3.10"
-# dependencies = ["duckdb", "pandas", "pyarrow", "numpy"]
-# ///
 """Feasibility probe (NOT a finding): how hall "diversity" rankings move with the unit of analysis.
 
 Per hall, for one academic year window at a time (default AY2025-26 = 2025-09-20..2026-06-10, when
-every hall's rows come from the same source, Stanfood), Lunch+Dinner only, excluding placeholders and
-services flagged closed / outside hours:
+every hall's rows come from the same source, Stanfood), Lunch+Dinner only, in the default scope
+(in_default_scope), placeholders left out:
   services, rows, distinct dish names (raw), distinct names rarefied to a common number of services
   (mean of 200 random subsamples, seed fixed), mean dishes per service, effective number of dishes
   (exp of Shannon entropy over offering rows), share of rows that are the hall's 20 most common names,
   share of names seen exactly once.
 
-    uv run eda/07_diversity_first_pass.py [DATA_DIR] [--from 2025-09-20 --to 2026-06-10]
+    uv run eda/07_diversity_first_pass.py [--from 2025-09-20 --to 2026-06-10]
 """
 import sys
 
@@ -26,9 +22,8 @@ lo = args[args.index("--from") + 1] if "--from" in args else "2025-09-20"
 hi = args[args.index("--to") + 1] if "--to" in args else "2026-06-10"
 con = connect()
 df = con.execute(f"""
-select date, hall, meal, dish_key, source from d
-where date between '{lo}' and '{hi}' and meal in ('Lunch','Dinner') and not placeholder_like
-  and service_validity not in ('hall_closed_per_hours','outside_published_hours')
+select strftime(date, '%Y-%m-%d') date, hall, meal, dish_key, source from menu
+where date between '{lo}' and '{hi}' and meal in ('Lunch','Dinner') and not is_placeholder and in_default_scope
 """).df()
 df["svc"] = df.date + "|" + df.meal
 print(f"window {lo}..{hi}; rows {len(df):,}; sources: {df.source.value_counts().to_dict()}")

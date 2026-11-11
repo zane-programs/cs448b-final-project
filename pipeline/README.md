@@ -10,6 +10,10 @@ This folder turns raw copies of Stanford dining-hall menus into a small set of t
 | `just data-build --from 3` | `uv run pipeline/build.py --from 3` | Starts at stage 3, reusing the files earlier stages wrote (`--to N` stops after stage N) |
 | `just data-test` | `uv run pytest pipeline/tests` | Runs the tests on the small synthetic data tree in `tests/fixtures/`; needs no raw data |
 | `just data-compare` | `uv run pipeline/checks/compare_to_old.py` | Compares the tables with the previous pipeline's table and writes `build/checks/compare_to_old.md` |
+| `just data-export` | `uv run pipeline/export.py` | Rewrites the browser's files (`public/data/`, `src/data-types.ts`) from `build/` (stage 6 alone) |
+| `just data-check` | `uv run pipeline/build.py --check` | Builds the browser's files in memory and fails if the committed ones differ (a hand edit, or a stale export) |
+| `just data-agreement` | `uv run pipeline/checks/stanfood_agreement.py` | Compares Stanfood with the official menus of the same services and writes `build/checks/stanfood_agreement.md` |
+| `just eda 02_coverage.py` | `uv run eda/02_coverage.py` | Runs one analysis script against the built tables (see [Analysis scripts](#analysis-scripts-eda)) |
 
 `just` is optional: each shortcut wraps the one ordinary command beside it. The only requirement is [`uv`](https://docs.astral.sh/uv/), which installs the pinned Python packages (`pyproject.toml`, `uv.lock`) the first time it runs. A single stage can also be run by itself, for example `uv run pipeline/services.py`.
 
@@ -38,9 +42,40 @@ Each stage is one file that reads top to bottom and writes named tables. Stages 
 | 2 | `reconcile.py` | stage 1 | `2_offerings.parquet`: **the unified table**, one row per dish per service, from one source per service. `2_source_coverage.parquet`: what happened to each source in each service |
 | 3 | `services.py` | stages 1 and 2 | `3_services.parquet`: one row per service with its calendar facts, schedule status and quality flags. `3_source_runs.parquet`: where a hall's series switches source |
 | 4 | `dishes.py` | stages 1 to 3 | `4_dishes.parquet`: one row per dish name. `4_dish_presence.parquet`: how constantly each dish is listed in each hall, term and meal |
-| 5, 5b, 6 | `annotations.py`, `diet.py`, `export.py` | the tables above | annotation tables, diet labels, and the browser's JSON files |
+| 5 | `annotations.py` | `annotations/`, stages 2 to 4 | `5_annotations.parquet`: the labels of every active annotation variable (none yet). `5_annotation_eval.json`: how much of the menu each variable labels, by which method, and how well against its gold set |
+| 5b | `diet.py` | stages 1 to 4, `annotations/diet/` | the diet labels |
+| 6 | `export.py` | everything above, `tables/*.sql` | the browser's files: `public/data/<table>.json`, `public/data/catalog.json` and `src/data-types.ts` |
 
 After each stage the written file is compared with `reference/schema.csv`, the one place where every column's name, type, provenance class and description live.
+
+## The browser's data files
+
+The web app reads `public/data/` and nothing else, and only stage 6 writes there. Each file in `tables/` is one browser table: a short header, then one SQL query over the views described below. **Adding a table is adding one `.sql` file**; the next build writes its JSON file, lists it in the catalog and adds its TypeScript row type. For example, `tables/coverage_by_month.sql`:
+
+```sql
+-- grain: month x hall x source
+-- shape: rows
+-- scope: every service in the unified table; the default scope (in_default_scope) is not applied
+-- col month derived Calendar month, YYYY-MM
+-- col hall observed Canonical hall name
+-- ...one `-- col <name> <class> <description>` line per column, in order
+SELECT strftime(date, '%Y-%m') AS month, hall, source, ... FROM services GROUP BY month, hall, source
+ORDER BY month, hall_order(hall), source
+```
+
+`shape: rows` writes `[{column: value}, ...]`; `shape: columns` writes `{column: [values]}`, which is smaller for long tables (the web app reads both as rows). The class is one of the four provenance classes: `observed` (published by a source), `derived` (counted or looked up, no judgment), `inferred` (a heuristic or a model) or `annotated` (a human decision). The two tables there now, `coverage_by_month` and `listing_eras`, are neutral starters that exercise the contract; the real tables will follow the project's questions.
+
+The export stops, naming the table and the column, when a column has no `-- col` line (or a line has no column), when a class is unknown, when a column passed through from the build tables is given another class than `schema.csv` gives it (a computed column needs a name of its own), when a decimal is not `round()`ed, when a date is not cast to text, or when the query does not end in `ORDER BY`. **No photo URL can be exported**: Stanfood's photos stay in the build tables (the owner's decision), so the `menu` view has no `photo_url`, and the export fails if any column is named `photo_url` or any output contains Stanfood's photo host.
+
+`public/data/catalog.json` describes everything else: the snapshot the data was built from (its `id`, the first 12 characters of the hash of every input file, is what the site prints), each source with its credit line and link, the annotation files, and for each table its file, hash, row count and columns with type, nullability, class and description. `src/data-types.ts` is made from the catalog in the same run, so the files and their types cannot drift; it must not be edited by hand. The files are byte-for-byte the same on every build from the same inputs, and `just data-check` fails if the committed ones differ from what `build/` produces. When a build removes or retypes a column the web app may use, the export prints it.
+
+## Annotations
+
+An annotation variable is a judgment about dishes that no source publishes: a cuisine, a dish's role on the menu, a reviewed merge of two names. Each lives in `annotations/<variable>/` as a list of allowed values (`taxonomy.v1.csv`), one label per dish with how it was made and why (`labels.v1.csv`), and optionally hand labels to measure it against (`gold.v1.csv`), and is registered in `annotations/variables.csv`. Stage 5 checks every label against its list of values and refuses an edited active version (the registry records its hash; a change is a new version). The `menu` view then carries a column `<variable>` and `<variable>_method` for each active variable. No generic variable exists yet. The diet labels follow the same conventions with files of their own shape, built by stage 5b.
+
+## Analysis scripts (`eda/`)
+
+The scripts behind [`docs/research/03-eda.md`](../docs/research/03-eda.md) use the same environment and connection as the pipeline, so they read the rebuilt tables: `uv run pipeline/build.py` first, then for example `just eda 06_meat_first_pass.py` (`uv run eda/06_meat_first_pass.py`). Figures and CSVs go to `build/eda/` (or `EDA_OUT_DIR`). The numbers in the report describe the old pipeline's table and were not regenerated, so a script's output now differs from the report where the rebuild changed the data. Until the diet labels exist the scripts' diet columns are empty.
 
 ## Looking at the tables
 
