@@ -18,6 +18,10 @@ What to know when reading its rows:
     all for dishes it first saw from early 2025. So a missing tag is NULL here, never False.
   * It has no ingredients, no order within a menu, and no brunch.
 
+Days after the mirror come from the GitHub Action, which fetches each day on the day itself
+(collected/stanfood/raw/, the same format; collector/README.md). day_files() says which file is
+read for a date that both have.
+
 Writes build/1_source_rows/stanfood.parquet.
 """
 import datetime
@@ -26,18 +30,36 @@ from pipeline import common
 
 SOURCE = "stanfood"
 RAW = "external-datasets/stanfood/raw"
+ACTION_RAW = "stanfood/raw"  # under common.collected_dir()
 # A summer-conference label for the same hall (2025-07-04 to 2025-07-17); halls.csv maps it.
 CONFERENCE_LABEL = "florence moore (conferences only)"
+
+
+def day_files(snapshot: datetime.date) -> dict[str, tuple]:
+    """{date: (file, captured_on)}. THE MERGE RULE: the mirror covers dates through its snapshot
+    (2026-11-01) and the Action's archive the dates after it. Where both have a date, the later
+    retrieval wins, and that is always the Action's: the mirror was retrieved once, on the
+    snapshot date, before the Action existed. The losing file is not opened.
+
+    captured_on dates a row's attributes. For the mirror it is the snapshot date (every food
+    carries the value the app held then). The Action's files record no retrieval time; the
+    Action fetches each day on the day itself, so captured_on is the file's own date, or the
+    snapshot date if that is later. A day fetched afterwards (a backfill, collector/README.md)
+    was retrieved later than that; its line in the archive's runs.jsonl says when."""
+    files = {path.stem: (path, snapshot) for path in common.sorted_files(common.data_dir() / RAW, "*.json")}
+    action = common.collected_dir() / ACTION_RAW
+    for path in sorted(action.glob("*.json")) if action.is_dir() else []:
+        files[path.stem] = (path, max(datetime.date.fromisoformat(path.stem), snapshot))
+    return dict(sorted(files.items()))
 
 
 def run() -> list[dict]:
     halls = common.hall_aliases()
     snapshot = next(row["attributes_snapshot_date"] for row in common.read_reference("sources") if row["source"] == SOURCE)
-    captured_on = datetime.date.fromisoformat(snapshot)
     inputs, rows = [], []
     n_duplicates = n_unknown_food = 0
 
-    for path in common.sorted_files(common.data_dir() / RAW, "*.json"):
+    for path, captured_on in day_files(datetime.date.fromisoformat(snapshot)).values():
         response = common.read_json(path, inputs)
         source_file = common.relative_to_data(path)
         date = datetime.date.fromisoformat(path.stem)

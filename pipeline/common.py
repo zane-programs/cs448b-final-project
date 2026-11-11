@@ -33,6 +33,12 @@ def data_dir() -> Path:
     return _dir("DINING_DATA_DIR", Path("~/stanford-dining-data-exploration"))
 
 
+def collected_dir() -> Path:
+    """The GitHub Action's archive (the collected-data branch, fetched by collector/pull_collected.sh;
+    git-ignored). Optional: when it is absent the build reads the data directory alone."""
+    return _dir("DINING_COLLECTED_DIR", REPO / "collected")
+
+
 def build_dir() -> Path:
     """Intermediate tables (git-ignored)."""
     return _dir("DINING_BUILD_DIR", REPO / "build")
@@ -75,7 +81,12 @@ def output_path(path) -> Path:
 # those records to 1_inputs.json so a build can say exactly which bytes it was made from.
 # ---------------------------------------------------------------------------------------------
 def relative_to_data(path: Path) -> str:
-    return Path(path).resolve().relative_to(data_dir()).as_posix()
+    """How a source_file and 1_inputs.json name an input: relative to the data directory, or
+    'collected/...' for a file of the Action's archive."""
+    path = Path(path).resolve()
+    if collected_dir() in path.parents:
+        return "collected/" + path.relative_to(collected_dir()).as_posix()
+    return path.relative_to(data_dir()).as_posix()
 
 
 def read_bytes(path: Path, inputs: list) -> bytes:
