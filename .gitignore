@@ -31,7 +31,7 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 
-# Scene binaries are hosted outside git (see docs/architecture.md)
+# Scene binaries are hosted outside git (see agents/web-app-spec.md §10)
 *.rad
 *.spz
 *.ply

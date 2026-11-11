@@ -10,7 +10,7 @@ Lane: 3D Capture Research · Written 2026-11-10 · Revised 2026-11-10 (second an
 - **Masks** come from Apple Vision on the Mac (`personmask`). gsplat needs a ~15-line dataset patch, because the trainer already applies `data["mask"]`. The masked-loss patch described in §2.3 below is superseded.
 - **Before the hall is shot,** the whole Mac pipeline is proven on a test room, including an AFDCCapture-vs-SplatKing comparison.
 
-**Second pass.** This revision reconciles the report with the renderer spec, `docs/architecture.md` (§0, §1, §4, §12.1, §13). Where the two documents overlap, **the spec owns the runtime contract**: `scene.json`, the anchor frame, `.rad` delivery and runtime cutouts. This report owns how the content gets made. Changes in this pass:
+**Second pass.** This revision reconciles the report with the renderer spec, `agents/web-app-spec.md` (§0, §1, §4, §12.1, §13). Where the two documents overlap, **the spec owns the runtime contract**: `scene.json`, the anchor frame, `.rad` delivery and runtime cutouts. This report owns how the content gets made. Changes in this pass:
 
 - The owner chose **whole-hall scope** (serving area plus all seating zones).
 - Delivery is now `.rad` built by Spark's `build-lod`, with runtime cutouts and one `scene.json`.
@@ -766,7 +766,7 @@ My twelve questions are answered in **architecture.md §13.2**, and I have adopt
 
 ## Sources (primary unless marked)
 
-- Renderer spec: `docs/architecture.md` (§0, §1, §4, §12.1, §13)
+- Renderer spec: `agents/web-app-spec.md` (§0, §1, §4, §12.1, §13)
 - Spark v2.4.0 source: `rust/spark-lib/src/rad.rs`, `rust/build-lod/src/main.rs` at https://github.com/sparkjsdev/spark/tree/v2.4.0 · docs https://sparkjs.dev/docs/lod-getting-started/ , https://sparkjs.dev/docs/performance/ , https://sparkjs.dev/docs/spark-renderer/
 - `.rad` size measurements: `scratchpad/capture-research/radtest/` (inputs, logs, outputs) and `scratchpad/capture-research/scripts/spz2ply.py`
 - COLMAP releases and FAQ: https://github.com/colmap/colmap/releases · https://github.com/colmap/colmap/blob/main/doc/faq.rst · GLOMAP: https://github.com/colmap/glomap

@@ -11,7 +11,7 @@ the contract below and writes public/data/<name>.json. Then it writes
     src/engine/data-types.ts          one TypeScript row interface per table, made from the same catalog,
                                so the web app's types and the files cannot drift apart
 
-A table file (the format of docs/architecture.md §7.2):
+A table file (the format of agents/web-app-spec.md §7.2):
 
     -- grain: month x hall x source                  what one row is
     -- shape: rows                                   rows: [{col: value}, ...]; columns: {col: [values]}
@@ -311,7 +311,7 @@ def snapshot(con) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------
-# src/engine/data-types.ts, in the format of docs/architecture.md §8.
+# src/engine/data-types.ts, in the format of agents/web-app-spec.md §8.
 # ---------------------------------------------------------------------------------------------
 def typescript(catalog: dict) -> str:
     def doc(text: str) -> str:  # text inside /** ... */

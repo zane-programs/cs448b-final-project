@@ -48,7 +48,7 @@ public/data/                   browser files + catalog.json; committed
 eda/                           analysis scripts; same environment, same connection helper (§11)
 ```
 
-`pipeline/` is the directory `docs/architecture.md` currently calls `data/` (§8.4 lists the edits that document needs).
+`pipeline/` is the directory `agents/web-app-spec.md` currently calls `data/` (§8.4 lists the edits that document needs).
 
 ### 2.2 Stages
 
@@ -233,7 +233,7 @@ Tables: `offerings`, `services`, `dishes`, `dish_presence`, `source_coverage`, `
 
 ### 4.1 Provenance classes
 
-Same four as `docs/architecture.md` §7.3. Every column of every table has exactly one, recorded in `schema.csv`.
+Same four as `agents/web-app-spec.md` §7.3. Every column of every table has exactly one, recorded in `schema.csv`.
 
 | class | meaning here |
 |---|---|
@@ -836,11 +836,11 @@ annotations/
 
 ## 8. Web delivery contract
 
-Upstream of `public/data/` is this pipeline. Downstream (loading: `src/data.ts`) is the web app. Stage 6 also writes `src/data-types.ts`, one row interface per table, in the format fixed by `docs/architecture.md` §8, so the files and their types come from the same run and cannot drift.
+Upstream of `public/data/` is this pipeline. Downstream (loading: `src/engine/Data.ts`) is the web app. Stage 6 also writes `src/engine/data-types.ts`, one row interface per table, in the format fixed by `agents/web-app-spec.md` §8, so the files and their types come from the same run and cannot drift.
 
 ### 8.1 Tables
 
-`pipeline/tables/<name>.sql`: one file per browser table, in the format already in `docs/architecture.md` §7.2 — a header of `-- grain:`, `-- shape: rows|columns`, optional `-- scope:` (what is filtered), one `-- col <name> <class> <description>` per result column, then one `SELECT` over the views of §4.7, ending in `ORDER BY`. Adding a table is adding a file.
+`pipeline/tables/<name>.sql`: one file per browser table, in the format already in `agents/web-app-spec.md` §7.2 — a header of `-- grain:`, `-- shape: rows|columns`, optional `-- scope:` (what is filtered), one `-- col <name> <class> <description>` per result column, then one `SELECT` over the views of §4.7, ending in `ORDER BY`. Adding a table is adding a file.
 
 Stage 6 fails if: a result column has no `-- col` line or the reverse; a class is not one of the four; a column passed through unchanged from a view carries a different class than `schema.csv` gives it; a result has a floating column that is not rounded; the result is not ordered; any rule of §8.3 is broken.
 
@@ -906,8 +906,8 @@ Two starter tables ship with the build so the contract is exercised. They are ne
 
 ### 8.4 Division of work with the web app (settled)
 
-- This pipeline is the only writer of `public/data/` and of `src/data-types.ts` (lead's decision, 2026-11-10). `export.py` writes both in one run; `docs/architecture.md` §8 fixes the format of `src/data-types.ts` (`<PascalName>Row` interfaces plus a `Tables` map). The file carries a header saying it is generated and must not be edited by hand.
-- The web app's loader (`src/data.ts`) reads `catalog.json` and the table files and nothing else. Its `Catalog` type in `src/types.ts` mirrors §8.2 field for field; a change to §8.2 is a change to that type in the same commit.
+- This pipeline is the only writer of `public/data/` and of `src/engine/data-types.ts` (lead's decision, 2026-11-10). `export.py` writes both in one run; `agents/web-app-spec.md` §8 fixes the format of `src/engine/data-types.ts` (`<PascalName>Row` interfaces plus a `Tables` map). The file carries a header saying it is generated and must not be edited by hand.
+- The web app's loader (`src/engine/Data.ts`) reads `catalog.json` and the table files and nothing else. Its `Catalog` type in `src/engine/Data.ts` mirrors §8.2 field for field; a change to §8.2 is a change to that type in the same commit.
 - Commands are exposed through the repo's single `justfile` (owned by the lead): `data-build`, `data-test`, `data-compare`, and for the later lanes `data-check`, `data-seed-off`, `diet-ingest`, `diet-checks`. Lanes document the shortcut beside the raw command in `pipeline/README.md` and do not create justfiles.
 
 ## 9. Validation of the unified tables
@@ -983,7 +983,7 @@ Acceptance: `uv run pipeline/build.py` completes on the real data; `compare_to_o
 The hall schedule starts as the 59 seed rows of §4.4. When `docs/research/04-hall-schedule-proposed.csv` lands, this lane copies it into `reference/hall_schedule.csv`, adds the report's summer and break dates to `calendar_periods.csv`, re-runs stage 3 and reports the change in `schedule_status` counts.
 **Use the strongest model.** This lane is correctness-critical: a wrong date shift, join or priority rule changes every number on the site and nothing crashes. It also needs judgment when the regression report shows a difference.
 
-**Lane B — delivery and EDA.** Owns `pipeline/annotations.py`, `annotations/variables.csv`, `pipeline/export.py`, `pipeline/tables/`, `public/data/`, the generated `src/data-types.ts`, `checks/stanfood_agreement.py`, tests 14–15, and the `eda/` re-pointing of §11. Starts when lane A has committed `common.py`, `schema.csv` and the fixtures (first commit of lane A), and integrates when stage 4 exists.
+**Lane B — delivery and EDA.** Owns `pipeline/annotations.py`, `annotations/variables.csv`, `pipeline/export.py`, `pipeline/tables/`, `public/data/`, the generated `src/engine/data-types.ts`, `checks/stanfood_agreement.py`, tests 14–15, and the `eda/` re-pointing of §11. Starts when lane A has committed `common.py`, `schema.csv` and the fixtures (first commit of lane A), and integrates when stage 4 exists.
 Acceptance: adding a `.sql` file yields a JSON file and a catalog entry; `--check` detects a hand-edited output; the catalog validates against §8.2; no photo URL can be exported; the EDA scripts run against the new tables.
 A capable standard model is enough.
 
@@ -993,7 +993,7 @@ Then, in order, as explicit steps: (1) lead runs the ingredient pass (34 batches
 Annotation acceptance: every worklist empty or explained; gold-267 check shows no gold "no" turned "yes"; the ten known mislabeled dishes are in the conflict file; run-to-run agreement reported; owner-sample accuracy reported with intervals.
 `diet.py` (parsing and roll-up) deserves the strongest model or a careful review; the rest of the lane is mechanical.
 
-**Out of scope for all lanes**: any other adapter (maleeka, matmat202, mayahg); reading git history; network access outside `annotate/seed_off.py`; calling a model from code in this pass (the API route of §6.9 is specified, not built); changes to the collector; generic annotation variables beyond the scaffold; nutrition; the web app's loader (`src/data.ts`); choosing or designing aggregates beyond the two starter tables; editing `docs/architecture.md`.
+**Out of scope for all lanes**: any other adapter (maleeka, matmat202, mayahg); reading git history; network access outside `annotate/seed_off.py`; calling a model from code in this pass (the API route of §6.9 is specified, not built); changes to the collector; generic annotation variables beyond the scaffold; nutrition; the web app's loader (`src/engine/Data.ts`); choosing or designing aggregates beyond the two starter tables; editing `agents/web-app-spec.md`.
 
 ## 11. What happens to `eda/`
 

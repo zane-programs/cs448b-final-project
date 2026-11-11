@@ -6,7 +6,7 @@
 
 **Related documents:**
 - `docs/research/02-3d-capture.md` explains why things are done this way.
-- `docs/architecture.md` is the renderer. This spec must agree with its §4.1 (world frame), §12.1 (`scene.json`) and §13 (deliverables).
+- `agents/web-app-spec.md` is the renderer. This spec must agree with its §4.1 (world frame), §12.1 (`scene.json`) and §13 (deliverables).
 
 **Top rule: human-readable, interpretable code.** Prefer one obvious file per job over abstractions. Put comments where a convention, a unit or an Apple quirk matters. Depth is fine when it is local and visible. Do not use third-party dependencies in the app. In the pipeline, use only those named here.
 

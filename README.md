@@ -83,15 +83,18 @@ in `scene.json`; a second click also shows the distance from the first, in metre
 
 ## Read it
 
-Start with [`docs/architecture.md`](docs/architecture.md), §1 "How to read this codebase". In short:
-`src/main.ts` is the entry point, the frame loop is one function in `src/app.ts`, D3 chains turn into
-three.js objects in `src/scene-dom.ts`, and the visualization itself lives in `src/exhibits/`.
+Start with [`docs/architecture.md`](docs/architecture.md). In short: `src/main.ts` is the entry
+point and constructs one page from `src/pages/`; a page or a scene (`src/scenes/`) holds state and
+composes elements (`src/elements/`), each of which is one D3 join; the frame loop is
+`SceneView.frame()` in `src/engine/SceneView.ts`; and D3 chains turn into three.js objects in
+`src/scenegraph/SceneNode.ts`. Files named `Demo…` are placeholders that show the pattern.
 
 ## Repository map
 
 | Path | What |
 |---|---|
-| `src/` | The web app (TypeScript, D3, three.js, Spark) |
+| `src/` | The web app (TypeScript, D3, three.js, Spark): `pages/`, `scenes/`, `elements/`, `engine/`, `scenegraph/`, `styles/` |
+| `tests/`, `e2e/` | Unit tests (same folders as `src/`) and browser tests |
 | `public/scenes/` | Scene manifests (`scene.json`); the large scan files are hosted outside git |
 | `public/data/` | Data tables for the browser, written by the pipeline |
 | `pipeline/` | The data pipeline: raw menu sources → unified tables → `public/data/` |
@@ -99,7 +102,9 @@ three.js objects in `src/scene-dom.ts`, and the visualization itself lives in `s
 | `capture/` | The capture app and the processing pipeline that turns a scan into a scene |
 | `eda/` | Exploratory analysis scripts |
 | `scripts/` | Small command-line tools (`validate-scene`, `build-rad.sh`, `assets:pull`) |
-| `docs/` | Specs and research: architecture, data pipeline, capture tooling |
+| `docs/` | For people: how the web app is put together, and the research reports |
+| `agents/` | For coding agents: the build specs for the web app, the data pipeline and the capture tooling |
+| `CLAUDE.md` (`AGENTS.md`) | The short brief coding agents read first |
 | `justfile` | The one list of command shortcuts (see "Commands" above) |
 
 ## What's next (Zane's to-do, written 2026-11-10)
@@ -138,14 +143,18 @@ just dev
 
 then open the address it prints with one of:
 
-- `?scene=test`: a small synthetic room with five placeholder bars on a counter and the same five
-  as a 2D chart. Walk with W A S D or the arrow keys, drag to look, hover or click a bar: the 3D bar
-  and the 2D bar highlight together. The bars are placeholders, not a design.
+- `?scene=test`: a small synthetic room with placeholder bars on a counter and the same rows as a
+  2D chart. Walk with W A S D or the arrow keys, drag to look, hover or click a bar: the 3D bar and
+  the 2D bar highlight together. "New numbers" draws another set, so bars enter, leave and resize.
 - `?scene=test&debug`: the same with the debug view (anchors, floor plan, collision proxy); click a
   surface to copy an anchor position, click twice to measure a distance.
-- `?scene=dev`, after `just assets-pull` (a 4 MB download): a real Gaussian splat, the Spark
-  project's public fireplace sample, to see what a splat looks like in this renderer. It has no
-  counter anchor, so the placeholder bars appear only in the 2D chart there.
+- `?scene=dev`, after `just assets-pull` (a 4 MB download): the same demo standing in a real
+  Gaussian splat, the Spark project's public fireplace sample.
+- `?page=article`: a lorem-ipsum article with a chart in the text and the test room held in view
+  while three steps of text scroll past it; each step moves the camera and changes the numbers,
+  and hovering a bar in the article highlights it in the room.
+
+All of it is placeholder content that shows the medium working, not a design.
 
 ## Before submission (Zane's to-do)
 

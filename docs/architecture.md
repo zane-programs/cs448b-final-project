@@ -159,6 +159,9 @@ this.room = await this.view.show(DemoRoom);   // loads the space, constructs the
 this.room.on("hover", (id) => this.highlight(id));
 ```
 
+`new SceneView(parent, { enterPanel: false })` leaves out the panel that names the controls and
+waits for "Enter"; use it where the page itself introduces the scene.
+
 `HallPage` is one view filling the window. `DemoArticle` is text, a chart in the text, and a view
 that stays put while `ScrollSteps` scroll past it; each step changes the page's state, and the page
 tells the scene what to show.

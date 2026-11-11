@@ -1,7 +1,28 @@
-# Rewrite spec: classes, folders, and a smaller authoring surface
+# Web app rewrite: classes, folders, and a smaller authoring surface
 
-Status: **draft for Zane's review, 2026-11-10. Nothing in `src/` has changed yet.**
-Once approved and built, this file becomes the new `docs/architecture.md`.
+Status: **approved by Zane on 2026-11-10 ("that's just what I had in mind") and built the same
+day.** §1 to §12 below are the spec as approved. "As built" lists where the code ended up
+different, and wins where the two disagree. The guide for people is `docs/architecture.md`.
+
+## As built: differences from the approved draft
+
+- **`Page` is smaller than §5.4.** It has `root` and `build()` and nothing else. A page makes a
+  view with `new SceneView(parent)`; there is no `sceneView()` helper and no `dispose()`. A missing
+  WebGL 2 is handled by `SceneView.show()`, which puts the message in the view and rejects.
+- **A page lays itself out in its constructor**, with plain D3 on `this.root`, and `build()` is
+  for what takes time. The same two steps as a `Scene`, so every field is set by the constructor.
+- **`SceneView` has an `enterPanel` option** (default true). The article turns it off, so the hall
+  is visible while the steps scroll; a click on the scene still focuses it.
+- **`Scene.label(at)`** returns a D3 selection of a `<div>` that follows a point in the room.
+- **`overlay.panel()` and `overlay.label()` return D3 selections**, and `SceneAssets.load()` is
+  handed the `Renderer` (it used to search the three.js scene for Spark's renderer).
+- **The demo scene is `DemoScene`** (abstract) with `DemoRoom` and `DemoFireplace` naming the
+  space. Its rows carry `highlighted` and `selected`. `Arrillaga` exists and is empty on purpose.
+- **An unknown `?scene=` name** is reported on the page by `main.ts`.
+- **§10 changed** after the owner asked for `agents/`: the first spec's research record is
+  `agents/web-app-spec.md`, not a file in `docs/research/`.
+- **Tests:** the test of the old worked example and the state tests are gone with what they
+  tested; `tests/elements/Element3D.test.ts` and `e2e/article.spec.ts` are new.
 
 ## 1. Why
 
