@@ -1,0 +1,15 @@
+name_norm,off_id,taxonomy,vegetarian,vegan,anchor,contains,policy_class
+butter,en:butter,ingredients,yes,no,en:butter,dairy,
+carrot,en:carrot,ingredients,yes,yes,,,
+cheddar cheese,en:cheddar-cheese,ingredients,maybe,no,en:cheese,dairy,cheese
+chicken thigh,en:chicken-thigh,ingredients,no,no,en:poultry,poultry,
+egg,en:egg,ingredients,yes,no,en:egg,egg,
+garlic,en:garlic,ingredients,yes,yes,,,
+honey,en:honey,ingredients,yes,no,en:honey,honey,
+onion,en:onion,ingredients,yes,yes,,,
+salt,en:salt,ingredients,yes,yes,,,
+sugar,en:sugar,ingredients,yes,maybe,,,refined_sugar
+tomato,en:tomato,ingredients,yes,yes,,,
+vegan cheese,en:vegan-cheese,ingredients,yes,yes,,,
+vegetable broth,en:vegetable-broth,ingredients,maybe,maybe,,,
+water,en:water,additives,,yes,,,
