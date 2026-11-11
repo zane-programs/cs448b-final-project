@@ -26,4 +26,4 @@ and it wrote its reply to the file itself. Each batch was a separate subagent wi
 other. `batch_NNN.out.jsonl` is that file, unedited.
 
 This is the repeat run: a second, independent answer for a fixed random 10% of run 1's terms (186 terms, 4 batches).
-One first reply was refused and asked again (batch_002: "served with fried egg" marked not an ingredient yet given a category).
+`batch_002` was asked twice, and both replies trip the same ingest rule: "served with fried egg" is marked not an ingredient yet given the category egg. The second reply is kept here as it came. The repeat run adds nothing to the table in any case; `diet_checks.py` reads these files directly for the run-to-run agreement. Whether a note may carry a category is an open question for the owner (2026-11-10).
