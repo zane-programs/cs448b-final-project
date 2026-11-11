@@ -38,9 +38,16 @@ const harness = {
 
   pixelAt: (point: Vec3) => pixelAt(renderer, scene, camera, point),
 
-  /** Adds an opaque, unlit box: what a scene-node primitive is (§2.3 rule 1). */
-  addBox(center: Vec3, size: number, color: string) {
-    const box = new Mesh(new BoxGeometry(size, size, size), new MeshBasicMaterial({ color }));
+  /**
+   * Adds an unlit box set up as scene-dom.ts sets up a primitive: opaque by default (§2.3 rule 1);
+   * with opacity below 1, blended, not writing depth, and drawn after the splats (rule 2).
+   */
+  addBox(center: Vec3, size: number, color: string, opacity = 1) {
+    const blended = opacity < 1;
+    const material = new MeshBasicMaterial({ color, opacity, transparent: blended });
+    material.depthWrite = !blended;
+    const box = new Mesh(new BoxGeometry(size, size, size), material);
+    box.renderOrder = blended ? 1 : 0;
     box.position.set(...center);
     scene.add(box);
   },

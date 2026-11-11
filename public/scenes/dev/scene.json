@@ -6,22 +6,22 @@
       "id": "fireplace",
       "url": "fireplace.spz",
       "paged": false,
-      "transform": { "position": [0, 0, 0], "quaternion": [1, 0, 0, 0], "scale": 1 }
+      "transform": { "position": [0.9, 0.7, -1.75], "quaternion": [1, 0, 0, 0], "scale": 1 }
     }
   ],
   "splatRender": { "antialiased": true, "maxSh": { "desktop": 2, "phone": 0 } },
   "cutouts": [],
   "models": [],
   "anchors": [],
-  "views": [{ "id": "start", "pose": { "x": 0, "z": 0, "yaw": 0, "pitch": 0 } }],
+  "views": [{ "id": "start", "pose": { "x": 0, "z": 0.5, "yaw": -0.35, "pitch": 0 } }],
   "nav": {
     "eyeHeight": 1.6,
     "radius": 0.3,
-    "walkable": [[[-1, -1], [1, -1], [1, 1], [-1, 1]]],
+    "walkable": [[[-1.5, -1], [1.5, -1], [1.5, 1.5], [-1.5, 1.5]]],
     "obstacles": [],
-    "spawn": { "x": 0, "z": 0, "yaw": 0, "pitch": 0 }
+    "spawn": { "x": 0, "z": 0.5, "yaw": -0.35, "pitch": 0 }
   },
   "capture": {
-    "note": "Spark's public sample https://sparkjs.dev/assets/splats/fireplace.spz (301k splats), fetched by `just assets-pull` (or `pnpm assets:pull`). It is stored in OpenCV convention (+Y down), which the half-turn about X in `transform` undoes. Its licence is not stated: development only, never deployed."
+    "note": "Spark's public sample https://sparkjs.dev/assets/splats/fireplace.spz (301k splats), fetched by `just assets-pull` (or `pnpm assets:pull`). It is stored in OpenCV convention (+Y down), which the half-turn about X in `transform` undoes; the translation then puts the floor (measured: the densest layer of splat centres, at y = -0.7 before it) at y = 0 and the rug at the origin. The walkable square is the open floor around the rug, judged by eye. Its licence is not stated: development only, never deployed."
   }
 }

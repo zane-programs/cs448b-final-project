@@ -2,7 +2,7 @@
 // no scene DOM, no navigation). The camera stands at the test scene's spawn, (0, 1.6, 0.5), looking
 // along -Z at the counter and the back wall; scripts/make-test-scene.mjs says where each surface is.
 //
-// Why every pixel check polls: Spark draws nothing until a worker has chosen which splats to show,
+// Why every pixel check polls: Spark draws nothing until a worker has sorted the splats by depth,
 // which takes from under a second to several seconds depending on the machine's load. A fixed wait
 // would be either too short or slow; polling stops as soon as the picture is there.
 
@@ -34,11 +34,7 @@ function pixel(page: Page, point: Vec3): Promise<Rgb> {
   return page.evaluate((p) => window.__harness?.pixelAt(p) ?? [0, 0, 0], point);
 }
 
-/**
- * Waits until the back wall shows its own blue. Before that the picture is empty (the clear
- * colour) or, for a moment, a coarse level of detail, where a few big grey splats stand in for
- * the whole room.
- */
+/** Waits until the back wall shows its own blue, not just "something other than empty". */
 async function waitForSplats(page: Page) {
   await expect.poll(async () => isWallBlue(await pixel(page, WALL))).toBe(true);
 }
@@ -94,12 +90,30 @@ test("opaque meshes and splats hide each other in both directions", async ({ pag
   );
 
   expect(await pixel(page, inFront)).toEqual([255, 0, 255]);
-  await expect.poll(async () => isMagenta(await pixel(page, behind))).toBe(false);
+  expect(isMagenta(await pixel(page, behind))).toBe(false);
 
   // The box behind the wall is there; only the splats were hiding it. Spark picks up the change of
   // visibility in a later frame, hence the poll.
   await page.evaluate(() => window.__harness?.setSplatsVisible(false));
   await expect.poll(() => pixel(page, behind)).toEqual([255, 0, 255]);
+});
+
+test("a blended mesh draws after the splats, so it shows even behind a wall", async ({ page }) => {
+  await open(page);
+  const inFront: Vec3 = [-2.5, 2.2, -3.6];
+  const behind: Vec3 = [2.5, 2.2, -4.6];
+  await waitForSplats(page);
+  await page.evaluate(
+    (boxes) => {
+      for (const center of boxes) window.__harness?.addBox(center, 0.3, "#ff00ff", 0.5);
+    },
+    [inFront, behind],
+  );
+  // Half magenta over the blue wall, in both places (§2.3 rule 2). Had the box drawn before the
+  // splats, the wall would cover the one behind it.
+  const tinted = ([r, g, b]: Rgb) => r > 120 && g < 90 && b > 150;
+  expect(tinted(await pixel(page, inFront))).toBe(true);
+  expect(tinted(await pixel(page, behind))).toBe(true);
 });
 
 test("the drawing buffer and the camera follow the container's size", async ({ page }) => {

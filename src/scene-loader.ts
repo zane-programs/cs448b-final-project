@@ -115,10 +115,12 @@ export async function loadScene(
 
 async function loadSplat(asset: SplatAsset, maxSh: number): Promise<SplatMesh> {
   // A .rad built by build-lod is read by byte range, coarse levels first, and never in full.
-  // Any other format is downloaded whole, and Spark builds its levels of detail after loading.
-  const mesh = new SplatMesh(
-    asset.paged ? { url: asset.url, paged: true } : { url: asset.url, lod: true },
-  );
+  // Any other format (the test and dev scenes only) is downloaded whole and drawn whole, without
+  // levels of detail. Spark 2.4.0 can build them after loading (`lod: true`), but then, about one
+  // load in four, the first view stays stuck on the coarsest level, one grey blob over everything,
+  // until the camera moves: a second level-of-detail update that lands before the first was ever
+  // drawn is dropped (SparkRenderer.updateLodIndices). Paged files take a different path.
+  const mesh = new SplatMesh(asset.paged ? { url: asset.url, paged: true } : { url: asset.url });
   if (asset.transform) {
     mesh.position.fromArray(asset.transform.position);
     mesh.quaternion.fromArray(asset.transform.quaternion);
