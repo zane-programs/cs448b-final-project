@@ -1,0 +1,8 @@
+{
+  "month": ["2025-09", "2025-10", "2025-11"],
+  "hall": ["Arrillaga", "Arrillaga", "Wilbur"],
+  "n_services": [88, 93, 0],
+  "open": [true, true, false],
+  "sources": [["stanfood"], ["stanfood", "nutrislice"], []],
+  "note": [null, "menu gap on 10-14", null]
+}
