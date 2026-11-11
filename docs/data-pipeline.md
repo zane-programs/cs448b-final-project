@@ -645,7 +645,7 @@ Its verdict is stored in `dish_review` and overwrites nothing.
 
 `diet_conflict` codes: `det_vs_review` (rule 3), `final_vs_published` (final `yes`/`no` from rules 2–5 disagrees with an explicit published tag), `allergen_mismatch`, `halal_pork` (published `is_halal` True, or "halal" in the name without a NOT HALAL marker, and `pork` in `det_contains` or `review_contains`), `halal_alcohol` (same, and a term with `policy_class = alcohol` in the row's own list), `halal_name_marker` (`is_halal` True and `name_marker = not_halal`). Halal cannot be established from ingredients; these are contradiction checks only.
 
-Stage 5b writes `build/conflicts_for_owner.csv`, one row per dish × conflict code: `dish_key, dish_name, conflict, published_tag, det_label, det_basis, det_contains, review_label, review_justification, example_ingredients, n_offerings, halls, first_date, last_date`. The owner copies rows they have judged into `annotations/diet/owner_decisions.csv` (`dish_key, variable (vegetarian | vegan | halal), value (yes | no | varies | unknown), decided_by, date, note`). Those rows are `annotated` and take precedence 1. The ten dishes the old pipeline's review confirmed as mislabeled (Chicken Tinga Tostada tagged vegetarian, honey glazes tagged vegan, …) must appear in the conflict file; that is an acceptance check.
+Stage 5b writes `build/conflicts_for_owner.csv`, one row per dish × variable × conflict code: `dish_key, dish_name, variable (vegetarian | vegan | halal), conflict, published_tag, det_label, det_basis, det_contains, review_label, review_justification, example_ingredients, n_offerings, halls, first_date, last_date`. The owner rules on these rows in the labelling app (`just label-conflicts`, `pipeline/annotate/label_app/`), which appends to `annotations/diet/owner_decisions.csv` (`dish_key, variable (vegetarian | vegan | halal), value (yes | no | varies | unknown), decided_by, date, note`). Those rows are `annotated` and take precedence 1. The ten dishes the old pipeline's review confirmed as mislabeled (Chicken Tinga Tostada tagged vegetarian, honey glazes tagged vegan, …) must appear in the conflict file; that is an acceptance check.
 
 ### 6.9 The annotation steps (explicit, outside the build)
 
@@ -797,7 +797,7 @@ The last sentence of the review prompt's definitions restates the default policy
 
 1. **Old gold set as a regression check.** `gold/old_gold_267.csv` is the old pipeline's 267 hand-labelled dishes (labels and rationale copied; ingredient text is read from `1_source_rows`). Report `det_*` and `final_*` against it: precision and recall of "no", exact agreement, by stratum. Stated limits: it was labelled by an agent, not the owner, and four of its disagreements were used to tune the old lexicon, so it is a regression check and not an accuracy claim. Expectation: no gold "no" becomes "yes".
 2. **Agreement with the old classifier.** Join the old `dishes.parquet` on the offering key: crosstab of old `inferred_vegetarian` / `inferred_vegan` × new `final_*`, by evidence level, and the full list of disagreeing dishes with both sides' evidence. Disagreements are read, not assumed to be errors on either side.
-3. **A fresh sample for the owner to hand-label**, drawn by `diet_checks.py --draw-gold` with a fixed seed and labelled before looking at any model output:
+3. **A fresh sample for the owner to hand-label**, drawn by `diet_checks.py --draw-gold` with a fixed seed and labelled before looking at any model output. The draw writes the two input files of the labelling app (`pipeline/annotate/label_app/`, already built; its README gives the formats): `annotations/diet/gold/ingredient_sample.v1.jsonl` with one object per term (`term`, `n_occurrences`, `examples` — up to two ingredient lists containing the term — and `stratum`), and `annotations/diet/gold/dish_sample.v1.jsonl` with one object per dish in the reviewer's form of §6.6 plus `stratum`. The app hides `stratum`, shows no tags or model output, and writes `gold/ingredient_gold.v1.csv` (`term,is_ingredient,contains,may_contain,unsure,annotator,date,stratum,note`) and `gold/dish_gold.v1.csv` (`dish_key,vegetarian,vegan,contains,annotator,date,stratum,note`; values `yes`, `no`, `cannot_tell`, `varies`). Samples:
    - **150 ingredient terms**: the 50 most frequent model-classified terms, 50 random model-classified, 30 random lookup-classified (tests the Open Food Facts mapping), 20 with an analogue or negation marker.
    - **200 dishes**: 60 untriggered with lists (the deterministic path), 60 `no_list` (review only), 50 triggered with lists, 30 from the conflict file.
    - What that supports: at 95% observed accuracy, a 95% Wilson interval of 91.0–97.3% on 200 dishes and 86–98% within a stratum of 60; at 97% on 150 terms, 92–99%. Report accuracy per stratum and re-weighted to offerings (the strata are not proportional).
@@ -831,7 +831,7 @@ annotations/
 
 ## 8. Web delivery contract
 
-Upstream of `public/data/` is this pipeline. Downstream (loading, TypeScript types, `src/data/`) is the architecture lane.
+Upstream of `public/data/` is this pipeline. Downstream (loading: `src/data.ts`) is the web app. Stage 6 also writes `src/data-types.ts`, one row interface per table, in the format fixed by `docs/architecture.md` §8, so the files and their types come from the same run and cannot drift.
 
 ### 8.1 Tables
 
@@ -899,13 +899,11 @@ Two starter tables ship with the build so the contract is exercised. They are ne
 4. A table name, column name or type is never changed silently: stage 6 compares with the committed catalog and prints removed or retyped columns before writing.
 5. **No photo URLs** (owner decision): `photo_url` is not on the `menu` view, and stage 6 fails if any exported string contains the Stanfood storage host (`convex.cloud`) or any column is named `photo_url`.
 
-### 8.4 Edits needed in `docs/architecture.md` (architecture lane's file)
+### 8.4 Division of work with the web app (settled)
 
-- §7.2: the build command is `uv run pipeline/build.py`; table SQL lives in `pipeline/tables/`; queries run against the `menu` view and the tables of §4 and §6, not the old `d`/`a`/`cov` views.
-- §7.2 step 3: this pipeline writes `public/data/` only. `src/data/tables.gen.ts` is generated on the JavaScript side from `catalog.json`, which contains everything needed. If the architecture lane prefers the Python side to emit it, that is a 30-line addition to `export.py`; say so and it moves here.
-- §7.3: column examples change to the names in §4 and §6 (`schedule_status` and `listing_era` are `annotated`; `is_placeholder`, `meal_label_suspect`, `det_*`, `review_*`, `final_*` are `inferred`).
-- §9.1 and §9.2: `data/` → `pipeline/`; the CI line becomes `uv run pytest pipeline/tests` (fixtures only, no raw data).
-- §11 data lane: `export.py`, `tables/` and the catalog belong to lane B below; `src/data/index.ts` and the types stay with the architecture lane.
+- This pipeline is the only writer of `public/data/` and of `src/data-types.ts` (lead's decision, 2026-11-10). `export.py` writes both in one run; `docs/architecture.md` §8 fixes the format of `src/data-types.ts` (`<PascalName>Row` interfaces plus a `Tables` map). The file carries a header saying it is generated and must not be edited by hand.
+- The web app's loader (`src/data.ts`) reads `catalog.json` and the table files and nothing else. Its `Catalog` type in `src/types.ts` mirrors §8.2 field for field; a change to §8.2 is a change to that type in the same commit.
+- Commands are exposed through the repo's single `justfile` (owned by the lead): `data-build`, `data-test`, `data-compare`, and for the later lanes `data-check`, `data-seed-off`, `diet-ingest`, `diet-checks`. Lanes document the shortcut beside the raw command in `pipeline/README.md` and do not create justfiles.
 
 ## 9. Validation of the unified tables
 
@@ -980,17 +978,17 @@ Acceptance: `uv run pipeline/build.py` completes on the real data; `compare_to_o
 The hall schedule starts as the 59 seed rows of §4.4. When `docs/research/04-hall-schedule-proposed.csv` lands, this lane copies it into `reference/hall_schedule.csv`, adds the report's summer and break dates to `calendar_periods.csv`, re-runs stage 3 and reports the change in `schedule_status` counts.
 **Use the strongest model.** This lane is correctness-critical: a wrong date shift, join or priority rule changes every number on the site and nothing crashes. It also needs judgment when the regression report shows a difference.
 
-**Lane B — delivery and EDA.** Owns `pipeline/annotations.py`, `annotations/variables.csv`, `pipeline/export.py`, `pipeline/tables/`, `public/data/`, `checks/stanfood_agreement.py`, tests 14–15, and the `eda/` re-pointing of §11. Starts when lane A has committed `common.py`, `schema.csv` and the fixtures (first commit of lane A), and integrates when stage 4 exists.
+**Lane B — delivery and EDA.** Owns `pipeline/annotations.py`, `annotations/variables.csv`, `pipeline/export.py`, `pipeline/tables/`, `public/data/`, the generated `src/data-types.ts`, `checks/stanfood_agreement.py`, tests 14–15, and the `eda/` re-pointing of §11. Starts when lane A has committed `common.py`, `schema.csv` and the fixtures (first commit of lane A), and integrates when stage 4 exists.
 Acceptance: adding a `.sql` file yields a JSON file and a catalog entry; `--check` detects a hand-edited output; the catalog validates against §8.2; no photo URL can be exported; the EDA scripts run against the new tables.
 A capable standard model is enough.
 
-**Lane C — diet.** Owns `pipeline/diet.py`, `pipeline/annotate/`, `annotations/diet/` (categories, policy, seed, prompts, the empty tables), `checks/diet_checks.py`, the annotation fixtures and tests 16–21. Starts when lane A's stage 2 exists; it can be the lane B builder's second job.
+**Lane C — diet.** Owns `pipeline/diet.py`, `pipeline/annotate/` (except `pipeline/annotate/label_app/`, which exists and is not this lane's to change), `annotations/diet/` (categories, policy, seed, prompts, the empty tables), `checks/diet_checks.py`, the annotation fixtures and tests 16–21. Starts when lane A's stage 2 exists; it can be the lane B builder's second job.
 Code acceptance (no model needed): tests 16–21 pass; on the real data the worklists are produced and the ingredient worklist has about 1,680 terms after the seed is applied (§6.3); the lookup reproduces the measured coverage within a few terms; with empty annotations the build passes.
 Then, in order, as explicit steps: (1) lead runs the ingredient pass (34 batches) and its 10% second run, ingests; (2) build; lead runs the dish review (60–66 batches) and its second run, ingests; (3) build; `diet_checks.py` report; (4) owner hand-labels the fresh sample and works through `conflicts_for_owner.csv`.
 Annotation acceptance: every worklist empty or explained; gold-267 check shows no gold "no" turned "yes"; the ten known mislabeled dishes are in the conflict file; run-to-run agreement reported; owner-sample accuracy reported with intervals.
 `diet.py` (parsing and roll-up) deserves the strongest model or a careful review; the rest of the lane is mechanical.
 
-**Out of scope for all lanes**: any other adapter (maleeka, matmat202, mayahg); reading git history; network access outside `annotate/seed_off.py`; calling a model from code in this pass (the API route of §6.9 is specified, not built); changes to the collector; generic annotation variables beyond the scaffold; nutrition; TypeScript types and loaders; choosing or designing aggregates beyond the two starter tables; editing `docs/architecture.md`.
+**Out of scope for all lanes**: any other adapter (maleeka, matmat202, mayahg); reading git history; network access outside `annotate/seed_off.py`; calling a model from code in this pass (the API route of §6.9 is specified, not built); changes to the collector; generic annotation variables beyond the scaffold; nutrition; the web app's loader (`src/data.ts`); choosing or designing aggregates beyond the two starter tables; editing `docs/architecture.md`.
 
 ## 11. What happens to `eda/`
 
@@ -1003,7 +1001,7 @@ One toolchain: `eda/` uses the same environment (`pyproject.toml`; the inline `#
 
 ## 12. Open items for the owner
 
-Decided and applied: tiered sources with FlammingFrost, kevintran and Deanbarrow adapted; entree.today wins at Arrillaga in 2024; photo URLs never leave the build tables; the diet design of §6; the Stanfood attribution wording with separate name, author and link fields; Casper breakfast ending with academic year 2024-25; a schedule stated per period with `unknown` as a value.
+Decided and applied: the six diet policy defaults of §6.2 (owner confirmed 2026-11-10); the owner will hand-label the samples of §6.10 in the labelling app; tiered sources with FlammingFrost, kevintran and Deanbarrow adapted; entree.today wins at Arrillaga in 2024; photo URLs never leave the build tables; the diet design of §6; the Stanfood attribution wording with separate name, author and link fields; Casper breakfast ending with academic year 2024-25; a schedule stated per period with `unknown` as a value.
 
 Still open (⚑):
 
