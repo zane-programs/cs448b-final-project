@@ -1,7 +1,7 @@
 # d3-scene: one unified scene, as a library that extends D3
 
-**Status: DRAFT for Zane's review, 2026-11-10. Nothing in this file is built yet.** When it is
-approved it replaces `web-app-rewrite.md` as the current word on how web code is shaped.
+**Status: approved by Zane on 2026-11-10 ("That sounds good"), with §5.5 added at his request. Being built.** It
+replaces `web-app-rewrite.md` as the current word on how web code is shaped.
 
 Sections are numbered so that source comments can cite them; do not renumber.
 
@@ -276,6 +276,54 @@ card.append("svg").datum(rows).call(this.chart);
   things uses the `text` tag.
 - Its content is real DOM, so keyboards and screen readers reach it with no extra work.
 
+### 5.5 Models, geometry, and reacting to the reader (added 2026-11-10 at Zane's request)
+
+Zane: "we should be able to load arbitrary models, geometry, etc. through the d3-scene
+abstractions … Not just statically positioned, but dynamically that can respond to user state
+(e.g. where the user's camera/FOV is currently located in the scene)."
+
+**Any model, anywhere, from a D3 chain.**
+
+```ts
+this.world.selectAll("model.tray")
+    .data(trays, (d) => d.id)
+    .join((enter) => enter.append("model").attr("class", "tray").attr("href", "./models/tray.glb"))
+    .attr("position", (d) => d.at)              // world metres, e.g. [10, -3, 4]
+    .attr("ry", (d) => d.turn)
+    .attr("fill", (d) => colour(d.kind))
+    .on("load", (event, d) => …);
+```
+
+- `href` is the URL of a glTF or GLB file (as on SVG's `<image>`). It replaces `src="id"`. A
+  model is loaded on first use and cached; one listed in `scene.json` is loaded with the space
+  and counts toward the loading bar. The node dispatches `load` or `error`.
+- Appended to `this.world` its position is in the world's frame; under an anchor, in the
+  anchor's.
+- Arbitrary geometry stays `<mesh>` with `.property("geometry", …)`; a tag of your own is §5.2.
+
+**Everything about it is an attribute**, so it joins, transitions and takes functions of data:
+
+| Attribute | On | Meaning |
+|---|---|---|
+| `x y z`, `position`, `rx ry rz`, `rotation`, `quaternion`, `scale`, `size` | every node | as now |
+| `matrix` | every node | The node's whole local transform as 16 numbers or a `THREE.Matrix4`, for what the others cannot say (shear, mirror). While set it stands in for position, rotation and scale. |
+| `fill`, `opacity` | meshes, text, models | On a model, tints every material; each node gets its own materials on first write, so one node's colour does not change another's. |
+| `shading` | meshes, models | `"flat"` (unlit; the default for primitives), `"lit"` (the room's lights; a model's own materials are lit), `"toon"`. |
+| `u-<name>` | a node with a shader material | a uniform |
+| `face` | every node | `"camera"` keeps it turned toward the reader. |
+
+`.property("material", m)` works on a model as on a `<mesh>` (it applies to every mesh in it),
+which is where custom shaders go in.
+
+**Reacting to where the reader is.** `this.walk.on("move", …)` fires whenever the position or
+direction changes, so a scene keeps the pose it needs in a field and `draw()` computes
+attributes from it like any other state. For the field of view: `this.walk.sees(point)` says
+whether a world point is in view, and the `<camera>` node has a `fov` attribute. Anything that
+must change every frame without a redraw is a `d3.timer`.
+
+Not built now, but the natural next step if a design wants it: the named parts of a loaded
+model as child nodes (`model.select("#lid").attr("rx", …)`).
+
 ## 6. Markdown explainers
 
 ```md
@@ -462,7 +510,7 @@ Each step is merged only with `just check`, `just e2e`, `just data-check` green.
 8. Docs: `docs/architecture.md`, `lib/README.md`, `docs/accessibility.md`, `README.md`,
    `CLAUDE.md`, this folder's index.
 
-## 13. Calls made here that Zane has not yet confirmed
+## 13. Calls made here, confirmed with the rest of the spec on 2026-11-10
 
 1. A block's signature is `(figure, scene)`, passed by `selection.call`'s extra arguments,
    where the approved preview showed `figure.scene`. It makes a block an ordinary component.
