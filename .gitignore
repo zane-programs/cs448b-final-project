@@ -1,0 +1,37 @@
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Node / web build
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+.playwright-mcp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Data pipeline build outputs (rebuilt from the raw data directory; see docs/data-pipeline.md)
+/build/
+
+# Capture: raw sessions and working files never go in git (tens of GB; may contain people)
+/capture/work/
+/capture/raw/
+
+# Swift / Xcode
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Scene binaries are hosted outside git (see docs/architecture.md)
+*.rad
+*.spz
+*.ply
+!public/scenes/test/**
