@@ -9,8 +9,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { isValidPosition } from "../src/engine/navigation-math.ts";
-import { parseManifest } from "../src/scenegraph/Manifest.ts";
+import { parseManifest } from "../lib/render/Manifest.ts";
+import { isValidPosition } from "../lib/walk/walk-math.ts";
 
 const path = process.argv[2];
 if (!path) {

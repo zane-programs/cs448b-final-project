@@ -1,0 +1,225 @@
+/* d3-scene's own styles: the box a scene fills, its layers, the panel classes, the start screen.
+   Plumbing more than a look: the colours and type are neutral defaults, set through the custom
+   properties at the top, and meant to be changed from a project's stylesheet.
+
+   Layers, back to front (lib/SceneView.ts builds them):
+     .d3s-canvas    the 3D picture
+     .d3s-html3d    <html> nodes, placed in the 3D world by CSS transforms
+     .d3s-overlay   what a scene appends to this.overlay
+     .d3s-modal     the start screen, loading and error messages */
+
+.d3s-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate; /* the layers' z-index values do not mix with the page's */
+  /* The panel layout follows this box's size, not the window's. */
+  container: d3s / size;
+
+  --d3s-panel-bg: rgb(16 16 16 / 0.82);
+  --d3s-panel-fg: #f2f2f2;
+  --d3s-focus: #8ab4f8;
+  --d3s-gap: 12px;
+  --d3s-side-width: min(22rem, 30cqw);
+}
+
+.d3s-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  touch-action: none; /* a finger on the scene walks; it never scrolls or zooms the page */
+  /* On iOS a long press on the canvas would otherwise select text or open a callout menu. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.d3s-canvas:focus-visible {
+  outline: 2px solid var(--d3s-focus);
+  outline-offset: -2px;
+}
+
+/* Every layer covers the scene exactly and lets clicks and drags through to the canvas; what is
+   put in a layer takes them back. */
+.d3s-html3d,
+.d3s-overlay,
+.d3s-modal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.d3s-html3d {
+  z-index: 1;
+}
+
+/* ---- The overlay: this.overlay in a scene.
+   Its direct children take clicks. A child with a d3s-panel class is laid out along an edge by
+   the grid below; anything else is yours to place, usually with position: absolute. */
+.d3s-overlay {
+  z-index: 2;
+  box-sizing: border-box;
+  padding: calc(var(--d3s-gap) / 2);
+  display: grid;
+  grid-template-columns: var(--d3s-side-width) minmax(0, 1fr) var(--d3s-side-width);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top top"
+    "left . right"
+    "bottom bottom bottom";
+}
+.d3s-overlay > * {
+  pointer-events: auto;
+}
+
+.d3s-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  /* Half a gap of margin here plus half a gap of padding on the grid, not grid `gap`: a grid
+     keeps the gap beside a track even when nothing is in it. */
+  margin: calc(var(--d3s-gap) / 2);
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--d3s-panel-bg);
+  color: var(--d3s-panel-fg);
+  font:
+    0.875rem / 1.4 system-ui,
+    sans-serif;
+}
+.d3s-panel:empty {
+  display: none; /* a panel nothing is drawn in hides no part of the scene */
+}
+.d3s-top {
+  grid-area: top;
+  max-height: 30cqh;
+}
+.d3s-bottom {
+  grid-area: bottom;
+  max-height: 30cqh;
+}
+.d3s-left {
+  grid-area: left;
+  align-self: start;
+  max-height: calc(100% - var(--d3s-gap)); /* the middle row, less the margins */
+}
+.d3s-right {
+  grid-area: right;
+  align-self: start;
+  max-height: calc(100% - var(--d3s-gap));
+}
+
+/* A pane that scrolls itself. The wheel over it scrolls it and does not walk (lib/walk/Walk.ts);
+   give it tabindex="0" so a keyboard can scroll it too. */
+.d3s-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.d3s-scroll:focus-visible {
+  outline: 2px solid var(--d3s-focus);
+  outline-offset: -2px;
+}
+
+/* Narrow scene (a phone held upright): the side panels join the bottom one as a sheet along the
+   bottom edge, so the middle of the screen stays free for touch. Each is at most a quarter of the
+   height. */
+@container d3s (width < 720px) {
+  .d3s-overlay {
+    --d3s-gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas:
+      "top"
+      "."
+      "left"
+      "right"
+      "bottom";
+  }
+  .d3s-top,
+  .d3s-left,
+  .d3s-right,
+  .d3s-bottom {
+    align-self: stretch;
+    max-height: 25cqh;
+    overflow: auto;
+  }
+}
+
+/* The content of an <html> node (lib/world/tags/html.ts). No look of its own. */
+.d3s-html {
+  pointer-events: auto; /* the layer it sits in lets clicks through; the content takes them */
+  color: var(--d3s-panel-fg);
+  font:
+    1rem / 1.3 system-ui,
+    sans-serif;
+}
+
+/* Text that only screen readers announce, such as a chart's description. */
+.d3s-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- The start screen, loading and error messages (lib/SceneView.ts). A message covers the
+   whole scene, so the scene behind it cannot be clicked until the message is gone. */
+.d3s-modal {
+  z-index: 4;
+}
+.d3s-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  overflow: auto;
+  pointer-events: auto;
+  background: rgb(17 17 17 / 0.85);
+  color: #f2f2f2;
+  font:
+    1rem / 1.4 system-ui,
+    sans-serif;
+  text-align: center;
+}
+.d3s-message h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.d3s-message p {
+  margin: 0;
+  max-width: 40rem;
+}
+/* Error text can be several lines of "path: reason" from scene.json validation. */
+.d3s-message .d3s-detail {
+  font:
+    0.85rem / 1.4 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  color: #ffb4a9;
+}
+.d3s-message button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.6rem;
+  border: 1px solid #f2f2f2;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #111;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.d3s-message button:focus-visible {
+  outline: 2px solid var(--d3s-focus);
+  outline-offset: 2px;
+}

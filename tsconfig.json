@@ -12,7 +12,11 @@
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "d3-scene": ["./lib/index.ts"],
+      "d3-scene/*": ["./lib/*"]
+    }
   },
-  "include": ["src", "tests", "e2e", "scripts", "vite.config.ts", "playwright.config.ts"]
+  "include": ["lib", "src", "tests", "e2e", "scripts", "vite.config.ts", "playwright.config.ts"]
 }

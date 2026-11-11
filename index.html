@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Stanford dining halls</title>
     <style>
-      /* The page shell. A Page (src/pages/) fills #app; a hall page takes the full height, an
-         article grows with its text. */
+      /* The page shell: one scene fills the window, and the page itself never scrolls. */
       html, body { height: 100%; margin: 0; background: #111; color: #eee; font-family: system-ui, sans-serif; }
-      #app { position: relative; min-height: 100%; }
+      #app { position: relative; height: 100%; }
       /* Shown until the script replaces it, so a slow connection does not see a blank page. */
       .preboot { margin: 0; position: absolute; inset: 0; display: grid; place-items: center; }
     </style>
