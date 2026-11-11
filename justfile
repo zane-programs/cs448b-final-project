@@ -123,3 +123,20 @@ label-demo TASK="ingredients":
       --proposed pipeline/annotate/label_app/fixtures/{{ TASK }}_proposed.csv \
       --earlier pipeline/annotate/label_app/fixtures/{{ TASK }}_earlier.csv \
       --out build/label-demo/{{ TASK }}.csv
+
+# ---------------------------------------------------------------------------------------------
+
+# Unit tests for the capture app's camera-free code (also checks the pipeline's fixture)
+[group('ios capture app')]
+ios-test:
+    {{ gentle }} swift test --package-path capture/ios/CaptureCore
+
+# Compile the capture app for a device, unsigned (a compile check; installs nothing)
+[group('ios capture app')]
+ios-build:
+    {{ gentle }} xcodebuild -project capture/ios/AFDCCapture.xcodeproj -scheme AFDCCapture -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+
+# Open the capture app in Xcode
+[group('ios capture app')]
+ios-open:
+    open capture/ios/AFDCCapture.xcodeproj

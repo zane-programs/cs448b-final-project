@@ -46,8 +46,12 @@ just check      # pnpm check      lint, type-check, unit tests, production build
 | `just label-dishes` | `uv run pipeline/annotate/label_app/server.py dishes` | Review proposed vegetarian / vegan labels for dishes |
 | `just label-conflicts` | `uv run pipeline/annotate/label_app/server.py conflicts` | Rule on label conflicts |
 | `just label-demo TASK` | the same, on made-up sample items | Try the review page |
+| **iOS capture app** ([`capture/ios/README.md`](capture/ios/README.md)) | | |
+| `just ios-test` | `swift test --package-path capture/ios/CaptureCore` | Unit tests for the capture app's camera-free code |
+| `just ios-build` | `xcodebuild -project capture/ios/AFDCCapture.xcodeproj -scheme AFDCCapture -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build` | Compile the app for a device, unsigned |
+| `just ios-open` | `open capture/ios/AFDCCapture.xcodeproj` | Open the app in Xcode |
 
-More shortcuts (data export and diet labels, capture processing, the iOS capture app) are added to
+More shortcuts (data export and diet labels, capture processing, the menu collector) are added to
 this table as those parts land. The data pipeline is described in [`pipeline/README.md`](pipeline/README.md).
 
 **Background priority.** On macOS the heavy shortcuts (builds, tests, and later splat training and
