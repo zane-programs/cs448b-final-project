@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
-import { markdown } from "./lib/markdown/vite";
+import { markdown } from "./lib/markdown/vite.ts";
 
 const lib = fileURLToPath(new URL("./lib", import.meta.url));
 

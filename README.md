@@ -1,125 +1,90 @@
 # Stanford dining halls, walked through
 
-An interactive data visualization of Stanford dining hall menus, set inside a navigable 3D scan
-(a Gaussian splat) of Arrillaga Family Dining Commons. Data-driven 3D marks and ordinary 2D charts
-are both written as D3, and they stay in step as you walk around. Final project for Stanford
-CS 448B (Data Visualization), Fall 2026.
+An interactive data visualization of Stanford dining hall menus, set inside a walkable 3D scan of
+Arrillaga Family Dining Commons. You walk around the hall, and the data is drawn in the room and
+over it. Final project for Stanford CS 448B (Data Visualization), Fall 2026, by Zane St. John.
 
-## Run it
+> **Status, November 2026.** The medium is built: a library that lets D3 draw in a 3D scan, the
+> data pipeline, and the tools to scan the hall. The visualization itself is not designed yet, and
+> the hall has not been scanned. What you can run today is a placeholder scene with made-up
+> numbers. This README is a skeleton and will change a good deal before submission.
 
-Needs Node 24 and pnpm 10 for the web app, and [uv](https://docs.astral.sh/uv/) for the Python
-tools. Everything can be run through [`just`](https://just.systems) (`brew install just`), a small
-command runner: type `just` in the repository to list every shortcut. `just` is a convenience and
-never a requirement. Each shortcut wraps one ordinary command, shown beside it below and readable
-in the single [`justfile`](justfile).
+## See it
 
 ```sh
-just install    # pnpm install --frozen-lockfile
-just dev        # pnpm dev        local dev server
-just check      # pnpm check      lint, type-check, unit tests, production build
+just install    # once: pnpm install --frozen-lockfile
+just dev        # pnpm dev, then open the address it prints
 ```
 
-### Commands
+- `/?scene=test`: the placeholder scene in a small synthetic room. Walk with the arrow keys or the
+  mouse wheel and drag to look around. Bars on a counter, a chart, a list and a short explainer
+  all show the same made-up rows: hover or click one and it lights up everywhere.
+- `/?scene=test&debug`: the same with the debug view.
+- `/?scene=dev`, after `just assets-pull` (a 4 MB download): the same scene standing in a real
+  Gaussian splat, the Spark project's public fireplace sample.
 
-| Shortcut | What it runs | What it does |
-|---|---|---|
-| **Web app** | | |
-| `just install` | `pnpm install --frozen-lockfile` | Install dependencies |
-| `just dev` | `pnpm dev` | Run the site locally with live reload |
-| `just check` | `pnpm check` | Lint, type-check, unit tests, production build |
-| `just test` | `pnpm test` | Unit tests only |
-| `just e2e` | `pnpm e2e` | Browser tests on the real GPU (headless Chromium; first run `pnpm exec playwright install chromium`) |
-| `just build` | `pnpm build` | Production build into `dist/` |
-| `just preview` | `pnpm preview` | Serve the production build locally |
-| `just format` | `pnpm format` | Auto-format and apply safe lint fixes |
-| **Editor** | | |
-| `just vscode-build` | `cd tools/vscode-d3-scene && pnpm install --frozen-lockfile && pnpm run package` | Package the VS Code extension for `d3` fences as a `.vsix` |
-| `just vscode-install` | the same, then `code --install-extension vscode-d3-scene.vsix` | Build the extension and install it into your VS Code |
-| **Scenes** | | |
-| `just validate-scene PATH` | `pnpm validate-scene PATH` | Check a `scene.json` against the schema |
-| `just assets-pull` | `pnpm assets:pull` | Download the development scan files |
-| `just make-test-scene` | `node tools/scripts/make-test-scene.mjs` | Regenerate the small synthetic scene the tests use |
-| `just build-rad INPUT` | `tools/scripts/build-rad.sh INPUT` | Convert a trained splat into a streamable `.rad` |
-| **Data** | | |
-| `just data-build` | `uv run tools/pipeline/build.py` | Rebuild the unified dining tables into `data/build/` (reads the raw data, never writes it) |
-| `just data-test` | `uv run pytest tools/pipeline/tests` | Pipeline tests on small committed fixtures |
-| `just data-compare` | `uv run tools/pipeline/checks/compare_to_old.py` | Regression report against the old pipeline's table |
-| `just data-export` | `uv run tools/pipeline/export.py` | Rewrite `public/data/` and `src/data/data-types.ts` from `data/build/` |
-| `just data-check` | `uv run tools/pipeline/build.py --check` | Fail if the committed data files differ from what `data/build/` produces |
-| `just data-agreement` | `uv run tools/pipeline/checks/stanfood_agreement.py` | Report: Stanfood against the official menus of the same services |
-| `just diet-checks` | `uv run tools/pipeline/checks/diet_checks.py` | Report: the diet labels against the reference labels, into `data/build/checks/diet.md` |
-| `just eda SCRIPT` | `uv run tools/eda/SCRIPT` | Run one exploratory analysis script against the built tables |
-| **Menu collector** ([`tools/collector/README.md`](tools/collector/README.md); runs three times a day as a GitHub Action) | | |
-| `just collect-official --out DIR` | `uv run tools/collector/collect_official.py --out DIR` | Collect the official menus once, by hand |
-| `just collect-stanfood --out DIR` | `uv run tools/collector/collect_stanfood.py --out DIR` | Fetch Stanfood for today (or `--from DATE`) |
-| `just collect-pull` | `tools/collector/pull_collected.sh` | Copy what the Action collected into `data/collected/` for the pipeline |
-| `just collect-test` | `uv run --with requests --with beautifulsoup4 python -m pytest tools/collector/tests` | Collector tests on saved pages |
-| **Labelling** | | |
-| `just label-ingredients` | `uv run tools/pipeline/annotate/label_app/server.py ingredients` | Review proposed labels for ingredient terms: agree or correct |
-| `just label-dishes` | `uv run tools/pipeline/annotate/label_app/server.py dishes` | Review proposed vegetarian / vegan labels for dishes |
-| `just diet-batches PASS` | `uv run tools/pipeline/annotate/make_batches.py PASS` | Turn a diet worklist into batch files for a model pass |
-| `just diet-ingest PASS VERSION RUN` | `uv run tools/pipeline/annotate/ingest_model_output.py PASS VERSION RUN` | Check a run's model output and add it to the diet table |
-| `just label-conflicts` | `uv run tools/pipeline/annotate/label_app/server.py conflicts` | Rule on label conflicts |
-| `just label-demo TASK` | the same, on made-up sample items | Try the review page |
-| **iOS capture app** ([`tools/capture/ios/README.md`](tools/capture/ios/README.md)) | | |
-| `just ios-test` | `swift test --package-path tools/capture/ios/CaptureCore` | Unit tests for the capture app's camera-free code |
-| `just ios-build` | `xcodebuild -project tools/capture/ios/AFDCCapture.xcodeproj -scheme AFDCCapture -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build` | Compile the app for a device, unsigned |
-| `just ios-open` | `open tools/capture/ios/AFDCCapture.xcodeproj` | Open the app in Xcode |
+Every command, with the plain command it wraps: [`docs/commands.md`](docs/commands.md).
 
-| **Capture pipeline** (one shortcut per stage, `capture-pull` to `capture-publish`; the full table with each raw command is in [`tools/capture/pipeline/README.md`](tools/capture/pipeline/README.md)) | | |
-| `just capture-masks W` | `uv run tools/capture/pipeline/mask_people.py --work W` | Mask people in the frames and write review sheets; nothing uploads until `--reviewed` |
-| `just capture-test` | `uv run --with pytest pytest tools/capture/pipeline/tests` | Capture pipeline tests |
-| `just farmshare-upload W PROJECT` | `tools/capture/pipeline/farmshare/upload.sh W PROJECT` | Copy a reviewed work folder to FarmShare |
- The data pipeline is described in [`tools/pipeline/README.md`](tools/pipeline/README.md).
+## How the repository is organised
 
-**Background priority.** On macOS the heavy shortcuts (builds, tests, and later splat training and
-data rebuilds) run at background priority, so the machine stays usable while they work. Add
-`fast=1` to run at normal priority: `just fast=1 check`. On other systems this does nothing.
-
-### The debug view
-
-Add `debug` to the address, for example `http://localhost:5173/?scene=test&debug`. It draws each
-anchor's axes, surface outline and id, the cutouts, the walkable area and obstacles, and the
-collision proxy, each switchable in a panel, with the current pose and frame time. A click on a
-surface (not a drag) copies that point as `position` and `quaternion`, ready to paste into an anchor
-in `scene.json`; a second click also shows the distance from the first, in metres.
-
-## Read it
-
-Start with [`docs/architecture.md`](docs/architecture.md). In short: `src/main.ts` is the entry
-point and constructs one page from `src/pages/`; a page or a scene (`src/scenes/`) holds state and
-composes elements (`src/elements/`), each of which is one D3 join; the frame loop is
-`SceneView.frame()` in `src/engine/SceneView.ts`; and D3 chains turn into three.js objects in
-`src/scenegraph/SceneNode.ts`. Files named `Demo…` are placeholders that show the pattern.
-
-## Repository map
-
-| Path | What |
+| Folder | What is in it |
 |---|---|
-| `src/` | The web app (TypeScript, D3, three.js, Spark): `pages/`, `scenes/`, `elements/`, `engine/`, `scenegraph/`, `styles/` |
-| `tests/`, `e2e/` | Unit tests (same folders as `src/`) and browser tests |
-| `public/scenes/` | Scene manifests (`scene.json`); the large scan files are hosted outside git |
-| `public/data/` | Data tables for the browser, written by the pipeline |
-| `tools/pipeline/` | The data pipeline: raw menu sources → unified tables → `public/data/` |
-| `tools/collector/` | The menu collector that runs as a GitHub Action, and the script that pulls what it collected |
-| `tools/capture/` | The capture app and the processing pipeline that turns a scan into a scene |
-| `tools/eda/` | Exploratory analysis scripts |
-| `tools/scripts/` | Small command-line tools (`validate-scene`, `build-rad.sh`, `assets:pull`) |
-| `tools/vscode-d3-scene/` | The VS Code extension for `d3` fences in Markdown explainers |
-| `docs/` | For people: how the web app is put together, and the research reports |
-| `agents/` | For coding agents: the build specs for the web app, the data pipeline and the capture tooling |
-| `CLAUDE.md` (`AGENTS.md`) | The short brief coding agents read first |
-| `justfile` | The one list of command shortcuts (see "Commands" above) |
+| [`lib/`](lib/README.md) | **d3-scene**, the library: D3 extended to a walkable 3D scene. It knows nothing about dining halls. |
+| `src/` | **The project**: the Arrillaga scene, loading the data tables, the project's styles. The visualization will be written here. |
+| `tools/` | Everything that is not the web page: the data pipeline, the menu collector, the scanning app and its processing pipeline, analysis scripts, and a small VS Code extension. |
+| `data/` | Hand-made and reviewed labels (`annotations/`), and, on a working machine, the built tables and collected menus (not in git). |
+| `public/` | What the page loads: scene files and the data tables the pipeline wrote. |
+| `tests/`, `e2e/` | Unit tests (the same folders as `lib/` and `src/`) and browser tests. |
+| `docs/` | Documentation for people. Start with [`docs/architecture.md`](docs/architecture.md). |
+| `agents/` | Build specifications written for the AI coding assistants used on this project. |
+
+## The library: d3-scene
+
+The course teaches D3: selections, data joins, scales, transitions. The library lets all of that
+draw in three dimensions. A 3D bar is a `<box>` joined to a row of data, exactly as an SVG bar is a
+`<rect>`:
+
+```ts
+this.world.select("#warmer-1").selectAll("box")
+    .data(rows, (d) => d.id)
+    .join("box")
+    .attr("fill", (d) => colour(d.kind))
+  .transition().duration(600)
+    .attr("height", (d) => metres(d.value));
+```
+
+Charts over the view are ordinary SVG; text can be written in Markdown with D3 blocks inside it;
+the camera is moved with a D3 transition. [`docs/architecture.md`](docs/architecture.md) is the
+guide and [`lib/README.md`](lib/README.md) the reference.
+
+## The data
+
+_To be written with the visualization._ Menus come from Stanford R&DE Dining's published pages
+and from community archives of them. The pipeline in `tools/pipeline/` turns them into the tables
+in `public/data/`, and records exactly what was added, inferred or labelled along the way
+([`tools/pipeline/README.md`](tools/pipeline/README.md)).
+
+## The scan
+
+_To be written after the hall is scanned._ The room is a Gaussian splat made from phone video. The
+capture app and the processing pipeline are in `tools/capture/`.
+
+## Accessibility
+
+The library aims at WCAG 2.2 AA: 3D marks can be reached by keyboard and named by a screen
+reader, and every scene opens with a choice of less motion, more contrast and on-screen move
+buttons. What it does, what is left to the author, and a checklist:
+[`docs/accessibility.md`](docs/accessibility.md).
 
 ## What's next (Zane's to-do, written 2026-11-10)
 
-The foundation is in place: the web app, the data pipeline and diet labels, the capture tooling
+The foundation is in place: the library, the data pipeline and diet labels, the capture tooling
 and the menu collector. What remains is yours, most important first.
 
 - [ ] **Design the visualization.** The single most important part, and nobody else's: what to
-  show, the argument, and why. The engine draws whatever you design; on the data side a view needs
-  one table file in `tools/pipeline/tables/` (`tools/pipeline/README.md`). To see the engine working today,
-  see "Try it" below.
+  show, the argument, and why. The library draws whatever you design, in `src/scenes/Arrillaga.ts`;
+  on the data side a view needs one table file in `tools/pipeline/tables/`
+  (`tools/pipeline/README.md`). To see the library working today, see "See it" above.
 - [ ] **Phone evening** (planned for 11–12 November, to be picked up in a new session): sign the
   capture app (`just ios-open`: set your team and replace the placeholder bundle identifier), then
   run the 12-step on-device checklist in [`tools/capture/ios/README.md`](tools/capture/ios/README.md) and
@@ -135,30 +100,12 @@ and the menu collector. What remains is yours, most important first.
   S3 API token, and an `rclone` remote named `r2` with those keys (`tools/capture/pipeline/publish.sh`).
 - [ ] **Filming permission.** Stanford policy requires advance written permission to film in a
   dining hall; ask R&DE before the hall capture (`docs/research/02-3d-capture.md` §4).
+- [ ] **Try the VS Code extension** for Markdown explainers: `just vscode-install`, then open
+  `lib/examples/demo-explainer.md` and type inside the `d3` fence. Its logic is tested, but it has
+  not yet been tried in a real VS Code window (`tools/vscode-d3-scene/README.md`).
 - [ ] **Rule on the diet label conflicts**, as soon as you can: `just label-conflicts` walks the
   211 dishes where published tags, ingredient lists, allergen codes and the model's review
   disagree. Your rulings override everything else.
-
-### Try it
-
-```sh
-just dev
-```
-
-then open the address it prints with one of:
-
-- `?scene=test`: a small synthetic room with placeholder bars on a counter and the same rows as a
-  2D chart. Walk with W A S D or the arrow keys, drag to look, hover or click a bar: the 3D bar and
-  the 2D bar highlight together. "New numbers" draws another set, so bars enter, leave and resize.
-- `?scene=test&debug`: the same with the debug view (anchors, floor plan, collision proxy); click a
-  surface to copy an anchor position, click twice to measure a distance.
-- `?scene=dev`, after `just assets-pull` (a 4 MB download): the same demo standing in a real
-  Gaussian splat, the Spark project's public fireplace sample.
-- `?page=article`: a lorem-ipsum article with a chart in the text and the test room held in view
-  while three steps of text scroll past it; each step moves the camera and changes the numbers,
-  and hovering a bar in the article highlights it in the room.
-
-All of it is placeholder content that shows the medium working, not a design.
 
 ## Before submission (Zane's to-do)
 
@@ -170,6 +117,9 @@ All of it is placeholder content that shows the medium working, not a design.
   (`data/annotations/diet/gold/ingredient_gold.v1.disagreements.csv`). Until this is done, any accuracy
   figure in the write-up must be described as agreement with Sonnet's labels, apart from the 52
   terms you labelled by hand. Details: `data/annotations/diet/gold/README.md`.
+- [ ] **Go through the accessibility checklist** in
+  [`docs/accessibility.md`](docs/accessibility.md) on the finished visualization: the automated
+  checks cover only part of it.
 - [ ] Complete the "Credits and AI use" section below.
 
 ## Credits and AI use

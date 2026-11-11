@@ -22,7 +22,7 @@
 // Runs in Node (the Vite plugin, vite.ts, calls it). The browser side is explainer.ts.
 
 import { Marked, type Tokens } from "marked";
-import { type Fence, findFences } from "./fence";
+import { type Fence, findFences } from "./fence.ts";
 
 /** A fence that could not be read, with the line it starts on. */
 export class FenceError extends Error {

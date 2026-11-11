@@ -1,7 +1,9 @@
 # d3-scene: one unified scene, as a library that extends D3
 
-**Status: approved by Zane on 2026-11-10 ("That sounds good"), with §5.5 added at his request. Being built.** It
-replaces `web-app-rewrite.md` as the current word on how web code is shaped.
+**Status: approved by Zane on 2026-11-10 ("That sounds good"), with §5.5 added at his request,
+and built on 2026-11-10 and 11.** It replaces `web-app-rewrite.md` as the current word on how web
+code is shaped. §14 lists where the build differs from the text below; where they disagree, §14
+and the code are right.
 
 Sections are numbered so that source comments can cite them; do not renumber.
 
@@ -306,7 +308,7 @@ this.world.selectAll("model.tray")
 | Attribute | On | Meaning |
 |---|---|---|
 | `x y z`, `position`, `rx ry rz`, `rotation`, `quaternion`, `scale`, `size` | every node | as now |
-| `matrix` | every node | The node's whole local transform as 16 numbers or a `THREE.Matrix4`, for what the others cannot say (shear, mirror). While set it stands in for position, rotation and scale. |
+| `matrix` | every node | The node's whole local transform as 16 numbers (`matrix.elements` of a `THREE.Matrix4`), for what the others cannot say (shear, mirror). While set it stands in for position, rotation and scale. |
 | `fill`, `opacity` | meshes, text, models | On a model, tints every material; each node gets its own materials on first write, so one node's colour does not change another's. |
 | `shading` | meshes, models | `"flat"` (unlit; the default for primitives), `"lit"` (the room's lights; a model's own materials are lit), `"toon"`. |
 | `u-<name>` | a node with a shader material | a uniform |
@@ -524,3 +526,63 @@ Each step is merged only with `just check`, `just e2e`, `just data-check` green.
 7. 3D text is a canvas texture unless prototype 3 says otherwise.
 8. A small settings button stays on screen so the start-screen choices can be changed later.
 9. `Data` moves to the project, and `Scene` no longer has `this.data`.
+
+## 14. As built (2026-11-11)
+
+What the build did differently from the sections above, and what it settled.
+
+**The §11 prototypes.**
+1. D3 crosses from an `html` node into real DOM with no patching: the node answers `ownerDocument`
+   and `namespaceURI` with the browser's, and hands child operations to its element
+   (`lib/world/HtmlNode.ts`). `append`, `select`, joins, `.text()`, `.style()` and events all work
+   below it. A browser test checks it.
+2. `CSS3DRenderer` lines up with the Spark canvas: the test places an `html` node and finds it
+   within 3 px of where its 3D position projects.
+3. 3D text is a canvas texture, cut out at half transparency so it sorts against the scan. No new
+   dependency.
+4. Spark has a colour multiplier on a splat mesh (`recolor`). "More contrast" uses it to dim the
+   scan. It does not desaturate: that would need a custom shader in Spark, and was left out.
+5. Twins are placed every frame from each mark's bounding box. Fine at the placeholder's size;
+   not measured at several hundred marks.
+
+**Differences from the text.**
+- §3: the library is `lib/` itself (alias `d3-scene` → `lib/index.ts`, `d3-scene/*` → `lib/*`),
+  not `lib/d3-scene/`. Folders inside it: `world/`, `walk/`, `a11y/`, `markdown/`, `render/`,
+  `debug/`, `examples/`, `styles/`. There is no `lib/overlay/`: the overlay is one element made
+  in `SceneView.ts` and styled in `styles/scene.css`.
+- §5.1: `SceneView` is still the class that runs a scene (`lib/SceneView.ts`), internal to the
+  library; `mount()` constructs it. A scene has it as `this.view`, for tests.
+- §5.2 and §5.5: `.attr("matrix", …)` takes 16 numbers. d3's typings do not let an attribute be an
+  object, and in a transition they do not take an array either, so a vector there is a string.
+- §5.3: `walk.pose()`, `walk.zone()` and `walk.facing()` are methods. `walk.sees(point)` exists.
+- §5.4: an `html` node has `size="screen"` (which also faces the reader). There is no separate
+  `face` value for it beyond the common `face="camera"`.
+- §5.5: `model` announces `error` with `event.message`, the name the browser's own error events
+  use, so that d3's typings accept it.
+- §6: the placeholder's files are `lib/examples/demo-explainer.md` and `demo-blocks.ts`. A fence
+  may import several blocks; each becomes its own `<figure>`. Text after `d3` on the fence's first
+  line is the figure's caption.
+- §6.1: the editor plugin finds a module's exports by scanning its text, not with the TypeScript
+  compiler; `export * from` is not followed. It has unit tests for its logic and packages to a
+  `.vsix`, and has **not** been tried in a VS Code window.
+- §9.1: the start screen's switches are "Reduce motion", "More contrast" and "On-screen move
+  buttons". The button that reopens it reads "Accessibility".
+- §9.2: twins live in `.d3s-marks`, which is also what holds the keyboard focus for "the 3D view".
+  The canvas is `aria-hidden` and not focusable. The layer has `role="group"`, not
+  `role="application"`: a screen reader can still read the marks in its browse mode, and walks
+  with the move buttons.
+- §9.3: the library's own parts were checked with axe, not at 320 px by hand; that is on the
+  checklist in `docs/accessibility.md`.
+- §13.5: the dependencies added are `marked` and `@axe-core/playwright` in the root, and
+  `@types/vscode`, `@vscode/vsce`, `esbuild`, `typescript`, `@types/node` in the extension's own
+  `package.json`.
+
+**Known gaps.**
+- Two reference CSVs (`data/annotations/variables.csv`,
+  `tools/pipeline/reference/known_defects.csv`) and a few strings that end up in generated files
+  still name pre-move paths. Changing them changes the data build's hashes; fix them at the next
+  data rebuild.
+- `vite.config.ts` and the two files it reaches (`lib/markdown/vite.ts`, `compile.ts`) import with
+  the `.ts` extension written out. Vite's config loader asks for that; keep it when editing them.
+- Still deferred from before: an overhead camera, a second live view, animated crowds; and the
+  named parts of a model as child nodes.

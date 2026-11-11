@@ -11,7 +11,7 @@
 // It only connects Vite to compile.ts, which does the work.
 
 import type { Plugin } from "vite";
-import { compileMarkdown, FenceError } from "./compile";
+import { compileMarkdown, FenceError } from "./compile.ts";
 
 export function markdown(): Plugin {
   return {

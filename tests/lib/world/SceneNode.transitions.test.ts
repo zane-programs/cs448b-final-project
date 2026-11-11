@@ -167,7 +167,7 @@ test("delay, named transitions, attrTween and transition events", () => {
   expect(ended).toEqual([0, 1, 2]);
 });
 
-test("a transition on a plain object, as nav.flyTo uses for camera moves", () => {
+test("a tween on an object that is not a DOM element, as walk.to uses for camera moves", () => {
   const pose = { x: 0 };
   let ended = false;
   d3.select(pose as unknown as Element)
