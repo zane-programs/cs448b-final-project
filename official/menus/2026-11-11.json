@@ -3,7 +3,7 @@
  "date": "2026-11-11",
  "weekday": "Wednesday",
  "source": "https://rdeapps.stanford.edu/dininghallmenu/",
- "n_items": 339,
+ "n_items": 329,
  "halls": {
   "Arrillaga": {
    "name": "Arrillaga Family Dining Commons",
@@ -28,7 +28,7 @@
        "n_items": 13,
        "fingerprint": "d6cef292b421",
        "raw": "raw/2026-11-11/Arrillaga__Breakfast__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:36:56-08:00"
+       "collected_at": "2026-11-11T17:21:16-08:00"
       }
      ],
      "page_notes": [],
@@ -563,7 +563,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/Arrillaga__Brunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:01-08:00"
+       "collected_at": "2026-11-11T17:21:20-08:00"
       }
      ],
      "page_notes": [],
@@ -589,7 +589,7 @@
        "n_items": 24,
        "fingerprint": "868d50354d82",
        "raw": "raw/2026-11-11/Arrillaga__Dinner__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:36:59-08:00"
+       "collected_at": "2026-11-11T17:21:19-08:00"
       }
      ],
      "page_notes": [],
@@ -1481,7 +1481,7 @@
        "n_items": 20,
        "fingerprint": "f29c101f1e0d",
        "raw": "raw/2026-11-11/Arrillaga__Lunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:36:58-08:00"
+       "collected_at": "2026-11-11T17:21:17-08:00"
       }
      ],
      "page_notes": [],
@@ -2198,7 +2198,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/Branner__Breakfast__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:02-08:00"
+       "collected_at": "2026-11-11T17:21:22-08:00"
       }
      ],
      "page_notes": [],
@@ -2224,7 +2224,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/Branner__Brunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:07-08:00"
+       "collected_at": "2026-11-11T17:21:26-08:00"
       }
      ],
      "page_notes": [],
@@ -2250,7 +2250,7 @@
        "n_items": 10,
        "fingerprint": "4f18726725cf",
        "raw": "raw/2026-11-11/Branner__Dinner__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:05-08:00"
+       "collected_at": "2026-11-11T17:21:24-08:00"
       }
      ],
      "page_notes": [],
@@ -2614,7 +2614,7 @@
        "n_items": 10,
        "fingerprint": "7ae926d64e20",
        "raw": "raw/2026-11-11/Branner__Lunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:04-08:00"
+       "collected_at": "2026-11-11T17:21:23-08:00"
       }
      ],
      "page_notes": [],
@@ -2983,7 +2983,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/EVGR__Breakfast__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:08-08:00"
+       "collected_at": "2026-11-11T17:21:27-08:00"
       }
      ],
      "page_notes": [],
@@ -3009,7 +3009,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/EVGR__Brunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:13-08:00"
+       "collected_at": "2026-11-11T17:21:31-08:00"
       }
      ],
      "page_notes": [],
@@ -3035,7 +3035,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/EVGR__Dinner__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:11-08:00"
+       "collected_at": "2026-11-11T17:21:30-08:00"
       }
      ],
      "page_notes": [],
@@ -3061,7 +3061,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/EVGR__Lunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:10-08:00"
+       "collected_at": "2026-11-11T17:21:29-08:00"
       }
      ],
      "page_notes": [],
@@ -3092,7 +3092,7 @@
        "n_items": 7,
        "fingerprint": "ae4f042788ad",
        "raw": "raw/2026-11-11/FlorenceMoore__Breakfast__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:14-08:00"
+       "collected_at": "2026-11-11T17:21:33-08:00"
       }
      ],
      "page_notes": [],
@@ -3375,7 +3375,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/FlorenceMoore__Brunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:19-08:00"
+       "collected_at": "2026-11-11T17:21:37-08:00"
       }
      ],
      "page_notes": [],
@@ -3401,7 +3401,7 @@
        "n_items": 20,
        "fingerprint": "dcae20426650",
        "raw": "raw/2026-11-11/FlorenceMoore__Dinner__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:17-08:00"
+       "collected_at": "2026-11-11T17:21:35-08:00"
       }
      ],
      "page_notes": [],
@@ -4158,7 +4158,7 @@
        "n_items": 19,
        "fingerprint": "c96114b846a4",
        "raw": "raw/2026-11-11/FlorenceMoore__Lunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:16-08:00"
+       "collected_at": "2026-11-11T17:21:34-08:00"
       }
      ],
      "page_notes": [],
@@ -4835,7 +4835,7 @@
        "n_items": 13,
        "fingerprint": "d6cef292b421",
        "raw": "raw/2026-11-11/GerhardCasper__Breakfast__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:20-08:00"
+       "collected_at": "2026-11-11T17:21:38-08:00"
       }
      ],
      "page_notes": [],
@@ -5370,7 +5370,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/GerhardCasper__Brunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:25-08:00"
+       "collected_at": "2026-11-11T17:21:42-08:00"
       }
      ],
      "page_notes": [],
@@ -5396,7 +5396,7 @@
        "n_items": 15,
        "fingerprint": "91b96f8a773a",
        "raw": "raw/2026-11-11/GerhardCasper__Dinner__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:23-08:00"
+       "collected_at": "2026-11-11T17:21:41-08:00"
       }
      ],
      "page_notes": [],
@@ -5950,7 +5950,7 @@
      "status": "ok",
      "header": "Wednesday 11/11/2026 | Lunch at Gerhard Casper Dining",
      "latest_capture": "2026-11-11",
-     "n_distinct_versions": 1,
+     "n_distinct_versions": 2,
      "captures": [
       {
        "collected_on": "2026-11-10",
@@ -5964,9 +5964,9 @@
        "collected_on": "2026-11-11",
        "status": "ok",
        "n_items": 15,
-       "fingerprint": "d9e339f703b0",
+       "fingerprint": "a938d36137f2",
        "raw": "raw/2026-11-11/GerhardCasper__Lunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:22-08:00"
+       "collected_at": "2026-11-11T17:21:40-08:00"
       }
      ],
      "page_notes": [],
@@ -6321,15 +6321,14 @@
       },
       {
        "order": 10,
-       "name": "Chicken Noodle Soup",
-       "item_id": "MollyChxNoodleSoup1",
-       "item_id_kind": "named",
+       "name": "Hearty Minestrone",
+       "item_id": "4633186",
+       "item_id_kind": "numeric",
        "description": "",
-       "ingredients": "chicken stock, chicken meat, carrots, celery, enriched egg noodles, peas, onions, modified food starch, bleached enriched flour, salt, chicken fat, yeast extract, sugar, chicken meat including chicken juices, maltodextrin, water, vegetables (celery, onions, carrots), dehydrated whey ( milk ), garlic, soy protein isolate, spices, turmeric, cornstarch, beta carotene, dehydrated chicken, citric acid",
+       "ingredients": "tomato puree, diced tomatoes in tomato juice, potatoes, kidney beans, carrots, green beans, celery, garbanzo beans, zucchini, peas, spinach, pasta, modified food starch, salt, parmesan cheese, gelatin, yeast extract, flour, flavoring, beef stock, spices, corn oil, canola oil, garlic, disodium inosinate, disodium guanylate, dextrose",
        "allergens": [
         "EGG",
         "MILK",
-        "SOY",
         "WHEAT"
        ],
        "trace_allergens": [],
@@ -6517,7 +6516,7 @@
        "n_items": 13,
        "fingerprint": "d6cef292b421",
        "raw": "raw/2026-11-11/Lakeside__Breakfast__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:26-08:00"
+       "collected_at": "2026-11-11T17:21:44-08:00"
       }
      ],
      "page_notes": [],
@@ -7052,7 +7051,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/Lakeside__Brunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:31-08:00"
+       "collected_at": "2026-11-11T17:21:48-08:00"
       }
      ],
      "page_notes": [],
@@ -7062,7 +7061,7 @@
      "status": "ok",
      "header": "Wednesday 11/11/2026 | Dinner at Lakeside Dining",
      "latest_capture": "2026-11-11",
-     "n_distinct_versions": 1,
+     "n_distinct_versions": 2,
      "captures": [
       {
        "collected_on": "2026-11-10",
@@ -7075,10 +7074,10 @@
       {
        "collected_on": "2026-11-11",
        "status": "ok",
-       "n_items": 20,
-       "fingerprint": "e83c3e15ef77",
+       "n_items": 18,
+       "fingerprint": "cc35b4c108f0",
        "raw": "raw/2026-11-11/Lakeside__Dinner__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:29-08:00"
+       "collected_at": "2026-11-11T17:21:47-08:00"
       }
      ],
      "page_notes": [],
@@ -7197,13 +7196,14 @@
       },
       {
        "order": 3,
-       "name": "Thai Basil Fried Rice w/ JustEgg",
-       "item_id": "423112211",
+       "name": "Japchae Glass Noodles",
+       "item_id": "4806374",
        "item_id_kind": "numeric",
        "description": "",
-       "ingredients": "jasmine rice, garlic, onion, Thai basil, seasonal vegetables, vegan fish sauce (pineapple, red yeast rice, salt), coconut liquid aminos, mushroom seasoning, stir fry sauce, JustEgg (mung bean base), garnish (cucumbers, tomatoes, cilantro)",
+       "ingredients": "sweet potato noodles, carrots, cabbage, onions, bell peppers, tamari ( soy ), sesame oil, canola/olive oil blend, salt, sugar, garlic, pepper",
        "allergens": [
-        "COCONUT"
+        "SESAME",
+        "SOY"
        ],
        "trace_allergens": [],
        "mindful": "",
@@ -7237,30 +7237,45 @@
       },
       {
        "order": 4,
-       "name": "Vegetable Pad Thai with Tofu",
-       "item_id": "sesame, soy",
-       "item_id_kind": "named",
+       "name": "Garlic Fried Rice",
+       "item_id": "5847314",
+       "item_id_kind": "numeric",
        "description": "",
-       "ingredients": "rice noodles, tofu ( soy ), green onions, snap peas, shiitake mushrooms, sesame oil, pad thai sauce (ketchup, tamari [ soy ], garlic, chili garlic sauce, tamarind puree, brown sugar)",
+       "ingredients": "jasmine rice, peas, carrots, celery, onion, garlic, tamari ( soy ), canola oil, olive oil, salt",
        "allergens": [
-        "SESAME",
-        "SOY",
-        "TRACEALLERGENS"
+        "SOY"
        ],
-       "trace_allergens": [],
+       "trace_allergens": [
+        "COCONUT",
+        "EGG",
+        "FISH",
+        "MILK",
+        "PEANUTS",
+        "SESAME",
+        "SHELLFISH",
+        "TREENUTS",
+        "WHEAT"
+       ],
        "mindful": "",
        "diet": {
         "gluten_free": false,
         "vegetarian": false,
-        "vegan": false,
+        "vegan": true,
         "halal": false,
         "kosher": false
        },
-       "diet_combo": "",
-       "icons": [],
+       "diet_combo": "VGN",
+       "icons": [
+        {
+         "src": "images/icons/VGN2.png",
+         "alt": "Vegan",
+         "title": "Vegan"
+        }
+       ],
        "css_classes": [
         "clsMenuItem",
-        "clsDietCombo_"
+        "clsVGN_Row",
+        "clsDietCombo_VGN"
        ],
        "hidden_text": {}
       },
@@ -7341,12 +7356,14 @@
       },
       {
        "order": 7,
-       "name": "Jollof Rice",
-       "item_id": "4150751",
+       "name": "French Fries",
+       "item_id": "4363431",
        "item_id_kind": "numeric",
        "description": "",
-       "ingredients": "basmati rice, tomatoes, green peas, onions, carrots, canola/olive oil blend, tomato paste, ginger, garlic, curry powder, cinnamon stick, cardamom seeds, bay leaf, salt",
-       "allergens": [],
+       "ingredients": "potatoes, canola oil, corn oil, cottonseed oil, palm oil, soybean oil, sunflower oil, modified food starch, rice flour, dextrin, dextrose, xanthan gum, sea salt, sugar, leavening, garlic powder, spices, natural flavors, onion powder",
+       "allergens": [
+        "SOY"
+       ],
        "trace_allergens": [
         "COCONUT",
         "EGG",
@@ -7355,7 +7372,6 @@
         "PEANUTS",
         "SESAME",
         "SHELLFISH",
-        "SOY",
         "TREENUTS",
         "WHEAT"
        ],
@@ -7504,11 +7520,11 @@
       },
       {
        "order": 11,
-       "name": "Soup of the Day",
-       "item_id": "SoupoftheDay",
-       "item_id_kind": "named",
+       "name": "Composed Salad",
+       "item_id": "123116546",
+       "item_id_kind": "numeric",
        "description": "",
-       "ingredients": "chef's choice soup of the day",
+       "ingredients": "chef's choice composed salad",
        "allergens": [],
        "trace_allergens": [],
        "mindful": "",
@@ -7529,86 +7545,6 @@
       },
       {
        "order": 12,
-       "name": "Assorted Dinner Rolls",
-       "item_id": "5344600",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "unbleached wheat flour, malted barley flour, sour culture, salt, yeast, sesame seeds, amaranth, poppy seeds, whole wheat flour, dark rye flour, malt powder ( milk ), honey, extra virgin olive oil, semolina ( wheat ), wheat germ",
-       "allergens": [
-        "MILK",
-        "SESAME",
-        "WHEAT"
-       ],
-       "trace_allergens": [
-        "SOY",
-        "TREENUTS"
-       ],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": true,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "V",
-       "icons": [
-        {
-         "src": "images/icons/V2.png",
-         "alt": "Vegetarian",
-         "title": "Vegetarian"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsV_Row",
-        "clsDietCombo_V"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 13,
-       "name": "Thai Cucumber Salad",
-       "item_id": "ThaiCucSalad1",
-       "item_id_kind": "named",
-       "description": "",
-       "ingredients": "cucumbers, red onions, cilantro, peanuts , rice vinegar, lime juice, sugar, garlic, red pepper flakes, sesame oil, olive/canola oil blend, salt, black pepper",
-       "allergens": [
-        "PEANUTS",
-        "SESAME"
-       ],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": true,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFVGN",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/VGN2.png",
-         "alt": "Vegan",
-         "title": "Vegan"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsVGN_Row",
-        "clsDietCombo_GFVGN"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 14,
        "name": "Performance Bar",
        "item_id": "4992007",
        "item_id_kind": "numeric",
@@ -7633,7 +7569,7 @@
        "hidden_text": {}
       },
       {
-       "order": 15,
+       "order": 13,
        "name": "Craveable Grains",
        "item_id": "CraveableGrains1",
        "item_id_kind": "named",
@@ -7671,7 +7607,7 @@
        "hidden_text": {}
       },
       {
-       "order": 16,
+       "order": 14,
        "name": "Flavor Forward Legumes",
        "item_id": "FlavForLegumes1",
        "item_id_kind": "named",
@@ -7709,19 +7645,18 @@
        "hidden_text": {}
       },
       {
-       "order": 17,
-       "name": "Pasta Alfredo",
-       "item_id": "5683556",
+       "order": 15,
+       "name": "Creamy Pesto",
+       "item_id": "7728050",
        "item_id_kind": "numeric",
        "description": "",
-       "ingredients": "pasta ( wheat ), white sauce (cream, butter, milk powder, flour [ wheat ], garlic, nutmeg, onion powder, white pepper, salt), mozzarella & parmesan cheese ( milk )",
+       "ingredients": "basil, canola oil, parmesan cheese ( milk ), olive oil, garlic, salt, lemon juice concentrate, natural flavor, xanthan gum, soy lecithin, chamomile extract, rosemary extract, white sauce (flour [ wheat ], butter, cream, milk powder, onion powder, white pepper, garlic, nutmeg, salt), parsley",
        "allergens": [
         "MILK",
+        "SOY",
         "WHEAT"
        ],
-       "trace_allergens": [
-        "EGG"
-       ],
+       "trace_allergens": [],
        "mindful": "",
        "diet": {
         "gluten_free": false,
@@ -7746,7 +7681,7 @@
        "hidden_text": {}
       },
       {
-       "order": 18,
+       "order": 16,
        "name": "Pasta Marinara",
        "item_id": "5095708",
        "item_id_kind": "numeric",
@@ -7783,7 +7718,7 @@
        "hidden_text": {}
       },
       {
-       "order": 19,
+       "order": 17,
        "name": "Penne Pasta (Gluten-Free)",
        "item_id": "3189216",
        "item_id_kind": "numeric",
@@ -7826,7 +7761,7 @@
      "status": "ok",
      "header": "Wednesday 11/11/2026 | Lunch at Lakeside Dining",
      "latest_capture": "2026-11-11",
-     "n_distinct_versions": 1,
+     "n_distinct_versions": 2,
      "captures": [
       {
        "collected_on": "2026-11-10",
@@ -7839,10 +7774,10 @@
       {
        "collected_on": "2026-11-11",
        "status": "ok",
-       "n_items": 19,
-       "fingerprint": "bea4c3b62c78",
+       "n_items": 18,
+       "fingerprint": "20aaf561fc83",
        "raw": "raw/2026-11-11/Lakeside__Lunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:28-08:00"
+       "collected_at": "2026-11-11T17:21:45-08:00"
       }
      ],
      "page_notes": [],
@@ -8259,31 +8194,6 @@
       },
       {
        "order": 11,
-       "name": "Soup of the Day",
-       "item_id": "SoupoftheDay",
-       "item_id_kind": "named",
-       "description": "",
-       "ingredients": "chef's choice soup of the day",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "",
-       "icons": [],
-       "css_classes": [
-        "clsMenuItem",
-        "clsDietCombo_"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 12,
        "name": "Composed Salad",
        "item_id": "123116546",
        "item_id_kind": "numeric",
@@ -8308,7 +8218,7 @@
        "hidden_text": {}
       },
       {
-       "order": 13,
+       "order": 12,
        "name": "Performance Bar",
        "item_id": "4992007",
        "item_id_kind": "numeric",
@@ -8333,7 +8243,7 @@
        "hidden_text": {}
       },
       {
-       "order": 14,
+       "order": 13,
        "name": "Craveable Grains",
        "item_id": "CraveableGrains1",
        "item_id_kind": "named",
@@ -8371,7 +8281,7 @@
        "hidden_text": {}
       },
       {
-       "order": 15,
+       "order": 14,
        "name": "Flavor Forward Legumes",
        "item_id": "FlavForLegumes1",
        "item_id_kind": "named",
@@ -8409,7 +8319,7 @@
        "hidden_text": {}
       },
       {
-       "order": 16,
+       "order": 15,
        "name": "Pasta Alfredo",
        "item_id": "5683556",
        "item_id_kind": "numeric",
@@ -8446,7 +8356,7 @@
        "hidden_text": {}
       },
       {
-       "order": 17,
+       "order": 16,
        "name": "Pasta Marinara",
        "item_id": "5095708",
        "item_id_kind": "numeric",
@@ -8483,7 +8393,7 @@
        "hidden_text": {}
       },
       {
-       "order": 18,
+       "order": 17,
        "name": "Penne Pasta (Gluten-Free)",
        "item_id": "3189216",
        "item_id_kind": "numeric",
@@ -8528,8 +8438,8 @@
    "name": "Ricker Dining",
    "meals": {
     "Breakfast": {
-     "status": "ok",
-     "header": "Wednesday 11/11/2026 | Breakfast at Ricker Dining",
+     "status": "empty",
+     "header": null,
      "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
@@ -8543,272 +8453,15 @@
       },
       {
        "collected_on": "2026-11-11",
-       "status": "ok",
-       "n_items": 7,
-       "fingerprint": "ae4f042788ad",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
        "raw": "raw/2026-11-11/Ricker__Breakfast__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:32-08:00"
+       "collected_at": "2026-11-11T17:21:49-08:00"
       }
      ],
      "page_notes": [],
-     "items": [
-      {
-       "order": 0,
-       "name": "Steel Cut Oatmeal",
-       "item_id": "3849426",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "steel cut oats",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": true,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFVGN",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/VGN2.png",
-         "alt": "Vegan",
-         "title": "Vegan"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsVGN_Row",
-        "clsDietCombo_GFVGN"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 1,
-       "name": "Chef's Choice Overnight Oats",
-       "item_id": "OvernightOats1",
-       "item_id_kind": "named",
-       "description": "",
-       "ingredients": "",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "",
-       "icons": [],
-       "css_classes": [
-        "clsMenuItem",
-        "clsDietCombo_"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 2,
-       "name": "Hard Boiled Eggs",
-       "item_id": "2612705",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "eggs",
-       "allergens": [
-        "EGG"
-       ],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": true,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFV",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/V2.png",
-         "alt": "Vegetarian",
-         "title": "Vegetarian"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsV_Row",
-        "clsDietCombo_GFV"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 3,
-       "name": "Waffles",
-       "item_id": "3144806",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "enriched wheat flour, sugar, soybean oil, leavings, buckwheat flour, buttermilk ( milk ), natural flavors, artificial flavors, wheat bran, rice flour, yellow corn flour, whole oat flour, whey ( milk ), whole egg , salt, dextrose, wheat starch, natural flavors, artificial flavor, malted barley flour, lactic acid",
-       "allergens": [
-        "EGG",
-        "MILK",
-        "SOY",
-        "WHEAT"
-       ],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": true,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "V",
-       "icons": [
-        {
-         "src": "images/icons/V2.png",
-         "alt": "Vegetarian",
-         "title": "Vegetarian"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsV_Row",
-        "clsDietCombo_V"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 4,
-       "name": "Gluten-Free Waffles",
-       "item_id": "3800193",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "white rice flour, degerminated corn flour, cane sugar, soy flour, baking powder, canola oil, salt, natural flavor, xanthan gum",
-       "allergens": [
-        "SOY"
-       ],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": true,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFVGN",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/VGN2.png",
-         "alt": "Vegan",
-         "title": "Vegan"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsVGN_Row",
-        "clsDietCombo_GFVGN"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 5,
-       "name": "Seasonal Fruit",
-       "item_id": "3810874",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "seasonal fresh fruit",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": true,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFVGN",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/VGN2.png",
-         "alt": "Vegan",
-         "title": "Vegan"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsVGN_Row",
-        "clsDietCombo_GFVGN"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 6,
-       "name": "Assorted Allergy-Friendly Items",
-       "item_id": "3907378",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "sliced bread, alternative milk , vegan yogurt, chia seed puddings, overnight oats, seed bars, granola, and/or condiments) Free from the top food allergens. Please refer to packaging for ingredient information",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": true,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFVGN",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/VGN2.png",
-         "alt": "Vegan",
-         "title": "Vegan"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsVGN_Row",
-        "clsDietCombo_GFVGN"
-       ],
-       "hidden_text": {}
-      }
-     ]
+     "items": []
     },
     "Brunch": {
      "status": "empty",
@@ -8830,7 +8483,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/Ricker__Brunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:37-08:00"
+       "collected_at": "2026-11-11T17:21:53-08:00"
       }
      ],
      "page_notes": [],
@@ -8856,7 +8509,7 @@
        "n_items": 14,
        "fingerprint": "5a80544d7335",
        "raw": "raw/2026-11-11/Ricker__Dinner__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:35-08:00"
+       "collected_at": "2026-11-11T17:21:52-08:00"
       }
      ],
      "page_notes": [],
@@ -9377,7 +9030,7 @@
        "n_items": 12,
        "fingerprint": "15762b4baf3a",
        "raw": "raw/2026-11-11/Ricker__Lunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:34-08:00"
+       "collected_at": "2026-11-11T17:21:51-08:00"
       }
      ],
      "page_notes": [],
@@ -9815,7 +9468,7 @@
        "n_items": 9,
        "fingerprint": "ce6312575c05",
        "raw": "raw/2026-11-11/Stern__Breakfast__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:39-08:00"
+       "collected_at": "2026-11-11T17:21:55-08:00"
       }
      ],
      "page_notes": [],
@@ -10181,7 +9834,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/Stern__Brunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:43-08:00"
+       "collected_at": "2026-11-11T17:21:59-08:00"
       }
      ],
      "page_notes": [],
@@ -10207,7 +9860,7 @@
        "n_items": 13,
        "fingerprint": "76b608e98ed4",
        "raw": "raw/2026-11-11/Stern__Dinner__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:42-08:00"
+       "collected_at": "2026-11-11T17:21:57-08:00"
       }
      ],
      "page_notes": [],
@@ -10704,7 +10357,7 @@
        "n_items": 14,
        "fingerprint": "2236c900d515",
        "raw": "raw/2026-11-11/Stern__Lunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:40-08:00"
+       "collected_at": "2026-11-11T17:21:56-08:00"
       }
      ],
      "page_notes": [],
@@ -11201,7 +10854,7 @@
        "n_items": 13,
        "fingerprint": "d6cef292b421",
        "raw": "raw/2026-11-11/Wilbur__Breakfast__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:45-08:00"
+       "collected_at": "2026-11-11T17:22:00-08:00"
       }
      ],
      "page_notes": [],
@@ -11736,7 +11389,7 @@
        "n_items": 0,
        "fingerprint": null,
        "raw": "raw/2026-11-11/Wilbur__Brunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:49-08:00"
+       "collected_at": "2026-11-11T17:22:04-08:00"
       }
      ],
      "page_notes": [],
@@ -11762,7 +11415,7 @@
        "n_items": 20,
        "fingerprint": "eb07dc38eaa1",
        "raw": "raw/2026-11-11/Wilbur__Dinner__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:48-08:00"
+       "collected_at": "2026-11-11T17:22:03-08:00"
       }
      ],
      "page_notes": [],
@@ -12517,7 +12170,7 @@
        "n_items": 19,
        "fingerprint": "3aac85a7e997",
        "raw": "raw/2026-11-11/Wilbur__Lunch__c2026-11-11.html.gz",
-       "collected_at": "2026-11-11T06:37:46-08:00"
+       "collected_at": "2026-11-11T17:22:02-08:00"
       }
      ],
      "page_notes": [],

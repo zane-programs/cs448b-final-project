@@ -3,7 +3,7 @@
  "date": "2026-11-16",
  "weekday": "Monday",
  "source": "https://rdeapps.stanford.edu/dininghallmenu/",
- "n_items": 364,
+ "n_items": 351,
  "halls": {
   "Arrillaga": {
    "name": "Arrillaga Family Dining Commons",
@@ -11,7 +11,7 @@
     "Breakfast": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Breakfast at Arrillaga Family Dining Commons",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -21,6 +21,14 @@
        "fingerprint": "1601158c097d",
        "raw": null,
        "collected_at": "2026-11-10T20:39:37-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 13,
+       "fingerprint": "1601158c097d",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:22-08:00"
       }
      ],
      "page_notes": [],
@@ -534,7 +542,7 @@
     "Brunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -544,6 +552,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:39:42-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:26-08:00"
       }
      ],
      "page_notes": [],
@@ -552,7 +568,7 @@
     "Dinner": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Dinner at Arrillaga Family Dining Commons",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -562,6 +578,14 @@
        "fingerprint": "801e5232cf36",
        "raw": null,
        "collected_at": "2026-11-10T20:39:40-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 23,
+       "fingerprint": "801e5232cf36",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:25-08:00"
       }
      ],
      "page_notes": [],
@@ -1410,7 +1434,7 @@
     "Lunch": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Lunch at Arrillaga Family Dining Commons",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -1420,6 +1444,14 @@
        "fingerprint": "0ad0ae9d6dc6",
        "raw": null,
        "collected_at": "2026-11-10T20:39:39-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 20,
+       "fingerprint": "0ad0ae9d6dc6",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:24-08:00"
       }
      ],
      "page_notes": [],
@@ -2132,7 +2164,7 @@
     "Breakfast": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -2142,6 +2174,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:39:43-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:28-08:00"
       }
      ],
      "page_notes": [],
@@ -2150,7 +2190,7 @@
     "Brunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -2160,6 +2200,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:39:48-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:32-08:00"
       }
      ],
      "page_notes": [],
@@ -2168,7 +2216,7 @@
     "Dinner": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -2178,6 +2226,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:39:46-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:30-08:00"
       }
      ],
      "page_notes": [],
@@ -2186,7 +2242,7 @@
     "Lunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -2196,6 +2252,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:39:45-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:29-08:00"
       }
      ],
      "page_notes": [],
@@ -2209,7 +2273,7 @@
     "Breakfast": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -2219,6 +2283,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:39:49-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:33-08:00"
       }
      ],
      "page_notes": [],
@@ -2227,7 +2299,7 @@
     "Brunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -2237,6 +2309,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:39:54-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:37-08:00"
       }
      ],
      "page_notes": [],
@@ -2245,7 +2325,7 @@
     "Dinner": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -2255,6 +2335,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:39:52-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:36-08:00"
       }
      ],
      "page_notes": [],
@@ -2263,7 +2351,7 @@
     "Lunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -2273,6 +2361,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:39:51-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:34-08:00"
       }
      ],
      "page_notes": [],
@@ -2286,7 +2382,7 @@
     "Breakfast": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Breakfast at Florence Moore Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -2296,6 +2392,14 @@
        "fingerprint": "ae4f042788ad",
        "raw": null,
        "collected_at": "2026-11-10T20:39:55-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 7,
+       "fingerprint": "ae4f042788ad",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:38-08:00"
       }
      ],
      "page_notes": [],
@@ -2561,7 +2665,7 @@
     "Brunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -2571,6 +2675,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:40:00-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:42-08:00"
       }
      ],
      "page_notes": [],
@@ -2579,7 +2691,7 @@
     "Dinner": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Dinner at Florence Moore Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -2589,6 +2701,14 @@
        "fingerprint": "e1acbf422f19",
        "raw": null,
        "collected_at": "2026-11-10T20:39:58-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 19,
+       "fingerprint": "e1acbf422f19",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:41-08:00"
       }
      ],
      "page_notes": [],
@@ -3302,7 +3422,7 @@
     "Lunch": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Lunch at Florence Moore Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -3312,6 +3432,14 @@
        "fingerprint": "0ad0ae9d6dc6",
        "raw": null,
        "collected_at": "2026-11-10T20:39:57-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 20,
+       "fingerprint": "0ad0ae9d6dc6",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:40-08:00"
       }
      ],
      "page_notes": [],
@@ -4024,7 +4152,7 @@
     "Breakfast": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Breakfast at Gerhard Casper Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -4034,6 +4162,14 @@
        "fingerprint": "1601158c097d",
        "raw": null,
        "collected_at": "2026-11-10T20:40:01-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 13,
+       "fingerprint": "1601158c097d",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:44-08:00"
       }
      ],
      "page_notes": [],
@@ -4547,7 +4683,7 @@
     "Brunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -4557,6 +4693,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:40:06-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:48-08:00"
       }
      ],
      "page_notes": [],
@@ -4565,7 +4709,7 @@
     "Dinner": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Dinner at Gerhard Casper Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -4575,6 +4719,14 @@
        "fingerprint": "00646b52f782",
        "raw": null,
        "collected_at": "2026-11-10T20:40:04-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 20,
+       "fingerprint": "00646b52f782",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:46-08:00"
       }
      ],
      "page_notes": [],
@@ -5313,7 +5465,7 @@
     "Lunch": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Lunch at Gerhard Casper Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -5323,6 +5475,14 @@
        "fingerprint": "0ad0ae9d6dc6",
        "raw": null,
        "collected_at": "2026-11-10T20:40:03-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 20,
+       "fingerprint": "0ad0ae9d6dc6",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:45-08:00"
       }
      ],
      "page_notes": [],
@@ -6035,7 +6195,7 @@
     "Breakfast": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Breakfast at Lakeside Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -6045,6 +6205,14 @@
        "fingerprint": "1601158c097d",
        "raw": null,
        "collected_at": "2026-11-10T20:40:07-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 13,
+       "fingerprint": "1601158c097d",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:49-08:00"
       }
      ],
      "page_notes": [],
@@ -6558,7 +6726,7 @@
     "Brunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -6568,6 +6736,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:40:12-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:53-08:00"
       }
      ],
      "page_notes": [],
@@ -6576,7 +6752,7 @@
     "Dinner": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Dinner at Lakeside Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -6586,6 +6762,14 @@
        "fingerprint": "00646b52f782",
        "raw": null,
        "collected_at": "2026-11-10T20:40:10-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 20,
+       "fingerprint": "00646b52f782",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:52-08:00"
       }
      ],
      "page_notes": [],
@@ -7324,8 +7508,8 @@
     "Lunch": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Lunch at Lakeside Dining",
-     "latest_capture": "2026-11-10",
-     "n_distinct_versions": 1,
+     "latest_capture": "2026-11-11",
+     "n_distinct_versions": 2,
      "captures": [
       {
        "collected_on": "2026-11-10",
@@ -7334,6 +7518,14 @@
        "fingerprint": "9616a2286144",
        "raw": null,
        "collected_at": "2026-11-10T20:40:09-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 19,
+       "fingerprint": "e9f5d16ea4a5",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:51-08:00"
       }
      ],
      "page_notes": [],
@@ -7866,38 +8058,41 @@
       },
       {
        "order": 16,
-       "name": "Marinara Cheese Ravioli",
-       "item_id": "3581918",
+       "name": "Marinara Sauce",
+       "item_id": "3612835",
        "item_id_kind": "numeric",
        "description": "",
-       "ingredients": "ravioli ( egg , wheat ), marinara sauce ( soy ), parmesan cheese ( milk )",
+       "ingredients": "italian tomatoes, diced tomatoes, fresh onions, extra virgin olive oil, garlic, sea salt, oregano, black pepper",
        "allergens": [
-        "EGG",
-        "MILK",
-        "SOY",
-        "WHEAT"
+        "SOY"
        ],
        "trace_allergens": [],
        "mindful": "",
        "diet": {
-        "gluten_free": false,
-        "vegetarian": true,
-        "vegan": false,
+        "gluten_free": true,
+        "vegetarian": false,
+        "vegan": true,
         "halal": false,
         "kosher": false
        },
-       "diet_combo": "V",
+       "diet_combo": "GFVGN",
        "icons": [
         {
-         "src": "images/icons/V2.png",
-         "alt": "Vegetarian",
-         "title": "Vegetarian"
+         "src": "images/icons/GF2.png",
+         "alt": "Gluten Free",
+         "title": "Gluten Free"
+        },
+        {
+         "src": "images/icons/VGN2.png",
+         "alt": "Vegan",
+         "title": "Vegan"
         }
        ],
        "css_classes": [
         "clsMenuItem",
-        "clsV_Row",
-        "clsDietCombo_V"
+        "clsGF_Row",
+        "clsVGN_Row",
+        "clsDietCombo_GFVGN"
        ],
        "hidden_text": {}
       },
@@ -7990,7 +8185,7 @@
     "Breakfast": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Breakfast at Ricker Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -8000,6 +8195,14 @@
        "fingerprint": "1601158c097d",
        "raw": null,
        "collected_at": "2026-11-10T20:40:13-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 13,
+       "fingerprint": "1601158c097d",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:55-08:00"
       }
      ],
      "page_notes": [],
@@ -8513,7 +8716,7 @@
     "Brunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -8523,6 +8726,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:40:18-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:59-08:00"
       }
      ],
      "page_notes": [],
@@ -8531,7 +8742,7 @@
     "Dinner": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Dinner at Ricker Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -8541,6 +8752,14 @@
        "fingerprint": "00646b52f782",
        "raw": null,
        "collected_at": "2026-11-10T20:40:16-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 20,
+       "fingerprint": "00646b52f782",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:58-08:00"
       }
      ],
      "page_notes": [],
@@ -9279,7 +9498,7 @@
     "Lunch": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Lunch at Ricker Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -9289,6 +9508,14 @@
        "fingerprint": "0ad0ae9d6dc6",
        "raw": null,
        "collected_at": "2026-11-10T20:40:15-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 20,
+       "fingerprint": "0ad0ae9d6dc6",
+       "raw": null,
+       "collected_at": "2026-11-11T17:25:56-08:00"
       }
      ],
      "page_notes": [],
@@ -10001,8 +10228,8 @@
     "Breakfast": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Breakfast at Stern Dining",
-     "latest_capture": "2026-11-10",
-     "n_distinct_versions": 1,
+     "latest_capture": "2026-11-11",
+     "n_distinct_versions": 2,
      "captures": [
       {
        "collected_on": "2026-11-10",
@@ -10011,6 +10238,14 @@
        "fingerprint": "b56e2c3d9bd2",
        "raw": null,
        "collected_at": "2026-11-10T20:40:19-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 10,
+       "fingerprint": "0b55f9e1cc53",
+       "raw": null,
+       "collected_at": "2026-11-11T17:26:00-08:00"
       }
      ],
      "page_notes": [],
@@ -10201,38 +10436,6 @@
       },
       {
        "order": 5,
-       "name": "Pork Sausage Link",
-       "item_id": "4899163",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "pork, sea salt, spices, turbinado sugar, sage oil, sage extract, rosemary extract",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GF",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsDietCombo_GF"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 6,
        "name": "Ham and Egg Torta Ham and Egg Torta with Spicy Ref",
        "item_id": "HamandEggTorta3",
        "item_id_kind": "named",
@@ -10261,7 +10464,7 @@
        "hidden_text": {}
       },
       {
-       "order": 7,
+       "order": 6,
        "name": "Fried Hash Brown Patties",
        "item_id": "3621879",
        "item_id_kind": "numeric",
@@ -10305,7 +10508,7 @@
        "hidden_text": {}
       },
       {
-       "order": 8,
+       "order": 7,
        "name": "Plant Powered \"Eggs”",
        "item_id": "4433739",
        "item_id_kind": "numeric",
@@ -10347,7 +10550,7 @@
        "hidden_text": {}
       },
       {
-       "order": 9,
+       "order": 8,
        "name": "Waffles",
        "item_id": "3144806",
        "item_id_kind": "numeric",
@@ -10384,7 +10587,7 @@
        "hidden_text": {}
       },
       {
-       "order": 10,
+       "order": 9,
        "name": "Chef's Choice Smoothie",
        "item_id": "4371624",
        "item_id_kind": "numeric",
@@ -10428,7 +10631,7 @@
     "Brunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -10438,6 +10641,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:40:24-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:26:04-08:00"
       }
      ],
      "page_notes": [],
@@ -10446,8 +10657,8 @@
     "Dinner": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Dinner at Stern Dining",
-     "latest_capture": "2026-11-10",
-     "n_distinct_versions": 1,
+     "latest_capture": "2026-11-11",
+     "n_distinct_versions": 2,
      "captures": [
       {
        "collected_on": "2026-11-10",
@@ -10456,6 +10667,14 @@
        "fingerprint": "00646b52f782",
        "raw": null,
        "collected_at": "2026-11-10T20:40:22-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 13,
+       "fingerprint": "8f399b9d6ac2",
+       "raw": null,
+       "collected_at": "2026-11-11T17:26:03-08:00"
       }
      ],
      "page_notes": [],
@@ -10780,136 +10999,6 @@
       },
       {
        "order": 8,
-       "name": "Burger Bar",
-       "item_id": "5964436",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "",
-       "icons": [],
-       "css_classes": [
-        "clsMenuItem",
-        "clsDietCombo_"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 9,
-       "name": "Grilled Chicken",
-       "item_id": "520454-02",
-       "item_id_kind": "numeric_variant",
-       "description": "",
-       "ingredients": "[ HALAL ] chicken, canola/olive oil blend, salt, pepper",
-       "allergens": [],
-       "trace_allergens": [
-        "COCONUT",
-        "EGG",
-        "FISH",
-        "MILK",
-        "PEANUTS",
-        "SESAME",
-        "SHELLFISH",
-        "SOY",
-        "TREENUTS",
-        "WHEAT"
-       ],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "",
-       "icons": [],
-       "css_classes": [
-        "clsMenuItem",
-        "clsDietCombo_"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 10,
-       "name": "Grilled Vegan/Vegetarian",
-       "item_id": "13468741",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "chef's choice grilled vegan OR vegetarian option",
-       "allergens": [],
-       "trace_allergens": [
-        "COCONUT",
-        "EGG",
-        "FISH",
-        "MILK",
-        "PEANUTS",
-        "SESAME",
-        "SHELLFISH",
-        "SOY",
-        "TREENUTS",
-        "WHEAT"
-       ],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "",
-       "icons": [],
-       "css_classes": [
-        "clsMenuItem",
-        "clsDietCombo_"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 11,
-       "name": "Panini Station",
-       "item_id": "4532805",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "(assorted) breads ( egg , soy , wheat ), cheeses ( milk ), deli meats, lettuce, tomatoes, and onions",
-       "allergens": [
-        "EGG",
-        "MILK",
-        "SOY",
-        "WHEAT"
-       ],
-       "trace_allergens": [
-        "COCONUT",
-        "TREENUTS"
-       ],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "",
-       "icons": [],
-       "css_classes": [
-        "clsMenuItem",
-        "clsDietCombo_"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 12,
        "name": "Soup of the Day",
        "item_id": "SoupoftheDay",
        "item_id_kind": "named",
@@ -10934,7 +11023,7 @@
        "hidden_text": {}
       },
       {
-       "order": 13,
+       "order": 9,
        "name": "Assorted Dinner Rolls",
        "item_id": "5344600",
        "item_id_kind": "numeric",
@@ -10973,70 +11062,7 @@
        "hidden_text": {}
       },
       {
-       "order": 14,
-       "name": "Performance Bar",
-       "item_id": "4992007",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "Seasonal Assortment of Fresh Vegetables, Salads, Beans, Whole Grains, Hard Boiled Eggs , Baked Chicken, Tofu, Hummus, Spinach",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "",
-       "icons": [],
-       "css_classes": [
-        "clsMenuItem",
-        "clsDietCombo_"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 15,
-       "name": "Craveable Grains",
-       "item_id": "CraveableGrains1",
-       "item_id_kind": "named",
-       "description": "",
-       "ingredients": "** No Alliums: this includes garlic, onion, shallots, leeks, chives, scallions/ green onions, and any similar wild varieties, such as ramps. ** No Root vegetables/Tubers: this includes potatoes of any variety, beets, carrots, radishes, turnips, ginger, and fresh turmeric root. ** No Mushrooms/Fungi of any kind.",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": true,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFVGN",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/VGN2.png",
-         "alt": "Vegan",
-         "title": "Vegan"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsVGN_Row",
-        "clsDietCombo_GFVGN"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 16,
+       "order": 10,
        "name": "Flavor Forward Legumes",
        "item_id": "FlavForLegumes1",
        "item_id_kind": "named",
@@ -11074,7 +11100,7 @@
        "hidden_text": {}
       },
       {
-       "order": 17,
+       "order": 11,
        "name": "Marinara Cheese Ravioli",
        "item_id": "3581918",
        "item_id_kind": "numeric",
@@ -11111,7 +11137,7 @@
        "hidden_text": {}
       },
       {
-       "order": 18,
+       "order": 12,
        "name": "Pesto Sauce",
        "item_id": "6128910",
        "item_id_kind": "numeric",
@@ -11150,52 +11176,14 @@
         "clsDietCombo_GFV"
        ],
        "hidden_text": {}
-      },
-      {
-       "order": 19,
-       "name": "Penne Pasta (Gluten-Free)",
-       "item_id": "3189216",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "brown rice, rice bran, water",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": true,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFVGN",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/VGN2.png",
-         "alt": "Vegan",
-         "title": "Vegan"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsVGN_Row",
-        "clsDietCombo_GFVGN"
-       ],
-       "hidden_text": {}
       }
      ]
     },
     "Lunch": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Lunch at Stern Dining",
-     "latest_capture": "2026-11-10",
-     "n_distinct_versions": 1,
+     "latest_capture": "2026-11-11",
+     "n_distinct_versions": 2,
      "captures": [
       {
        "collected_on": "2026-11-10",
@@ -11204,6 +11192,14 @@
        "fingerprint": "0ad0ae9d6dc6",
        "raw": null,
        "collected_at": "2026-11-10T20:40:21-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 15,
+       "fingerprint": "e05ad847a2bb",
+       "raw": null,
+       "collected_at": "2026-11-11T17:26:02-08:00"
       }
      ],
      "page_notes": [],
@@ -11476,12 +11472,16 @@
       },
       {
        "order": 7,
-       "name": "Burger Bar",
-       "item_id": "5964436",
-       "item_id_kind": "numeric",
+       "name": "Tony's Pepperoni Pizza",
+       "item_id": "##",
+       "item_id_kind": "named",
        "description": "",
-       "ingredients": "",
-       "allergens": [],
+       "ingredients": "enriched flour ( wheat flour, malted barley flour), mozzarella cheese, pepperoni (pork, chicken, beef, salt, spices, dextrose, lactic acid, sodium ascorbate, smoke flavoring, sodium nitrite, BHA, BHT, citric acid, garlic powder, paprika), tomato paste, palm oil, yeast, soybean oi, canola oil, sugar, modified food starch, spice, maltodextrin, hydrolyzed soy protein, hydrolyzed corn protein, carrot fiber, diced garlic, wheat starch, l-cysteine hydrochloride, ammonium sulfate, soy lecithin, natural flavor",
+       "allergens": [
+        "MILK",
+        "SOY",
+        "WHEAT"
+       ],
        "trace_allergens": [],
        "mindful": "",
        "diet": {
@@ -11501,113 +11501,6 @@
       },
       {
        "order": 8,
-       "name": "Grilled Chicken",
-       "item_id": "520454-02",
-       "item_id_kind": "numeric_variant",
-       "description": "",
-       "ingredients": "[ HALAL ] chicken, canola/olive oil blend, salt, pepper",
-       "allergens": [],
-       "trace_allergens": [
-        "COCONUT",
-        "EGG",
-        "FISH",
-        "MILK",
-        "PEANUTS",
-        "SESAME",
-        "SHELLFISH",
-        "SOY",
-        "TREENUTS",
-        "WHEAT"
-       ],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "",
-       "icons": [],
-       "css_classes": [
-        "clsMenuItem",
-        "clsDietCombo_"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 9,
-       "name": "Grilled Vegan/Vegetarian",
-       "item_id": "13468741",
-       "item_id_kind": "numeric",
-       "description": "",
-       "ingredients": "chef's choice grilled vegan OR vegetarian option",
-       "allergens": [],
-       "trace_allergens": [
-        "COCONUT",
-        "EGG",
-        "FISH",
-        "MILK",
-        "PEANUTS",
-        "SESAME",
-        "SHELLFISH",
-        "SOY",
-        "TREENUTS",
-        "WHEAT"
-       ],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": false,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "",
-       "icons": [],
-       "css_classes": [
-        "clsMenuItem",
-        "clsDietCombo_"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 10,
-       "name": "Handmade Pizza",
-       "item_id": "afdcpizza2",
-       "item_id_kind": "named",
-       "description": "",
-       "ingredients": "wheat flour, yeast, sugar, olive oil, mozzarella cheese ( milk ), marinara sauce",
-       "allergens": [
-        "MILK",
-        "WHEAT"
-       ],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": false,
-        "vegetarian": true,
-        "vegan": false,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "V",
-       "icons": [
-        {
-         "src": "images/icons/V2.png",
-         "alt": "Vegetarian",
-         "title": "Vegetarian"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsV_Row",
-        "clsDietCombo_V"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 11,
        "name": "Panini Station",
        "item_id": "4532805",
        "item_id_kind": "numeric",
@@ -11640,7 +11533,7 @@
        "hidden_text": {}
       },
       {
-       "order": 12,
+       "order": 9,
        "name": "Soup of the Day",
        "item_id": "SoupoftheDay",
        "item_id_kind": "named",
@@ -11665,7 +11558,7 @@
        "hidden_text": {}
       },
       {
-       "order": 13,
+       "order": 10,
        "name": "Composed Salad",
        "item_id": "123116546",
        "item_id_kind": "numeric",
@@ -11690,7 +11583,7 @@
        "hidden_text": {}
       },
       {
-       "order": 14,
+       "order": 11,
        "name": "Performance Bar",
        "item_id": "4992007",
        "item_id_kind": "numeric",
@@ -11715,83 +11608,7 @@
        "hidden_text": {}
       },
       {
-       "order": 15,
-       "name": "Craveable Grains",
-       "item_id": "CraveableGrains1",
-       "item_id_kind": "named",
-       "description": "",
-       "ingredients": "** No Alliums: this includes garlic, onion, shallots, leeks, chives, scallions/ green onions, and any similar wild varieties, such as ramps. ** No Root vegetables/Tubers: this includes potatoes of any variety, beets, carrots, radishes, turnips, ginger, and fresh turmeric root. ** No Mushrooms/Fungi of any kind.",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": true,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFVGN",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/VGN2.png",
-         "alt": "Vegan",
-         "title": "Vegan"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsVGN_Row",
-        "clsDietCombo_GFVGN"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 16,
-       "name": "Flavor Forward Legumes",
-       "item_id": "FlavForLegumes1",
-       "item_id_kind": "named",
-       "description": "",
-       "ingredients": "** No Alliums: this includes garlic, onion, shallots, leeks, chives, scallions/ green onions, and any similar wild varieties, such as ramps. ** No Root vegetables/Tubers: this includes potatoes of any variety, beets, carrots, radishes, turnips, ginger, and fresh turmeric root. ** No Mushrooms/Fungi of any kind.",
-       "allergens": [],
-       "trace_allergens": [],
-       "mindful": "",
-       "diet": {
-        "gluten_free": true,
-        "vegetarian": false,
-        "vegan": true,
-        "halal": false,
-        "kosher": false
-       },
-       "diet_combo": "GFVGN",
-       "icons": [
-        {
-         "src": "images/icons/GF2.png",
-         "alt": "Gluten Free",
-         "title": "Gluten Free"
-        },
-        {
-         "src": "images/icons/VGN2.png",
-         "alt": "Vegan",
-         "title": "Vegan"
-        }
-       ],
-       "css_classes": [
-        "clsMenuItem",
-        "clsGF_Row",
-        "clsVGN_Row",
-        "clsDietCombo_GFVGN"
-       ],
-       "hidden_text": {}
-      },
-      {
-       "order": 17,
+       "order": 12,
        "name": "Marinara Cheese Ravioli",
        "item_id": "3581918",
        "item_id_kind": "numeric",
@@ -11828,7 +11645,7 @@
        "hidden_text": {}
       },
       {
-       "order": 18,
+       "order": 13,
        "name": "Pesto Sauce",
        "item_id": "6128910",
        "item_id_kind": "numeric",
@@ -11869,7 +11686,7 @@
        "hidden_text": {}
       },
       {
-       "order": 19,
+       "order": 14,
        "name": "Penne Pasta (Gluten-Free)",
        "item_id": "3189216",
        "item_id_kind": "numeric",
@@ -11916,7 +11733,7 @@
     "Breakfast": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Breakfast at Wilbur Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -11926,6 +11743,14 @@
        "fingerprint": "1601158c097d",
        "raw": null,
        "collected_at": "2026-11-10T20:40:25-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 13,
+       "fingerprint": "1601158c097d",
+       "raw": null,
+       "collected_at": "2026-11-11T17:26:06-08:00"
       }
      ],
      "page_notes": [],
@@ -12439,7 +12264,7 @@
     "Brunch": {
      "status": "empty",
      "header": null,
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 0,
      "captures": [
       {
@@ -12449,6 +12274,14 @@
        "fingerprint": null,
        "raw": null,
        "collected_at": "2026-11-10T20:40:30-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "empty",
+       "n_items": 0,
+       "fingerprint": null,
+       "raw": null,
+       "collected_at": "2026-11-11T17:26:10-08:00"
       }
      ],
      "page_notes": [],
@@ -12457,7 +12290,7 @@
     "Dinner": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Dinner at Wilbur Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -12467,6 +12300,14 @@
        "fingerprint": "00646b52f782",
        "raw": null,
        "collected_at": "2026-11-10T20:40:28-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 20,
+       "fingerprint": "00646b52f782",
+       "raw": null,
+       "collected_at": "2026-11-11T17:26:08-08:00"
       }
      ],
      "page_notes": [],
@@ -13205,7 +13046,7 @@
     "Lunch": {
      "status": "ok",
      "header": "Monday 11/16/2026 | Lunch at Wilbur Dining",
-     "latest_capture": "2026-11-10",
+     "latest_capture": "2026-11-11",
      "n_distinct_versions": 1,
      "captures": [
       {
@@ -13215,6 +13056,14 @@
        "fingerprint": "0ad0ae9d6dc6",
        "raw": null,
        "collected_at": "2026-11-10T20:40:27-08:00"
+      },
+      {
+       "collected_on": "2026-11-11",
+       "status": "ok",
+       "n_items": 20,
+       "fingerprint": "0ad0ae9d6dc6",
+       "raw": null,
+       "collected_at": "2026-11-11T17:26:07-08:00"
       }
      ],
      "page_notes": [],
