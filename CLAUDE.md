@@ -19,7 +19,9 @@ is the reference for how the pieces behave; read it before changing them.
 4. **Editor support is part of the product.** Anything usable in MDX must complete and
    type-check in VS Code. If you add a component, register it in `mdx-components.tsx`; if you
    change how MDX is parsed, update `mdx/editor/` and the `mdx` block in `tsconfig.json` too.
-   `just test` covers this.
+   `just test` covers the language server and the syntax colouring; `just test-editor` runs
+   the same checks inside a real VS Code (it opens a window). Colours come from the grammar in
+   `tools/mdx-typescript-vscode/`; changing it means reinstalling the extension.
 5. **Accessibility is part of the engine** (WCAG 2.2 AA). New engine UI must work from the
    keyboard, be named for screen readers, respect reduced motion, and pass `just e2e`.
    Never capture or alter the reader's scrolling.

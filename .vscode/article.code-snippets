@@ -1,0 +1,147 @@
+{
+  // Snippets for writing the article. Type the prefix in an .mdx file and press Tab.
+  //
+  // They matter most for components: while a tag is still unfinished ("<Fig"), the file cannot
+  // be analysed, so the editor has no completions to offer. A snippet inserts the whole,
+  // closed tag, and completion works from then on.
+
+  "D3 cell": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<D3",
+    "description": "An inline D3 cell that returns an SVG",
+    "body": [
+      "<D3 alt=\"${1:What the figure shows.}\" caption=\"${2:Caption.}\" height={${3:320}}>",
+      "{(d3, { width, height }) => {",
+      "  const svg = d3.create(\"svg\").attr(\"viewBox\", [0, 0, width, height])",
+      "",
+      "  $0",
+      "",
+      "  return svg.node()",
+      "}}",
+      "</D3>"
+    ]
+  },
+  "D3 cell, async": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<D3 async",
+    "description": "A D3 cell that waits for a dataset",
+    "body": [
+      "<D3 alt=\"${1:What the figure shows.}\" caption=\"${2:Caption.}\" height={${3:320}}>",
+      "{async (d3, { width, height, signal }) => {",
+      "  const rows = await ${4:dataset}.load(signal)",
+      "  const svg = d3.create(\"svg\").attr(\"viewBox\", [0, 0, width, height])",
+      "",
+      "  $0",
+      "",
+      "  return svg.node()",
+      "}}",
+      "</D3>"
+    ]
+  },
+  "Subscribe to a state in a cell": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "subscribe",
+    "description": "Update a cell in place when a state changes",
+    "body": [
+      "function update() {",
+      "  $0",
+      "}",
+      "update()",
+      "",
+      "const stop = ${1:state}.subscribe(update)",
+      "invalidation.then(stop)"
+    ]
+  },
+  "State": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "defineState",
+    "description": "A shared value for cells, controls and components",
+    "body": "export const ${1:name} = defineState(${2:0})"
+  },
+  "Dataset": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "defineDataset",
+    "description": "Data fetched in the browser, once, and shared by cells",
+    "body": [
+      "export const ${1:name} = defineDataset(({ signal }) =>",
+      "  d3.csv(\"${2:/data/file.csv}\", { signal }, (row) => ({",
+      "    $0",
+      "  }))",
+      ")"
+    ]
+  },
+  "Figure": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<Figure",
+    "description": "An image or other content with a caption and width",
+    "body": "<Figure src={${1:image}} alt=\"${2:What the image shows.}\" caption=\"${3:Caption.}\" width=\"${4|text,wide,page,full|}\" />"
+  },
+  "Aside": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<Aside",
+    "description": "A margin note",
+    "body": ["<Aside>", "  $0", "</Aside>"]
+  },
+  "Note": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<Note",
+    "description": "A boxed note",
+    "body": ["<Note label=\"${1:Note}\">", "  $0", "</Note>"]
+  },
+  "PullQuote": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<PullQuote",
+    "description": "A quotation set large",
+    "body": ["<PullQuote cite=\"${1:Who said it}\">", "  $0", "</PullQuote>"]
+  },
+  "Slider": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<Slider",
+    "description": "A slider bound to a number state",
+    "body": "<Slider of={${1:state}} label=\"${2:Label}\" min={${3:0}} max={${4:100}} />"
+  },
+  "Select": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<Select",
+    "description": "A menu bound to a string state",
+    "body": "<Select of={${1:state}} label=\"${2:Label}\" options={[${3:\"a\", \"b\"}]} />"
+  },
+  "Toggle": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<Toggle",
+    "description": "A switch bound to a boolean state",
+    "body": "<Toggle of={${1:state}} label=\"${2:Label}\" />"
+  },
+  "Reset": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<Reset",
+    "description": "A button that puts a state back to its first value",
+    "body": "<Reset of={${1:state}} label=\"${2:Clear}\" />"
+  },
+  "Value": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<Value",
+    "description": "A state's current value, printed in the text",
+    "body": "<Value of={${1:state}} />"
+  },
+  "Scrolly": {
+    "scope": "mdx-typescript,mdx",
+    "prefix": "<Scrolly",
+    "description": "A sticky figure with steps that scroll past",
+    "body": [
+      "<Scrolly of={${1:step}}>",
+      "  <Sticky>",
+      "    $0",
+      "  </Sticky>",
+      "",
+      "  <Step>",
+      "    ${2:First step.}",
+      "  </Step>",
+      "",
+      "  <Step>",
+      "    ${3:Second step.}",
+      "  </Step>",
+      "</Scrolly>"
+    ]
+  }
+}

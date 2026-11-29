@@ -40,9 +40,13 @@ types:
     pnpm exec tsc --noEmit
     node mdx/editor/check.mjs
 
-# Test the MDX editor support (completion and type errors inside .mdx)
+# Test the MDX editor support: completion, type errors and syntax colouring in .mdx
 test:
     node --test tests/*.test.mjs
+
+# Test MDX support inside a real VS Code. Opens a separate window with an empty profile.
+test-editor:
+    node tools/test-mdx-editor.mjs
 
 # Browser tests against the built site: every cell draws, no accessibility violations
 e2e: build

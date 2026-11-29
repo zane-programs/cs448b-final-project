@@ -44,16 +44,27 @@ Where things are:
 ## Editor setup (VS Code)
 
 Open the repository folder in VS Code and accept the recommended extensions (MDX, Tailwind CSS,
-Biome). MDX files then get, inside cells and JSX:
+Biome). The status bar should show the language mode **MDX (TypeScript)** for an `.mdx` file.
+You then get, inside cells and JSX:
 
-- completion for the whole D3 API, the cell context, and every component's props;
-- type errors underlined in place, including for TypeScript written in the MDX file;
-- hover documentation and go-to-definition into `.ts`/`.tsx` files.
+- TypeScript colouring for the whole of a cell, and for `import`/`export` lines;
+- completion for the D3 API, the cell context, your data's fields, component props and their
+  allowed values, including on a line you have not finished typing;
+- type errors underlined in place, for TypeScript written in the MDX file too;
+- hover documentation, signature help, and go-to-definition into `.ts`/`.tsx` files.
 
-This comes from the project's own MDX language server (`mdx/editor/`), started by a small local
-extension, **MDX TypeScript (workspace)**. It is the same extension as on your blog, so on this
-Mac it is already installed and picks this workspace up from `.vscode/settings.json`. On another
-machine, install it once with `just install-mdx-editor`, then run **Developer: Reload Window**.
+Two pieces provide this. The project's MDX language server is in `mdx/editor/`. A small local
+extension, **MDX TypeScript (workspace)**, in `tools/mdx-typescript-vscode/`, adds the language
+mode and its colouring, and starts that server. It is the extension from your blog, at a newer
+version (0.1.3). Install or update it with `just install-mdx-editor`, then run **Developer:
+Reload Window**.
+
+**Snippets.** Type `<D3`, `<Figure`, `<Aside`, `<Note`, `<PullQuote`, `<Slider`, `<Select`,
+`<Toggle`, `<Reset`, `<Value`, `<Scrolly`, `defineState`, `defineDataset` or `subscribe` and
+press Tab. They are in `.vscode/article.code-snippets`. Use them to start a component: while a
+tag is unfinished (`<Fig` with no closing `/>` yet) MDX cannot read the file at all, so the
+editor has no completions and shows one syntax error until the tag is closed. A snippet inserts
+the whole tag at once.
 
 If completion or errors stop appearing:
 
@@ -63,8 +74,9 @@ If completion or errors stop appearing:
 3. Run `just types`. It asks the same language server for every article's errors and prints
    them, so it tells you whether the problem is the editor or the file.
 
-Wrap a multi-line cell body in the cell's own braces as the examples below do; highlighting then
-holds through the whole callback.
+`just test` checks the language server and the colouring without opening VS Code. `just
+test-editor` checks them inside a real VS Code: it opens a separate window with an empty
+profile, runs for about half a minute, and closes it.
 
 ## The article file
 

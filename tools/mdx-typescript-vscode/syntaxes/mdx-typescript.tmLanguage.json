@@ -1,4 +1,19 @@
 {
   "scopeName": "source.mdx.typescript",
-  "patterns": [{ "include": "source.mdx" }]
+  "patterns": [{ "include": "#cell" }, { "include": "source.mdx" }],
+  "repository": {
+    "cell": {
+      "comment": "A block of code in braces whose first line ends by opening something: `{(d3, { width }) => {`. The MDX grammar included below only accepts such a block when its first line has no `}` followed by more text, so it reads a cell with destructured parameters as prose and leaves the body uncoloured. This rule comes first and takes those lines. The block is highlighted as TypeScript with JSX and ends at a `}` that closes a line, as in the MDX grammar.",
+      "begin": "(?:^|\\G)[\\t ]*(\\{)(?=.*(?:[{(\\[]|=>)[\\t ]*$)",
+      "beginCaptures": {
+        "1": { "name": "string.other.begin.expression.mdx.js" }
+      },
+      "contentName": "meta.embedded.tsx",
+      "end": "(\\})(?:[\\t ]*$)",
+      "endCaptures": {
+        "1": { "name": "string.other.begin.expression.mdx.js" }
+      },
+      "patterns": [{ "include": "source.tsx#expression" }]
+    }
+  }
 }

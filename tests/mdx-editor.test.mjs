@@ -68,6 +68,42 @@ test('TypeScript written inside MDX is checked, and the error points at the righ
   assert.deepEqual(await errorsIn(file), [])
 })
 
+test('completion works on an unfinished line in the middle of a cell', async () => {
+  // While typing, the line at the cursor is incomplete and more code follows it. Each case is
+  // the cell body up to the cursor; `return svg.node()` comes after it.
+  const cases = {
+    'svg.': 'attr',
+    'const x = d3.': 'scaleLinear',
+    'const x = ': 'svg',
+    'svg.node()?.': 'getBoundingClientRect',
+  }
+  for (const [typed, expected] of Object.entries(cases)) {
+    const file = `content/article/editor-test-unfinished-${Object.keys(cases).indexOf(typed)}.mdx`
+    const source = [
+      '<D3 alt="A test.">',
+      '{(d3) => {',
+      '  const svg = d3.create("svg")',
+      `  ${typed}`,
+      '  return svg.node()',
+      '}}',
+      '</D3>',
+    ].join('\n')
+    server.open(file, source)
+
+    const names = await server.completions(file, 3, 2 + typed.length)
+    assert.ok(names.includes(expected), `after "${typed}", ${expected} is offered`)
+  }
+})
+
+test('hover shows documentation', async () => {
+  const file = 'content/article/editor-test-hover.mdx'
+  const source = '<D3 alt="A test.">{(d3, { reducedMotion }) => (reducedMotion ? null : null)}</D3>'
+  server.open(file, source)
+
+  const hover = await server.request('textDocument/hover', file, 0, source.indexOf('reducedMotion'))
+  assert.match(hover.contents.value, /asked their system for less motion/)
+})
+
 test('components need no import, and their props are checked', async () => {
   const file = 'content/article/editor-test-components.mdx'
   server.open(file, '<Figure src="/a.png" alt="A test." width="enormous" />')

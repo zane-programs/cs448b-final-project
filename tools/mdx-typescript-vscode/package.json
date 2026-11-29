@@ -1,24 +1,78 @@
 {
   "name": "mdx-typescript",
   "displayName": "MDX TypeScript (workspace)",
-  "description": "Use this repository's TypeScript-aware MDX language server.",
+  "description": "Use a workspace's own TypeScript-aware MDX language server, and highlight multi-line code blocks in MDX.",
   "publisher": "zane-local",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
-  "engines": { "vscode": "^1.90.0" },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
   "main": "./extension.cjs",
-  "activationEvents": ["onLanguage:mdx", "onLanguage:mdx-typescript"],
-  "extensionDependencies": ["unifiedjs.vscode-mdx"],
-  "capabilities": { "untrustedWorkspaces": { "supported": false } },
+  "activationEvents": [
+    "onLanguage:mdx",
+    "onLanguage:mdx-typescript"
+  ],
+  "extensionDependencies": [
+    "unifiedjs.vscode-mdx"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
   "contributes": {
     "languages": [
-      { "id": "mdx-typescript", "aliases": ["MDX (TypeScript)"] }
+      {
+        "id": "mdx-typescript",
+        "aliases": [
+          "MDX (TypeScript)"
+        ]
+      }
     ],
     "grammars": [
       {
         "language": "mdx-typescript",
         "scopeName": "source.mdx.typescript",
-        "path": "./syntaxes/mdx-typescript.tmLanguage.json"
+        "path": "./syntaxes/mdx-typescript.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.c": "c",
+          "meta.embedded.cpp": "cpp",
+          "meta.embedded.cs": "csharp",
+          "meta.embedded.css": "css",
+          "meta.embedded.diff": "diff",
+          "meta.embedded.go": "go",
+          "meta.embedded.graphql": "graphql",
+          "meta.embedded.html": "html",
+          "meta.embedded.ini": "ini",
+          "meta.embedded.java": "java",
+          "meta.embedded.js": "javascriptreact",
+          "meta.embedded.json": "json",
+          "meta.embedded.kotlin": "kotlin",
+          "meta.embedded.less": "less",
+          "meta.embedded.lua": "lua",
+          "meta.embedded.makefile": "makefile",
+          "meta.embedded.md": "markdown",
+          "meta.embedded.mdx": "mdx",
+          "meta.embedded.objc": "objective-c",
+          "meta.embedded.perl": "perl",
+          "meta.embedded.php": "php",
+          "meta.embedded.python": "python",
+          "meta.embedded.r": "r",
+          "meta.embedded.ruby": "ruby",
+          "meta.embedded.rust": "rust",
+          "meta.embedded.scss": "scss",
+          "meta.embedded.shell": "shellscript",
+          "meta.embedded.sql": "sql",
+          "meta.embedded.svg": "xml",
+          "meta.embedded.swift": "swift",
+          "meta.embedded.toml": "toml",
+          "meta.embedded.ts": "typescriptreact",
+          "meta.embedded.tsx": "typescriptreact",
+          "meta.embedded.vbnet": "vb",
+          "meta.embedded.xml": "xml",
+          "meta.embedded.yaml": "yaml"
+        }
       }
     ],
     "configuration": {

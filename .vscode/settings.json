@@ -20,6 +20,11 @@
   "[mdx-typescript]": {
     // Biome does not format MDX; leave the article's text as written.
     "editor.formatOnSave": false,
-    "editor.wordWrap": "on"
+    "editor.wordWrap": "on",
+    // Do not suggest every word already in the file while writing prose. Completions then
+    // come only from the language server (in code) and from the snippets in this folder.
+    "editor.wordBasedSuggestions": "off",
+    // Colour code by meaning as well as by shape (parameters, properties, types).
+    "editor.semanticHighlighting.enabled": true
   }
 }

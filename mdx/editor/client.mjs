@@ -71,6 +71,14 @@ export async function startServer() {
       })
       return (result.items ?? result).map((item) => item.label)
     },
+    /** Any other request about a position in a file, e.g. 'textDocument/hover'. */
+    request(method, file, line, character, extra = {}) {
+      return connection.sendRequest(method, {
+        textDocument: { uri: uriOf(file) },
+        position: { line, character },
+        ...extra,
+      })
+    },
     async close() {
       await connection.sendRequest('shutdown')
       connection.sendNotification('exit')
