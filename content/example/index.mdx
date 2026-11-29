@@ -1,0 +1,548 @@
+---
+title: "Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing"
+dek: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. A page that uses every feature of the article template once, with placeholder text and made-up data."
+author: "Demo Author"
+date: 2026-11-29
+dropCap: true
+---
+
+import * as d3 from "d3"
+import { defineDataset } from "@/notebook/dataset"
+import { defineState } from "@/notebook/state"
+import { items, series, totalIn, years } from "./data"
+import DemoTimeline from "./DemoTimeline"
+import panorama from "./images/demo-panorama.jpg"
+import "./styles.css"
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+
+<Note label="About this page">
+  Everything here is a placeholder. The text is lorem ipsum, the figures are tech demos of the
+  template and not proposals for charts, and every number is synthetic: it comes from a seeded
+  random generator in `content/example/data/generate.mjs`.
+</Note>
+
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim
+id est laborum. This sentence has **bold text**, *italic text*, a [link to the real
+article](/), some `inline code`, and a footnote.[^first] Curabitur pretium tincidunt lacus,
+nulla gravida orci a odio, "quoted" with smart quotes -- and a dash.
+
+<Aside>
+  A margin note. On a wide screen it sits in the right margin beside the paragraph that
+  follows it. On a narrow one it folds into the text column.
+</Aside>
+
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto
+beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut
+odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+
+## Lorem: an inline cell
+
+Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.
+The figure below is a D3 cell written directly in this file. It returns a `<div>` holding a
+button and an `<svg>`, and it shows its own source.
+
+<D3
+  alt="Demo bar chart of eight placeholder items, A to H. A button above it reorders the bars by value or by name."
+  caption="Demo 1. An inline cell: a D3 join, a button made with D3, and a transition."
+  height={300}
+  interactive
+  showSource
+>
+{(d3, { width, height, reducedMotion }) => {
+  const chartHeight = height - 44 // the button row takes the rest
+  const margin = { top: 8, right: 0, bottom: 24, left: 32 }
+
+  const x = d3.scaleBand(items.map((d) => d.label), [margin.left, width - margin.right]).padding(0.2)
+  const y = d3.scaleLinear([0, 100], [chartHeight - margin.bottom, margin.top])
+
+  const root = d3.create("div")
+  const button = root.append("div").attr("class", "demo-toolbar")
+    .append("button")
+    .attr("type", "button")
+    .attr("class", "control-button")
+    .text("Sort by value")
+
+  const svg = root.append("svg").attr("viewBox", [0, 0, width, chartHeight])
+  const xAxis = svg.append("g")
+    .attr("transform", `translate(0,${chartHeight - margin.bottom})`)
+    .call(d3.axisBottom(x).tickSizeOuter(0))
+  svg.append("g")
+    .attr("transform", `translate(${margin.left},0)`)
+    .call(d3.axisLeft(y).ticks(4))
+
+  const bars = svg.append("g")
+    .attr("fill", "var(--color-mark)")
+    .selectAll("rect")
+    .data(items)
+    .join("rect")
+    .attr("x", (d) => x(d.label) ?? 0)
+    .attr("y", (d) => y(d.value))
+    .attr("width", x.bandwidth())
+    .attr("height", (d) => y(0) - y(d.value))
+
+  let byValue = false
+  button.on("click", () => {
+    byValue = !byValue
+    button.text(byValue ? "Sort by name" : "Sort by value")
+    x.domain(d3.sort(items, (d) => (byValue ? -d.value : d.label.charCodeAt(0))).map((d) => d.label))
+
+    // One transition, shared by the bars and the axis so they move together.
+    const move = d3.transition().duration(reducedMotion ? 0 : 600)
+    bars.transition(move).attr("x", (d) => x(d.label) ?? 0)
+    xAxis.transition(move).call(d3.axisBottom(x).tickSizeOuter(0))
+  })
+
+  return root.node()
+}}
+</D3>
+
+## Ipsum: two figures, one selection
+
+export const selected = defineState<string | null>(null)
+export const hovered = defineState<string | null>(null)
+export const toggle = (label: string) => {
+  selected.setState((current) => (current === label ? null : label))
+}
+
+Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.
+These two figures are separate cells that draw the same eight items. They share two states,
+`selected` and `hovered`, so pointing at or selecting an item in one marks it in the other.
+Selected item: <Value of={selected} format={(label) => label ?? "none"} />. <Reset of={selected} label="Clear selection" />
+
+<D3
+  alt="Demo figure A: eight bars, A to H, with heights from the placeholder value column. Each bar is a button that selects its item."
+  caption="Demo 2, figure A (SVG). Click a bar, or move to it with Tab and press Enter, to select it. Do the same again to clear it."
+  height={240}
+  interactive
+>
+{(d3, { width, height, invalidation }) => {
+  const margin = { top: 8, right: 0, bottom: 24, left: 32 }
+  const x = d3.scaleBand(items.map((d) => d.label), [margin.left, width - margin.right]).padding(0.2)
+  const y = d3.scaleLinear([0, 100], [height - margin.bottom, margin.top])
+
+  const svg = d3.create("svg").attr("viewBox", [0, 0, width, height])
+  svg.append("g")
+    .attr("transform", `translate(0,${height - margin.bottom})`)
+    .call(d3.axisBottom(x).tickSizeOuter(0))
+  svg.append("g")
+    .attr("transform", `translate(${margin.left},0)`)
+    .call(d3.axisLeft(y).ticks(4))
+
+  const bars = svg.append("g")
+    .selectAll("rect")
+    .data(items)
+    .join("rect")
+    .attr("class", "demo-mark")
+    .attr("x", (d) => x(d.label) ?? 0)
+    .attr("y", (d) => y(d.value))
+    .attr("width", x.bandwidth())
+    .attr("height", (d) => y(0) - y(d.value))
+    // A bar is a button: it can take focus, has a name, and answers Enter and Space.
+    .attr("role", "button")
+    .attr("tabindex", 0)
+    .attr("aria-label", (d) => `Item ${d.label}, value ${d.value}`)
+    .on("click", (event, d) => toggle(d.label))
+    .on("keydown", (event, d) => {
+      if (event.key !== "Enter" && event.key !== " ") return
+      event.preventDefault()
+      toggle(d.label)
+    })
+    .on("pointerenter focus", (event, d) => hovered.setState(d.label))
+    .on("pointerleave blur", () => hovered.setState(null))
+
+  // The cell only records each state as attributes. styles.css decides how they look.
+  function update() {
+    svg.attr("data-has-selection", selected.getState() === null ? null : "")
+    bars
+      .attr("aria-pressed", (d) => d.label === selected.getState())
+      .attr("data-hovered", (d) => (d.label === hovered.getState() ? "" : null))
+  }
+  update()
+
+  const stops = [selected.subscribe(update), hovered.subscribe(update)]
+  invalidation.then(() => stops.forEach((stop) => stop()))
+
+  return svg.node()
+}}
+</D3>
+
+<D3
+  alt="Demo figure B: the same eight items as a ranked list, ordered by the placeholder share column. Each row is a button that selects its item."
+  caption="Demo 2, figure B (plain HTML elements, no SVG). The same items ranked by a second column. It reads and writes the same selection as figure A."
+  interactive
+>
+{(d3, { invalidation }) => {
+  const ranked = d3.sort(items, (d) => -d.share)
+  const length = d3.scaleLinear([0, d3.max(ranked, (d) => d.share) ?? 1], [0, 100])
+
+  const list = d3.create("div").attr("class", "demo-rows")
+  const rows = list.selectAll("button")
+    .data(ranked)
+    .join("button")
+    .attr("type", "button")
+    .attr("class", "demo-row")
+    .on("click", (event, d) => toggle(d.label))
+    .on("pointerenter focus", (event, d) => hovered.setState(d.label))
+    .on("pointerleave blur", () => hovered.setState(null))
+
+  // A row's visible text is "E 45". The sr-only words make a screen reader say
+  // "Item E share 45" without changing what is seen.
+  rows.append("span").html((d) => `<span class="sr-only">Item </span>${d.label}`)
+  rows.append("span")
+    .append("span")
+    .attr("class", "demo-row-bar")
+    .style("width", (d) => `${length(d.share)}%`)
+  rows.append("span")
+    .attr("class", "demo-row-value")
+    .html((d) => `<span class="sr-only">share </span>${d.share}`)
+
+  function update() {
+    list.attr("data-has-selection", selected.getState() === null ? null : "")
+    rows
+      .attr("aria-pressed", (d) => d.label === selected.getState())
+      .attr("data-hovered", (d) => (d.label === hovered.getState() ? "" : null))
+  }
+  update()
+
+  const stops = [selected.subscribe(update), hovered.subscribe(update)]
+  invalidation.then(() => stops.forEach((stop) => stop()))
+
+  return list.node()
+}}
+</D3>
+
+## Dolor: a React component and a cell
+
+export const year = defineState(2012)
+
+Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae
+consequatur. The line chart below is a React component in its own file,
+`DemoTimeline.tsx`, with a play button and state of its own. The year it marks is the `year`
+state declared in this file, which this slider also sets:
+
+<Slider of={year} label="Year" min={years.first} max={years.last} />
+
+In <Value of={year} />, the placeholder total was <Value of={year} format={(y) => d3.format(".1f")(totalIn(y))} />.
+
+<Figure caption="Demo 3, part one. A React component that uses D3 for scales, the line and the axes. Click or drag on it to move the year.">
+  <DemoTimeline year={year} />
+</Figure>
+
+<D3
+  alt="Demo bar chart of the eight placeholder items in the selected year. It is redrawn whenever the year changes."
+  caption="Demo 3, part two. A cell with watch={year}: it runs again each time the year changes, whoever changed it."
+  height={220}
+  watch={year}
+>
+{(d3, { width, height }) => {
+  const current = series.filter((d) => d.year === year.getState())
+  const margin = { top: 8, right: 0, bottom: 24, left: 32 }
+  const x = d3.scaleBand(current.map((d) => d.label), [margin.left, width - margin.right]).padding(0.2)
+  const y = d3.scaleLinear([0, 80], [height - margin.bottom, margin.top])
+
+  const svg = d3.create("svg").attr("viewBox", [0, 0, width, height])
+  svg.append("g")
+    .attr("transform", `translate(0,${height - margin.bottom})`)
+    .call(d3.axisBottom(x).tickSizeOuter(0))
+  svg.append("g")
+    .attr("transform", `translate(${margin.left},0)`)
+    .call(d3.axisLeft(y).ticks(4))
+  svg.append("g")
+    .attr("fill", "var(--color-mark)")
+    .selectAll("rect")
+    .data(current)
+    .join("rect")
+    .attr("x", (d) => x(d.label) ?? 0)
+    .attr("y", (d) => y(d.value))
+    .attr("width", x.bandwidth())
+    .attr("height", (d) => y(0) - y(d.value))
+
+  return svg.node()
+}}
+</D3>
+
+## Sit: fetched data on a canvas
+
+export const points = defineDataset(({ signal }) =>
+  d3.csv("/example/demo-points.csv", { signal }, (row) => ({
+    x: Number(row.x),
+    y: Number(row.y),
+    cluster: row.cluster,
+  }))
+)
+
+At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium. This
+cell is `async`: it waits for a CSV file that the browser fetches after the page has loaded,
+then draws 4,000 points on a `<canvas>`. It is also set wider than the text column.
+
+<D3
+  alt="Demo scatterplot of 4,000 synthetic points in four clusters, one of them in the accent colour, drawn on a canvas. It can be zoomed and panned."
+  caption="Demo 4. Drag to pan. To zoom, pinch, hold Ctrl or ⌘ while scrolling, or use the buttons. Plain scrolling always scrolls the page."
+  height={460}
+  width="wide"
+  interactive
+>
+{async (d3, { width, height, signal, reducedMotion }) => {
+  const rows = await points.load(signal)
+  const plotHeight = height - 44 // the button row takes the rest
+
+  const root = d3.create("div")
+  const toolbar = root.append("div").attr("class", "demo-toolbar")
+  const canvas = root.append("canvas").attr("class", "demo-canvas")
+  const context = canvas.node()?.getContext("2d")
+  if (!context) throw new Error("This browser cannot draw on a canvas.")
+
+  // A canvas has one pixel per CSS pixel unless told otherwise, which is blurry on a
+  // high-density screen. Give it the screen's real pixel count and scale the drawing to match.
+  const density = window.devicePixelRatio
+  canvas
+    .attr("width", width * density)
+    .attr("height", plotHeight * density)
+    .style("width", `${width}px`)
+    .style("height", `${plotHeight}px`)
+
+  const x = d3.scaleLinear([0, 100], [0, width])
+  const y = d3.scaleLinear([0, 100], [plotHeight, 0])
+  const theme = getComputedStyle(document.documentElement)
+  const markColor = theme.getPropertyValue("--color-mark")
+  const accentColor = theme.getPropertyValue("--color-accent")
+
+  const draw = (transform = d3.zoomIdentity) => {
+    const zx = transform.rescaleX(x)
+    const zy = transform.rescaleY(y)
+    context.save()
+    context.scale(density, density)
+    context.clearRect(0, 0, width, plotHeight)
+    context.globalAlpha = 0.55
+    for (const row of rows) {
+      context.fillStyle = row.cluster === "c" ? accentColor : markColor
+      context.fillRect(zx(row.x) - 1.5, zy(row.y) - 1.5, 3, 3)
+    }
+    context.restore()
+  }
+
+  const zoom = d3.zoom<HTMLCanvasElement, undefined>()
+    .scaleExtent([1, 20])
+    .translateExtent([[0, 0], [width, plotHeight]])
+    // Leave ordinary scrolling to the page: the wheel zooms only with Ctrl or ⌘ held (a
+    // trackpad pinch arrives that way), and touch only with two fingers.
+    .filter((event) => {
+      if (event.type === "wheel") return event.ctrlKey || event.metaKey
+      if (event.type.startsWith("touch")) return event.touches.length > 1
+      return event.button === 0
+    })
+    .on("zoom", (event) => draw(event.transform))
+
+  canvas.call(zoom)
+  draw()
+
+  // Buttons give the same zoom to keyboard users.
+  const glide = () => canvas.transition().duration(reducedMotion ? 0 : 250)
+  const addButton = (label: string, action: () => void) => {
+    toolbar.append("button")
+      .attr("type", "button")
+      .attr("class", "control-button")
+      .text(label)
+      .on("click", action)
+  }
+  addButton("Zoom in", () => glide().call(zoom.scaleBy, 2))
+  addButton("Zoom out", () => glide().call(zoom.scaleBy, 0.5))
+  addButton("Reset zoom", () => glide().call(zoom.transform, d3.zoomIdentity))
+
+  return root.node()
+}}
+</D3>
+
+## Amet: steps driven by scrolling
+
+export const step = defineState(0)
+
+Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod
+maxime placeat facere possimus. Below, the figure stays in view while four blocks of text
+scroll past it. Each block sets the `step` state as it passes, and the cell animates to match.
+The page scroll is never captured.
+
+<Scrolly of={step}>
+  <Sticky>
+    <D3
+      alt="Demo figure of 64 dots that rearrange as the text beside it scrolls: a grid, then four blocks, then a scatter, then a ring."
+      caption="Demo 5. The cell draws once, then subscribes to the step state and moves its dots."
+      height={420}
+    >
+    {(d3, { width, height, invalidation, reducedMotion }) => {
+      const random = d3.randomUniform.source(d3.randomLcg(5))(0.08, 0.92)
+      const dots = d3.range(64).map((i) => ({ i, group: i % 4, rx: random(), ry: random() }))
+      const size = Math.min(width, height)
+      const left = (width - size) / 2
+      const cell = size / 8
+
+      // One function per step. Each gives a dot its [x, y] in that arrangement.
+      const layouts = [
+        // 0: an eight-by-eight grid
+        (d) => [left + (d.i % 8 + 0.5) * cell, (Math.floor(d.i / 8) + 0.5) * cell],
+        // 1: four blocks, one per group
+        (d) => {
+          const k = Math.floor(d.i / 4)
+          const blockX = (d.group % 2) * size / 2 + size / 8
+          const blockY = Math.floor(d.group / 2) * size / 2 + size / 8
+          return [left + blockX + (k % 4 + 0.5) * cell / 2, blockY + (Math.floor(k / 4) + 0.5) * cell / 2]
+        },
+        // 2: scattered
+        (d) => [left + d.rx * size, d.ry * size],
+        // 3: a ring
+        (d) => {
+          const angle = (d.i / 64) * 2 * Math.PI
+          return [left + size / 2 + Math.cos(angle) * size * 0.4, size / 2 + Math.sin(angle) * size * 0.4]
+        },
+      ] satisfies ((d: (typeof dots)[number]) => number[])[]
+
+      const svg = d3.create("svg").attr("viewBox", [0, 0, width, height])
+      const circles = svg.selectAll("circle")
+        .data(dots)
+        .join("circle")
+        .attr("class", "demo-dot")
+        .attr("r", cell * 0.16)
+
+      function show(index: number, animate: boolean) {
+        const layout = layouts[index] ?? layouts[0]
+        const moving = animate && !reducedMotion
+        circles
+          .attr("data-accent", (d) => (index > 0 && d.group === 0 ? "" : null))
+          .transition()
+          .duration(moving ? 700 : 0)
+          .delay((d) => (moving ? d.i * 4 : 0))
+          .attr("cx", (d) => layout(d)[0])
+          .attr("cy", (d) => layout(d)[1])
+      }
+      show(step.getState(), false)
+
+      const stop = step.subscribe((index) => show(index, true))
+      invalidation.then(stop)
+
+      return svg.node()
+    }}
+    </D3>
+  </Sticky>
+
+  <Step>
+    ### Step one
+
+    Lorem ipsum dolor sit amet. Sixty-four dots begin in a grid.
+  </Step>
+
+  <Step>
+    ### Step two
+
+    Consectetur adipiscing elit. They gather into four groups, and one group takes the accent
+    colour.
+  </Step>
+
+  <Step>
+    ### Step three
+
+    Sed do eiusmod tempor. They scatter.
+  </Step>
+
+  <Step>
+    ### Step four
+
+    Incididunt ut labore. They form a ring. Scroll back up and the steps play in reverse.
+  </Step>
+</Scrolly>
+
+## Consectetur: everything else
+
+Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et
+voluptates repudiandae sint et molestiae non recusandae. The rest of this page runs through the
+prose features.
+
+### Images
+
+A Markdown image with a relative path and a caption in the title position:
+
+![Placeholder image: grey and red contour lines on an off-white ground.](./images/demo-landscape.jpg "A Markdown image. Its file sits beside the article, and its size is known at build time.")
+
+An image can also sit inside a sentence, like this small one ![Placeholder contour pattern.](./images/demo-small.png) which stays in the line. The `<Figure>` component sets an image
+wider than the text:
+
+<Figure
+  src={panorama}
+  alt="Placeholder image: a wide band of grey and red contour lines."
+  caption="A figure at the page width."
+  width="page"
+/>
+
+### Quotations
+
+> Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores
+> alias consequatur aut perferendis doloribus asperiores repellat.
+
+<PullQuote cite="A demo source">
+  Neque porro quisquam est qui dolorem ipsum quia dolor sit amet.
+</PullQuote>
+
+### Lists and tables
+
+- Lorem ipsum dolor sit amet
+- Consectetur adipiscing elit
+  - Sed do eiusmod tempor
+  - Incididunt ut labore
+- Ut enim ad minim veniam
+
+1. Quis nostrud exercitation
+2. Ullamco laboris nisi
+
+- [x] A finished task
+- [ ] An open task
+
+| Item | Value | Share | Note                |
+| :--- | ----: | ----: | :------------------ |
+| A    |    60 |     5 | Lorem ipsum         |
+| B    |    52 |    44 | Dolor sit amet      |
+| C    |    87 |    16 | Consectetur         |
+| D    |    59 |    34 | ~~Adipiscing~~ elit |
+
+### Math
+
+Inline math sits in the line: the mean is $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$. Display
+math gets its own block:
+
+$$
+\hat{f}(x) = \frac{1}{nh} \sum_{i=1}^{n} K\!\left(\frac{x - x_i}{h}\right)
+$$
+
+### Code
+
+A block with a file name and two highlighted lines:
+
+```ts {2,5} title="scales.ts"
+import * as d3 from "d3";
+const x = d3.scaleLinear([0, 100], [0, width]);
+
+// A comment, a string, a number and a call.
+const label = d3.format(".1f")(42.123) + " units";
+```
+
+A Markdown sample with `wrap`, where bold text and inline code keep their look:
+
+```md wrap
+## A heading
+
+Some **bold text**, some *italic text*, and some `inline code` in a line that is long enough that it has to wrap onto a second line inside the block.
+```
+
+```bash
+pnpm install
+just dev
+```
+
+***
+
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem. That is the end of the example.
+
+[^first]: A footnote. Footnotes collect at the end of the article, with a link back.

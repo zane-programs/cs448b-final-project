@@ -1,0 +1,110 @@
+/* Styles for the example article's own cells. An article's CSS file sits beside its MDX and is
+ * imported from it (`import "./styles.css"`). Colours come from the tokens in
+ * src/styles/theme.css. */
+
+/* ── Marks shared by the linked figures (demo 2) ───────────────────────────────────────────
+ * The cells only set attributes (data-hovered, aria-pressed). How each state looks, and the
+ * transition between states, is here. A selected mark changes colour and also gains an
+ * outline, so the selection does not depend on telling two colours apart. */
+.demo-mark {
+  fill: var(--color-mark);
+  stroke: transparent;
+  stroke-width: 2px;
+  cursor: pointer;
+  transition:
+    fill 150ms ease,
+    stroke 150ms ease;
+}
+[data-has-selection] .demo-mark {
+  fill: var(--color-mark-muted);
+}
+.demo-mark[data-hovered] {
+  fill: var(--color-ink);
+}
+.demo-mark[aria-pressed="true"] {
+  fill: var(--color-accent);
+  stroke: var(--color-ink);
+}
+
+.demo-rows {
+  display: grid;
+  gap: 2px;
+}
+.demo-row {
+  display: grid;
+  grid-template-columns: 2ch 1fr 3ch;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.5rem;
+  font: inherit;
+  text-align: left;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.demo-row-bar {
+  display: block;
+  height: 0.7rem;
+  background: var(--color-mark);
+  transition: background-color 150ms ease;
+}
+.demo-row-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+[data-has-selection] .demo-row-bar {
+  background: var(--color-mark-muted);
+}
+.demo-row[data-hovered] {
+  background: var(--color-tint);
+}
+.demo-row[data-hovered] .demo-row-bar {
+  background: var(--color-ink);
+}
+.demo-row[aria-pressed="true"] {
+  font-weight: 600;
+  color: var(--color-ink);
+  box-shadow: inset 2px 0 0 var(--color-ink);
+}
+.demo-row[aria-pressed="true"] .demo-row-bar {
+  background: var(--color-accent);
+}
+
+/* ── Buttons above a figure (demos 1 and 4) ────────────────────────────────────────────── */
+.demo-toolbar {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ── The zoomable canvas (demo 4) ──────────────────────────────────────────────────────────
+ * One finger still scrolls the page; the browser leaves two-finger gestures to the cell. */
+.demo-canvas {
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  /* A frame that takes no room, so the canvas keeps exactly the size the cell gave it. */
+  box-shadow: 0 0 0 1px var(--color-rule);
+}
+
+/* ── Dots in the scroll-driven figure (demo 5) ─────────────────────────────────────────── */
+.demo-dot {
+  fill: var(--color-mark);
+  transition: fill 300ms ease;
+}
+.demo-dot[data-accent] {
+  fill: var(--color-accent);
+}
+
+/* ── The React timeline (demo 3) ───────────────────────────────────────────────────────── */
+.demo-timeline {
+  color: var(--color-ink-soft);
+}
+.demo-timeline svg {
+  display: block;
+  cursor: ew-resize;
+}
+.demo-timeline text {
+  font-family: var(--font-mono);
+}
