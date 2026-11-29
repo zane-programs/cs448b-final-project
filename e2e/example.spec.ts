@@ -1,0 +1,72 @@
+// Browser tests of the built site. The example article uses every feature of the template,
+// so it is what these tests load.
+
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const wcag = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+test("every cell in the example draws, and nothing is logged as an error", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") problems.push(message.text());
+  });
+  page.on("pageerror", (error) => problems.push(error.message));
+
+  await page.goto("/example/");
+
+  const cells = page.locator(".cell");
+  await expect(cells).toHaveCount(6);
+  await expect(page.locator('.cell[data-status="ready"]')).toHaveCount(6);
+  expect(problems).toEqual([]);
+});
+
+test("selecting an item in one figure selects it in the other, and in the prose", async ({
+  page,
+}) => {
+  await page.goto("/example/");
+  const barC = page.getByRole("button", { name: "Item C, value 87" });
+  const rowC = page.getByRole("button", { name: "Item C share 16" });
+
+  await barC.click();
+  await expect(barC).toHaveAttribute("aria-pressed", "true");
+  await expect(rowC).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Selected item: C.")).toBeVisible();
+
+  // The same from the keyboard, in the other figure: Enter on the row clears the selection.
+  await rowC.focus();
+  await page.keyboard.press("Enter");
+  await expect(barC).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByText("Selected item: none.")).toBeVisible();
+});
+
+test("the example has no accessibility violations", async ({ page }) => {
+  await page.goto("/example/");
+  await expect(page.locator('.cell[data-status="ready"]')).toHaveCount(6);
+  // Put the page in a state with a selection and an open "View source".
+  await page.getByRole("button", { name: "Item C, value 87" }).click();
+  await page.getByText("View source").click();
+
+  const article = await new AxeBuilder({ page }).withTags(wcag).analyze();
+  expect(article.violations).toEqual([]);
+
+  // A modal dialog hides the rest of the page from assistive technology, so check it too.
+  await page.getByRole("button", { name: "Licenses" }).click();
+  const licenses = page.getByRole("dialog", { name: "Licenses" });
+  await expect(licenses).toBeVisible();
+  // The dialog fades in. Its colours are only final once that animation has finished.
+  await licenses.evaluate((element) =>
+    Promise.all(element.getAnimations().map((animation) => animation.finished)),
+  );
+  const dialog = await new AxeBuilder({ page }).withTags(wcag).analyze();
+  expect(dialog.violations).toEqual([]);
+});
+
+test("the article itself renders and has no accessibility violations", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator('.cell[data-status="ready"]')).toHaveCount(1);
+
+  const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
+  expect(results.violations).toEqual([]);
+});

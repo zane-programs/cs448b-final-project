@@ -1,0 +1,54 @@
+# Notes for coding agents
+
+A solo, graded course project (Stanford CS 448B, final due 2026-12-10, 8:00pm): one interactive
+explainer article with D3 figures, written in MDX and built to a static site. This repository
+is the template plus the article. `docs/AUTHORING.md` describes everything an author can do and
+is the reference for how the pieces behave; read it before changing them.
+
+## What matters
+
+1. **Zane designs and writes the article.** Do not propose what data to show, which charts,
+   encodings, or the story. Build and fix the medium. Anything you draw as an example is a
+   labelled placeholder with made-up data, and lives in `content/example/`.
+2. **Readable beats clever.** Zane and the course staff must be able to read, debug and grade
+   every file. Prefer the obvious design and less machinery. Comments say why, in plain words.
+3. **MDX is the authoring surface, and it should feel like a notebook.** A figure is a `<D3>`
+   cell: a function `(d3, context) => node` written in the article. Shared values are
+   `defineState` (a Zustand store). Before adding a component or a prop, check whether a plain
+   cell, a `.tsx` file beside the article, or CSS already does the job.
+4. **Editor support is part of the product.** Anything usable in MDX must complete and
+   type-check in VS Code. If you add a component, register it in `mdx-components.tsx`; if you
+   change how MDX is parsed, update `mdx/editor/` and the `mdx` block in `tsconfig.json` too.
+   `just test` covers this.
+5. **Accessibility is part of the engine** (WCAG 2.2 AA). New engine UI must work from the
+   keyboard, be named for screen readers, respect reduced motion, and pass `just e2e`.
+   Never capture or alter the reader's scrolling.
+6. **Data honesty.** Synthetic data is labelled synthetic. State exactly what was added,
+   inferred or cleaned. Do not send Zane's personal details to outside services.
+
+## Layout
+
+- `content/article/`: the article. `content/example/`: the demo of every feature.
+- `src/notebook/`: the cell, state, datasets, controls, `Scrolly`. `src/components/`: page
+  furniture. `src/styles/`: all CSS; design tokens are in `theme.css`.
+- `mdx/`: build-time MDX plugins. `mdx/editor/`: the MDX language server VS Code runs.
+- `app/`: the Next.js shell (one route, fonts, the footer).
+
+## Commands
+
+`just` lists them. `just check` (lint, types incl. MDX, editor tests, build) and `just e2e`
+(browser and accessibility tests) must pass before you call work done. Look at the page in a
+browser as well; the checks do not judge layout.
+
+- Heavy jobs go through `just`, which runs builds at background priority. The laptop is in use.
+- After editing a plugin in `mdx/`, run `just clean` and restart the dev server: compiled
+  articles are cached and the cache does not see plugin changes.
+- Do not run `just install-mdx-editor` (it changes Zane's editor) or `just deploy` (it
+  publishes) unless asked.
+
+## Next.js
+
+This is Next.js 16 with Turbopack, as a static export (`output: 'export'`). It differs from
+older versions you may remember. Its documentation ships in `node_modules/next/dist/docs/`;
+read the relevant page before changing anything in `app/` or `next.config.mjs`. MDX plugins
+must be named by package or file path in `next.config.mjs`, never passed as functions.

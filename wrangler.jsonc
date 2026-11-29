@@ -1,0 +1,16 @@
+// Publishing to Cloudflare Workers: `just deploy`.
+// The site is only static files, so there is no Worker script, just the contents of out/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cs448b-dining",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Serve on this domain only, not also on a *.workers.dev address.
+  "routes": [{ "pattern": "dining.shagworm.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

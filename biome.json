@@ -1,0 +1,58 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "*.{ts,tsx,mjs,json,jsonc}",
+      "app/**",
+      "src/**",
+      "content/**",
+      "mdx/**",
+      "tests/**",
+      "e2e/**",
+      "tools/**",
+      "types/**",
+      ".vscode/**",
+      "!content/**/data/*.json",
+      "!**/*.svg",
+      "!mdx/editor/language-server.mjs",
+      "!tools/mdx-typescript-vscode"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 100
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "rules": {
+      "style": {
+        "useTemplate": "off",
+        "noDescendingSpecificity": "off"
+      },
+      "complexity": {
+        "noImportantStyles": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.mjs"],
+      "javascript": {
+        "formatter": {
+          "quoteStyle": "single",
+          "semicolons": "asNeeded",
+          "lineWidth": 120
+        }
+      }
+    }
+  ]
+}
