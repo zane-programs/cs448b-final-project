@@ -42,7 +42,7 @@ export default function Licenses({
               Close
             </button>
           </div>
-          <p>This site is built with open-source work, used under the licenses below.</p>
+          <p className="sr-only">This site is built with open-source work, used under the licenses below.</p>
           <LicenseList title="Typefaces" entries={typefaces} />
           <LicenseList title="Libraries" entries={libraries} />
         </div>
