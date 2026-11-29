@@ -1,0 +1,7 @@
+term,verdict,is_ingredient,contains,may_contain,unsure,proposed_by,proposed_is_ingredient,proposed_contains,proposed_may_contain,reviewer,date,stratum,reason
+vermicelli noodles,agree,true,,,false,llm:claude-sonnet-5-5,true,,,zanestjohn,2026-11-10,model_random,
+alternative milk,agree,true,,,false,llm:claude-sonnet-5-5,true,,,zanestjohn,2026-11-10,model_frequent,
+steamed broccoli,agree,true,,,false,llm:claude-sonnet-5-5,true,,,zanestjohn,2026-11-10,model_random,
+chicken meat,agree,true,poultry,,false,llm:claude-sonnet-5-5,true,poultry,,zanestjohn,2026-11-10,lookup_random,
+hot fudge sauce,agree,true,,dairy,false,llm:claude-sonnet-5-5,true,,dairy,zanestjohn,2026-11-10,model_random,
+artificial flavors,agree,true,,,false,llm:claude-sonnet-5-5,true,,,zanestjohn,2026-11-10,model_frequent,
