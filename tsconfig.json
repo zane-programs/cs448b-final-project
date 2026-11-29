@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "incremental": true,
+    "typeRoots": ["./node_modules/@types"],
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": [
+    "next-env.d.ts",
+    "mdx-components.tsx",
+    "site.config.ts",
+    "playwright.config.ts",
+    "app",
+    "src",
+    "types",
+    "e2e",
+    "content/**/*.ts",
+    "content/**/*.tsx",
+    "content/**/*.mdx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"],
+  "mdx": {
+    "checkMdx": true,
+    "plugins": [
+      "remark-frontmatter",
+      "remark-gfm",
+      "remark-math",
+      "./mdx/editor/remark-mdx-editor.mjs"
+    ]
+  }
+}

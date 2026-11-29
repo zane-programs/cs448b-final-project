@@ -1,0 +1,181 @@
+/* Page layout: the article's column grid, the masthead, the footer and the licences dialog. */
+
+/* ── The article grid ──────────────────────────────────────────────────────────────────────
+ * Every direct child of the article sits in the centred text column. A child with a
+ * data-width attribute breaks out to a wider pair of grid lines:
+ *
+ *   | gutter |  page  |  wide  |      text      |  wide  |  page  | gutter |
+ *            └ data-width="page" ─────────────────────────────────┘
+ *                     └ data-width="wide" ────────────────┘
+ *   └ data-width="full" ───────────────────────────────────────────────────┘
+ *
+ * <D3 width="wide">, <Figure width="page"> and the like set that attribute.
+ */
+.article {
+  --side-wide: calc((var(--measure-wide) - var(--measure-text)) / 2);
+  --side-page: calc((var(--measure-page) - var(--measure-wide)) / 2);
+
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [page-start] minmax(0, var(--side-page))
+    [wide-start] minmax(0, var(--side-wide))
+    [text-start] min(var(--measure-text), 100% - 2 * var(--gutter))
+    [text-end] minmax(0, var(--side-wide))
+    [wide-end] minmax(0, var(--side-page))
+    [page-end] minmax(var(--gutter), 1fr)
+    [full-end];
+  padding-block: clamp(2.5rem, 8vw, 6rem) 4rem;
+}
+
+.article > * {
+  grid-column: text;
+  /* A grid item may not grow wider than its column, e.g. because of a long code line. */
+  min-width: 0;
+}
+.article > [data-width="wide"] {
+  grid-column: wide;
+}
+.article > [data-width="page"] {
+  grid-column: page;
+}
+.article > [data-width="full"] {
+  grid-column: full;
+}
+
+/* ── Masthead ──────────────────────────────────────────────────────────────────────────── */
+.masthead {
+  padding-bottom: 1.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.masthead h1 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.masthead-dek {
+  margin-top: 1.1rem;
+  font-style: italic;
+  font-size: 1.2em;
+  line-height: 1.35;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+
+.masthead-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────────────────────── */
+.site-footer {
+  width: min(var(--measure-text), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-block: 1.5rem 3rem;
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.footer-button {
+  min-height: 1.75rem;
+  padding: 0.2rem 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+.footer-button:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+/* ── Licences dialog ───────────────────────────────────────────────────────────────────── */
+.licenses {
+  width: min(34rem, 100vw - 2rem);
+  max-height: min(40rem, 100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  box-shadow: 0 1.5rem 4rem rgb(28 27 26 / 0.18);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+.licenses::backdrop {
+  background: rgb(28 27 26 / 0.4);
+}
+.licenses[open] {
+  animation: licenses-in 160ms ease-out;
+}
+@keyframes licenses-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.licenses-panel {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+.licenses-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.licenses h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+.licenses .footer-button {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.licenses p {
+  color: var(--color-ink-soft);
+}
+.licenses h3 {
+  margin-top: 1.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+.licenses li {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+.licenses li span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-faint);
+}

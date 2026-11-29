@@ -1,0 +1,401 @@
+/* How written content looks: Markdown elements, the prose components, and code blocks. */
+
+/* ── Rhythm ────────────────────────────────────────────────────────────────────────────────
+ * Blocks are separated by one margin above each block after the first. The same rule serves
+ * the article and every container that holds blocks of text. */
+:where(.article, .note, .scrolly-step, .margin-note-body, blockquote, li, .licenses-panel) > * + * {
+  margin-top: var(--flow);
+}
+
+/* ── Headings ──────────────────────────────────────────────────────────────────────────── */
+.article :where(h2, h3, h4) {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.article h2 {
+  font-size: 1.55em;
+}
+.article h3 {
+  font-size: 1.2em;
+}
+.article h4 {
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+.article > :where(h2, h3, h4) {
+  margin-top: 2em;
+}
+.article > :where(h2, h3, h4) + * {
+  margin-top: 0.7em;
+}
+
+/* ── Text ──────────────────────────────────────────────────────────────────────────────── */
+.article p {
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+.article strong {
+  font-weight: 700;
+}
+
+.article :where(ul, ol) {
+  padding-left: 1.3em;
+}
+.article ul {
+  list-style: disc;
+}
+.article ol {
+  list-style: decimal;
+}
+.article li + li {
+  margin-top: 0.35em;
+}
+.article li::marker {
+  color: var(--color-ink-faint);
+}
+/* GFM task lists */
+.article .contains-task-list {
+  list-style: none;
+  padding-left: 0.2em;
+}
+.article .task-list-item input {
+  margin-right: 0.5em;
+  accent-color: var(--color-accent);
+}
+
+.article hr {
+  width: 4rem;
+  margin-block: 3rem;
+  justify-self: center;
+  border: 0;
+  border-top: 1px solid var(--color-ink);
+}
+
+.article blockquote {
+  padding-left: 1.2em;
+  border-left: 2px solid var(--color-ink);
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+/* ── Drop cap (frontmatter `dropCap`) ──────────────────────────────────────────────────────
+ * Styled on the paragraph's real first letter, so the text is untouched and reads normally
+ * to a screen reader. The initial spans three lines of body text. */
+.article[data-drop-cap] > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 4.25em;
+  line-height: 0.82;
+  /* Ink with a little of the accent mixed in. With the default theme this is about #2d1e1b,
+   * which has 16:1 contrast on white. It follows the theme if either colour changes. */
+  color: color-mix(in oklab, var(--color-ink) 85%, var(--color-accent));
+}
+/* The floral version sets the initial over an ornament (src/styles/drop-cap-floral.svg). The
+ * ornament fills the letter's box, which is the letter plus the padding given here, and is
+ * stretched to it: square for A and T, a little narrower for I, a little wider for W.
+ *
+ * The numbers, all in units of the initial's own font size:
+ * - The box is about 1.07em tall, which is three lines of body text, from the top of the
+ *   first line's capitals to the baseline of the third.
+ * - The capitals are 0.7em high, so they fill two thirds of the box and the scrollwork shows
+ *   around them.
+ * - The padding is larger below than above because the font sets a capital slightly high in
+ *   its line; this centres the letter's ink in the box.
+ * - The top margin lines the box up with the first line's capitals. */
+.article[data-drop-cap="floral"] > p:first-of-type::first-letter {
+  margin: 0.13em 0.14em 0 0;
+  padding: 0.112em 0.2em 0.134em;
+  font-size: 3.4em;
+  background: url("./drop-cap-floral.svg") center / 100% 100% no-repeat;
+}
+
+/* ── Tables (GFM) ──────────────────────────────────────────────────────────────────────── */
+.table-scroll {
+  overflow-x: auto;
+}
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+/* Column alignment (`---:` in the Markdown header row) arrives as an inline style. */
+.article :where(th, td) {
+  padding: 0.4em 0.7em;
+  text-align: left;
+  vertical-align: top;
+}
+.article :where(th, td):first-child {
+  padding-left: 0;
+}
+.article :where(th, td):last-child {
+  padding-right: 0;
+}
+.article th {
+  border-bottom: 1px solid var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.65em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.article td {
+  border-bottom: 1px solid var(--color-rule);
+}
+/* ── Footnotes (GFM) ───────────────────────────────────────────────────────────────────── */
+.article sup a {
+  padding-inline: 0.15em;
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  text-decoration: none;
+  color: var(--color-accent);
+}
+.article .footnotes {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: 0.82em;
+  color: var(--color-ink-soft);
+}
+/* The "Footnotes" heading that GFM adds, shown as a small label. */
+.article .footnotes h2 {
+  margin-bottom: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+/* ── Figures and captions ──────────────────────────────────────────────────────────────── */
+/* A figure-like block gets more room than a paragraph. Margins between grid items do not
+ * collapse, so the room is one margin above the block and one above whatever follows it. */
+.article > :where(figure, .scrolly, .code-block, .table-scroll, .note),
+.article > :where(figure, .scrolly, .code-block, .table-scroll, .note, .cell-source) + * {
+  margin-top: calc(var(--flow) * 1.5);
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* An image inside a sentence is as tall as the text around it. */
+.article :where(p, li) > img {
+  display: inline;
+  width: auto;
+  height: 1.1em;
+  vertical-align: -0.18em;
+}
+figcaption {
+  margin-top: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--color-ink-faint);
+}
+/* A caption under a wide figure still starts at the text column's width. */
+:where([data-width="wide"], [data-width="page"], [data-width="full"]) > figcaption {
+  max-width: var(--measure-text);
+}
+[data-width="full"] > figcaption {
+  padding-inline: var(--gutter);
+}
+
+/* ── Margin notes: <Aside> ─────────────────────────────────────────────────────────────── */
+.margin-note {
+  padding: 0.6em 0 0.6em 1em;
+  border-left: 2px solid var(--color-rule);
+  font-size: 0.8em;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+
+/* With room beside the text column, the note moves into the right margin. It takes a grid row
+ * of no height and its body hangs down from it, level with the block that follows. */
+@media (min-width: 76rem) {
+  .article > .margin-note {
+    grid-column: text-end / page-end;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .article > .margin-note > .margin-note-body {
+    width: 13.5rem;
+    margin-left: 2.25rem;
+    padding-top: calc(var(--flow) / 0.8 + 0.3em);
+  }
+  .article > .margin-note > .margin-note-body::before {
+    content: "";
+    display: block;
+    width: 1.5rem;
+    margin-bottom: 0.5em;
+    border-top: 2px solid var(--color-accent);
+  }
+  /* The note's empty row must not add a second gap before the next block. */
+  .article > .margin-note + * {
+    margin-top: var(--flow);
+  }
+}
+
+/* ── <Note> ────────────────────────────────────────────────────────────────────────────── */
+.note {
+  padding: 1rem 1.25rem 1.1rem;
+  background: var(--color-tint);
+  border-top: 2px solid var(--color-ink);
+  font-size: 0.86em;
+}
+.note > * + * {
+  margin-top: 0.7em;
+}
+.note-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+/* ── <PullQuote> ───────────────────────────────────────────────────────────────────────── */
+.pull-quote {
+  padding-block: 1.6rem;
+  border-block: 1px solid var(--color-ink);
+}
+.pull-quote blockquote {
+  padding: 0;
+  border: 0;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.pull-quote figcaption {
+  margin-top: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Code ──────────────────────────────────────────────────────────────────────────────── */
+/* `inline code`. Plex Mono looks larger than Cormorant at the same size, hence the scale. */
+.article :not(pre) > code {
+  padding: 0.12em 0.32em;
+  background: var(--color-tint);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+}
+
+.code-block {
+  position: relative;
+  background: var(--color-tint);
+  border: 1px solid var(--color-rule);
+  border-radius: 3px;
+}
+.code-title {
+  padding: 0.5rem 1.1rem;
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-faint);
+}
+.code-block pre {
+  margin: 0;
+  padding: 0.9rem 0;
+  overflow-x: auto;
+  /* Shiki writes its theme background inline; the frame around it supplies the colour. */
+  background: none !important;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+.code-block code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+.code-block .line {
+  display: inline-block;
+  width: 100%;
+  padding-inline: 1.1rem;
+}
+/* ```ts {2,4} */
+.code-block .line.highlighted {
+  background: var(--color-accent-tint);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+/* ```md wrap */
+.code-block pre[data-wrap] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code-block pre[data-wrap] code {
+  width: auto;
+}
+/* `inline code` inside a Markdown sample */
+.code-block .markdown-inline-code {
+  background: #e3edf5;
+}
+
+.code-copy {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+/* Shown when the block is hovered or holds keyboard focus; always shown on touch screens. */
+.code-block:hover .code-copy,
+.code-block:focus-within .code-copy {
+  opacity: 1;
+}
+@media (hover: none) {
+  .code-copy {
+    opacity: 1;
+  }
+}
+.code-copy:hover {
+  color: var(--color-accent);
+  border-color: currentColor;
+}
+
+/* ── Math (KaTeX) ──────────────────────────────────────────────────────────────────────── */
+/* KaTeX enlarges math to match Times; Cormorant's letters are smaller, so undo most of that. */
+.katex {
+  font-size: 1em;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25em;
+}

@@ -1,0 +1,17 @@
+/* Tailwind. `source(none)` turns off its search of the whole project for class names; the
+   @source lines at the bottom name the folders it reads. */
+@import "tailwindcss" source(none);
+
+/* In a layer, so that prose.css can adjust the size of math. */
+@import "katex/dist/katex.min.css" layer(base);
+
+/* Our own styles go in Tailwind's "components" layer, so a utility class written on an element
+   (in MDX or TSX) always wins over them. */
+@import "../src/styles/theme.css";
+@import "../src/styles/layout.css" layer(components);
+@import "../src/styles/prose.css" layer(components);
+@import "../src/styles/notebook.css" layer(components);
+
+@source "../app";
+@source "../src";
+@source "../content";

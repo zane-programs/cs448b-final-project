@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" preserveAspectRatio="none">
+  <!-- The ornament behind a floral drop cap (frontmatter `dropCap: true`): a square of
+       scrollwork in one flat tint of the accent colour, in the manner of a printer's
+       ornamented initial. The letter is set over it in ink. `preserveAspectRatio="none"` lets
+       the square stretch to the letter's box, which is wider for a W than for an I.
+
+       Only one scroll is drawn (#scroll). An eighth of the square is that scroll; mirroring it
+       across the diagonal gives a quarter, and turning the quarter four times about the centre
+       gives the square. The opacity is set once on the outer group, so shapes that overlap do
+       not darken each other and the whole ornament stays a single tone. -->
+  <defs>
+    <!-- a leaf with a curled tip, growing from (0,0) towards +x -->
+    <path id="leaf" d="M0 0C1.500-5.500 8.500-8 14.500-4.500C11.500-4.200 9.800-2.600 9.200-.300C7 3 2.500 3 0 0Z"/>
+
+    <g id="scroll">
+      <!-- the stem: from the middle of the top edge, out to the corner, curling into a spiral -->
+      <path d="M60 27C49 27 36 31 27 24C19 17.500 22 6.500 32 6C41 5.600 45.500 15 39.500 19.500C35 22.800 29.500 19 31.500 15"
+            fill="none" stroke="#8c1515" stroke-width="3.200" stroke-linecap="round"/>
+      <circle cx="32.300" cy="14.300" r="2.900"/>
+      <!-- leaves along the stem -->
+      <use href="#leaf" transform="translate(27 24) rotate(158) scale(.95)"/>
+      <use href="#leaf" transform="translate(23 14) rotate(-128) scale(.8)"/>
+      <use href="#leaf" transform="translate(37 6.800) rotate(-22) scale(.72)"/>
+      <use href="#leaf" transform="translate(41 27.500) rotate(52) scale(1 -1) scale(.95)"/>
+      <use href="#leaf" transform="translate(50 27.200) rotate(-62) scale(.85)"/>
+      <use href="#leaf" transform="translate(52 27) rotate(118) scale(1 -1) scale(.7)"/>
+      <!-- a bud on the middle of the edge -->
+      <path d="M60 4C63.500 9 63.500 14 60 19C56.500 14 56.500 9 60 4Z"/>
+      <use href="#leaf" transform="translate(60 21) rotate(-140) scale(.7)"/>
+      <use href="#leaf" transform="translate(60 21) rotate(-40) scale(1 -1) scale(.7)"/>
+    </g>
+
+    <g id="quarter">
+      <use href="#scroll"/>
+      <use href="#scroll" transform="matrix(0 1 1 0 0 0)"/>
+      <!-- a pair of long leaves growing from the centre towards the corner, and a sprig beside
+           each, to fill the space inside the ring of scrolls -->
+      <use href="#leaf" transform="translate(57 57) rotate(-135) scale(1.750)"/>
+      <use href="#leaf" transform="translate(57 57) rotate(-135) scale(1 -1) scale(1.750)"/>
+      <use href="#leaf" transform="translate(60 47) rotate(-112) scale(.9)"/>
+      <use href="#leaf" transform="translate(47 60) rotate(-158) scale(1 -1) scale(.9)"/>
+      <!-- three leaves fanning into the corner -->
+      <use href="#leaf" transform="translate(15 15) rotate(-135) scale(.95)"/>
+      <use href="#leaf" transform="translate(15 15) rotate(-135) scale(1 -1) scale(.95)"/>
+      <circle cx="14" cy="14" r="2.600"/>
+    </g>
+  </defs>
+
+  <g fill="#8c1515" opacity=".3">
+    <use href="#quarter"/>
+    <use href="#quarter" transform="rotate(90 60 60)"/>
+    <use href="#quarter" transform="rotate(180 60 60)"/>
+    <use href="#quarter" transform="rotate(270 60 60)"/>
+    <circle cx="60" cy="60" r="5"/>
+  </g>
+</svg>
