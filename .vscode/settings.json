@@ -1,0 +1,25 @@
+{
+  // Use the project's TypeScript, not the one bundled with VS Code.
+  "typescript.tsdk": "node_modules/typescript/lib",
+
+  // MDX: this project's own language server (mdx/editor/) replaces the stock one. It is started
+  // by the local "MDX TypeScript (workspace)" extension; see docs/AUTHORING.md, "Editor setup".
+  "mdx.server.enable": false,
+  "zaneMdx.server": "mdx/editor/language-server.mjs",
+  "files.associations": {
+    "*.mdx": "mdx-typescript",
+    "*.css": "tailwindcss"
+  },
+
+  // Tailwind class completion inside MDX files.
+  "tailwindCSS.includeLanguages": {
+    "mdx-typescript": "mdx"
+  },
+
+  "editor.defaultFormatter": "biomejs.biome",
+  "[mdx-typescript]": {
+    // Biome does not format MDX; leave the article's text as written.
+    "editor.formatOnSave": false,
+    "editor.wordWrap": "on"
+  }
+}

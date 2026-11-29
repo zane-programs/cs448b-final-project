@@ -1,0 +1,4 @@
+{
+  "scopeName": "source.mdx.typescript",
+  "patterns": [{ "include": "source.mdx" }]
+}

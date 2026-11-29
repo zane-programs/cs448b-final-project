@@ -1,0 +1,36 @@
+{
+  "name": "mdx-typescript",
+  "displayName": "MDX TypeScript (workspace)",
+  "description": "Use this repository's TypeScript-aware MDX language server.",
+  "publisher": "zane-local",
+  "version": "0.1.2",
+  "private": true,
+  "engines": { "vscode": "^1.90.0" },
+  "main": "./extension.cjs",
+  "activationEvents": ["onLanguage:mdx", "onLanguage:mdx-typescript"],
+  "extensionDependencies": ["unifiedjs.vscode-mdx"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false } },
+  "contributes": {
+    "languages": [
+      { "id": "mdx-typescript", "aliases": ["MDX (TypeScript)"] }
+    ],
+    "grammars": [
+      {
+        "language": "mdx-typescript",
+        "scopeName": "source.mdx.typescript",
+        "path": "./syntaxes/mdx-typescript.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "MDX TypeScript",
+      "properties": {
+        "zaneMdx.server": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Workspace-relative language server path. Empty disables this extension for the workspace."
+        }
+      }
+    }
+  }
+}
