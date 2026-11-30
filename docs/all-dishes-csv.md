@@ -48,31 +48,29 @@ Three different cell values must not be confused:
 
 ## Reading it in the article
 
-The compressed copy is fetched and unpacked in the browser (`DecompressionStream` is in every
-current browser), then parsed as CSV. The two small functions keep `__ZMD` apart from false and
-from an empty list:
+The loader is written: `content/article/data.ts` exports `dishes`, a dataset that fetches the
+compressed copy, unpacks it in the browser (`DecompressionStream` is in every current browser)
+and parses it into typed rows (`Dish`). **In those rows `__ZMD` has become `undefined`**: a
+yes/no column is `true`, `false` or `undefined`, and a list column is an array or `undefined`.
 
-```js
-const MISSING = "__ZMD";
-// true / false / undefined (undefined = no value is available)
-const flag = (cell) => (cell === MISSING ? undefined : cell === "true");
-// an array / undefined
-const list = (cell) => (cell === MISSING ? undefined : JSON.parse(cell));
+```mdx
+import { dishes, vegetarian } from "./data"
 
-export const dishes = defineDataset(async ({ signal }) => {
-  const response = await fetch("/data/all_dishes.csv.gz", { signal });
-  const unpacked = response.body.pipeThrough(new DecompressionStream("gzip"));
-  const text = await new Response(unpacked).text();
-  return d3.csvParse(text, (row) => ({
-    ...row,
-    date: d3.utcParse("%Y-%m-%d")(row.date),
-    ingredients: list(row.ingredients),
-    labeled_veg: flag(row.labeled_veg),
-    inferred_veg: flag(row.inferred_veg),
-    // ...the other label, inferred and list columns the same way
-  }));
-});
+<D3 alt="…" height={400}>
+{async (d3, { signal }) => {
+  const rows = (await dishes.load(signal)).filter((d) => d.service_trusted)
+  // Leave out rows with no value before counting either "yes" or "no".
+  const known = rows.filter((d) => d.inferred_pork !== undefined)
+  // …
+}}
+</D3>
 ```
+
+`vegetarian(dish)` in the same file is the hall's published label where there is one and the
+inferred value otherwise. Mixing the two has a cost: a source that publishes "not vegetarian"
+for station items (the official site) and one that publishes nothing for them (Stanfood) then
+give different shares for the same menu. The test figure in `content/article/index.mdx` shows
+that step in September 2026.
 
 ## The columns, in order
 

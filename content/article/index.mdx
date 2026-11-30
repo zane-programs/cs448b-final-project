@@ -6,25 +6,128 @@ date: 2026-12-10
 dropCap: false
 ---
 
+import { dishes, vegetarian } from "./data"
+
 This is the real article, and it is a stub. Replace this text with your writing. How to
 write, add cells and import components is in `docs/AUTHORING.md`, and a page that uses every
 feature of the template is at [/example/](/example/).
 
 <D3
-  alt="Placeholder figure: one horizontal line across an empty frame."
-  caption="A placeholder cell. Replace it."
-  height={120}
+  alt="Test line chart, one point per month from May 2022 to November 2026. The vegetarian share of listed dishes runs between about 70 and 80 percent and the meat share between about 20 and 30 percent; each is 100 percent minus the other. A shaded band marks the time up to late March 2024, when the data covers Arrillaga only. In September 2026, where the data switches to the official menu site, the vegetarian line steps down to about 68 percent."
+  caption="Test figure. The share of listed dishes that are vegetarian (blue) and that are not (red), by month, all halls and meals together. Shaded: the period in which the data covers Arrillaga only."
+  height={400}
 >
-{(d3, { width, height }) => {
-  const svg = d3.create("svg").attr("viewBox", [0, 0, width, height])
+{async (d3, { width, height, signal }) => {
+  const BLUE = "#2a6fbb" // vegetarian
+  const RED = "#c8372d" // meat
+  const chartHeight = height - 40 // the line of text under the chart takes the rest
+  const margin = { top: 12, right: 84, bottom: 24, left: 40 }
 
-  svg.append("line")
-    .attr("x1", 0)
-    .attr("x2", width)
-    .attr("y1", height / 2)
-    .attr("y2", height / 2)
-    .attr("stroke", "var(--color-mark)")
+  // Listings on meals the pipeline trusts were served. A listing with no vegetarian value
+  // (`undefined`, `__ZMD` in the file) is left out of both shares, never counted as meat.
+  const trusted = (await dishes.load(signal)).filter((d) => d.service_trusted)
+  const known = trusted.filter((d) => vegetarian(d) !== undefined)
 
-  return svg.node()
+  // One point per month, drawn at the middle of the month. To bin by week, use d3.utcWeek.
+  const points = d3
+    .rollups(
+      known,
+      (rows) => d3.mean(rows, (d) => (vegetarian(d) ? 1 : 0)) ?? 0,
+      (d) => d3.utcMonth.floor(d.date),
+    )
+    .map(([month, veg]) => ({ date: d3.utcDay.offset(month, 14), veg, meat: 1 - veg }))
+  const last = points[points.length - 1]
+
+  // The data covers Arrillaga only until the first day another hall has a listing.
+  const [firstDay, lastDay] = d3.extent(trusted, (d) => d.date)
+  const otherHallsFrom = d3.min(trusted, (d) => (d.dining_hall === "Arrillaga" ? undefined : d.date))
+  if (!firstDay || !lastDay || !last) return null
+
+  const x = d3.scaleUtc([firstDay, lastDay], [margin.left, width - margin.right])
+  const y = d3.scaleLinear([0, 1], [chartHeight - margin.bottom, margin.top])
+
+  const root = d3.create("div")
+  const svg = root.append("svg").attr("viewBox", [0, 0, width, chartHeight])
+
+  // The Arrillaga-only period: a tinted band, a dashed line where it ends, and a label.
+  if (otherHallsFrom) {
+    svg.append("rect")
+      .attr("x", x(firstDay))
+      .attr("y", margin.top)
+      .attr("width", x(otherHallsFrom) - x(firstDay))
+      .attr("height", y(0) - margin.top)
+      .attr("fill", "var(--color-tint)")
+    svg.append("line")
+      .attr("x1", x(otherHallsFrom))
+      .attr("x2", x(otherHallsFrom))
+      .attr("y1", margin.top)
+      .attr("y2", y(0))
+      .attr("stroke", "var(--color-ink-faint)")
+      .attr("stroke-dasharray", "3 3")
+    svg.append("text")
+      .attr("x", x(firstDay) + 6)
+      .attr("y", y(0.5))
+      .attr("font-size", 12)
+      .attr("fill", "var(--color-ink-soft)")
+      .selectAll("tspan")
+      .data(["Arrillaga", "only"])
+      .join("tspan")
+      .attr("x", x(firstDay) + 6)
+      .attr("dy", (word, i) => (i === 0 ? 0 : "1.2em"))
+      .text((word) => word)
+  }
+
+  // Axes: years along the bottom, percent up the side with a faint line at each tick.
+  svg.append("g")
+    .attr("transform", `translate(0,${y(0)})`)
+    .call(d3.axisBottom(x).ticks(d3.utcYear).tickSizeOuter(0))
+  svg.append("g")
+    .attr("transform", `translate(${margin.left},0)`)
+    .call(d3.axisLeft(y).ticks(5, "%").tickSize(margin.left + margin.right - width))
+    .call((axis) => axis.select(".domain").remove())
+    .call((axis) => axis.selectAll(".tick line").attr("stroke", "var(--color-rule)"))
+
+  // The two lines, each named at its right-hand end so that colour is not the only cue.
+  const series = [
+    { name: "vegetarian", color: BLUE, key: "veg" },
+    { name: "meat", color: RED, key: "meat" },
+  ] as const
+  for (const { name, color, key } of series) {
+    svg.append("path")
+      .attr("d", d3.line()(points.map((d) => [x(d.date), y(d[key])])))
+      .attr("fill", "none")
+      .attr("stroke", color)
+      .attr("stroke-width", 2)
+      .attr("stroke-linejoin", "round")
+    svg.append("text")
+      .attr("x", x(last.date) + 6)
+      .attr("y", y(last[key]))
+      .attr("dy", "0.32em")
+      .attr("font-size", 12)
+      .attr("fill", "var(--color-ink)")
+      .text(name)
+  }
+
+  // Say next to the chart how many listings were left out for having no value.
+  const count = d3.format(",")
+  root.append("p")
+    .attr("class", "mt-2 font-mono text-xs text-ink-faint")
+    .text(
+      `${count(known.length)} of ${count(trusted.length)} listings have a vegetarian value. ` +
+        `The other ${count(trusted.length - known.length)} are left out of both lines.`,
+    )
+
+  return root.node()
 }}
 </D3>
+
+<Note label="Test figure">
+  This is a first test of the path from `all_dishes.csv` to a cell, not a finding. Every dish a
+  hall listed for a meal counts once per day; the file has no field that separates entrées from
+  sides, so all dishes are in. A dish is vegetarian by the hall's published label where there is
+  one, and otherwise by this project's inferred value, which is a model's judgement. "Meat" here
+  means not vegetarian (meat, poultry, fish, shellfish, gelatin), so the two lines always add
+  up to 100%. The step in September 2026 is a change of source and not of menus: the official
+  menu site labels station items such as "Soup of the Day" and "Burger Bar" as not vegetarian,
+  while the source used before it gave them no label, so until then they were left out.
+</Note>

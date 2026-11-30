@@ -381,7 +381,8 @@ date. [all-dishes-csv.md](all-dishes-csv.md) is its reference. Read that before 
 that says `__ZMD` has no value (it is not false and not an empty list), list columns hold JSON
 text, and the `inferred_` columns are a model's judgement, not something the halls published.
 The article loads the compressed copy, `/data/all_dishes.csv.gz`, because the plain file is too
-large for the host; the same page has the few lines that fetch, unpack and parse it.
+large for the host. `content/article/data.ts` does that and exports the typed rows as `dishes`;
+there `__ZMD` has become `undefined`.
 
 ## React components
 
