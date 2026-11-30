@@ -1,0 +1,13 @@
+{
+  "pass": "dish_facts",
+  "version": "v1",
+  "run": 1,
+  "model": "claude-haiku-5-5",
+  "prompt": "diet/prompts/dish_facts.v1.md",
+  "prompt_sha256": "82ee4b31dab69470ce5e9c4ad00cc1fa7cfdb9fc0f3e9f047fd10ee11fd32034",
+  "repeat_of_run": null,
+  "items": 3329,
+  "batch_size": 25,
+  "batches": 134,
+  "made_on": "2026-11-30"
+}

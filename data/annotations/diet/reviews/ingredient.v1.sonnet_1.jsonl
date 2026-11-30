@@ -1,0 +1,2 @@
+{"term": "allergen free pie shell", "justification": "Allergen free means the shell is made without dairy and egg, so listing them as possible contents contradicts the term itself.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "chicken canola oil", "justification": "Canola oil is a plant oil and the term does not say it contains chicken fat; it is likely oil used for chicken, so poultry is only possible, not certain.", "is_ingredient": true, "contains": [], "may_contain": ["poultry"], "policy_class": null}

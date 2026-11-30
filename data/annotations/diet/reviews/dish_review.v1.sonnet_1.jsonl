@@ -1,0 +1,1 @@
+{"dish_key": "crispy corn tostada", "justification": "Lard (pork fat) appears only in one of two lists and is attributed to refried beans served on the tostada, so whether a given serving has it is unsettled; vegetarian and vegan should be cannot_tell, not a confident no.", "contains": ["pork"], "vegetarian": "cannot_tell", "vegan": "cannot_tell", "list_problem": "incomplete"}

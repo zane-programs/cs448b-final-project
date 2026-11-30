@@ -1,0 +1,13 @@
+{
+  "pass": "term_facts",
+  "version": "v1",
+  "run": 1,
+  "model": "claude-haiku-5-5",
+  "prompt": "diet/prompts/term_facts.v1.md",
+  "prompt_sha256": "a9c71c1bf00bb11893c26deb3cabbe4caf6b4622934ecbca7fa26741c9115424",
+  "repeat_of_run": null,
+  "items": 2784,
+  "batch_size": 40,
+  "batches": 70,
+  "made_on": "2026-11-30"
+}
