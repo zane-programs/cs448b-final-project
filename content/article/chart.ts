@@ -37,8 +37,10 @@ export function bins(days: number) {
   return { bin: d3.utcDay, name: "day", label: d3.utcFormat("%a %-d %b %Y") };
 }
 
-export function chart(className = "") {
-  return d3.create("div").attr("class", `chart ${className}`.trim()) as Root;
+export function chart(title: string, className = "") {
+  const root = d3.create("div").attr("class", `chart ${className}`.trim()) as Root;
+  root.append("h2").attr("class", "chart-title").text(title);
+  return root;
 }
 
 export function empty(text: string, height: number) {

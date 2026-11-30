@@ -78,8 +78,9 @@ incididunt ut labore et dolore magna aliqua.
   const x = d3.scaleUtc([v.start, v.end], [margin.left, width - margin.right])
   const y = d3.scaleLinear([0, 1], [chartHeight - margin.bottom, margin.top])
 
-  const root = chart()
-  const svg = root.append("svg").attr("viewBox", [0, 0, width, chartHeight]).attr("aria-hidden", "true")
+  const root = chart("Vegetarian versus meat")
+  const plot = root.append("div").attr("class", "chart")
+  const svg = plot.append("svg").attr("viewBox", [0, 0, width, chartHeight]).attr("aria-hidden", "true")
 
   if (arrillagaFrom && bandStart < bandEnd) {
     const bandWidth = x(bandEnd) - x(bandStart)
@@ -193,7 +194,7 @@ incididunt ut labore et dolore magna aliqua.
   const marker = svg.append("g").attr("display", "none")
   marker.append("line").attr("y1", margin.top).attr("y2", y(0)).attr("stroke", "var(--color-ink-soft)")
   const dots = marker.selectAll("circle").data(series).join("circle").attr("r", 4).attr("fill", (d) => d.color).attr("stroke", "var(--color-paper)").attr("stroke-width", 1.5)
-  const tip = tooltip(root)
+  const tip = tooltip(plot)
 
   brushPeriod(svg, x, [[margin.left, margin.top], [width - margin.right, y(0)]], period)
     .on("pointermove", (event) => {
@@ -212,7 +213,7 @@ incididunt ut labore et dolore magna aliqua.
       marker.attr("display", "none")
       tip.hide()
     })
-  resetChip(root, period, margin.top + 6, margin.right + 6)
+  resetChip(plot, period, margin.top + 6, margin.right + 6)
 
   const leftOut = v.shown.filter((d) => isVeg(d) === undefined).length
   if (leftOut > 0) {
@@ -288,7 +289,7 @@ aliquip ex ea commodo consequat.
   const x = d3.scaleUtc([v.start, v.end], [0, sparkWidth]).clamp(true)
   const y = d3.scaleLinear([0, d3.max(rows, (row) => d3.max(row.points, (d) => d.share)) || 1], [sparkHeight, 2])
 
-  const root = chart("ranks").style("--rank-name", `${nameWidth}px`)
+  const root = chart("The most common ingredients", "ranks").style("--rank-name", `${nameWidth}px`)
   const tip = tooltip(root)
   const lines = root.selectAll("div.rank").data(rows).join("div").attr("class", "rank")
   lines.append("span").attr("class", "rank-image").each(function (row) {
@@ -464,7 +465,7 @@ quia consequuntur magni dolores.
       .attr("y2", y(0))
   }
 
-  const root = chart()
+  const root = chart("When tags and ingredients disagree")
   const heading = root.append("div").attr("class", "claim-heading")
   root.append("div")
     .attr("class", "chart-legend")
@@ -473,7 +474,8 @@ quia consequuntur magni dolores.
     .join("span")
     .style("--swatch", ([, mix]) => `color-mix(in srgb, var(--color-accent) ${mix}%, var(--color-paper))`)
     .text(([name]) => name)
-  const detail = root.append("svg").attr("viewBox", [0, 0, width, detailHeight]).attr("aria-hidden", "true")
+  const plot = root.append("div").attr("class", "chart")
+  const detail = plot.append("svg").attr("viewBox", [0, 0, width, detailHeight]).attr("aria-hidden", "true")
   const tip = tooltip(root)
 
   const shared = d3.scaleLinear([0, d3.max(rows, (row) => d3.max(row.points, (d) => d.rate)) || 0.01], [stripHeight, 3])
@@ -559,7 +561,7 @@ quia consequuntur magni dolores.
   }
   show()
   invalidation.then(claim.subscribe(show))
-  resetChip(root, period, 34, right + 6)
+  resetChip(plot, period, 14, right + 6)
 
   return root.node()
 }}
@@ -600,7 +602,7 @@ fugiat nulla pariatur.
   const room = (pile: (typeof piles)[number]) => (pile.items.length * Math.PI * (radius * 0.82) ** 2) / 0.84 / boxWidth(pile) + radius * 3
   const rowHeight = Math.max(96, d3.max(even ? piles : piles.filter((pile) => pile.key !== "alcohol"), room) ?? 0)
 
-  const root = chart("piles").style("--pile-columns", columns)
+  const root = chart("What hides under each label", "piles").style("--pile-columns", columns)
   const tip = tooltip(root)
   const cells = root.selectAll("div.pile")
     .data(piles)
@@ -711,7 +713,7 @@ doloremque laudantium.
   const most = d3.max(table, (row) => d3.max(DIETS, ({ key }) => row[key])) ?? 1
   const shade = d3.scaleLinear<string>([0, most], ["#f6f5f2", "#9d9993"])
 
-  const root = chart()
+  const root = chart("What you can eat, hall by hall")
   const tip = tooltip(root)
   const grid = root.append("table").attr("class", "options-table")
   const head = grid.append("thead").append("tr")
