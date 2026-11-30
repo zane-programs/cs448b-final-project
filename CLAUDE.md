@@ -44,6 +44,11 @@ is the reference for how the pieces behave; read it before changing them.
   or charts (rule 1 above still holds).
 - `data/`: the pipeline's tracked inputs (`sources/`, `collected/`, `annotations/`); see
   `data/README.md`. `public/data/` and `src/data/data-types.ts` are written by the build.
+- `public/data/all_dishes.csv`: every dish listing in one file; `docs/all-dishes-csv.md` is its
+  reference. **A cell reading `__ZMD` means "no value is available for this row".** Never treat
+  it as false, zero, null-meaning-no or an empty list, in the pipeline or in the article's code:
+  leave such rows out of both the "yes" and the "no" count, and say so where it shows.
+  `labeled_` columns hold only what a source published; `inferred_` columns are model judgements.
 
 ## Commands
 

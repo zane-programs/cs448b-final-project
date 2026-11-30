@@ -7,12 +7,13 @@ This folder turns raw copies of Stanford dining-hall menus into a small set of t
 | shortcut | what it runs | what it does |
 |---|---|---|
 | `just data-sync` | `uv run tools/pipeline/sync_sources.py` | Copies the raw files the build reads from the laptop's collector folder into `data/sources/` (`--check` only reports) |
-| `just data-build` | `uv run tools/pipeline/build.py` | Runs every stage and writes the tables to `data/build/` |
+| `just data-build` | `uv run tools/pipeline/build.py` | Runs every stage and writes the tables to `data/build/` and the article's files to `public/data/` |
 | `just data-build --from 3` | `uv run tools/pipeline/build.py --from 3` | Starts at stage 3, reusing the files earlier stages wrote (`--to N` stops after stage N) |
 | `just data-test` | `uv run pytest tools/pipeline/tests tools/pipeline/annotate`, then the collector's tests | Runs the tests on the small synthetic data tree in `tests/fixtures/`; needs no raw data |
 | `just data-compare` | `uv run tools/pipeline/checks/compare_to_old.py` | Compares the tables with the previous pipeline's table and writes `data/build/checks/compare_to_old.md`. Needs that pipeline's tables, which are not in the repository: `DINING_OLD_PIPELINE_DIR`, default `~/stanford-dining-data-exploration/data/unified` |
 | `just data-export` | `uv run tools/pipeline/export.py` | Rewrites the article's files (`public/data/`, `src/data/data-types.ts`) from `data/build/` (stage 6 alone) |
-| `just data-check` | `uv run tools/pipeline/build.py --check` | Builds the article's files in memory and fails if the committed ones differ (a hand edit, or a stale export) |
+| `just data-check` | `uv run tools/pipeline/build.py --check` | Builds the article's files in memory, `all_dishes.csv` included, and fails if the committed ones differ (a hand edit, or a stale export) |
+| `just data-dishes-report` | `uv run tools/pipeline/checks/all_dishes_report.py` | Reads `public/data/all_dishes.csv` back and writes `data/build/checks/all_dishes.md`: missing values by source, labels against inferred values, and the checks that must hold in every row |
 | `just data-agreement` | `uv run tools/pipeline/checks/stanfood_agreement.py` | Compares Stanfood with the official menus of the same services and writes `data/build/checks/stanfood_agreement.md` |
 | `just eda 02_coverage.py` | `uv run tools/eda/02_coverage.py` | Runs one analysis script against the built tables (see [Analysis scripts](#analysis-scripts-eda)) |
 
@@ -51,6 +52,7 @@ Each stage is one file that reads top to bottom and writes named tables. Stages 
 | 5 | `annotations.py` | `data/annotations/`, stages 2 to 4 | `5_annotations.parquet`: the labels of every active annotation variable (none yet). `5_annotation_eval.json`: how much of the menu each variable labels, by which method, and how well against its gold set |
 | 5b | `diet.py` | stages 1, 2, 4 and `data/annotations/diet/` | `5_diet_lists.parquet`, `5_diet_dishes.parquet`, `5_diet_offerings.parquet`: vegetarian and vegan labels with the evidence behind each (see [Diet labels](#diet-labels-stage-5b) below) |
 | 6 | `export.py` | everything above, `tables/*.sql` | the article's files: `public/data/<table>.json`, `public/data/catalog.json` and `src/data/data-types.ts` |
+| 7 | `all_dishes.py` | everything above, `data/annotations/diet/term_facts.v1.csv` and `dish_facts.v1.csv` | `public/data/all_dishes.csv`: every dish listing in one flat file, with published labels and inferred facts (see [Dish facts](#dish-facts-stage-7) below; the file's reference is [`docs/all-dishes-csv.md`](../../docs/all-dishes-csv.md)) |
 
 After each stage the written file is compared with `reference/schema.csv`, the one place where every column's name, type, provenance class and description live.
 
@@ -108,7 +110,7 @@ The build stops with a message on anything it does not expect: an unknown hall o
 
 `diet.py` labels every offering vegetarian and vegan as `yes`, `no`, `varies` or `unknown`, and says what each label rests on. The judgements live in tables anyone can open, under [`data/annotations/diet/`](../../data/annotations/diet/); the build only reads them, and never calls a model or uses the network.
 
-- **Ingredient terms.** Each published ingredient list is split into leaf terms (a bracket of two or more parts is a sub-list; one part is a qualifier, so `mayonnaise (vegan)` stays one term). Each term is looked up by its whole name in a flattened copy of the Open Food Facts taxonomy (`seed/off_terms.csv`), which settles about a third of the terms and three quarters of all mentions. The rest are classified once, by a model or a person, in `ingredient_terms.v1.csv`: which of 11 animal-source categories (`categories.csv`) a term contains or may contain.
+- **Ingredient terms.** Each published ingredient list is split into leaf terms (a bracket of two or more parts is a sub-list; one part is a qualifier, so `mayonnaise (vegan)` stays one term). Since 2026-11-30 the allergen notes and halal marks the official site writes inside its lists (`cheese (milk)`, `[halal] beef`) are removed from the terms, and a bracket of several parts that begins "contains" keeps the item's own name. Each term is looked up by its whole name in a flattened copy of the Open Food Facts taxonomy (`seed/off_terms.csv`), which settles about a third of the terms and three quarters of all mentions. The rest are classified once, by a model or a person, in `ingredient_terms.v1.csv`: which of 11 animal-source categories (`categories.csv`) a term contains or may contain.
 - **The label of a list** follows from its terms: any meat category makes it not vegetarian; dairy or egg makes it not vegan; an unclassified term or a "may contain" leaves it `unknown`. Conventions such as "cheese counts as vegetarian" are rows of `policy.csv`; changing one changes the labels on the next build.
 - **The label of an offering** comes from its own list, else from all the lists ever published for that dish name (`varies` if they disagree, unless the offering's allergen codes rule some out), and allergen codes can only ever make it `no`. Then, in order: the owner's decision (`owner_decisions.csv`), the lists, a reviewer's verdict on the dish (`dish_review.v1.csv`, written blind to the published tags; where it opposes the lists the more restrictive label wins), and last the published tag. `final_vegetarian_basis` and `final_vegan_basis` name the rule that decided.
 - **Outputs**: `5_diet_lists`, `5_diet_dishes`, `5_diet_offerings` (columns in `reference/schema.csv`; on the `menu` view), `data/build/diet_terms.csv` (every term in use, what it contains and who said so), `data/build/worklists/` (what is still to annotate) and `data/build/conflicts_for_owner.csv` (one row per dish, variable and conflict).
@@ -133,3 +135,34 @@ These are explicit commands, never run by the build. Each prints what to do next
 | 9 | `just diet-checks --draw-gold`, then `just label-dishes` and `just label-conflicts` | `uv run tools/pipeline/checks/diet_checks.py --draw-gold` | Appends the remaining dish strata to the reference sample for the owner to label blind (only once both worklists are empty), then the owner rules on `conflicts_for_owner.csv`; decisions land in `owner_decisions.csv` and win on the next build |
 
 Nothing under `data/annotations/diet/gold/` (the reference sample and its labels) is ever put into a worklist, a batch or a prompt; a test checks it.
+
+## Dish facts (stage 7)
+
+`all_dishes.py` writes `public/data/all_dishes.csv`: every dish listing in one flat file, with what the source published (`labeled_` columns) beside what this project inferred (`inferred_` columns). [`docs/all-dishes-csv.md`](../../docs/all-dishes-csv.md) is the file's reference: every column, the missing-data marker `__ZMD`, and the rule behind each inferred value. This section is about how the judgements behind it were made.
+
+The stage calls no model. It reads two more tables in `data/annotations/diet/`, made the same way as the diet tables above:
+
+| table | one row per | columns |
+|---|---|---|
+| `term_facts.v1.csv` | ingredient term | `canonical` (its normalized, singular name: what the `ingredients` column shows), `alcohol`, `root`, `gluten` (`yes` / `no` / `maybe`), `allergens` |
+| `dish_facts.v1.csv` | dish | `pork`, `alcohol`, `root`, `gluten` (`yes` / `no` / `cannot_tell`), `allergens`: what the dish as served most plausibly contains, judged from its name and up to three of its published lists |
+
+Vegetarian, vegan, meat and animal products come from stage 5b. The two tables here add what 5b does not judge. A dish's published allergen codes and diet tags are never shown to a labeller of these two tables, so that an inferred value is not the published one repeated.
+
+### Three tiers of models
+
+Each table was filled in three steps, and every row says which model decided it (`method`) and why (`justification`):
+
+| step | model | what it does | command |
+|---|---|---|---|
+| 1. label | Claude Haiku 5.5, one run per batch (40 terms or 25 dishes), each with no memory of the others | Answers `prompts/term_facts.v1.md` or `prompts/dish_facts.v1.md` for every line of its batch | `just diet-batches term_facts`, the model calls, `just diet-ingest term_facts v1 1` (likewise `dish_facts`). The ingest refuses a whole batch on any fault, and the batch is asked again |
+| 2. red-team | Claude Sonnet 5.5, a few reviewers, each reading one part of a table from top to bottom | Looks for Haiku's mistakes and writes whole replacement lines to `reviews/<table>.v1.sonnet_N.jsonl` | `uv run tools/pipeline/annotate/make_review_parts.py term_facts v1 --parts 3`, the reviewers, then `just diet-review term_facts v1 <file> claude-sonnet-5-5` |
+| 3. final check | Claude Opus 5.5, one or two reviewers | Reads the built file for contradictions between columns, between labels and inferred values, and between spellings of one ingredient; writes corrections the same way (`reviews/*.opus_N.jsonl`) and a report | `just diet-review ... claude-opus-5-5` |
+
+A reviewer never edits a table. `apply_review.py` checks each correction with the ingest's rules, replaces the row, sets `method` to the reviewing model and records in `method_detail` which file made the change and what it replaced. A row made by a person is never replaced. `reviews/README.md` has what each step found.
+
+The same three steps were also run on the new rows of the two stage-5b tables (terms and dishes first seen after 2026-11-10).
+
+### When new menus arrive
+
+A build with new menus may meet an ingredient term or a dish that has no row yet. The stage still runs: an ingredient list with such a term is not usable until the term is labelled (its `ingredients` cell is `__ZMD`), and a dish without a row has `__ZMD` in the values that need one. The build prints how many are waiting and writes them to `data/build/worklists/term_facts.todo.jsonl` and `dish_facts.todo.jsonl`; steps 1 to 3 above fill them.

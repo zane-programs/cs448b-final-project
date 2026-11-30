@@ -11,6 +11,9 @@ refused on any failure:
   - every category, policy class and verdict is in the vocabulary; contains and may_contain do not
     overlap (a note that is not an ingredient may still name a category); a dish called vegetarian contains
     no meat category, and one called vegan contains no category at all;
+  - for term_facts and dish_facts: every fact is in its vocabulary (yes / no / maybe for a term,
+    yes / no / cannot_tell for a dish), the allergen codes are the ten known ones, and a
+    canonical name is lower case with single spaces;
   - the justification is present and at most 400 characters.
 A refused batch is re-run (delete its .out.jsonl and ask again); nothing in runs/ is edited by hand.
 
@@ -29,13 +32,18 @@ import hashlib
 import json
 import sys
 
-from pipeline import common, diet
+from pipeline import all_dishes, common, diet
 
+FILES = {**diet.FILES, **all_dishes.FILES}  # table: (file, columns, must exist)
 PASSES = {
     "ingredient": {"key": "term", "table": "ingredient_terms",
                    "keys": ["term", "justification", "is_ingredient", "contains", "may_contain", "policy_class"]},
     "dish_review": {"key": "dish_key", "table": "dish_review",
                     "keys": ["dish_key", "justification", "contains", "vegetarian", "vegan", "list_problem"]},
+    "term_facts": {"key": "term", "table": "term_facts",
+                   "keys": ["term", "justification", "canonical", "alcohol", "root", "gluten", "allergens"]},
+    "dish_facts": {"key": "dish_key", "table": "dish_facts",
+                   "keys": ["dish_key", "justification", "pork", "alcohol", "root", "gluten", "allergens"]},
 }
 MEAT = ["beef", "pork", "other_red_meat", "meat_unspecified", "poultry", "fish", "shellfish", "other_animal"]
 
@@ -54,6 +62,27 @@ def check_categories(line: dict, field: str) -> None:
         raise Refused(f"{field} repeats a category")
 
 
+def check_facts(pass_name: str, line: dict) -> None:
+    """The rules for a term_facts or dish_facts line (vocabularies in tools/pipeline/all_dishes.py)."""
+    values = all_dishes.TERM_VALUES if pass_name == "term_facts" else all_dishes.DISH_VALUES
+    for field in (all_dishes.FACTS if pass_name == "term_facts" else ["pork", *all_dishes.FACTS]):
+        if line[field] not in values:
+            raise Refused(f"{field} {line[field]!r} is not one of {values}")
+    codes = line["allergens"]
+    if not isinstance(codes, list) or not all(isinstance(code, str) for code in codes):
+        raise Refused("allergens is not a list of codes")
+    if outside := [code for code in codes if code not in all_dishes.ALLERGENS]:
+        raise Refused(f"allergens has codes outside the vocabulary: {outside}")
+    if len(set(codes)) != len(codes):
+        raise Refused("allergens repeats a code")
+    if pass_name == "term_facts":
+        name = line["canonical"]
+        if not isinstance(name, str) or name != " ".join(name.lower().split()):
+            raise Refused(f"canonical {name!r} is not lower case with single spaces")
+        if len(name) > 120:
+            raise Refused(f"canonical is {len(name)} characters (at most 120)")
+
+
 def check_line(pass_name: str, line: dict) -> None:
     """Raise Refused if one output line breaks a rule (its keys are already checked)."""
     text = line["justification"]
@@ -61,6 +90,9 @@ def check_line(pass_name: str, line: dict) -> None:
         raise Refused("justification is missing")
     if len(text) > 400:
         raise Refused(f"justification is {len(text)} characters (at most 400)")
+    if pass_name in ("term_facts", "dish_facts"):
+        check_facts(pass_name, line)
+        return
     check_categories(line, "contains")
     if pass_name == "ingredient":
         check_categories(line, "may_contain")
@@ -118,6 +150,10 @@ def table_row(pass_name: str, line: dict, method: str, detail: str, today: str) 
     categories = lambda values: ";".join(c for c in diet.CATEGORIES if c in values)  # noqa: E731
     common_part = {"method": method, "method_detail": detail, "justification": line["justification"],
                    "date": today, "reviewed_by": ""}
+    if pass_name in ("term_facts", "dish_facts"):
+        fields = ["term", "canonical", *all_dishes.FACTS] if pass_name == "term_facts" else ["dish_key", "pork", *all_dishes.FACTS]
+        return {**{field: line[field] for field in fields},
+                "allergens": ";".join(code for code in all_dishes.ALLERGENS if code in line["allergens"]), **common_part}
     if pass_name == "ingredient":
         return {"term": line["term"], "is_ingredient": "true" if line["is_ingredient"] else "false",
                 "contains": categories(line["contains"]), "may_contain": categories(line["may_contain"]),
@@ -142,7 +178,7 @@ def main(argv=None, today: str | None = None) -> int:
     if hashlib.sha256(prompt.read_bytes()).hexdigest() != run["prompt_sha256"]:
         common.fail(f"{prompt} changed after the batches were made; a changed prompt is a new version and a new run")
 
-    _, columns, _ = diet.FILES[spec["table"]]
+    _, columns, _ = FILES[spec["table"]]
     table_path = common.annotations_dir() / "diet" / f"{spec['table']}.{args.version}.csv"
     if not table_path.exists():
         common.write_text(table_path, ",".join(columns) + "\n")

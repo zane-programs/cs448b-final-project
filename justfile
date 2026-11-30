@@ -74,7 +74,7 @@ install-mdx-editor:
 data-sync *ARGS:
     uv run tools/pipeline/sync_sources.py {{ARGS}}
 
-# Build the unified dining tables into data/build/, and the article's files into public/data/
+# Build the unified dining tables into data/build/, and the article's files into public/data/ (incl. all_dishes.csv)
 [group('data')]
 data-build *ARGS:
     {{quiet}} uv run tools/pipeline/build.py {{ARGS}}
@@ -85,7 +85,7 @@ data-test:
     {{quiet}} uv run pytest tools/pipeline/tests tools/pipeline/annotate
     {{quiet}} uv run --with requests --with beautifulsoup4 python -m pytest tools/collector/tests
 
-# Fail if public/data/ or src/data/data-types.ts differ from what data/build/ produces
+# Fail if public/data/ (incl. all_dishes.csv) or src/data/data-types.ts differ from what data/build/ produces
 [group('data')]
 data-check:
     {{quiet}} uv run tools/pipeline/build.py --check
@@ -104,6 +104,11 @@ eda SCRIPT *ARGS:
 [group('data')]
 experiment SCRIPT *ARGS:
     {{quiet}} uv run tools/experiments/{{SCRIPT}} {{ARGS}}
+
+# What is in public/data/all_dishes.csv: missing values by source, labels against inferred values
+[group('data')]
+data-dishes-report:
+    {{quiet}} uv run tools/pipeline/checks/all_dishes_report.py
 
 # Stanfood against the official menus of the same services; writes data/build/checks/stanfood_agreement.md
 [group('data')]
@@ -137,6 +142,7 @@ diet-checks *ARGS:
     {{quiet}} uv run tools/pipeline/checks/diet_checks.py {{ARGS}}
 
 # Turn a diet worklist into batch files for a model pass: just diet-batches ingredient  (--repeat: the 10% second run)
+# PASS is ingredient, dish_review, term_facts or dish_facts
 [group('diet labels')]
 diet-batches PASS *FLAGS:
     uv run tools/pipeline/annotate/make_batches.py {{PASS}} {{FLAGS}}
@@ -145,6 +151,11 @@ diet-batches PASS *FLAGS:
 [group('diet labels')]
 diet-ingest PASS VERSION RUN:
     uv run tools/pipeline/annotate/ingest_model_output.py {{PASS}} {{VERSION}} {{RUN}}
+
+# Apply a reviewer model's corrections: just diet-review term_facts v1 term_facts.v1.sonnet_1.jsonl claude-sonnet-5-5
+[group('diet labels')]
+diet-review PASS VERSION FILE MODEL:
+    uv run tools/pipeline/annotate/apply_review.py {{PASS}} {{VERSION}} {{FILE}} --model {{MODEL}}
 
 # Download the pinned Open Food Facts taxonomies and rewrite the seed table (uses the network; done once)
 [group('diet labels')]

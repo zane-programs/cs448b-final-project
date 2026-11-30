@@ -65,10 +65,16 @@ def is_model(annotator: str) -> bool:
     return any(word in (annotator or "").lower() for word in MODEL_WORDS)
 
 
+# The prompts of the two passes the reference sample measures. The prompts of term_facts and
+# dish_facts (tools/pipeline/all_dishes.py) ask other questions (names, alcohol, roots, gluten,
+# allergens), have no reference sample, and so are not read here.
+MEASURED_PROMPTS = ["ingredient.v1.md", "dish_review.v1.md"]
+
+
 def prompt_quoted_terms() -> set[str]:
-    """Sampled terms and dish keys that some prompt names as a whole word (the model has seen them labelled)."""
-    text = " ".join(path.read_text(encoding="utf-8").lower()
-                    for path in sorted((common.annotations_dir() / "diet" / "prompts").glob("*.md")))
+    """Sampled terms and dish keys that a measured prompt names as a whole word (the model has seen them labelled)."""
+    text = " ".join((common.annotations_dir() / "diet" / "prompts" / name).read_text(encoding="utf-8").lower()
+                    for name in MEASURED_PROMPTS)
     keys = [item["term"] for item in read_jsonl(gold_dir() / "ingredient_sample.v1.jsonl")] + \
            [item["dish_key"] for item in read_jsonl(gold_dir() / "dish_sample.v1.jsonl")]
     return {key for key in keys if re.search(r"(?<![a-z])" + re.escape(key) + r"(?![a-z])", text)}

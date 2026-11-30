@@ -52,6 +52,21 @@ from pipeline import common
 # ---------------------------------------------------------------------------------------------
 OPENERS, CLOSERS = "([{", ")]}"
 LABEL = re.compile(r"^[^:()\[\]{}]{0,40}:")  # a leading label: "contains 2% or less of:", "filling:"
+# From autumn 2026 the official site writes allergen notes inside its ingredient lists:
+# "cheese (milk)", "tamari [ soy ]", "soy sauce (soy, wheat)", and marks meat "[halal]" or
+# "[non-halal]". A bracket that holds nothing but allergen names is such a note, not a sub-list
+# and not a qualifier, so it is removed and the item keeps its name ("soy sauce"). The halal marks
+# are removed from the term as well; all_dishes.py reads them from the list's text.
+ALLERGEN_NAME = r"(?:wheat|gluten|soy|milk|eggs?|fish|shellfish|sesame|tree ?nuts?|peanuts?|coconut)"
+ALLERGEN_NOTE = re.compile(rf"\s*[(\[{{]\s*{ALLERGEN_NAME}(?:\s*(?:,|&|and)\s*{ALLERGEN_NAME})*\s*[)\]}}]", re.I)
+HALAL_MARK = re.compile(r"[(\[{]\s*(non[- ]?halal|not halal|halal)\s*[)\]}]", re.I)
+# "vegetable soup base (contains mushroom, celery)": the bracket names some of what is in the item.
+CONTAINS_NOTE = re.compile(r"\s*[(\[{]\s*contains\b:?\s*([^()\[\]{}]*)[)\]}]", re.I)
+
+
+def without_notes(text: str) -> str:
+    """An ingredient string without its allergen notes and halal marks (see ALLERGEN_NOTE)."""
+    return HALAL_MARK.sub(" ", ALLERGEN_NOTE.sub("", text))
 
 
 def split_top(text: str) -> list[str]:
@@ -93,12 +108,23 @@ def leaf_terms(text: str) -> list[str]:
     'a, b (c, d), e (gluten-free)' gives ['a', 'c', 'd', 'e (gluten-free)']. A bracket holding two
     or more parts is a sub-ingredient list, so its item is judged by those parts and the head ('b')
     is dropped: "chicken seasoning (garlic, salt, onion)" is spices. A bracket with one part is a
-    qualifier and stays in the term: "mayonnaise (vegan)" is not mayonnaise.
+    qualifier and stays in the term: "mayonnaise (vegan)" is not mayonnaise. Allergen notes and
+    halal marks are removed first: 'soy sauce (soy, wheat), [halal] beef' gives ['soy sauce', 'beef'].
+    A bracket that begins "contains" and has several parts names some of the item's contents, not
+    all of them, so the item stays: 'soup base (contains celery, mushroom)' gives ['soup base',
+    'celery', 'mushroom'].
     """
     terms = []
-    for item in split_top(text):
+    for item in split_top(without_notes(text)):
         item = LABEL.sub("", item, count=1).strip().rstrip(". ")
         if not item:
+            continue
+        # A "contains" bracket of two or more parts would otherwise pass for a sub-list and the
+        # item's own name would be dropped. (With one part it is a qualifier and stays in the term.)
+        if noted := [contents for contents in CONTAINS_NOTE.findall(item) if len(split_top(contents)) >= 2]:
+            terms += leaf_terms(CONTAINS_NOTE.sub("", item))
+            for contents in noted:
+                terms += leaf_terms(contents)
             continue
         sublists = [parts for parts in map(split_top, bracket_contents(item)) if len(parts) >= 2]
         if sublists:

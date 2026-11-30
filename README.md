@@ -19,9 +19,14 @@ and two student apps' archives) into unified tables and the small JSON files the
 The raw inputs are tracked in `data/` so they can be inspected: start at
 [data/README.md](data/README.md) and [tools/pipeline/README.md](tools/pipeline/README.md).
 
+The whole menu history is also one flat file, `public/data/all_dishes.csv`: one row per dish,
+hall, meal and date, with what the halls labelled and what this project inferred from the
+ingredients. [docs/all-dishes-csv.md](docs/all-dishes-csv.md) describes every column and the
+marker `__ZMD`, which means "no value is available" and must never be read as false or zero.
+
 ```bash
 just data-sync    # copy new menus from the laptop's collector folder into data/sources/
-just data-build   # rebuild the tables (data/build/) and the article's files (public/data/)
+just data-build   # rebuild the tables (data/build/) and the article's files (public/data/, incl. all_dishes.csv)
 just data-test    # the pipeline's tests
 ```
 

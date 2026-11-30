@@ -47,6 +47,8 @@ import duckdb
 
 from pipeline import common
 
+# Files in public/data/ that stage 7 (all_dishes.py) writes and checks; this stage leaves them alone.
+STAGE_7_FILES = {"all_dishes.csv", "all_dishes.csv.gz"}
 # Stanfood serves its photos from this host. No exported string may contain it (§8.3).
 PHOTO_HOST = "convex.cloud"
 # One sentence per provenance class, for the site to show (§4.1).
@@ -384,9 +386,9 @@ def run(check: bool = False) -> None:
     previous = public / "catalog.json"
     if previous.exists():
         report_contract_changes(json.loads(previous.read_text(encoding="utf-8")), catalog)
-    # public/data/ holds the catalog and the files it lists, nothing else.
-    stale = sorted(path for path in public.glob("*") if path.is_file() and not path.name.startswith(".") and path not in outputs) \
-        if public.is_dir() else []
+    # public/data/ holds the catalog, the files it lists and stage 7's files, nothing else.
+    stale = sorted(path for path in public.glob("*") if path.is_file() and not path.name.startswith(".")
+                   and path not in outputs and path.name not in STAGE_7_FILES) if public.is_dir() else []
 
     if check:
         differences = [f"{shown(path)} is missing" for path in outputs if not path.exists()]

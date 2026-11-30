@@ -7,10 +7,11 @@ behind the article can be inspected. How the tables are built from it: `tools/pi
 |---|---|---|
 | `sources/` | The raw inputs, 57 MB: a copy of the files the pipeline's adapters open. Nothing in it has been edited. | `just data-sync` (`tools/pipeline/sync_sources.py`), from the laptop folder `~/stanford-dining-data-exploration` |
 | `collected/` | Menus fetched by this repository's own scripts: a GitHub Action's archive of 2026-11-10 and 11-11 (retired), and Stanfood days fetched by hand | `just collect-stanfood`; the Action's files are fixed (`tools/collector/README.md`) |
-| `annotations/` | Human and model judgments the pipeline applies, mostly the vegetarian and vegan labels, with every prompt, batch and reply behind them | the annotation steps in `tools/pipeline/README.md` |
+| `annotations/` | Human and model judgments the pipeline applies: the vegetarian and vegan labels, and the facts behind the `inferred_` columns of `all_dishes.csv` (each ingredient's normalized name, alcohol, root vegetables, gluten, allergens), with every prompt, batch, reply and reviewer's correction behind them | the annotation steps in `tools/pipeline/README.md` |
 | `build/` | The built tables (Parquet). **Not tracked**: `just data-build` rebuilds them from the three folders above in about 20 seconds of processor time, byte for byte the same | `just data-build` |
 
 The files the article itself loads are in `public/data/` (tracked), written by the same build.
+The largest is `public/data/all_dishes.csv`, every dish listing in one file (`docs/all-dishes-csv.md`).
 
 ## What is in `sources/`
 

@@ -376,6 +376,13 @@ object of arrays (`{ month: [...], hall: [...] }`), not an array of rows. Do not
 `public/data/` or `data-types.ts` by hand: `just data-check` fails if they differ from what the
 build produces.
 
+**Every dish in one file.** `public/data/all_dishes.csv` has one row per dish, hall, meal and
+date. [all-dishes-csv.md](all-dishes-csv.md) is its reference. Read that before using it: a cell
+that says `__ZMD` has no value (it is not false and not an empty list), list columns hold JSON
+text, and the `inferred_` columns are a model's judgement, not something the halls published.
+The article loads the compressed copy, `/data/all_dishes.csv.gz`, because the plain file is too
+large for the host; the same page has the few lines that fetch, unpack and parse it.
+
 ## React components
 
 Anything a cell is too small for goes in a `.tsx` file beside the article:

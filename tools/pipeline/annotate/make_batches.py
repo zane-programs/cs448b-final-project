@@ -3,8 +3,10 @@
     uv run tools/pipeline/annotate/make_batches.py ingredient             run 1: every term on the worklist
     uv run tools/pipeline/annotate/make_batches.py dish_review            run 1: every dish on the worklist
     uv run tools/pipeline/annotate/make_batches.py ingredient --repeat    a second, independent run on 10% of run 1
+    uv run tools/pipeline/annotate/make_batches.py term_facts             likewise term_facts and dish_facts, the
+                                                                          passes behind public/data/all_dishes.csv
 
-Reads   data/build/worklists/ingredient_terms.todo.jsonl or dish_review.todo.jsonl (written by every build)
+Reads   data/build/worklists/<worklist>.todo.jsonl (written by every build; PASSES below names each one)
 Writes  data/annotations/diet/runs/<pass>.v1.run<N>/batch_001.in.jsonl, batch_002.in.jsonl, ...
         data/annotations/diet/runs/<pass>.v1.run<N>/run.json   what the run is: prompt and its hash, model, sizes
 
@@ -33,6 +35,14 @@ PASSES = {
     "dish_review": {"worklist": "dish_review.todo.jsonl", "key": "dish_key", "batch_size": 25,
                     "fields": ["dish_key", "dish_name", "halls", "meals", "n_offerings", "first_date", "last_date",
                                "ingredient_lists", "allergen_sets"]},
+    # The two passes behind public/data/all_dishes.csv (worklists written by tools/pipeline/all_dishes.py).
+    # A dish's allergen codes are left out of its view on purpose: inferred_allergens must not be
+    # the published codes repeated.
+    "term_facts": {"worklist": "term_facts.todo.jsonl", "key": "term", "batch_size": 40,
+                   "fields": ["term", "n_occurrences", "examples"]},
+    "dish_facts": {"worklist": "dish_facts.todo.jsonl", "key": "dish_key", "batch_size": 25,
+                   "fields": ["dish_key", "dish_name", "halls", "meals", "n_offerings", "first_date", "last_date",
+                              "ingredient_lists"]},
 }
 # The second run (§6.10 item 4) labels a fixed random tenth of run 1 again: the keys with the smallest
 # sha256("<seed>:<pass>:<key>"), so membership can be re-checked key by key.
@@ -64,7 +74,7 @@ def existing_runs(pass_name: str, version: str) -> dict[int, object]:
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("pass_name", metavar="PASS", choices=PASSES, help="ingredient or dish_review")
+    parser.add_argument("pass_name", metavar="PASS", choices=PASSES, help=" / ".join(PASSES))
     parser.add_argument("--repeat", action="store_true", help="a second run on 10%% of run 1's items")
     args = parser.parse_args(argv)
     spec, version = PASSES[args.pass_name], VERSION

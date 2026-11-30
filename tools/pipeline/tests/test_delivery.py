@@ -167,7 +167,7 @@ def test_two_builds_write_identical_browser_files(tmp_path, monkeypatch):
         workspace.data_types = tmp_path / name / "data-types.ts"
         build.run()
         hashes.append(output_hashes(workspace))
-    assert len(hashes[0]) == 4  # two tables, the catalog, the types
+    assert len(hashes[0]) == 6  # two tables, the catalog, the types, all_dishes.csv and its .gz
     assert hashes[0] == hashes[1]
 
 

@@ -1,0 +1,6 @@
+# Files that `wrangler deploy` must not upload (same syntax as .gitignore). Next.js copies this
+# file to out/, which is the folder that is deployed.
+#
+# Cloudflare refuses any single file over 25 MiB. all_dishes.csv is larger, so the deployed
+# site serves all_dishes.csv.gz, which the article decompresses (docs/all-dishes-csv.md).
+data/all_dishes.csv
