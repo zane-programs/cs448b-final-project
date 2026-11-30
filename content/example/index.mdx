@@ -235,7 +235,8 @@ In <Value of={year} />, the placeholder total was <Value of={year} format={(y) =
 
 <D3
   alt="Demo bar chart of the eight placeholder items in the selected year. It is redrawn whenever the year changes."
-  caption="Demo 3, part two. A cell with watch={year}: it runs again each time the year changes, whoever changed it."
+  caption="Demo 3, part two. A cell with watch={year}: it runs again each time the year changes, whoever changed it. The button above this caption is the cell's controls."
+  controls={<Reset of={year} label="Back to the starting year" />}
   height={220}
   watch={year}
 >

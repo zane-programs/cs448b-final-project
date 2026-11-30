@@ -8,8 +8,27 @@
 import * as d3 from "d3";
 import { defineDataset } from "@/notebook/dataset";
 
-/** The marker the pipeline writes where no value is available for a row. */
+/**
+ * The marker the pipeline writes where no value is available for a row.
+ * Literal value `"__ZMD"`.
+ *
+ * (I picked this, not the LLM, hence the idiosyncrasy)
+ */
 const MISSING = "__ZMD";
+
+/** The nine dining halls, under the names of tools/pipeline/reference/halls.csv. */
+export const HALLS = [
+  "Arrillaga",
+  "Branner",
+  "EVGR",
+  "Florence Moore",
+  "Gerhard Casper",
+  "Lakeside",
+  "Ricker",
+  "Stern",
+  "Wilbur",
+] as const;
+export type Hall = (typeof HALLS)[number];
 
 /** A yes/no cell. `undefined` means no value is available. */
 type Flag = boolean | undefined;
@@ -20,7 +39,7 @@ type List = string[] | undefined;
 export interface Dish {
   date: Date;
   meal: "breakfast" | "brunch" | "lunch" | "dinner";
-  dining_hall: string;
+  dining_hall: Hall;
   dish_name: string;
   ingredients: List;
   // What the source published.
@@ -63,10 +82,15 @@ export const dishes = defineDataset(async ({ signal }) => {
   return d3.csvParse(csv, (row): Dish => {
     // The pipeline's own check guarantees that every row has every column.
     const cell = row as Record<keyof Dish, string>;
+    // A hall missing from HALLS could never be ticked in a filter, so its rows would vanish
+    // from every figure without a word. Stop instead.
+    if (!HALLS.includes(cell.dining_hall as Hall)) {
+      throw new Error(`all_dishes.csv has a hall that HALLS in data.ts lacks: ${cell.dining_hall}`);
+    }
     return {
       date: parseDate(cell.date) as Date,
       meal: cell.meal as Dish["meal"],
-      dining_hall: cell.dining_hall,
+      dining_hall: cell.dining_hall as Hall,
       dish_name: cell.dish_name,
       ingredients: list(cell.ingredients),
       labeled_veg: flag(cell.labeled_veg),

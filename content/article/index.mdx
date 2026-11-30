@@ -6,115 +6,234 @@ date: 2026-12-10
 dropCap: false
 ---
 
-import { dishes, vegetarian } from "./data"
+import { defineState } from "@/notebook/state"
+import { dishes, HALLS, vegetarian } from "./data"
+import type { Hall } from "./data"
+import { DateRange, FilterPane, MultiSelect } from "./Filters"
+import type { Period } from "./Filters"
+import "./styles.css"
 
 This is the real article, and it is a stub. Replace this text with your writing. How to
 write, add cells and import components is in `docs/AUTHORING.md`, and a page that uses every
 feature of the template is at [/example/](/example/).
 
+export const halls = defineState<Hall[]>([...HALLS])
+export const period = defineState<Period>({ from: null, to: null })
+
 <D3
-  alt="Test line chart, one point per month from May 2022 to November 2026. The vegetarian share of listed dishes runs between about 70 and 80 percent and the meat share between about 20 and 30 percent; each is 100 percent minus the other. A shaded band marks the time up to late March 2024, when the data covers Arrillaga only. In September 2026, where the data switches to the official menu site, the vegetarian line steps down to about 68 percent."
-  caption="Test figure. The share of listed dishes that are vegetarian (blue) and that are not (red), by month, all halls and meals together. Shaded: the period in which the data covers Arrillaga only."
+  alt="Test line chart of the share of listed dishes that are vegetarian and the share that are not, over time. With every hall and the whole time range, from May 2022 to November 2026, the vegetarian share runs between about 70 and 80 percent and the meat share between about 20 and 30 percent. A shaded band marks the time in which only Arrillaga has listings. The text under the chart says which halls and dates are shown now; the filters under it change them."
+  caption="Test figure. The share of listed dishes that are vegetarian (blue) and that are not (red). Shaded: the period in which the data shown covers Arrillaga only. Drag across the chart with a mouse to look closer at a stretch of time, or set the dates under Filters."
+  controls={
+    <FilterPane actions={<Reset of={period} label="Show the whole time range" />}>
+      <MultiSelect of={halls} label="Dining halls" options={HALLS} />
+      <DateRange of={period} />
+    </FilterPane>
+  }
   height={400}
+  watch={[halls, period]}
+  interactive
+  showSource
 >
 {async (d3, { width, height, signal }) => {
   const BLUE = "#2a6fbb" // vegetarian
   const RED = "#c8372d" // meat
-  const chartHeight = height - 40 // the line of text under the chart takes the rest
+  const chartHeight = height - 48 // the text under the chart takes the rest
   const margin = { top: 12, right: 84, bottom: 24, left: 40 }
+  const count = d3.format(",")
+  const day = d3.utcFormat("%-d %b %Y")
 
-  // Listings on meals the pipeline trusts were served. A listing with no vegetarian value
-  // (`undefined`, `__ZMD` in the file) is left out of both shares, never counted as meat.
-  const trusted = (await dishes.load(signal)).filter((d) => d.service_trusted)
-  const known = trusted.filter((d) => vegetarian(d) !== undefined)
+  // Shown in place of the chart when the filters leave nothing to draw.
+  const empty = (text: string) =>
+    d3.create("p").attr("class", "chart-empty").style("height", `${height}px`).text(text).node()
 
-  // One point per month, drawn at the middle of the month. To bin by week, use d3.utcWeek.
-  const points = d3
-    .rollups(
-      known,
-      (rows) => d3.mean(rows, (d) => (vegetarian(d) ? 1 : 0)) ?? 0,
-      (d) => d3.utcMonth.floor(d.date),
-    )
-    .map(([month, veg]) => ({ date: d3.utcDay.offset(month, 14), veg, meat: 1 - veg }))
-  const last = points[points.length - 1]
+  // ── What to show ────────────────────────────────────────────────────────────────────
+  // Listings at the ticked halls, on meals the pipeline trusts were served.
+  const ticked = new Set(halls.getState())
+  const rows = (await dishes.load(signal)).filter(
+    (d) => d.service_trusted && ticked.has(d.dining_hall),
+  )
+  const [firstDay, lastDay] = d3.extent(rows, (d) => d.date)
+  if (!firstDay || !lastDay) return empty("No dining hall is ticked.")
 
-  // The data covers Arrillaga only until the first day another hall has a listing.
-  const [firstDay, lastDay] = d3.extent(trusted, (d) => d.date)
-  const otherHallsFrom = d3.min(trusted, (d) => (d.dining_hall === "Arrillaga" ? undefined : d.date))
-  if (!firstDay || !lastDay || !last) return null
+  // The stretch of time: the reader's choice, kept inside the days these halls have data.
+  const { from, to } = period.getState()
+  const start = from && from > firstDay ? from : firstDay
+  const end = to && to < lastDay ? to : lastDay
+  const shown = rows.filter((d) => d.date >= start && d.date <= end)
+  if (shown.length === 0) return empty("These halls have no listings between these dates.")
 
-  const x = d3.scaleUtc([firstDay, lastDay], [margin.left, width - margin.right])
+  // A listing with no vegetarian value (`undefined`, `__ZMD` in the file) is left out of both
+  // shares, never counted as meat.
+  const known = rows.filter((d) => vegetarian(d) !== undefined)
+  const shownKnown = shown.filter((d) => vegetarian(d) !== undefined)
+
+  // ── One point per month, week or day, depending on how long the stretch is ──────────
+  const days = d3.utcDay.count(start, end)
+  const [bin, binName] =
+    days > 540 ? [d3.utcMonth, "month"] : days > 75 ? [d3.utcWeek, "week"] : [d3.utcDay, "day"]
+  const shareByBin = d3.rollup(
+    known,
+    (listings) => d3.mean(listings, (d) => (vegetarian(d) ? 1 : 0)),
+    (d) => bin.floor(d.date),
+  )
+  // Every bin in view and one more on each side, so that the lines run to the chart's edges.
+  // A bin with no listings has no value, and the lines break there.
+  const points = bin.range(bin.offset(bin.floor(start), -1), bin.offset(end, 2)).map((binStart) => {
+    const veg = shareByBin.get(binStart)
+    return {
+      date: new Date((+binStart + +bin.offset(binStart, 1)) / 2), // the middle of the bin
+      veg,
+      meat: veg === undefined ? undefined : 1 - veg,
+    }
+  })
+
+  // ── The Arrillaga-only period, among the halls that are ticked ──────────────────────
+  // It runs from Arrillaga's first listing to the first listing of any other ticked hall,
+  // and only the part of it inside the stretch of time on screen is drawn.
+  const arrillagaFrom = d3.min(rows, (d) => (d.dining_hall === "Arrillaga" ? d.date : undefined))
+  const othersFrom = d3.min(rows, (d) => (d.dining_hall === "Arrillaga" ? undefined : d.date))
+  const bandStart = arrillagaFrom && arrillagaFrom > start ? arrillagaFrom : start
+  const bandEnd = othersFrom && othersFrom < end ? othersFrom : end
+  const hasBand = arrillagaFrom !== undefined && bandStart < bandEnd
+
+  // ── Draw ────────────────────────────────────────────────────────────────────────────
+  const x = d3.scaleUtc([start, end], [margin.left, width - margin.right])
   const y = d3.scaleLinear([0, 1], [chartHeight - margin.bottom, margin.top])
+  const plotWidth = width - margin.left - margin.right
+  // About one time label per 90 pixels, and never finer than a day: the data is daily.
+  const tickCount = Math.max(2, Math.floor(plotWidth / 90))
 
-  const root = d3.create("div")
-  const svg = root.append("svg").attr("viewBox", [0, 0, width, chartHeight])
+  const root = d3.create("div").attr("class", "chart")
+  // Hidden from screen readers: the text under the chart says what the drawing shows.
+  const svg = root.append("svg").attr("viewBox", [0, 0, width, chartHeight]).attr("aria-hidden", "true")
 
-  // The Arrillaga-only period: a tinted band, a dashed line where it ends, and a label.
-  if (otherHallsFrom) {
+  if (hasBand) {
+    const bandWidth = x(bandEnd) - x(bandStart)
     svg.append("rect")
-      .attr("x", x(firstDay))
+      .attr("class", "arrillaga-only")
+      .attr("x", x(bandStart))
       .attr("y", margin.top)
-      .attr("width", x(otherHallsFrom) - x(firstDay))
+      .attr("width", bandWidth)
       .attr("height", y(0) - margin.top)
       .attr("fill", "var(--color-tint)")
-    svg.append("line")
-      .attr("x1", x(otherHallsFrom))
-      .attr("x2", x(otherHallsFrom))
-      .attr("y1", margin.top)
-      .attr("y2", y(0))
-      .attr("stroke", "var(--color-ink-faint)")
-      .attr("stroke-dasharray", "3 3")
-    svg.append("text")
-      .attr("x", x(firstDay) + 6)
-      .attr("y", y(0.5))
-      .attr("font-size", 12)
-      .attr("fill", "var(--color-ink-soft)")
-      .selectAll("tspan")
-      .data(["Arrillaga", "only"])
-      .join("tspan")
-      .attr("x", x(firstDay) + 6)
-      .attr("dy", (word, i) => (i === 0 ? 0 : "1.2em"))
-      .text((word) => word)
+    // A dashed line where the period ends, if it ends on screen.
+    if (bandEnd < end) {
+      svg.append("line")
+        .attr("x1", x(bandEnd))
+        .attr("x2", x(bandEnd))
+        .attr("y1", margin.top)
+        .attr("y2", y(0))
+        .attr("stroke", "var(--color-ink-faint)")
+        .attr("stroke-dasharray", "3 3")
+    }
+    // The label, if the band is wide enough to hold it.
+    if (bandWidth > 80) {
+      svg.append("text")
+        .attr("y", y(0.5))
+        .attr("font-size", 12)
+        .attr("fill", "var(--color-ink-soft)")
+        .selectAll("tspan")
+        .data(["Arrillaga", "only"])
+        .join("tspan")
+        .attr("x", x(bandStart) + 6)
+        .attr("dy", (word, i) => (i === 0 ? 0 : "1.2em"))
+        .text((word) => word)
+    }
   }
 
-  // Axes: years along the bottom, percent up the side with a faint line at each tick.
+  // Axes: time along the bottom, percent up the side with a faint line at each tick.
   svg.append("g")
     .attr("transform", `translate(0,${y(0)})`)
-    .call(d3.axisBottom(x).ticks(d3.utcYear).tickSizeOuter(0))
+    .call(d3.axisBottom(x).ticks(days < tickCount ? d3.utcDay : tickCount).tickSizeOuter(0))
   svg.append("g")
     .attr("transform", `translate(${margin.left},0)`)
-    .call(d3.axisLeft(y).ticks(5, "%").tickSize(margin.left + margin.right - width))
+    .call(d3.axisLeft(y).ticks(5, "%").tickSize(-plotWidth))
     .call((axis) => axis.select(".domain").remove())
     .call((axis) => axis.selectAll(".tick line").attr("stroke", "var(--color-rule)"))
 
-  // The two lines, each named at its right-hand end so that colour is not the only cue.
+  // The two lines, cut off at the edges of the plot, each named at its right-hand end so that
+  // colour is not the only cue.
+  svg.append("clipPath")
+    .attr("id", "share-lines-clip")
+    .append("rect")
+    .attr("x", margin.left)
+    .attr("y", 0)
+    .attr("width", plotWidth)
+    .attr("height", chartHeight)
+  const last = points.filter((d) => d.veg !== undefined && d.date <= end).pop()
   const series = [
     { name: "vegetarian", color: BLUE, key: "veg" },
     { name: "meat", color: RED, key: "meat" },
   ] as const
   for (const { name, color, key } of series) {
+    const line = d3.line<(typeof points)[number]>()
+      .defined((d) => d[key] !== undefined)
+      .x((d) => x(d.date))
+      .y((d) => y(d[key] ?? 0))
     svg.append("path")
-      .attr("d", d3.line()(points.map((d) => [x(d.date), y(d[key])])))
+      .attr("clip-path", "url(#share-lines-clip)")
+      .attr("d", line(points))
       .attr("fill", "none")
       .attr("stroke", color)
       .attr("stroke-width", 2)
       .attr("stroke-linejoin", "round")
-    svg.append("text")
-      .attr("x", x(last.date) + 6)
-      .attr("y", y(last[key]))
-      .attr("dy", "0.32em")
-      .attr("font-size", 12)
-      .attr("fill", "var(--color-ink)")
-      .text(name)
+    if (last) {
+      // When the two lines end close together, move the names apart so both can be read.
+      const other = key === "veg" ? "meat" : "veg"
+      const gap = y(last[key] ?? 0) - y(last[other] ?? 0)
+      const nudge = Math.abs(gap) < 14 ? (gap <= 0 ? -1 : 1) * (14 - Math.abs(gap)) / 2 : 0
+      svg.append("text")
+        .attr("x", width - margin.right + 6)
+        .attr("y", y(last[key] ?? 0) + nudge)
+        .attr("dy", "0.32em")
+        .attr("font-size", 12)
+        .attr("fill", "var(--color-ink)")
+        .text(name)
+    }
   }
 
-  // Say next to the chart how many listings were left out for having no value.
-  const count = d3.format(",")
+  // Dragging across the plot picks a stretch of time. Mouse and pen only: on a touch screen
+  // a drag over the chart must keep scrolling the page, and the dates under Filters do the job.
+  svg.append("g")
+    .attr("class", "chart-brush")
+    .call(
+      d3.brushX<undefined>()
+        .extent([[margin.left, margin.top], [width - margin.right, y(0)]])
+        .touchable(false)
+        .on("end", ({ selection }) => {
+          if (!selection) return // a click without a drag
+          const [left, right] = selection as [number, number]
+          const picked = { from: d3.utcDay.round(x.invert(left)), to: d3.utcDay.round(x.invert(right)) }
+          if (picked.from < picked.to) period.setState(picked) // the cell watches it and redraws
+        }),
+    )
+
+  // While a stretch of time is picked, a small button in the plot's upper right corner lets it
+  // go. It is a shortcut for the mouse: the button of the same name under the chart is the
+  // one for keyboards and screen readers, and it keeps its place when the chart redraws.
+  if (from || to) {
+    root.append("button")
+      .attr("type", "button")
+      .attr("class", "chart-reset")
+      .attr("tabindex", -1)
+      .attr("aria-hidden", "true")
+      .style("top", `${margin.top + 6}px`)
+      .style("right", `${margin.right + 6}px`)
+      .text("Show whole range")
+      .on("click", () => period.setState(period.getInitialState()))
+  }
+
+  // Say under the chart what is shown, and how many listings were left out for having no value.
+  const which = ticked.size === HALLS.length ? `All ${HALLS.length} halls` : [...ticked].join(", ")
+  const leftOut = shown.length - shownKnown.length
   root.append("p")
-    .attr("class", "mt-2 font-mono text-xs text-ink-faint")
+    .attr("class", "chart-note")
     .text(
-      `${count(known.length)} of ${count(trusted.length)} listings have a vegetarian value. ` +
-        `The other ${count(trusted.length - known.length)} are left out of both lines.`,
+      `${which}, ${day(start)} to ${day(end)}, one point per ${binName}. ` +
+        (leftOut === 0
+          ? `All ${count(shown.length)} listings have a vegetarian value.`
+          : `${count(shownKnown.length)} of ${count(shown.length)} listings have a vegetarian ` +
+            `value; the other ${count(leftOut)} are left out of both lines.`),
     )
 
   return root.node()

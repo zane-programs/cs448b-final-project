@@ -45,6 +45,11 @@
 }
 
 /* "View source" under a cell written with `showSource`. */
+/* The `controls` of a cell: under the drawing, above the caption. */
+.cell-controls {
+  margin-top: 0.75rem;
+}
+
 .article > .cell-source {
   margin-top: 0.6rem;
 }

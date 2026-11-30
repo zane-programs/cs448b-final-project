@@ -206,6 +206,7 @@ Props:
 | :--- | :--- |
 | `alt` | **Required.** A description of the figure for readers who cannot see it. A cell without one is a type error. |
 | `caption` | Text under the figure. |
+| `controls` | Controls that belong to the figure, shown directly under the drawing and above the caption: `controls={<Slider of={year} label="Year" min={2000} max={2025} />}`. For several, wrap them in `<>…</>` or in a component of your own, such as the `<FilterPane>` in `content/article/Filters.tsx`. |
 | `height` | Reserves this much room before the cell has drawn, and is passed to the cell. Without it the cell is as tall as what it returns, and `height` in the context is 320. |
 | `width` | `"text"`, `"wide"`, `"page"` or `"full"`. |
 | `watch` | A state, or an array of states. The cell runs again when one changes. See [Shared state](#shared-state). |

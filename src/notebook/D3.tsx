@@ -35,6 +35,12 @@ export interface D3Props {
   alt: string;
   /** Shown under the cell. */
   caption?: ReactNode;
+  /**
+   * Controls that belong to this figure, such as filters. They are shown directly under the
+   * drawing and above the caption. They are React elements, so a re-run of the cell leaves
+   * them (and the reader's focus) alone.
+   */
+  controls?: ReactNode;
   /** Reserves this much vertical space before the cell has drawn, so the page does not jump. */
   height?: number;
   /** How wide the cell is in the article: the text column (default) or one of the breakouts. */
@@ -65,6 +71,7 @@ export default function D3({
   children,
   alt,
   caption,
+  controls,
   height,
   width = "text",
   watch,
@@ -161,6 +168,7 @@ export default function D3({
           </p>
         )}
       </div>
+      {controls && <div className="cell-controls">{controls}</div>}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

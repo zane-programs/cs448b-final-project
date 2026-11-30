@@ -1,0 +1,142 @@
+/* Styles for the article's own figures and controls. Colours come from the tokens in
+ * src/styles/theme.css. The controls themselves are in ./Filters.tsx. */
+
+/* ── The filter pane under a figure: <FilterPane> ──────────────────────────────────────── */
+.filter-pane {
+  padding-block: 0.5rem;
+  border-block: 1px solid var(--color-rule);
+}
+.filter-pane-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+/* The "Filters" button: small capitals with a triangle that turns when the pane is open. */
+.filter-pane-toggle {
+  min-height: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+.filter-pane-toggle:hover {
+  color: var(--color-accent);
+}
+.filter-pane-toggle::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: 0.5em;
+  transition: transform 120ms ease;
+}
+.filter-pane-toggle[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+.filter-pane-body:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding-block: 0.75rem 0.25rem;
+}
+
+/* ── A dropdown of checkboxes: <MultiSelect> ───────────────────────────────────────────── */
+.multi-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.multi-select-button::after {
+  content: "▾";
+  margin-left: 0.6em;
+}
+/* The list opens under the button and lies over whatever follows. */
+.multi-select-list:not([hidden]) {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 100%;
+  width: max-content;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-radius: 2px;
+}
+.multi-select-list .control {
+  cursor: pointer;
+}
+.multi-select-all {
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.15rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* ── From and To dates: <DateRange> ────────────────────────────────────────────────────── */
+.date-range {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.date-range input[type="date"] {
+  min-height: 1.75rem;
+  padding: 0.1rem 0.4rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink);
+}
+
+/* ── Inside the time-series cell ───────────────────────────────────────────────────────── */
+/* The cell's root, so that the button below can be placed over the drawing. */
+.chart {
+  position: relative;
+}
+/* "Show whole range", floating in the plot's upper right corner: small, and quiet until the
+ * pointer is on it. */
+.chart-reset {
+  position: absolute;
+  padding: 0.1rem 0.45rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink-faint);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 0.6875rem;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+.chart-reset:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+/* The line of text under the chart that says what is shown and what was left out. */
+.chart-note {
+  margin-top: 0.5rem;
+  color: var(--color-ink-faint);
+}
+/* Shown in place of the chart when the filters leave nothing to draw. */
+.chart-empty {
+  display: grid;
+  place-items: center;
+  color: var(--color-ink-soft);
+}
+/* The rectangle that follows the pointer while the reader drags across the chart. */
+.chart-brush .selection {
+  fill: var(--color-ink);
+  fill-opacity: 0.12;
+  stroke: var(--color-ink-soft);
+}
