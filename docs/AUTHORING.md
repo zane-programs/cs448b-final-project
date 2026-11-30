@@ -35,7 +35,7 @@ Where things are:
 | `content/article/` | **Your article**: `index.mdx` and everything it imports (data, images, components, CSS). |
 | `content/example/` | The demo article. A reference; delete it when you no longer want it. |
 | `src/notebook/` | The cell (`D3.tsx`), shared state, datasets, controls, `Scrolly`. |
-| `src/components/` | Page furniture: masthead, figure, notes, code blocks, licences. |
+| `src/components/` | Page furniture: masthead, figure, notes, code blocks, acknowledgements. |
 | `src/styles/` | All CSS. `theme.css` holds the colours, fonts and measures. |
 | `mdx/` | Build-time plugins that add features to MDX, and `mdx/editor/`, the editor support. |
 | `mdx-components.tsx` | The list of components usable in MDX without importing them. |
@@ -442,7 +442,7 @@ The text column, the breakout widths and the body size are variables at the top 
 ## Accessibility
 
 The template aims at WCAG 2.2 AA. The engine handles focus styles, contrast of its own
-colours, keyboard operation of its controls, reduced motion in CSS, and the licences dialog.
+colours, keyboard operation of its controls, reduced motion in CSS, and the acknowledgements dialog.
 What is left to you in each figure:
 
 - **`alt`**: say what the figure shows and, if it makes a point, the point. It is required.

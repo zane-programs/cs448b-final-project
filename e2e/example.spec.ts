@@ -51,11 +51,11 @@ test("the example has no accessibility violations", async ({ page }) => {
   expect(article.violations).toEqual([]);
 
   // A modal dialog hides the rest of the page from assistive technology, so check it too.
-  await page.getByRole("button", { name: "Licenses" }).click();
-  const licenses = page.getByRole("dialog", { name: "Licenses" });
-  await expect(licenses).toBeVisible();
+  await page.getByRole("button", { name: "Acknowledgements" }).click();
+  const acknowledgements = page.getByRole("dialog", { name: "Acknowledgements" });
+  await expect(acknowledgements).toBeVisible();
   // The dialog fades in. Its colours are only final once that animation has finished.
-  await licenses.evaluate((element) =>
+  await acknowledgements.evaluate((element) =>
     Promise.all(element.getAnimations().map((animation) => animation.finished)),
   );
   const dialog = await new AxeBuilder({ page }).withTags(wcag).analyze();

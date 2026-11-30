@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import Licenses from "@/components/Licenses";
-import { readLibraries, typefaces } from "@/lib/licenses";
+import Acknowledgements from "@/components/Acknowledgements";
+import { acknowledgementGroups } from "@/lib/acknowledgements";
 import site from "../site.config";
 import "./globals.css";
 
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <main>{children}</main>
         <footer className="site-footer">
-          <Licenses typefaces={typefaces} libraries={readLibraries()} />
+          <Acknowledgements groups={acknowledgementGroups} />
         </footer>
       </body>
     </html>

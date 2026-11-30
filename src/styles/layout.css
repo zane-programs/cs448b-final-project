@@ -108,8 +108,8 @@
   text-decoration-color: currentColor;
 }
 
-/* ── Licences dialog ───────────────────────────────────────────────────────────────────── */
-.licenses {
+/* ── Acknowledgements dialog ───────────────────────────────────────────────────────────── */
+.acknowledgements {
   width: min(34rem, 100vw - 2rem);
   max-height: min(40rem, 100dvh - 2rem);
   margin: auto;
@@ -123,43 +123,43 @@
   font-size: 1.125rem;
   line-height: 1.45;
 }
-.licenses::backdrop {
+.acknowledgements::backdrop {
   background: rgb(28 27 26 / 0.4);
 }
-.licenses[open] {
-  animation: licenses-in 160ms ease-out;
+.acknowledgements[open] {
+  animation: acknowledgements-in 160ms ease-out;
 }
-@keyframes licenses-in {
+@keyframes acknowledgements-in {
   from {
     opacity: 0;
     transform: translateY(0.5rem);
   }
 }
 
-.licenses-panel {
+.acknowledgements-panel {
   padding: 1.5rem 1.75rem 1.75rem;
 }
-.licenses-head {
+.acknowledgements-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 0.5rem;
 }
-.licenses h2 {
+.acknowledgements h2 {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 1.6rem;
   letter-spacing: -0.01em;
 }
-.licenses .footer-button {
+.acknowledgements .footer-button {
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
-.licenses p {
+.acknowledgements p {
   color: var(--color-ink-soft);
 }
-.licenses h3 {
+.acknowledgements h3 {
   margin-top: 1.5rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--color-ink);
@@ -169,11 +169,14 @@
   text-transform: uppercase;
   color: var(--color-ink-faint);
 }
-.licenses li {
+.acknowledgements h3 + p {
+  margin-top: 0.5rem;
+}
+.acknowledgements li {
   padding-block: 0.5rem;
   border-bottom: 1px solid var(--color-rule);
 }
-.licenses li span {
+.acknowledgements li span {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.75rem;

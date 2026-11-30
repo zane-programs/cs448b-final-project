@@ -3,7 +3,9 @@
 /* ── Rhythm ────────────────────────────────────────────────────────────────────────────────
  * Blocks are separated by one margin above each block after the first. The same rule serves
  * the article and every container that holds blocks of text. */
-:where(.article, .note, .scrolly-step, .margin-note-body, blockquote, li, .licenses-panel) > * + * {
+:where(.article, .note, .scrolly-step, .margin-note-body, blockquote, li, .acknowledgements-panel)
+  > *
+  + * {
   margin-top: var(--flow);
 }
 
