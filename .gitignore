@@ -9,3 +9,19 @@ playwright-report/
 .DS_Store
 .claude/
 .playwright-mcp/
+
+# Python (the data pipeline: tools/pipeline, tools/eda, tools/collector)
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# The pipeline's intermediate tables: rebuilt by `just data-build` from the tracked inputs in data/
+/data/build/
+
+# The retired GitHub Action's raw HTML pages: no part of the build reads them (they remain on
+# the collected-data branch). `git archive origin/collected-data` restores them.
+/data/collected/official/raw/
+
+# Per-batch task files for the model passes hold absolute local paths; HOW_RUN.md records their text
+/data/annotations/diet/runs/*/batch_*.task.md

@@ -1,0 +1,7 @@
+# The pipeline's inputs are data, not code: keep them out of GitHub's language statistics and
+# collapse their diffs in pull requests. (Local `git diff` still shows them.)
+data/sources/** linguist-vendored linguist-generated
+data/collected/** linguist-vendored linguist-generated
+data/annotations/** linguist-vendored
+public/data/** linguist-generated
+src/data/data-types.ts linguist-generated

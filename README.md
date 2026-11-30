@@ -11,5 +11,21 @@ just check      # lint, types, tests, build
 
 The article is `content/article/index.mdx`. How to write it: [docs/AUTHORING.md](docs/AUTHORING.md).
 
+## The data
+
+The article is about Stanford dining-hall menus. A Python pipeline in `tools/pipeline/` turns
+raw menus (this project's own hourly captures of the official site, other students' scrapes,
+and two student apps' archives) into unified tables and the small JSON files the article loads.
+The raw inputs are tracked in `data/` so they can be inspected: start at
+[data/README.md](data/README.md) and [tools/pipeline/README.md](tools/pipeline/README.md).
+
+```bash
+just data-sync    # copy new menus from the laptop's collector folder into data/sources/
+just data-build   # rebuild the tables (data/build/) and the article's files (public/data/)
+just data-test    # the pipeline's tests
+```
+
+These need [uv](https://docs.astral.sh/uv/); the site itself does not.
+
 Built with Next.js (static export), MDX, D3, Zustand, Tailwind CSS. Earlier work on this
 project is on the `v1-d3-scene` branch.

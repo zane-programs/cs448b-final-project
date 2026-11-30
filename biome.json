@@ -20,7 +20,11 @@
       "!content/**/data/*.json",
       "!**/*.svg",
       "!mdx/editor/language-server.mjs",
-      "!tools/mdx-typescript-vscode"
+      "!tools/mdx-typescript-vscode",
+      "!tools/pipeline",
+      "!tools/collector",
+      "!tools/eda",
+      "!tools/experiments"
     ]
   },
   "formatter": {

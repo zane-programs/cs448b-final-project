@@ -353,6 +353,29 @@ export const points = defineDataset(({ signal }) =>
 The cell shows "Loading…" until the data arrives, and the error if the request fails. Give such
 a cell a `height` so the page does not jump.
 
+**Tables from the data pipeline.** The dining data is built by a Python pipeline in
+`tools/pipeline/` (its README explains it). Its last stage writes the files the article may load:
+each `tools/pipeline/tables/<name>.sql` is one query over the built tables, and `just data-build`
+turns it into `public/data/<name>.json`, describes it in `public/data/catalog.json`, and writes
+its row type to `src/data/data-types.ts`. To get a new table, add a `.sql` file and rebuild. Read
+one like any fetched file, with its generated type:
+
+```mdx
+import * as d3 from "d3"
+import { defineDataset } from "@/notebook/dataset"
+import type { CoverageByMonthRow } from "@/data/data-types"
+
+export const coverage = defineDataset(async ({ signal }) =>
+  (await d3.json<CoverageByMonthRow[]>("/data/coverage_by_month.json", { signal })) ?? []
+)
+```
+
+The two tables there now (`coverage_by_month`, `listing_eras`) are starters that show the
+format, not a suggestion of what to plot. A table written with `-- shape: columns` is one
+object of arrays (`{ month: [...], hall: [...] }`), not an array of rows. Do not edit
+`public/data/` or `data-types.ts` by hand: `just data-check` fails if they differ from what the
+build produces.
+
 ## React components
 
 Anything a cell is too small for goes in a `.tsx` file beside the article:

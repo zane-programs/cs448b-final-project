@@ -1,0 +1,9 @@
+dish_key,dish_name,conflict,published_tag,det_label,det_basis,det_contains,review_label,review_justification,example_ingredients,n_offerings,halls,first_date,last_date
+caesar salad,Caesar Salad,vegetarian_published_vs_det,vegetarian,not_vegetarian,ingredient list,fish,vegetarian,Anchovy only in some dressings,"romaine, parmesan, croutons, caesar dressing",120,Stern;Wilbur,2023-01-10,2026-10-30
+pork dumplings,Pork Dumplings,halal_published_vs_det,halal,not_halal,ingredient list,pork,not_halal,Pork is the main filling,"flour, pork, cabbage, ginger",40,Ricker,2023-02-01,2026-09-01
+veggie burger,Veggie Burger,vegan_published_vs_review,vegan,vegan,ingredient list,,vegetarian,Bun may contain milk,"soy protein, bun, lettuce, tomato",75,Arrillaga,2023-03-03,2026-10-11
+miso soup,Miso Soup,tag_mismatch,vegetarian,not_vegetarian,ingredient list,fish,vegetarian,Dashi may be kombu only,"water, miso, tofu, scallion",60,Wilbur;Stern,2023-04-04,2026-10-12
+beef chili,Beef Chili,halal_unknown_vs_det,,not_halal,ingredient list,beef,unknown,Slaughter method unknown,"beef, beans, tomato, chili powder",55,Branner,2023-05-05,2026-10-13
+cheese pizza,Cheese Pizza,vegan_published_vs_det,vegan,vegetarian,ingredient list,dairy,vegan,Maybe vegan cheese,"dough, tomato sauce, mozzarella",200,Stern,2023-01-01,2026-11-01
+fried rice,Fried Rice,vegetarian_det_vs_review,,vegetarian,ingredient list,,not_vegetarian,Often has egg and pork,"rice, egg, peas, soy sauce",90,Ricker;Wilbur,2023-06-06,2026-10-20
+jello,Jello,vegetarian_published_vs_det,vegetarian,not_vegetarian,ingredient list,other_animal,not_vegetarian,Contains gelatin,"sugar, gelatin, water, flavor",25,Arrillaga,2023-07-07,2026-08-08

@@ -1,0 +1,6 @@
+period,start,end,label,basis,evidence
+summer,2022-06-16,2022-09-14,Summer 2022,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"
+summer,2023-06-16,2023-09-14,Summer 2023,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"
+summer,2024-06-16,2024-09-14,Summer 2024,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"
+summer,2025-06-16,2025-09-14,Summer 2025,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"
+summer,2026-06-16,2026-09-14,Summer 2026,approximation,"fixed June 16 - September 14 window, the same approximation common.term() uses; real quarter dates not yet researched"

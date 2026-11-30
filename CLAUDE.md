@@ -35,6 +35,15 @@ is the reference for how the pieces behave; read it before changing them.
   furniture. `src/styles/`: all CSS; design tokens are in `theme.css`.
 - `mdx/`: build-time MDX plugins. `mdx/editor/`: the MDX language server VS Code runs.
 - `app/`: the Next.js shell (one route, fonts, the footer).
+- `tools/pipeline/`: the data pipeline (Python, DuckDB): raw menus to unified tables to the
+  files the article loads. `tools/pipeline/README.md` is its reference; `agents/data-pipeline.md`
+  is the original design record. `tools/eda/`: analysis scripts over the built tables.
+  `tools/collector/`: the menu collectors (laptop only).
+- `tools/experiments/`: exploratory scripts agents ran on 2026-11-29, labelled as such. They
+  and `docs/research/exploration/10-explainer-angles.md` are leads, not Zane's chosen angles
+  or charts (rule 1 above still holds).
+- `data/`: the pipeline's tracked inputs (`sources/`, `collected/`, `annotations/`); see
+  `data/README.md`. `public/data/` and `src/data/data-types.ts` are written by the build.
 
 ## Commands
 
@@ -47,6 +56,11 @@ browser as well; the checks do not judge layout.
   articles are cached and the cache does not see plugin changes.
 - Do not run `just install-mdx-editor` (it changes Zane's editor) or `just deploy` (it
   publishes) unless asked.
+- After changing anything in `tools/pipeline/`, `tools/collector/` or `data/`: `just data-build`,
+  `just data-check` and `just data-test` must pass (Python, run through `uv`). Never edit
+  `data/sources/` or `public/data/` by hand; `just data-sync` and `just data-build` write them.
+  `~/stanford-dining-data-exploration` is the collector's live archive: read it, never write it.
+  Do not run `just collect` or `just collect-stanfood` (they call outside sites) unless asked.
 
 ## Next.js
 

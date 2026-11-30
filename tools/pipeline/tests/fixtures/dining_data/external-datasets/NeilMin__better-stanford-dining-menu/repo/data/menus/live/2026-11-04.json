@@ -1,0 +1,19 @@
+{
+ "date": "2026-11-04",
+ "scraped_at": "2026-10-30T22:15:25-07:00",
+ "halls": {
+  "arrillaga": {
+   "Lunch": [
+    {
+     "name": "Live Folder Forecast Dish",
+     "description": "",
+     "ingredients": "",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [],
+     "order": 0
+    }
+   ]
+  }
+ }
+}
