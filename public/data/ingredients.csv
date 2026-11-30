@@ -1,0 +1,2227 @@
+ingredient,contains,gluten,alcohol,root
+a-1 steak sauce,[],__ZMD,false,__ZMD
+abf chicken,"[""poultry""]",false,false,false
+abf grilled chicken,"[""poultry""]",false,false,false
+acacia gum,[],false,false,false
+acesulfame potassium,[],false,false,false
+acetic acid,[],false,false,false
+achiote,[],false,false,false
+achiote paste,[],false,false,__ZMD
+acorn squash,[],false,false,false
+adobo chipotle pepper,[],false,false,__ZMD
+adobo sauce,[],__ZMD,false,__ZMD
+agar agar,[],false,false,false
+agave,[],false,false,false
+agave syrup,[],false,false,false
+aged cayenne red pepper,[],false,false,false
+aji amarillo,[],false,false,false
+aji amarillo chili paste,[],__ZMD,false,__ZMD
+aji amarillo paste,[],__ZMD,false,__ZMD
+aji panca paste,[],false,false,false
+aji paste,[],__ZMD,false,__ZMD
+ajwain seed,[],false,false,false
+akanori,[],false,false,false
+alaska cod,"[""fish""]",false,false,false
+alcohol,[],__ZMD,true,false
+alcohol-free mirin,[],__ZMD,false,false
+alcohol-free mirin seasoning,[],__ZMD,false,false
+alcohol-free tamari,[],__ZMD,false,false
+ale,[],true,true,false
+alegria,[],__ZMD,false,false
+aleppo chile pepper,[],false,false,false
+all beef hot dog sausage,"[""beef""]",__ZMD,false,__ZMD
+all-purpose flour,[],true,false,false
+allergen free bun,[],__ZMD,false,false
+allergen free butter,[],false,false,false
+allergen free cheese sauce,[],__ZMD,false,__ZMD
+allergen free coconut heavy cream,[],false,false,false
+allergen free pie shell,[],__ZMD,false,false
+allergen free vegan butter,[],false,false,false
+allspice,[],false,false,false
+almond,[],false,false,false
+almond flour,[],false,false,false
+alternative milk,[],__ZMD,false,false
+aluminum sulfate,[],false,false,false
+amaranth,[],false,false,false
+american cheese,"[""dairy""]",false,false,false
+amino acid,[],__ZMD,false,false
+ammonium sulfate,[],false,false,false
+amomum,[],false,false,false
+amylase,[],__ZMD,false,false
+anaheim chili,[],false,false,false
+anardana powder,[],false,false,false
+ancho chili,[],false,false,false
+ancho chili paste,[],false,false,false
+ancho chili pepper,[],false,false,false
+ancho chili powder,[],false,false,false
+ancho chipotle powder,[],false,false,false
+ancho dried chili pepper,[],false,false,false
+anchovy,"[""fish""]",false,false,false
+anchovy extract,"[""fish""]",false,false,false
+ancient grain flour,[],__ZMD,false,false
+andouille sausage,"[""pork""]",__ZMD,false,__ZMD
+anise,[],false,false,false
+anise seed,[],false,false,false
+annatto,[],false,false,false
+annatto coloring,[],false,false,false
+annatto extract,[],false,false,false
+annatto food coloring,[],false,false,false
+annatto powder,[],false,false,false
+annatto seed,[],false,false,false
+ap flour,[],true,false,false
+apple,[],false,false,false
+apple cider,[],false,false,false
+apple cider vinegar,[],false,false,false
+apple extract,[],false,__ZMD,false
+apple fiber,[],false,false,false
+apple juice,[],false,false,false
+apple juice concentrate,[],false,false,false
+apple juice solid,[],false,false,false
+apple sauce,[],false,false,false
+apricot,[],false,false,false
+aquafaba,[],false,false,false
+arborio rice,[],false,false,false
+artichoke,[],false,false,false
+artichoke heart,[],false,false,false
+artificial butter flavor,[],false,false,false
+artificial crab flavor,[],false,false,false
+artificial flavor,[],__ZMD,__ZMD,false
+artificial wine flavor,[],false,__ZMD,false
+arugula,[],false,false,false
+asafoetida,[],__ZMD,false,__ZMD
+ascorbic acid,[],false,false,false
+asiago cheese,"[""dairy""]",false,false,false
+asian pear,[],false,false,false
+asparagus,[],false,false,false
+assorted bread,[],true,false,false
+assorted fresh bagel,[],true,false,false
+assorted mushroom,[],false,false,false
+assorted pork salami,"[""pork""]",__ZMD,false,__ZMD
+autolyzed yeast extract,[],__ZMD,false,false
+avocado,[],false,false,false
+avocado leaf,[],false,false,false
+avocado oil,[],false,false,false
+avocado pulp,[],false,false,false
+avocado salsa,[],false,false,__ZMD
+azodicarbonamide,[],false,false,false
+baby corn,[],false,false,false
+baby kale,[],false,false,false
+baby spinach,[],false,false,false
+baby summer squash,[],false,false,false
+bacon,"[""pork""]",false,false,false
+bacterial culture,[],false,false,false
+baguette,[],true,false,false
+baked chicken,"[""poultry""]",false,false,false
+baked french fry,[],__ZMD,false,true
+baking powder,[],__ZMD,false,false
+baking soda,[],false,false,false
+balsamic vinegar,[],false,false,false
+bamboo cellulose,[],false,false,false
+bamboo fiber,[],false,false,false
+bamboo shoot,[],false,false,false
+banana,[],false,false,false
+banana leaf,[],false,false,false
+banh mi baguette,[],true,false,false
+barbecue sauce,[],__ZMD,false,__ZMD
+barley,[],true,false,false
+barley flour,[],true,false,false
+barley malt,[],true,false,false
+barley malt extract,[],true,false,false
+basa fish,"[""fish""]",false,false,false
+basil,[],false,false,false
+basil kale,[],false,false,false
+basil pesto,[],false,false,__ZMD
+basil pesto sauce,[],false,false,__ZMD
+basmati rice,[],false,false,false
+battered cod,"[""fish""]",__ZMD,false,false
+bay leaf,[],false,false,false
+bay leaf spice,[],false,false,false
+bbq sauce,[],__ZMD,false,__ZMD
+bbq spice rub,[],__ZMD,false,__ZMD
+bean,[],false,false,false
+bean sprout,[],false,false,false
+beef,"[""beef""]",false,false,false
+beef and mushroom blend,"[""beef""]",false,false,false
+beef base,"[""beef""]",__ZMD,false,__ZMD
+beef broth,"[""beef""]",__ZMD,false,__ZMD
+beef crumble,"[""beef""]",__ZMD,false,__ZMD
+beef extract,"[""beef""]",false,false,false
+beef fat,"[""other_animal""]",false,false,false
+beef oxtail,"[""beef""]",false,false,false
+beef patty,"[""beef""]",__ZMD,false,false
+beef patty melt,"[""beef""]",true,false,__ZMD
+beef patty with mushroom,"[""beef""]",__ZMD,false,false
+beef pork andouille sausage,"[""beef"", ""pork""]",__ZMD,false,__ZMD
+beef pork pepperoni,"[""beef"", ""pork""]",__ZMD,false,__ZMD
+beef pork salami,"[""beef"", ""pork""]",__ZMD,false,__ZMD
+beef pork sausage,"[""beef"", ""pork""]",__ZMD,false,__ZMD
+beef sausage,"[""beef""]",__ZMD,false,__ZMD
+beef shawarma wrap,"[""beef""]",true,false,__ZMD
+beef short rib,"[""beef""]",false,false,false
+beef soup base,"[""beef""]",__ZMD,false,__ZMD
+beef stock,"[""beef""]",__ZMD,false,__ZMD
+beef strip,"[""beef""]",false,false,false
+beef tri-tip,"[""beef""]",false,false,false
+beef with mushroom,"[""beef""]",false,false,false
+beef-style vegetable soup base,[],__ZMD,false,__ZMD
+beet,[],false,false,true
+beet juice,[],false,false,true
+beet juice extract,[],false,false,true
+beet powder,[],false,false,true
+beet puree,[],false,false,true
+beet red,[],false,false,true
+beet sugar,[],false,false,true
+beetroot fiber,[],false,false,true
+beignet,[],true,false,false
+belgian waffle,[],true,false,false
+bell pepper,[],false,false,false
+berbere seasoning,[],__ZMD,false,__ZMD
+beta carotene,[],false,false,false
+beyond beef and sausage,[],__ZMD,false,__ZMD
+beyond burger patty,[],__ZMD,false,false
+beyond crumble pea protein,[],__ZMD,false,false
+beyond ground beef,[],__ZMD,false,false
+beyond ground protein,[],__ZMD,false,false
+"beyond meat meatless ""beef crumble""",[],__ZMD,false,false
+beyond oil,[],false,false,false
+beyond sausage,[],__ZMD,false,__ZMD
+bha,[],false,false,false
+bht,[],false,false,false
+bibimbap sauce,[],__ZMD,__ZMD,__ZMD
+big cardamom,[],false,false,false
+bishop weed,[],false,false,false
+black anchovy,"[""fish""]",false,false,false
+black bean,[],false,false,false
+black bean garlic sauce,[],true,false,true
+black bean paste,[],__ZMD,false,false
+black bean sauce,[],__ZMD,false,__ZMD
+black cardamom,[],false,false,false
+black cod,"[""fish""]",false,false,false
+black cumin,[],false,false,false
+black fungus,[],false,false,false
+black garlic,[],false,false,true
+black gram flour,[],false,false,false
+black mustard,[],false,false,false
+black olive,[],false,false,false
+black pepper,[],false,false,false
+black pepper powder,[],false,false,false
+black peppercorn,[],false,false,false
+black rice,[],false,false,false
+black salt,[],false,false,false
+black sesame seed,[],false,false,false
+black tea,[],false,false,false
+black-eyed pea,[],false,false,false
+blackberry,[],false,false,false
+blackberry purée,[],false,false,false
+blackened seasoning,[],__ZMD,false,__ZMD
+blackening spice,[],__ZMD,false,__ZMD
+blackstrap molasses,[],false,false,false
+bleached wheat flour,[],true,false,false
+blended oil,[],false,false,false
+blood orange,[],false,false,false
+blue agave syrup,[],false,false,false
+blue cheese,"[""dairy""]",false,false,false
+blue corn masa flour,[],false,false,false
+blue cornmeal,[],false,false,false
+blueberry,[],false,false,false
+bok choy,[],false,false,false
+bolillo roll,[],true,false,false
+bolognese mushroom beef sauce,"[""beef""]",__ZMD,__ZMD,__ZMD
+bombay masala,[],__ZMD,false,__ZMD
+boneless chicken thigh,"[""poultry""]",false,false,false
+bonito flake,"[""fish""]",false,false,false
+bourbon sauce,[],__ZMD,true,false
+bratwurst sausage,"[""meat_unspecified""]",__ZMD,false,__ZMD
+bread,[],true,false,false
+bread bowl,[],true,false,false
+bread crumb,[],true,false,false
+bread flour,[],true,false,false
+bread panko,[],true,false,false
+bread roll,[],true,false,false
+breadcrumbs and batter,[],true,false,false
+breaded artichoke,[],true,false,true
+breaded chicken,"[""poultry""]",__ZMD,false,false
+breaded okra fried in canola oil,[],true,false,false
+brie cheese,"[""dairy""]",false,false,false
+brioche bun,"[""dairy"", ""egg""]",true,false,false
+brioche roll,"[""dairy"", ""egg""]",true,false,false
+broccoli,[],false,false,false
+broccoli decicco,[],false,false,false
+broccoli rabe,[],false,false,false
+broccolini,[],false,false,false
+broken jasmine rice,[],false,false,false
+bromelain,[],false,false,false
+brown basmati rice,[],false,false,false
+brown cane sugar,[],false,false,false
+brown cardamom,[],false,false,false
+brown lentil,[],false,false,false
+brown rice,[],false,false,false
+brown rice flour,[],false,false,false
+brown rice protein,[],false,false,false
+brown rice syrup,[],false,false,false
+brown seaweed,[],false,false,false
+brown sugar,[],false,false,false
+brown sugar boba,[],false,false,false
+brown sugar oyster sauce,"[""shellfish""]",__ZMD,false,false
+brussels sprout,[],false,false,false
+buckwheat flour,[],false,false,false
+buckwheat soba noodle,[],__ZMD,false,false
+buffalo hot sauce,[],false,false,__ZMD
+buffalo sauce,[],false,false,__ZMD
+bulgogi meatless chicken,[],__ZMD,false,__ZMD
+bulgur,[],true,false,false
+bulgur wheat,[],true,false,false
+burger bun,[],true,false,false
+burrata cheese,"[""dairy""]",false,false,false
+butter,"[""dairy""]",false,false,false
+butter and cotija cheese,"[""dairy""]",false,false,false
+butter bean,[],false,false,false
+butter oil,"[""dairy""]",false,false,false
+butter substitute,[],__ZMD,false,false
+buttermilk,"[""dairy""]",false,false,false
+buttermilk biscuit,"[""dairy""]",true,false,false
+buttermilk chicken,"[""dairy"", ""poultry""]",__ZMD,false,false
+buttermilk marinade,"[""dairy""]",false,false,false
+buttermilk mix,"[""dairy""]",__ZMD,false,false
+buttermilk powder,"[""dairy""]",false,false,false
+butternut ravioli,[],true,false,false
+butternut squash,[],false,false,false
+butternut squash ravioli,[],true,false,false
+button mushroom,[],false,false,false
+cabbage,[],false,false,false
+cabbage coleslaw,[],false,false,false
+cabbage salad,[],__ZMD,false,false
+cactus,[],false,false,false
+cactus leaf,[],false,false,false
+cage free egg,"[""egg""]",false,false,false
+cage free egg white,"[""egg""]",false,false,false
+cajun seasoning,[],__ZMD,false,__ZMD
+cajun shrimp,"[""shellfish""]",false,false,false
+cajun spice,[],__ZMD,false,__ZMD
+cajun spice seasoning,[],__ZMD,false,__ZMD
+cake flour,[],true,false,false
+calabrian pepper,[],false,false,false
+calamansi,[],false,false,false
+calamansi puree,[],false,false,false
+calamari,"[""shellfish""]",__ZMD,false,false
+calcium alginate casing,[],false,false,false
+calcium caseinate milk,"[""dairy""]",false,false,false
+calcium chloride,[],false,false,false
+calcium citrate,[],false,false,false
+calcium disodium edta,[],false,false,false
+calcium lactate,[],false,false,false
+calcium phosphate,[],false,false,false
+calcium propionate,[],false,false,false
+calcium propionate propionic acid,[],false,false,false
+calcium silicate,[],false,false,false
+calcium sulfate,[],false,false,false
+calrose rice,[],false,false,false
+canadian bacon,"[""pork""]",false,false,false
+cane sugar,[],false,false,false
+cane sugar syrup,[],false,false,false
+cannellini bean,[],false,false,false
+cannellini white bean,[],false,false,false
+canola aerosol oil,[],false,false,false
+canola and/or sunflower oil,[],false,false,false
+canola oil,[],false,false,false
+canola oil blend,[],false,false,false
+canola oil shortening,[],false,false,false
+canola oil spray,[],false,false,false
+canola or soybean oil,[],false,false,false
+canola shortening,[],false,false,false
+canola/oil blend,[],false,false,false
+canola/olive oil blend,[],false,false,false
+cantonese sauce,[],__ZMD,false,__ZMD
+caper,[],false,false,false
+caramel,[],false,false,false
+caramel color,[],false,false,false
+caramel sauce,[],false,false,false
+caramelized onion,[],false,false,true
+caraway,[],false,false,false
+caraway seed,[],false,false,false
+cardamom,[],false,false,false
+cardamom seed,[],false,false,false
+cardamom seed spice,[],false,false,false
+cardinal sage pico de gallo,[],false,false,__ZMD
+carmine,"[""other_animal""]",false,false,false
+carob bean gum,[],false,false,false
+carolina rice,[],false,false,false
+carom seed,[],false,false,false
+carrageenan,[],false,false,false
+carrot,[],false,false,true
+carrot concentrate,[],false,false,true
+carrot extractive,[],false,__ZMD,true
+carrot fiber,[],false,false,true
+carrot juice,[],false,false,true
+carrot juice concentrate,[],false,false,true
+carrot julienne,[],false,false,true
+carrot mushroom,[],false,false,true
+carrot powder,[],false,false,true
+cashew,[],false,false,false
+cassava,[],false,false,true
+cassava flour,[],false,false,true
+cassia,[],false,false,false
+catfish,"[""fish""]",false,false,false
+cauliflower,[],false,false,false
+cauliflower crust,[],__ZMD,false,false
+cauliflower rice,[],false,false,false
+cayenne,[],false,false,false
+cayenne pepper,[],false,false,false
+celery,[],false,false,false
+celery extract,[],false,false,false
+celery leaf,[],false,false,false
+celery powder,[],false,false,false
+celery salt,[],false,false,false
+celery seed,[],false,false,false
+cellulose,[],false,false,false
+cellulose from bamboo,[],false,false,false
+cellulose gel,[],false,false,false
+cellulose gum,[],false,false,false
+cereal,[],__ZMD,false,false
+chai tea,[],false,false,__ZMD
+challah bread,"[""egg""]",true,false,false
+chamomile extract,[],false,__ZMD,false
+chamoy sauce,[],false,false,false
+champagne vinegar,[],false,false,false
+chana dal bean,[],false,false,false
+chana masala,[],false,false,__ZMD
+chard,[],false,false,false
+chard leek,[],false,false,true
+chayote,[],false,false,false
+chayote squash,[],false,false,false
+cheddar biscuit,"[""dairy""]",true,false,false
+cheddar cheese,"[""dairy""]",false,false,false
+cheddar cheese sauce,"[""dairy""]",__ZMD,false,false
+cheese,"[""dairy""]",false,false,false
+cheese culture,[],false,false,false
+cheese curd,"[""dairy""]",false,false,false
+cheese grits with mushroom,"[""dairy""]",false,false,false
+cheese tortellini,"[""dairy""]",true,false,false
+chef mix mushroom,[],false,false,false
+chef's line gluten-free bread,[],false,false,false
+chermoula spice,[],__ZMD,false,__ZMD
+cherry,[],false,false,false
+cherry tomato,[],false,false,false
+chestnut,[],false,false,false
+chia seed,[],false,false,false
+chia seed pudding,[],__ZMD,false,false
+chicken,"[""poultry""]",false,false,false
+chicken apple sausage,"[""poultry""]",__ZMD,false,__ZMD
+chicken base,"[""poultry""]",__ZMD,false,__ZMD
+chicken breast,"[""poultry""]",false,false,false
+chicken broth,"[""poultry""]",__ZMD,false,__ZMD
+chicken canola oil,[],false,false,false
+chicken essence,"[""poultry""]",__ZMD,false,__ZMD
+chicken fat,"[""other_animal""]",false,false,false
+chicken liver,"[""poultry""]",false,false,false
+chicken meat,"[""poultry""]",false,false,false
+chicken meat including chicken juice,"[""poultry""]",false,false,false
+chicken pho broth,"[""poultry""]",__ZMD,false,__ZMD
+chicken seasoning,[],__ZMD,false,__ZMD
+chicken soup base,"[""poultry""]",__ZMD,false,__ZMD
+chicken stock,"[""poultry""]",__ZMD,false,__ZMD
+chicken strip,"[""poultry""]",__ZMD,false,false
+chicken tenderloin,"[""poultry""]",false,false,false
+chicken thigh,"[""poultry""]",false,false,false
+chicken wing,"[""poultry""]",false,false,false
+chickpea,[],false,false,false
+chickpea flour,[],false,false,false
+chickpea water,[],false,false,false
+chick’n shawarma wrap,[],__ZMD,false,false
+chicory,[],false,false,false
+chicory root extract,[],false,false,false
+chicory root fiber,[],false,false,__ZMD
+chile en escabeche,[],false,false,false
+chili,[],false,false,false
+chili cheese tamale,"[""dairy""]",false,false,false
+chili crisp,[],__ZMD,false,__ZMD
+chili crisp sauce,[],__ZMD,false,__ZMD
+chili de arbol,[],false,false,false
+chili flake,[],false,false,false
+chili garlic sauce,[],__ZMD,false,true
+chili garlic tofu and eggplant,[],false,false,true
+chili lime seasoning,[],__ZMD,false,__ZMD
+chili pasilla,[],false,false,false
+chili paste,[],__ZMD,false,__ZMD
+chili pepper,[],false,false,false
+chili pepper extract,[],false,__ZMD,false
+chili powder,[],__ZMD,false,__ZMD
+chili sauce,[],__ZMD,false,__ZMD
+chili seasoning,[],__ZMD,false,__ZMD
+chimichurri sauce,[],false,false,__ZMD
+chinese cabbage,[],false,false,false
+chinese eggplant,[],false,false,false
+chinese five spice,[],__ZMD,false,__ZMD
+chinese five spice powder,[],__ZMD,false,__ZMD
+chipotle,[],false,false,false
+chipotle adobo sauce,[],__ZMD,false,__ZMD
+chipotle chili,[],false,false,false
+chipotle chili pepper,[],false,false,false
+chipotle chili powder,[],false,false,__ZMD
+chipotle crema,"[""dairy""]",false,false,false
+chipotle in adobo,[],false,false,__ZMD
+chipotle orange spice,[],__ZMD,false,__ZMD
+chipotle pepper,[],false,false,false
+chipotle pepper canned in adobo,[],false,false,__ZMD
+chipotle pepper in adobo,[],false,false,__ZMD
+chipotle pepper in adobo sauce,[],__ZMD,false,__ZMD
+chipotle powder,[],false,false,false
+chive,[],false,false,true
+chocolate chip,[],false,false,false
+chocolate sauce,[],false,false,false
+chocolate soy milk,[],false,false,false
+chorizo,"[""meat_unspecified""]",__ZMD,false,__ZMD
+chorizo sausage,"[""pork""]",__ZMD,false,__ZMD
+chow mein noodle,[],true,false,false
+churro,[],true,false,false
+ciabatta bread,[],true,false,false
+cilantro,[],false,false,false
+cilantro spice,[],false,false,false
+cilantro stem,[],false,false,false
+cilantro-lime rice,[],false,false,false
+cinnamon,[],false,false,false
+cinnamon granola,[],__ZMD,false,false
+cinnamon roll,"[""dairy""]",true,false,false
+cinnamon spice,[],false,false,false
+cinnamon stick,[],false,false,false
+cipollini onion,[],false,false,true
+citric acid,[],false,false,false
+citrus,[],false,false,false
+citrus extract,[],false,false,false
+citrus fruit,[],false,false,false
+citrus fruit extract,[],false,__ZMD,false
+citrus herb,[],__ZMD,false,__ZMD
+citrus yuzu juice,[],false,false,false
+clam,"[""shellfish""]",false,false,false
+clam extract,"[""shellfish""]",false,false,false
+clam juice,"[""shellfish""]",false,false,false
+clam meat,"[""shellfish""]",false,false,false
+clam paste,"[""shellfish""]",false,false,false
+clam soup base,"[""shellfish""]",__ZMD,false,__ZMD
+clarified butter,"[""dairy""]",false,false,false
+clove,[],false,false,false
+clove spice,[],false,false,false
+cocoa,[],false,false,false
+cocoa butter,[],false,false,false
+cocoa liquor,[],false,false,false
+cocoa powder,[],false,false,false
+coconut,[],false,false,false
+coconut aminos,[],false,false,false
+coconut cane vinegar,[],false,false,false
+coconut cream,[],false,false,false
+coconut flake,[],false,false,false
+coconut heavy cream,[],false,false,false
+coconut liquid aminos,[],false,false,false
+coconut milk,[],false,false,false
+coconut milk powder,[],false,false,false
+coconut oil,[],false,false,false
+coconut rice,[],false,false,false
+coconut yogurt,[],false,false,false
+cod,"[""fish""]",false,false,false
+coffee,[],false,false,false
+coho salmon,"[""fish""]",false,false,false
+coleslaw,[],__ZMD,false,__ZMD
+coleslaw blend,[],false,false,__ZMD
+coleslaw mix,[],false,false,false
+collagen casing,"[""other_animal""]",false,false,false
+collard greens,[],false,false,false
+collard greens and/or mustard greens onion,[],false,false,true
+colorado chile,[],false,false,false
+coloring,[],false,false,false
+condensed milk,"[""dairy""]",false,false,false
+cooked italian-style beef meatball,"[""beef""]",__ZMD,false,__ZMD
+cooked onion,[],false,false,true
+cooked rice,[],false,false,false
+cooking oil,[],false,false,false
+coriander,[],false,false,false
+coriander leaf,[],false,false,false
+coriander powder,[],false,false,false
+coriander seed,[],false,false,false
+corn,[],false,false,false
+corn chip,[],false,false,false
+corn dextrose,[],false,false,false
+corn flour,[],false,false,false
+corn germ,[],false,false,false
+corn grits,[],false,false,false
+corn maltodextrin,[],false,false,false
+corn masa,[],false,false,false
+corn masa flour,[],false,false,false
+corn oil,[],false,false,false
+corn on the cob,[],false,false,false
+corn protein,[],false,false,false
+corn starch,[],false,false,false
+corn starch flour,[],false,false,false
+corn starch maltodextrin,[],false,false,false
+corn syrup,[],false,false,false
+corn syrup solid,[],false,false,false
+corn tortilla,[],false,false,false
+corn tortilla chip,[],false,false,false
+corn tostada,[],false,false,false
+cornbread flour mix,[],__ZMD,false,false
+corned beef brisket,"[""beef""]",false,false,false
+cornmeal,[],false,false,false
+cornmeal flour,[],false,false,false
+cotija cheese,"[""dairy""]",false,false,false
+cottonseed oil,[],false,false,false
+couscous,[],true,false,false
+cow's milk,"[""dairy""]",false,false,false
+crab,"[""shellfish""]",false,false,false
+crab meat,"[""shellfish""]",false,false,false
+cracked wheat,[],true,false,false
+cranberry,[],false,false,false
+cranberry sauce,[],false,false,false
+crawfish,"[""shellfish""]",false,false,false
+cream,"[""dairy""]",false,false,false
+cream and butter,"[""dairy""]",false,false,false
+cream and sour cream,"[""dairy""]",false,false,false
+cream cheese,"[""dairy""]",false,false,false
+cream cheese icing,"[""dairy""]",false,false,false
+cream corn,[],false,false,false
+cream of tartar,[],false,false,false
+creamy coleslaw,[],false,false,false
+creamy grits with cheddar cheese,"[""dairy""]",false,false,false
+crema,"[""dairy""]",false,false,false
+crema mexicana,"[""dairy""]",false,false,false
+cremini mushroom,[],false,false,false
+creole seasoning,[],__ZMD,false,__ZMD
+creole spice,[],__ZMD,false,__ZMD
+creole spice rub,[],__ZMD,false,__ZMD
+crispy brussels sprout,[],__ZMD,false,false
+croissant,"[""dairy""]",true,false,false
+crouton,[],true,false,false
+crushed chili flake,[],false,false,false
+crushed garlic,[],false,false,true
+crushed pepper flake,[],false,false,false
+crushed red pepper,[],false,false,false
+crushed red pepper flake,[],false,false,false
+crushed tomato,[],false,false,false
+cucumber,[],false,false,false
+cucumber salad,[],false,false,false
+culture,[],false,false,false
+cultured cream,"[""dairy""]",false,false,false
+cultured dextrose,[],false,false,false
+cultured wheat,[],true,false,false
+cultured wheat flour,[],true,false,false
+cultured whey,"[""dairy""]",false,false,false
+cultured whole wheat,[],true,false,false
+cumin,[],false,false,false
+cumin powder,[],false,false,false
+cumin seed,[],false,false,false
+curry,[],__ZMD,false,__ZMD
+curry aioli,"[""egg""]",false,false,__ZMD
+curry leaf,[],false,false,false
+curry paste,[],__ZMD,false,__ZMD
+curry powder,[],__ZMD,false,__ZMD
+curry sauce,[],__ZMD,false,__ZMD
+daikon,[],false,false,true
+daikon radish,[],false,false,true
+dairy alternative,[],__ZMD,false,false
+daiya cheese,[],false,false,false
+daiya sliced cheddar cheese,[],false,false,false
+dandelion,[],false,false,false
+dandelion greens,[],false,false,false
+dark brown sugar,[],false,false,false
+dark chicken meat,"[""poultry""]",false,false,false
+dark chocolate,[],false,false,false
+dark rye flour,[],true,false,false
+date,[],false,false,false
+datem,[],false,false,false
+de arbol chili pepper,[],false,false,false
+deep fried focaccia bread,[],true,false,false
+degerminated corn flour,[],false,false,false
+degerminated yellow corn flour,[],false,false,false
+dehydrated chicken,"[""poultry""]",false,false,false
+dehydrated garlic,[],false,false,true
+dehydrated green pepper,[],false,false,false
+dehydrated mashed potato pearl,[],false,false,true
+dehydrated onion,[],false,false,true
+dehydrated parsley,[],false,false,false
+dehydrated potato,[],false,false,true
+dehydrated sliced potato,[],false,false,true
+dehydrated spinach,[],false,false,false
+dehydrated tomato,[],false,false,false
+dehydrated unripe mango,[],false,false,false
+dehydrated whey,"[""dairy""]",false,false,false
+deli meat,"[""meat_unspecified""]",__ZMD,false,__ZMD
+deliciously imperfect vegetable,[],false,false,__ZMD
+demi glace sauce,[],__ZMD,__ZMD,__ZMD
+dextrin,[],__ZMD,false,false
+dextrose,[],false,false,false
+dextrose garlic powder,[],false,false,true
+diced breakfast potato,[],false,false,true
+diced chicken,"[""poultry""]",false,false,false
+diced garlic,[],false,false,true
+diced onion,[],false,false,true
+diced potato,[],false,false,true
+diced tomato,[],false,false,false
+diced tomato in tomato juice,[],false,false,false
+diced zucchini,[],false,false,false
+dietary fiber,[],__ZMD,false,false
+diglyceride,[],false,false,false
+dihydrogen pyrophosphate,[],false,false,false
+dijon mustard,[],false,true,false
+dill,[],false,false,false
+dill pickle,[],false,false,__ZMD
+dinner roll,[],true,false,false
+dipotassium phosphate,[],false,false,false
+disodium,[],false,false,false
+disodium 5-guanylate,[],false,false,false
+disodium 5-inosinate,[],false,false,false
+disodium dihydrogen pyrophosphate,[],false,false,false
+disodium guanylate,[],false,false,false
+disodium inosinate,[],false,false,false
+disodium inosinate/guanylate,[],false,false,false
+disodium phosphate,[],false,false,false
+distilled vinegar,[],false,false,false
+dough conditioner,[],__ZMD,false,false
+dried apricot,[],false,false,false
+dried basil,[],false,false,false
+dried beef stock,"[""beef""]",__ZMD,false,__ZMD
+dried chili,[],false,false,false
+dried chili pepper,[],false,false,false
+dried chipotle pepper,[],false,false,false
+dried cranberry,[],false,false,false
+dried date,[],false,false,false
+dried de arbol chili,[],false,false,false
+dried egg,"[""egg""]",false,false,false
+dried garlic,[],false,false,true
+dried ginger,[],false,false,true
+dried guajillo chili,[],false,false,false
+dried hibiscus flower,[],false,false,false
+dried makrut lime,[],false,false,false
+dried milk,"[""dairy""]",false,false,false
+dried mushroom,[],false,false,false
+dried onion,[],false,false,true
+dried orange peel,[],false,false,false
+dried oregano,[],false,false,false
+dried parsley,[],false,false,false
+dried pasilla chile,[],false,false,false
+dried red chili,[],false,false,false
+dried red pepper,[],false,false,false
+dried rosemary,[],false,false,false
+dried sage,[],false,false,false
+dried strawberry,[],false,false,false
+dried thyme,[],false,false,false
+dried vinegar,[],false,false,false
+dried whey,"[""dairy""]",false,false,false
+dried yeast,[],false,false,false
+dry buttermilk,"[""dairy""]",false,false,false
+dry ginger,[],false,false,true
+dry mango,[],false,false,false
+dry milk powder,"[""dairy""]",false,false,false
+dry mustard,[],false,false,false
+dry oregano,[],false,false,false
+dry red chili,[],false,false,false
+dry whey,"[""dairy""]",false,false,false
+dry white wine,[],false,true,false
+dulce de leche,"[""dairy""]",false,false,false
+dulce de leche sauce,"[""dairy""]",false,false,false
+durum flour,[],true,false,false
+durum semolina,[],true,false,false
+durum semolina flour,[],true,false,false
+durum wheat,[],true,false,false
+durum wheat flour,[],true,false,false
+durum wheat semolina,[],true,false,false
+durum wheat semolina flour,[],true,false,false
+durum wheat semolina orecchiette pasta,[],true,false,false
+edamame,[],false,false,false
+edible flower,[],false,false,false
+edible vegetable fat,[],false,false,false
+egg,"[""egg""]",false,false,false
+egg noodle,"[""egg""]",true,false,false
+egg omelette,"[""egg""]",false,false,false
+egg pasta,"[""egg""]",true,false,false
+egg substitute,[],false,false,false
+egg wash,"[""egg""]",false,false,false
+egg white,"[""egg""]",false,false,false
+egg yolk,"[""egg""]",false,false,false
+eggplant,[],false,false,false
+eggplant and chickpea tagine,[],__ZMD,false,__ZMD
+elbow macaroni,[],true,false,false
+emulsifier propylene glycol,[],false,false,false
+enchilada sauce,[],__ZMD,false,__ZMD
+endive,[],false,false,false
+english muffin,[],true,false,false
+english pea,[],false,false,false
+enriched bleached flour,[],true,false,false
+enriched bleached wheat flour,[],true,false,false
+enriched durum flour,[],true,false,false
+enriched durum wheat,[],true,false,false
+enriched durum wheat flour,[],true,false,false
+enriched egg noodle,"[""egg""]",true,false,false
+enriched flour,[],true,false,false
+enriched macaroni,[],true,false,false
+enriched semolina flour,[],true,false,false
+enriched semolina wheat flour,[],true,false,false
+enriched wheat flour,[],true,false,false
+enriched yellow cornmeal,[],false,false,false
+enzyme,[],__ZMD,false,false
+enzyme-modified soybean lecithin,[],false,false,false
+epazote,[],false,false,false
+epazote herb,[],false,false,false
+epazote leaf,[],false,false,false
+escovitch snapper fish,"[""fish""]",false,false,false
+espresso powder,[],false,false,false
+evaporated cane juice,[],false,false,false
+evaporated milk,"[""dairy""]",false,false,false
+everything spice,[],__ZMD,false,__ZMD
+expeller pressed canola oil,[],false,false,false
+expeller pressed palm fruit oil,[],false,false,false
+expeller pressed safflower oil,[],false,false,false
+extra firm tofu,[],false,false,false
+extra virgin olive oil,[],false,false,false
+fajita seasoning,[],__ZMD,false,__ZMD
+falafel,[],__ZMD,false,__ZMD
+falafel fried in canola oil,[],__ZMD,false,__ZMD
+farina,[],true,false,false
+farro,[],true,false,false
+fava bean,[],false,false,false
+fava bean protein,[],false,false,false
+fd and c blue no. 1,[],false,false,false
+fd and c yellow #5 and #6,[],false,false,false
+fd and c yellow no. 5,[],false,false,false
+fd and c yellow no. 6,[],false,false,false
+fennel,[],false,false,false
+fennel bulb,[],false,false,false
+fennel seed,[],false,false,false
+fenugreek,[],false,false,false
+fenugreek leaf,[],false,false,false
+fenugreek seed,[],false,false,false
+fermented flavor powder,[],__ZMD,false,__ZMD
+fermented red bean curd,[],false,__ZMD,false
+ferrous sulfate,[],false,false,false
+feta cheese,"[""dairy""]",false,false,false
+fettuccine,[],true,false,false
+fingerling potato,[],false,false,true
+fire roasted bell pepper,[],false,false,false
+fire roasted tomato,[],false,false,false
+firm tofu,[],false,false,false
+fish,"[""fish""]",false,false,false
+fish sauce,"[""fish""]",false,false,false
+five spice,[],__ZMD,false,__ZMD
+five spice powder,[],__ZMD,false,__ZMD
+flaky salt,[],false,false,false
+flaky sea salt,[],false,false,false
+flame roasted corn,[],false,false,false
+flank steak,"[""beef""]",false,false,false
+flavoring,[],__ZMD,__ZMD,__ZMD
+flaxseed,[],false,false,false
+flaxseed meal,[],false,false,false
+flour,[],true,false,false
+flour tortilla,[],true,false,false
+focaccia,[],true,false,false
+folic acid,[],false,false,false
+fontina cheese,"[""dairy""]",false,false,false
+food coloring,[],false,false,false
+food starch,[],__ZMD,false,__ZMD
+frank's hot sauce,[],false,false,__ZMD
+french baguette,[],true,false,false
+french bean,[],false,false,false
+french bread,[],true,false,false
+french fry,[],__ZMD,false,true
+french fry/potato,[],__ZMD,false,true
+french roll,[],true,false,false
+fresh avocado,[],false,false,false
+fresh basil,[],false,false,false
+fresh buttermilk,"[""dairy""]",false,false,false
+fresh coconut,[],false,false,false
+fresh cream,"[""dairy""]",false,false,false
+fresh garlic,[],false,false,true
+fresh ginger,[],false,false,true
+fresh grated ginger,[],false,false,true
+fresh ground horseradish,[],false,false,true
+fresh herb,[],false,false,false
+fresh housemade pasta,[],true,false,false
+fresh lemon juice,[],false,false,false
+fresh lime juice,[],false,false,false
+fresh minced garlic,[],false,false,true
+fresh onion,[],false,false,true
+fresh parsley,[],false,false,false
+fresh rosemary,[],false,false,false
+fresh spinach,[],false,false,false
+fresh thyme,[],false,false,false
+fresh yeast,[],false,false,false
+fresno chili,[],false,false,false
+fried brussels sprout,[],false,false,false
+fried corn tortilla,[],false,false,false
+fried egg,"[""egg""]",false,false,false
+fried garlic,[],false,false,true
+fried onion,[],__ZMD,false,true
+fried shallot,[],__ZMD,false,true
+frisee lettuce,[],false,false,false
+froot loops,[],__ZMD,false,false
+frozen spinach,[],false,false,false
+fructose,[],false,false,false
+fruit,[],false,false,false
+fruit juice,[],false,false,false
+fruit juice for color,[],false,false,false
+fruit pectin,[],false,false,false
+fumaric acid,[],false,false,false
+furikake,[],__ZMD,false,false
+gai lan,[],false,false,false
+gai lan broccoli,[],false,false,false
+galangal,[],false,false,true
+galangal root,[],false,false,true
+garam masala,[],__ZMD,false,__ZMD
+garbanzo,[],false,false,false
+garbanzo bean,[],false,false,false
+garbanzo flour,[],false,false,false
+gardein,[],__ZMD,false,false
+gardein chick'n,[],__ZMD,false,false
+garlic,[],false,false,true
+garlic clove,[],false,false,true
+garlic extract,[],false,false,true
+garlic oil,[],false,false,true
+garlic powder,[],false,false,true
+garlic powder and citric acid,[],false,false,true
+garlic puree,[],false,false,true
+garlic salt,[],false,false,true
+garlic spice,[],false,false,true
+gelatin,"[""other_animal""]",false,false,false
+gellan gum,[],false,false,false
+ghee,"[""dairy""]",false,false,false
+ghee or oil,[],false,false,false
+gigante bean,[],false,false,false
+gigante white bean,[],false,false,false
+gigantes bean,[],false,false,false
+ginger,[],false,false,true
+ginger garlic paste,[],false,false,true
+ginger powder,[],false,false,true
+ginger root,[],false,false,true
+glucono delta lactone,[],false,false,false
+gluten,[],true,false,false
+gluten-free breadcrumb,[],false,false,false
+gluten-free brown rice penne pasta,[],false,false,false
+gluten-free chickpea pasta,[],false,false,false
+gluten-free corn pasta,[],false,false,false
+gluten-free elbow macaroni,[],false,false,false
+gluten-free lentil pasta,[],false,false,false
+gluten-free oat,[],false,false,false
+gluten-free penne pasta,[],false,false,false
+glyceride,[],false,false,false
+glycerin,[],false,false,false
+gnocchi,[],__ZMD,false,__ZMD
+goat cheese,"[""dairy""]",false,false,false
+gochugaru,[],false,false,false
+gochugaru chili powder,[],false,false,false
+gochugaru pepper flake,[],false,false,false
+gochujang,[],__ZMD,false,false
+gochujang chili paste,[],__ZMD,false,false
+gold beet,[],false,false,true
+golden raisin,[],false,false,false
+grain vinegar,[],__ZMD,false,false
+granola,[],__ZMD,false,false
+granulated garlic,[],false,false,true
+granulated onion,[],false,false,true
+granulated sugar,[],false,false,false
+grape,[],false,false,false
+grape juice,[],false,false,false
+grape tomato,[],false,false,false
+grapefruit,[],false,false,false
+grapeseed oil,[],false,false,false
+grass fed beef,"[""beef""]",false,false,false
+grass fed beef and mushroom blend,"[""beef""]",false,false,false
+great northern bean,[],false,false,false
+greek style pita,[],true,false,false
+greek style pita bread,[],true,false,false
+greek yogurt,"[""dairy""]",false,false,false
+green avocado salsa,[],false,false,__ZMD
+green bean,[],false,false,false
+green bell pepper,[],false,false,false
+green bell pepper powder,[],false,false,false
+green cabbage,[],false,false,false
+green chile pepper,[],false,false,false
+green chili,[],false,false,false
+green mung bean,[],false,false,false
+green olive,[],false,false,false
+green onion,[],false,false,true
+green pea,[],false,false,false
+green pepper,[],false,false,false
+green peppercorn,[],false,false,false
+green tomatillo,[],false,false,false
+green tomato,[],false,false,false
+green/red bell pepper,[],false,false,false
+greens,[],false,false,false
+grilled chicken,"[""poultry""]",false,false,false
+grilled steak,"[""beef""]",false,false,false
+grilled turmeric lime chicken,"[""poultry""]",__ZMD,false,__ZMD
+grits,[],false,false,false
+ground allspice,[],false,false,false
+ground beef,"[""beef""]",false,false,false
+ground beef with mushroom,"[""beef""]",__ZMD,false,__ZMD
+ground black pepper,[],false,false,false
+ground chicken,"[""poultry""]",false,false,false
+ground cinnamon,[],false,false,false
+ground clove,[],false,false,false
+ground coriander,[],false,false,false
+ground corn treated with lime,[],false,false,false
+ground cumin,[],false,false,false
+ground ginger,[],false,false,true
+ground mustard seed,[],false,false,false
+ground pepper,[],false,false,false
+ground turkey,"[""poultry""]",false,false,false
+ground turmeric,[],false,false,false
+ground vanilla bean,[],false,false,false
+gruyere and parmesan cheese,"[""dairy""]",false,false,false
+gruyere cheese,"[""dairy""]",false,false,false
+guacamole,[],false,false,__ZMD
+guajillo chili,[],false,false,false
+guajillo chili powder,[],false,false,false
+guajillo pod chili,[],false,false,false
+guar gum,[],false,false,false
+guar gum rice bran extract,[],false,false,false
+gum arabic,[],false,false,false
+gumbo file,[],false,false,false
+gumbo spice,[],__ZMD,false,__ZMD
+gummy bear,[],false,false,false
+haas avocado,[],false,false,false
+habanero,[],false,false,false
+halal beef,"[""beef""]",false,false,false
+halal chicken,"[""poultry""]",false,false,false
+halal lamb,"[""other_red_meat""]",false,false,false
+ham,"[""pork""]",false,false,false
+hard boiled egg,"[""egg""]",false,false,false
+haricot vert,[],false,false,false
+haricot vert green bean,[],false,false,false
+harissa paste,[],__ZMD,false,__ZMD
+harissa pepper seasoning,[],__ZMD,false,__ZMD
+hash brown patty,[],false,false,true
+hash brown potato,[],false,false,true
+havarti cheese,"[""dairy""]",false,false,false
+hawaiian huli huli chicken,"[""poultry""]",__ZMD,false,__ZMD
+hawaiian macaroni salad,[],true,false,__ZMD
+hawaiian roll,[],true,false,false
+heavy cream,"[""dairy""]",false,false,false
+heavy cream and butter,"[""dairy""]",false,false,false
+heavy cream and cheddar cheese,"[""dairy""]",false,false,false
+herb,[],false,false,false
+herbs de provence,[],false,false,false
+hibiscus flower,[],false,false,false
+hickory smoked bacon,"[""pork""]",false,false,false
+high fructose corn syrup,[],false,false,false
+high oleic safflower oil,[],false,false,false
+high oleic sunflower oil,[],false,false,false
+hoisin sauce,[],__ZMD,false,__ZMD
+hoja santa leaf,[],false,false,false
+hoki,"[""fish""]",false,false,false
+hollandaise sauce,"[""dairy"", ""egg""]",false,false,false
+homestyle crouton,[],true,false,__ZMD
+hominy,[],false,false,false
+honey,"[""honey""]",false,false,false
+honey clover,[],false,false,false
+honey cured pork bacon,"[""honey"", ""pork""]",false,false,false
+honey pepper,[],__ZMD,false,false
+hong kong noodle,[],__ZMD,false,false
+hops,[],false,false,false
+horseradish,[],false,false,true
+hot chili pepper,[],false,false,false
+hot chocolate mix,[],__ZMD,false,false
+hot dog bun,[],true,false,false
+hot fudge sauce,[],false,false,false
+hot pepper,[],false,false,false
+hot sauce,[],false,false,__ZMD
+humanely raised pork,"[""pork""]",false,false,false
+hummus,[],false,false,false
+hungarian paprika,[],false,false,false
+hydrated lime,[],false,false,false
+hydrogenated cottonseed oil,[],false,false,false
+hydrogenated palm,[],false,false,false
+hydrogenated soybean oil,[],false,false,false
+hydrolyzed corn protein,[],false,false,false
+hydrolyzed soy protein,[],__ZMD,false,false
+hydrolyzed wheat protein,[],true,false,false
+ice cream,"[""dairy""]",false,false,false
+iceberg lettuce,[],false,false,false
+imitation crab,"[""fish""]",__ZMD,false,false
+imitation vanilla extract,[],false,__ZMD,false
+impossible crumble,[],__ZMD,false,false
+instant coffee,[],false,false,false
+instant espresso,[],false,false,false
+instant grits,[],false,false,false
+instant tea,[],false,false,false
+instant yeast,[],false,false,false
+inulin,[],false,false,false
+inverted sugar,[],false,false,false
+iodized salt,[],false,false,false
+italian dressing,[],__ZMD,false,__ZMD
+italian parsley,[],false,false,false
+italian pork sausage,"[""pork""]",__ZMD,false,__ZMD
+italian sausage,"[""meat_unspecified""]",__ZMD,false,__ZMD
+italian sausage crumble,"[""meat_unspecified""]",__ZMD,false,__ZMD
+italian seasoning,[],__ZMD,false,__ZMD
+italian seasoning blend,[],__ZMD,false,__ZMD
+italian spice,[],__ZMD,false,__ZMD
+italian tomato,[],false,false,false
+jack cheese,"[""dairy""]",false,false,false
+jackfruit,[],false,false,false
+jalapeno,[],false,false,false
+jamaica hibiscus leaf spice,[],false,false,false
+jamaican jerk seasoning,[],__ZMD,false,__ZMD
+jamaican style roti,[],true,false,false
+japanese curry powder,[],__ZMD,false,__ZMD
+japanese eggplant,[],false,false,false
+japanese short-grain rice,[],false,false,false
+jasmine rice,[],false,false,false
+jerk pork belly,"[""pork""]",__ZMD,false,__ZMD
+jerk seasoning,[],__ZMD,false,__ZMD
+jicama,[],false,false,true
+juniper berry,[],false,false,false
+just egg,[],false,false,false
+just egg vegan egg substitute,[],false,false,false
+justegg mung bean base,[],false,false,false
+kabocha squash,[],false,false,false
+kachri,[],false,false,false
+kachri powder,[],false,false,false
+kaffir lime,[],false,false,false
+kaffir lime leaf,[],false,false,false
+kaffir lime peel,[],false,false,false
+kalamata olive,[],false,false,false
+kale,[],false,false,false
+kamut,[],true,false,false
+kamut flour,[],true,false,false
+karoori methi fenugreek,[],false,false,false
+kashmiri,[],false,false,false
+kashmiri chili,[],false,false,false
+kashmiri chili powder,[],false,false,false
+kashmiri red chili,[],false,false,false
+kashmiri red chili powder,[],false,false,false
+kasuri methi,[],false,false,false
+kecap manis sauce,[],__ZMD,false,false
+kelp powder,[],false,false,false
+ketchup,[],false,false,false
+kidney bean,[],false,false,false
+kimchi,[],__ZMD,false,__ZMD
+king oyster mushroom,[],false,false,false
+kitchen bouquet,[],__ZMD,false,false
+kitchen bouquet sauce,[],__ZMD,false,false
+kiwi,[],false,false,false
+kofta sauce,[],__ZMD,false,__ZMD
+koji,[],__ZMD,false,false
+koji root,[],__ZMD,false,false
+koji starter,[],__ZMD,false,false
+kombu,[],false,false,false
+konjac flour,[],false,false,__ZMD
+konjac gum,[],false,false,false
+konjac powder,[],false,false,__ZMD
+konjac root flour,[],false,false,false
+korean chicken bulgogi,"[""poultry""]",__ZMD,__ZMD,__ZMD
+korean chili paste,[],__ZMD,false,false
+korean glass noodle,[],__ZMD,false,__ZMD
+korean red pepper,[],false,false,false
+kosher salt,[],false,false,false
+kung pao sauce,[],__ZMD,__ZMD,__ZMD
+l-cysteine,[],false,false,false
+l-cysteine hydrochloride,[],false,false,false
+lactic acid,[],false,false,false
+lager style beer,[],true,true,false
+lamb,"[""other_red_meat""]",false,false,false
+lamb shoulder,"[""meat_unspecified""]",false,false,false
+lard,"[""pork""]",false,false,false
+lasagna noodle,[],true,false,false
+lavash,[],true,false,false
+lavender,[],false,false,false
+leavening,[],__ZMD,false,false
+leavening agent,[],__ZMD,false,false
+leavening sodium bicarbonate,[],false,false,false
+leek,[],false,false,true
+leghemoglobin,[],false,false,false
+lemon,[],false,false,false
+lemon juice,[],false,false,false
+lemon juice concentrate,[],false,false,false
+lemon oil,[],false,false,false
+lemon pepper,[],__ZMD,false,__ZMD
+lemon pepper seasoning,[],__ZMD,false,__ZMD
+lemon wedge,[],false,false,false
+lemon zest,[],false,false,false
+lemongrass,[],false,false,false
+lemongrass kaffir lime peel,[],false,false,false
+lentil,[],false,false,false
+lentil bean,[],false,false,false
+lentil flour,[],false,false,false
+lentil pasta,[],__ZMD,false,false
+lettuce,[],false,false,false
+lima bean,[],false,false,false
+lime,[],false,false,false
+lime juice,[],false,false,false
+lime juice concentrate,[],false,false,false
+lime leaf,[],false,false,false
+lime water,[],false,false,false
+lime wedge,[],false,false,false
+lime zest,[],false,false,false
+linguine pasta,[],true,false,false
+liquid egg substitute,[],false,false,false
+liquid smoke,[],false,false,false
+liquid smoke flavor,[],false,false,false
+liquid smoke flavoring,[],false,false,false
+liquid smoke seasoning,[],false,false,false
+liquid sugar,[],false,false,false
+little gem lettuce,[],false,false,false
+lobster,"[""shellfish""]",false,false,false
+locust bean gum,[],false,false,false
+long bean,[],false,false,false
+long grain rice,[],false,false,false
+long-grain white rice,[],false,false,false
+lotus root,[],false,false,true
+lowfat buttermilk,"[""dairy""]",false,false,false
+macaroni,[],true,false,false
+macaroni pasta and bread crumb,[],true,false,false
+mace,[],false,false,false
+mace powder,[],false,false,false
+mace spice,[],false,false,false
+makrut lime leaf,[],false,false,false
+makrut lime peel,[],false,false,false
+malic acid,[],false,false,false
+malt powder,[],true,false,false
+malt vinegar,[],true,false,false
+malted barley,[],true,false,false
+malted barley flour,[],true,false,false
+malted wheat flour,[],true,false,false
+maltodextrin,[],__ZMD,false,false
+maltodextrin yeast,[],__ZMD,false,false
+maltose,[],__ZMD,false,false
+mandarin,[],false,false,false
+mandarin orange,[],false,false,false
+mandarin tangerine puree,[],false,false,false
+mango,[],false,false,false
+mango powder,[],false,false,false
+maple flavored syrup,[],false,false,false
+maple sugar,[],false,false,false
+maple syrup,[],false,false,false
+maple syrup/brown sugar,[],false,false,false
+maple syrup/sugar,[],false,false,false
+margarine,[],false,false,false
+marinara sauce,[],false,false,__ZMD
+marjoram,[],false,false,false
+marjoram herb,[],false,false,false
+marjoram leaf,[],false,false,false
+marshmallow,"[""other_animal""]",false,false,false
+masala,[],__ZMD,false,__ZMD
+masala chat,[],__ZMD,false,__ZMD
+masala spice,[],__ZMD,false,__ZMD
+masala spice blend,[],__ZMD,false,__ZMD
+mashed potato,[],false,false,true
+matcha green tea powder,[],false,false,false
+mature mushroom,[],false,false,false
+matzo meal,[],true,false,false
+mayonnaise,"[""egg""]",false,false,false
+meat protein,"[""meat_unspecified""]",__ZMD,false,false
+"meatless ""beef"" strip",[],__ZMD,false,false
+meatless beef crumble,[],__ZMD,false,false
+"meatless breaded ""chicken"" cutlet",[],__ZMD,false,false
+meatless chick'n strip,[],__ZMD,false,false
+meatless pea-protein crumble,[],__ZMD,false,false
+medium chain triglyceride,[],false,false,false
+melon,[],false,false,false
+mesquite seasoning,[],__ZMD,false,__ZMD
+methylcellulose,[],false,false,false
+mexican chocolate,[],false,false,false
+mexican crema,"[""dairy""]",false,false,false
+mexican oregano,[],false,false,false
+mexican rice,[],__ZMD,false,__ZMD
+microbial enzyme,[],false,false,false
+microcrystalline cellulose,[],false,false,false
+microgreen,[],false,false,false
+milk,"[""dairy""]",false,false,false
+milk powder,"[""dairy""]",false,false,false
+milk solid,"[""dairy""]",false,false,false
+milk substitute,[],__ZMD,false,false
+milled flaxseed,[],false,false,false
+millet,[],false,false,false
+millet flour,[],false,false,false
+millet malt,[],false,false,false
+minced garlic,[],false,false,true
+minced ginger,[],false,false,true
+mindful chick'n,[],__ZMD,false,false
+mint,[],false,false,false
+mint leaf,[],false,false,false
+mirin,[],false,true,false
+mirin seasoning,[],__ZMD,__ZMD,false
+miso,[],__ZMD,false,false
+mixed berry,[],false,false,false
+mixed greens,[],false,false,false
+mixed mushroom,[],false,false,false
+mixed tocopherol,[],false,false,false
+mixed vegetable,[],false,false,__ZMD
+mizuna greens,[],false,false,false
+mochi bite,[],false,false,false
+modified cellulose,[],false,false,false
+modified corn starch,[],false,false,false
+modified food starch,[],__ZMD,false,__ZMD
+modified potato starch,[],false,false,true
+modified rice starch,[],false,false,false
+modified tapioca starch,[],false,false,true
+modified wheat starch,[],true,false,false
+molasses,[],false,false,false
+mono-diglyceride,[],false,false,false
+monocalcium phosphate,[],false,false,false
+monoester monoglyceride,[],false,false,false
+monoglyceride,[],false,false,false
+monosodium glutamate,[],false,false,false
+monterey jack cheese,"[""dairy""]",false,false,false
+moroccan lamb tagine,"[""other_red_meat""]",__ZMD,false,__ZMD
+moroccan lentil mix,[],__ZMD,false,__ZMD
+mozzarella and parmesan cheese,"[""dairy""]",false,false,false
+mozzarella cheese,"[""dairy""]",false,false,false
+mozzarella cheese blend,"[""dairy""]",false,false,false
+"mozzarella sub ""cheese""",[],false,false,false
+mozzarella “cheese”,[],__ZMD,false,false
+msg,[],false,false,false
+mulato chile,[],false,false,false
+multigrain pancake mix,[],__ZMD,false,false
+mung bean protein,[],false,false,false
+mung bean protein isolate,[],false,false,false
+mung bean vermicelli,[],false,false,false
+mushroom,[],false,false,false
+mushroom and bok choy udon noodle,[],true,false,false
+mushroom and grits with braised collard greens,[],__ZMD,false,__ZMD
+mushroom base,[],__ZMD,false,__ZMD
+mushroom blend,[],false,false,false
+mushroom bok choy,[],false,false,false
+mushroom flavor,[],__ZMD,false,false
+mushroom powder,[],false,false,false
+mushroom seasoning,[],__ZMD,false,__ZMD
+mushroom seasoning black pepper,[],__ZMD,false,__ZMD
+muskmelon,[],false,false,false
+mussel,"[""shellfish""]",false,false,false
+mussel and/or clam,"[""shellfish""]",false,false,false
+mussel in shell,"[""shellfish""]",false,false,false
+mustard,[],false,__ZMD,false
+mustard extract,[],false,__ZMD,false
+mustard flour,[],false,false,false
+mustard greens,[],false,false,false
+mustard oil,[],false,false,false
+mustard powder,[],false,false,false
+mustard seed,[],false,false,false
+mustard water,[],false,false,false
+mycoprotein,[],false,false,false
+napa cabbage,[],false,false,false
+natamycin,[],false,false,false
+natural and artificial mushroom flavor,[],__ZMD,false,false
+natural annatto food coloring,[],false,false,false
+natural artificial flavor,[],__ZMD,false,false
+natural beet coloring,[],false,false,true
+natural butter flavor,[],false,false,false
+natural butter type flavor,[],false,false,false
+natural carrot extractive,[],false,false,true
+natural flavor,[],__ZMD,__ZMD,__ZMD
+natural liquid smoke,[],false,false,false
+natural smoke flavor,[],false,false,false
+natural turmeric extractive,[],false,__ZMD,false
+natural yeast extract,[],__ZMD,false,false
+naturally flavored yeast extract,[],__ZMD,false,false
+navy bean powder,[],false,false,false
+neutral oil,[],false,false,false
+new mexico chili pepper powder,[],false,false,false
+new york strip steak,"[""beef""]",false,false,false
+niacin,[],false,false,false
+nigella,[],false,false,false
+nisin,[],false,false,false
+no soy tamari sauce,[],__ZMD,false,false
+non allergen vegan butter,[],__ZMD,false,false
+non-animal rennet,[],false,false,false
+non-gmo modified food starch,[],__ZMD,false,__ZMD
+non-halal parmesan cheese,"[""dairy""]",false,false,false
+non-halal parmesan cheese blend,"[""dairy""]",false,false,false
+nonfat dry milk,"[""dairy""]",false,false,false
+nonfat dry milk powder,"[""dairy""]",false,false,false
+nonfat greek yogurt,"[""dairy""]",false,false,false
+nonfat milk,"[""dairy""]",false,false,false
+noodle,[],__ZMD,false,false
+nori,[],false,false,false
+nori furikake,[],__ZMD,false,false
+nori seaweed,[],false,false,false
+nut or seed spread,[],false,false,false
+nut-free pesto sauce,[],false,false,__ZMD
+nutmeg,[],false,false,false
+nutmeg oil,[],false,false,false
+nutritional yeast,[],false,false,false
+nutritional yeast seasoning,[],__ZMD,false,__ZMD
+oat fiber,[],__ZMD,false,false
+oat flour,[],__ZMD,false,false
+oat milk,[],__ZMD,false,false
+oatmeal,[],__ZMD,false,false
+oil,[],false,false,false
+oil blend,[],false,false,false
+okra,[],false,false,false
+oleoresin,[],false,__ZMD,false
+oleoresin basil,[],false,__ZMD,false
+olive,[],false,false,false
+olive oil,[],false,false,false
+olive oil blend,[],false,false,false
+onion,[],false,false,true
+onion concentrate,[],false,false,true
+onion extract,[],false,false,true
+onion fried in canola oil,[],false,false,true
+onion juice,[],false,false,true
+onion mix,[],__ZMD,false,true
+onion powder,[],false,false,true
+onion puree,[],false,false,true
+onion spice,[],__ZMD,false,true
+onion tomatillo,[],false,false,true
+orange,[],false,false,false
+orange citrus fiber,[],false,false,false
+orange juice,[],false,false,false
+orange peel,[],false,false,false
+orange yam,[],false,false,true
+orange zest,[],false,false,false
+orecchiette pasta,[],true,false,false
+oregano,[],false,false,false
+oregano leaf,[],false,false,false
+oregano leaf spice,[],false,false,false
+oreo piece,[],true,false,false
+organic baby spinach,[],false,false,false
+organic basil,[],false,false,false
+organic cane sugar,[],false,false,false
+organic expeller pressed palm fruit oil,[],false,false,false
+organic kamut,[],true,false,false
+organic lentil,[],false,false,false
+organic malt powder,[],true,false,false
+organic mint,[],false,false,false
+organic palm fruit oil,[],false,false,false
+organic parsley,[],false,false,false
+organic quinoa,[],false,false,false
+organic rosemary,[],false,false,false
+organic thyme,[],false,false,false
+organic tofu,[],false,false,false
+orzo,[],true,false,false
+overnight oat,[],__ZMD,false,false
+oxtail,"[""beef""]",false,false,false
+oyster mushroom,[],false,false,false
+oyster sauce,"[""shellfish""]",__ZMD,false,false
+pad thai noodle,[],__ZMD,false,false
+palm fruit oil,[],false,false,false
+palm oil,[],false,false,false
+palm shortening,[],false,false,false
+palm soy,[],false,false,false
+palm sugar,[],false,false,false
+pancetta,"[""pork""]",false,false,false
+paneer,"[""dairy""]",false,false,false
+panko,[],true,false,false
+panko bread crumb,[],true,false,false
+panko frying oil soy sauce,[],true,false,false
+papaya powder,[],false,false,false
+paprika,[],false,false,false
+paprika extract,[],false,__ZMD,false
+paprika extract color,[],false,__ZMD,false
+paprika oleoresin,[],false,false,false
+paprika oleoresin color,[],false,false,false
+parmesan and white cheddar,"[""dairy""]",false,false,false
+parmesan cheese,"[""dairy""]",false,false,false
+parmesan cheese blend,"[""dairy""]",false,false,false
+parsley,[],false,false,false
+parsley flake,[],false,false,false
+parsley oil,[],false,false,false
+parsley stem,[],false,false,false
+parsnip,[],false,false,true
+partially hydrogenated soybean oil,[],false,false,false
+pasilla chili,[],false,false,false
+pasilla chili pepper,[],false,false,false
+pasilla negro chili,[],false,false,false
+pasilla negro chili powder,[],false,false,false
+pasta,[],true,false,false
+pasta flour,[],true,false,false
+pasteurized egg,"[""egg""]",false,false,false
+pasteurized milk,"[""dairy""]",false,false,false
+pasteurized part skim milk,"[""dairy""]",false,false,false
+pasteurized whey,"[""dairy""]",false,false,false
+pasteurized whole milk,"[""dairy""]",false,false,false
+pastor marinade sauce,[],__ZMD,false,__ZMD
+pastrami beef,"[""beef""]",__ZMD,false,__ZMD
+pastry dough,[],true,false,false
+pea,[],false,false,false
+pea fiber,[],false,false,false
+pea pod,[],false,false,false
+pea protein,[],false,false,false
+pea protein isolate,[],false,false,false
+pea shoot,[],false,false,false
+pea starch,[],false,false,false
+pea-protein crumble,[],__ZMD,false,false
+peach,[],false,false,false
+peanut,[],false,false,false
+peanut butter cup,[],false,false,false
+pear,[],false,false,false
+pear juice concentrate,[],false,false,false
+pear puree concentrate,[],false,false,false
+pearl onion,[],false,false,true
+peas and carrots,[],false,false,true
+pectin,[],false,false,false
+pepper,[],false,false,false
+pepper jack cheese,"[""dairy""]",false,false,false
+peppercorn,[],false,false,false
+pepperoncini,[],false,false,false
+pepperoni,"[""meat_unspecified""]",__ZMD,false,__ZMD
+persimmon,[],false,false,false
+pesto,[],false,false,__ZMD
+pesto pasta with kelp powder,[],true,false,__ZMD
+pesto sauce,[],false,false,__ZMD
+philly cheesesteak,"[""beef"", ""dairy""]",true,false,__ZMD
+phosphonic acid,[],false,false,false
+phosphoric acid,[],false,false,false
+pickle,[],false,false,false
+pickle juice,[],false,false,false
+pickle relish,[],false,false,__ZMD
+pickle spear,[],false,false,false
+pickled cucumber,[],false,false,false
+pickled ginger,[],false,false,true
+pickled onion,[],false,false,true
+pickled red onion,[],false,false,true
+pickling seasoning,[],__ZMD,false,__ZMD
+pickling spice,[],__ZMD,false,__ZMD
+pico de gallo,[],false,false,__ZMD
+pigeon pea,[],false,false,false
+pimento cheese,"[""dairy""]",false,false,__ZMD
+pine nut,[],false,false,false
+pineapple,[],false,false,false
+pineapple chunk,[],false,false,false
+pineapple juice,[],false,false,false
+pinto bean,[],false,false,false
+pistachio,[],false,false,false
+pita bread,[],true,false,false
+pitted olive,[],false,false,false
+pizza crust,[],true,false,false
+pizza dough,[],true,false,false
+pizza sauce,[],false,false,__ZMD
+plain and flavored cream cheese,"[""dairy""]",false,false,__ZMD
+plain greek yogurt,"[""dairy""]",false,false,false
+plain yogurt,"[""dairy""]",false,false,false
+plant forward italian sausage,[],__ZMD,false,__ZMD
+"plant-based ""beef crumble""",[],__ZMD,false,false
+plant-based butter,[],false,false,false
+plant-based cheese,[],__ZMD,false,false
+plant-based cheese with garbanzo bean,[],false,false,false
+plant-based chick'n,[],__ZMD,false,false
+plant-based chicken,[],__ZMD,false,__ZMD
+plant-based egg substitute,[],__ZMD,false,false
+plant-based mayonnaise,[],false,false,false
+plant-based mozzarella cheese,[],false,false,false
+plant-based rennet,[],false,false,false
+"plant-forward ""beef"" strip",[],__ZMD,false,false
+plant-forward beef,[],true,false,false
+plant-forward burger patty,[],__ZMD,false,false
+plant-forward chick'n,[],__ZMD,false,false
+plant-forward chick'n strip,[],__ZMD,false,false
+plant-forward chicken,[],__ZMD,false,__ZMD
+plant-forward chicken strip,[],__ZMD,false,false
+plant-forward gardein beef,[],__ZMD,false,false
+plant-forward gardein beef crumble,[],__ZMD,false,__ZMD
+plant-forward gardein chick'n,[],__ZMD,false,false
+plant-forward italian hot link,[],__ZMD,false,__ZMD
+plant-forward kofta meatball,[],__ZMD,false,false
+plant-forward loco moco and gravy,[],__ZMD,false,__ZMD
+plant-forward mayonnaise,[],false,false,false
+plant-forward mozzarella cheese,[],false,false,false
+plant-forward philly cheesesteak,[],__ZMD,false,false
+plantain,[],false,false,false
+plum,[],false,false,false
+plum jelly,[],false,false,false
+plum sauce,[],__ZMD,false,__ZMD
+plum tomato,[],false,false,false
+poached chicken,"[""poultry""]",false,false,false
+poblano chili,[],false,false,false
+poblano pepper,[],false,false,false
+pocky,[],true,false,false
+polenta,[],false,false,false
+pollock,"[""fish""]",false,false,false
+pollock filet,"[""fish""]",false,false,false
+polydextrose,[],false,false,false
+polyglycerol polyricinoleate,[],false,false,false
+polysorbate 60,[],false,false,false
+polysorbate 80,[],false,false,false
+pomegranate,[],false,false,false
+pomegranate extract,[],false,__ZMD,false
+pomegranate fruit powder,[],false,false,false
+pomegranate seed,[],false,false,false
+poppy seed,[],false,false,false
+pork,"[""pork""]",false,false,false
+pork belly,"[""pork""]",false,false,false
+pork chorizo,"[""pork""]",__ZMD,false,__ZMD
+pork chorizo sausage,"[""pork""]",__ZMD,false,__ZMD
+pork loin,"[""pork""]",false,false,false
+pork rib,"[""pork""]",false,false,false
+pork sausage,"[""meat_unspecified""]",__ZMD,false,__ZMD
+pork sausage crumble,"[""pork""]",__ZMD,false,__ZMD
+pork shoulder,"[""pork""]",false,false,false
+portobello,[],false,false,false
+portobello mushroom,[],false,false,false
+pot pie filling,[],__ZMD,false,__ZMD
+potassium,[],false,false,false
+potassium chloride,[],false,false,false
+potassium citrate,[],false,false,false
+potassium iodate,[],false,false,false
+potassium lactate,[],false,false,false
+potassium sorbate,[],false,false,false
+potato,[],false,false,true
+potato flake,[],false,false,true
+potato flour,[],false,false,true
+potato fry,[],__ZMD,false,true
+potato gnocchi,[],__ZMD,false,true
+potato hot dog bun,[],true,false,true
+potato protein,[],false,false,true
+potato skin,[],false,false,true
+potato starch,[],false,false,true
+powdered cellulose,[],false,false,false
+powdered sugar,[],false,false,false
+precut carrot,[],false,false,true
+precut mushroom,[],false,false,false
+preserve,[],false,false,false
+preserved lemon,[],false,false,false
+pretzel,[],true,false,false
+propionic acid,[],false,false,false
+propylene glycol,[],false,false,false
+propylene glycol mono and diesters of fatty acid,[],false,false,false
+propylene glycol monoester,[],false,false,false
+provolone cheese,"[""dairy""]",false,false,false
+psyllium,[],false,false,false
+psyllium husk powder,[],false,false,false
+psyllium seed husk,[],false,false,false
+puff pastry,[],true,false,false
+puff pastry dough,[],true,false,false
+pumpkin,[],false,false,false
+pumpkin filling,[],__ZMD,false,false
+pumpkin puree,[],false,false,false
+pumpkin seed,[],false,false,false
+purified sea salt,[],false,false,false
+purple rice,[],false,false,false
+puya chili,[],false,false,false
+puya chili pepper,[],false,false,false
+queso cheese,"[""dairy""]",false,false,false
+queso fresco,"[""dairy""]",false,false,false
+queso panela,"[""dairy""]",false,false,false
+quinoa,[],false,false,false
+radicchio,[],false,false,false
+radish,[],false,false,true
+rainbow sprinkle,[],__ZMD,false,false
+raisin,[],false,false,false
+ramen noodle,[],true,false,false
+raspberry flavor,[],false,false,false
+raspberry puree,[],false,false,false
+ravioli,[],true,false,false
+red 3,[],false,false,false
+red 40,[],false,false,false
+red and green bell pepper,[],false,false,false
+red apple juice,[],false,false,false
+red bean,[],false,false,false
+red beet,[],false,false,true
+red bell pepper,[],false,false,false
+red cabbage,[],false,false,false
+red chili,[],false,false,false
+red chili flake,[],false,false,false
+red chili pepper,[],false,false,false
+red chili powder,[],false,false,false
+red dye,[],false,false,false
+red food coloring,[],false,false,false
+red jalapeno pepper,[],false,false,false
+red kidney bean,[],false,false,false
+red lentil,[],false,false,false
+red lentil protein,[],false,false,false
+red miso paste,[],__ZMD,false,false
+red onion,[],false,false,true
+red pepper,[],false,false,false
+red pepper flake,[],false,false,false
+red pepper powder,[],false,false,false
+red pepper seasoning,[],__ZMD,false,__ZMD
+red quinoa,[],false,false,false
+red wine,[],false,true,false
+red wine vinegar,[],false,false,false
+red yeast rice,[],false,false,false
+reduced iron,[],false,false,false
+refined coconut oil,[],false,false,false
+refined vegetable oil,[],false,false,false
+refried bean,[],false,false,false
+refried pinto bean,[],false,false,false
+rennet,[],false,false,false
+ribeye steak,"[""beef""]",false,false,false
+riboflavin,[],false,false,false
+rice,[],false,false,false
+rice bran,[],false,false,false
+rice bran extract,[],false,__ZMD,false
+rice bran oil,[],false,false,false
+rice corn,[],false,false,false
+rice flour,[],false,false,false
+rice milk,[],false,false,false
+rice noodle,[],false,false,false
+rice protein,[],false,false,false
+rice roll,[],__ZMD,false,false
+rice starch,[],false,false,false
+rice syrup,[],false,false,false
+rice vinegar,[],false,false,false
+rice vinegar or white wine vinegar,[],false,false,false
+rice wine,[],__ZMD,true,false
+rice wine vinegar,[],false,false,false
+ricotta cheese,"[""dairy""]",false,false,false
+roasted bell pepper,[],false,false,false
+roasted broccoli,[],false,false,false
+roasted button mushroom,[],false,false,false
+roasted corn,[],false,false,false
+roasted corn and bell pepper,[],false,false,false
+roasted garlic,[],false,false,true
+roasted onion,[],false,false,true
+roasted pepper puree,[],false,false,false
+roasted pumpkin seed,[],false,false,false
+roasted red bell pepper,[],false,false,false
+roasted red pepper,[],false,false,false
+roasted red salsa,[],false,false,__ZMD
+roasted seasonal vegetable,[],false,false,__ZMD
+roasted tomato,[],false,false,false
+roasted tomato salsa,[],false,false,__ZMD
+roasted veal bone,"[""beef""]",false,false,false
+roasted zucchini,[],false,false,false
+rockfish,"[""fish""]",false,false,false
+rolled oat,[],__ZMD,false,false
+roma tomato,[],false,false,false
+romaine lettuce,[],false,false,false
+romanesco,[],false,false,false
+romano cheese,"[""dairy""]",false,false,false
+rose water,[],false,false,false
+rosemary,[],false,false,false
+rosemary and thyme,[],false,false,false
+rosemary extract,[],false,false,false
+russet potato,[],false,false,true
+rustic rosemary flatbread,[],true,false,false
+rye bread,[],true,false,false
+rye flour,[],true,false,false
+saffron,[],false,false,false
+saffron rice,[],false,false,false
+saffron spice,[],false,false,false
+sage,[],false,false,false
+sage extract,[],false,__ZMD,false
+sage oil,[],false,false,false
+salad,[],__ZMD,false,__ZMD
+salmon,"[""fish""]",false,false,false
+salsa,[],false,false,__ZMD
+salsa de tomatillo y chile de arbol,[],false,false,__ZMD
+salsa mixta,[],false,false,__ZMD
+salsa roja,[],false,false,__ZMD
+salsa verde,[],__ZMD,false,__ZMD
+salsa verde con aguacate,[],false,false,__ZMD
+salt,[],false,false,false
+salt and black pepper,[],false,false,false
+salt and pepper,[],false,false,false
+salted caramel pretzel brownie chunk,"[""dairy"", ""egg""]",true,false,false
+salted chili,[],false,false,false
+salted cucumber,[],false,false,false
+salted garlic,[],false,false,true
+salted sake,[],false,true,false
+sambal,[],false,false,__ZMD
+sauce mix,[],__ZMD,false,__ZMD
+sauerkraut,[],false,false,false
+sausage,"[""meat_unspecified""]",__ZMD,false,__ZMD
+sausage seasoning,[],__ZMD,false,__ZMD
+sauteed corn and zucchini,[],false,false,false
+sauteed garlic edamame,[],false,false,true
+sauteed mushroom,[],false,false,false
+sauteed seasonal greens,[],false,false,false
+scallion,[],false,false,true
+scallion oil,[],false,false,true
+scotch bonnet pepper,[],false,false,false
+scrambled egg,"[""egg""]",false,false,false
+sea salt,[],false,false,false
+seasonal assortment of fresh vegetable,[],false,false,__ZMD
+seasonal fresh fruit,[],false,false,false
+seasonal greens,[],false,false,false
+seasonal leafy green,[],false,false,false
+seasonal mixed greens,[],false,false,false
+seasonal roasted vegetable with olive/canola oil blend,[],false,false,__ZMD
+seasonal root vegetable,[],false,false,true
+seasonal squash,[],false,false,false
+seasonal vegetable,[],false,false,__ZMD
+seasonal vegetable and bell pepper,[],false,false,__ZMD
+seasoned beef,"[""beef""]",__ZMD,false,__ZMD
+seasoned black bean,[],__ZMD,false,__ZMD
+seasoned chickpea,[],__ZMD,false,__ZMD
+seasoned pinto bean,[],__ZMD,false,__ZMD
+seasoned rice vinegar,[],false,false,false
+seasoning,[],__ZMD,false,__ZMD
+seasoning salt,[],__ZMD,false,__ZMD
+seasoning spice,[],__ZMD,false,__ZMD
+seaweed,[],false,false,false
+seaweed salad,[],__ZMD,false,__ZMD
+seaweed wrap,[],false,false,false
+seed bar,[],__ZMD,false,false
+semolina,[],true,false,false
+semolina and durum flour,[],true,false,false
+semolina flour,[],true,false,false
+semolina flour pasta,[],true,false,false
+semolina orecchiette pasta,[],true,false,false
+serrano chili,[],false,false,false
+sesame,[],false,false,false
+sesame dressing,[],__ZMD,__ZMD,true
+sesame flour,[],false,false,false
+sesame oil,[],false,false,false
+sesame seed,[],false,false,false
+sesame seed oil,[],false,false,false
+sesame tahini,[],false,false,false
+shallot,[],false,false,true
+shaoxing wine,[],__ZMD,true,false
+sharp cheddar,"[""dairy""]",false,false,false
+sheep casing,"[""other_red_meat""]",false,false,false
+sheep milk,"[""dairy""]",false,false,false
+sheep's milk,"[""dairy""]",false,false,false
+sherry vinegar,[],false,false,false
+sherry wine vinegar,[],false,false,false
+shiitake,[],false,false,false
+shiitake mushroom,[],false,false,false
+shiitake mushroom extract,[],false,false,false
+shiitake mushroom sauce black bean paste,[],__ZMD,false,__ZMD
+shishito pepper,[],false,false,false
+short-grain rice,[],false,false,false
+shortening,[],false,false,false
+shredded apple,[],false,false,false
+shredded cabbage,[],false,false,false
+shredded carrot,[],false,false,true
+shredded cheddar cheese,"[""dairy""]",false,false,false
+shredded coconut,[],false,false,false
+shredded green papaya,[],false,false,false
+shredded kale,[],false,false,false
+shredded king oyster mushroom,[],false,false,false
+shredded lettuce,[],false,false,false
+shrimp,"[""shellfish""]",false,false,false
+shrimp and grits,"[""shellfish""]",false,false,false
+shrimp paste,"[""shellfish""]",false,false,false
+sichuan peppercorn,[],false,false,false
+silicon dioxide,[],false,false,false
+skim milk,"[""dairy""]",false,false,false
+sliced apple,[],false,false,false
+sliced beef,"[""beef""]",false,false,false
+sliced bread,[],true,false,false
+sliced carrot,[],false,false,true
+sliced chicken,"[""poultry""]",false,false,false
+sliced ham,"[""pork""]",__ZMD,false,__ZMD
+sliced mushroom,[],false,false,false
+sliced onion,[],false,false,true
+sliced pork,"[""pork""]",false,false,false
+sliced potato,[],false,false,true
+sliced shiitake,[],false,false,false
+smashed avocado,[],false,false,false
+smoke flavoring,[],false,false,false
+smoked ham,"[""pork""]",__ZMD,false,false
+smoked paprika,[],false,false,false
+smoked provolone,"[""dairy""]",false,false,false
+smoky aioli sauce,"[""egg""]",false,false,__ZMD
+snap pea,[],false,false,false
+snow pea,[],false,false,false
+soda water,[],false,false,false
+sodium 5 guanylate,[],false,false,false
+sodium acid pyrophosphate,[],false,false,false
+sodium aluminum phosphate,[],false,false,false
+sodium ascorbate,[],false,false,false
+sodium benzoate,[],false,false,false
+sodium bicarbonate,[],false,false,false
+sodium bisulfite,[],false,false,false
+sodium carbonate,[],false,false,false
+sodium caseinate,"[""dairy""]",false,false,false
+sodium citrate,[],false,false,false
+sodium diacetate,[],false,false,false
+sodium erythorbate,[],false,false,false
+sodium hexametaphosphate,[],false,false,false
+sodium lactate,[],false,false,false
+sodium metabisulfite,[],false,false,false
+sodium nitrate,[],false,false,false
+sodium nitrite,[],false,false,false
+sodium phosphate,[],false,false,false
+sodium propionate,[],false,false,false
+sodium silicoaluminate,[],false,false,false
+sodium stearoyl lactylate,[],false,false,false
+sodium tripolyphosphate,[],false,false,false
+soft tofu,[],false,false,false
+soft wheat flour,[],true,false,false
+sorbet,[],false,false,false
+sorbic acid,[],false,false,false
+sorbitan monostearate,[],false,false,false
+sorbitol,[],false,false,false
+sorghum flour,[],false,false,false
+sorrel,[],false,false,false
+sour cream,"[""dairy""]",false,false,false
+sour culture,[],__ZMD,false,false
+sourdough pizza crust,[],true,false,false
+sourdough roll,[],true,false,false
+sourdough starter,[],__ZMD,false,false
+soy,[],false,false,false
+soy flour,[],false,false,false
+soy lecithin,[],false,false,false
+soy milk,[],false,false,false
+soy oil,[],false,false,false
+soy protein,[],false,false,false
+soy protein concentrate,[],false,false,false
+soy protein isolate,[],false,false,false
+soy sauce,[],true,false,false
+soy sauce powder,[],true,false,false
+soybean,[],false,false,false
+soybean flour,[],false,false,false
+soybean lecithin,[],false,false,false
+soybean oil,[],false,false,false
+soybean oil with dimethylpolysiloxane,[],false,false,false
+soybean paste,[],__ZMD,false,false
+soyrizo,[],__ZMD,false,__ZMD
+spaetzle dumpling,[],true,false,false
+spaetzle egg noodle,"[""egg""]",true,false,false
+spaghetti,[],true,false,false
+spanish paprika,[],false,false,false
+spanish rice,[],__ZMD,false,__ZMD
+spearmint,[],false,false,false
+spice,[],__ZMD,false,__ZMD
+spice extractive,[],__ZMD,__ZMD,__ZMD
+spicy avocado salsa,[],false,false,__ZMD
+spicy kimchi,[],__ZMD,false,__ZMD
+spicy mango slaw,[],false,false,false
+spigariello,[],false,false,false
+spinach,[],false,false,false
+spinach powder,[],false,false,false
+spinach tortilla,[],__ZMD,false,false
+split black bean,[],false,false,false
+split chickpea,[],false,false,false
+split pea,[],false,false,false
+split yellow moong dal,[],false,false,false
+spring mix,[],false,false,false
+sprinkle,[],__ZMD,false,false
+sprite,[],false,false,false
+squash,[],false,false,false
+squid,"[""shellfish""]",false,false,false
+sriracha,[],false,false,__ZMD
+sriracha chili sauce,[],false,false,__ZMD
+star anise,[],false,false,false
+starch,[],__ZMD,false,__ZMD
+steak,"[""beef""]",false,false,false
+steak and grill seasoning,[],__ZMD,false,__ZMD
+steak sauce,[],__ZMD,false,__ZMD
+steak seasoning,[],__ZMD,false,__ZMD
+steamed broccoli,[],false,false,false
+steamed kale,[],false,false,false
+steamed rice,[],false,false,false
+steamed seasonal vegetable,[],false,false,__ZMD
+steel cut oat,[],__ZMD,false,false
+stewed tomato,[],false,false,false
+sticky rice,[],false,false,false
+stir fry sauce,[],__ZMD,__ZMD,__ZMD
+stir-fry pea shoot,[],false,false,false
+stone-ground grits,[],false,false,false
+stracciatella cheese,"[""dairy""]",false,false,false
+strawberry,[],false,false,false
+strawberry jam,[],false,false,false
+strawberry puree,[],false,false,false
+strawberry syrup,[],false,false,false
+stroganoff cut beef,"[""beef""]",false,false,false
+stuffed olive,[],false,false,false
+"sub ""butter""",[],false,false,false
+succinic acid,[],false,false,false
+sucralose,[],false,false,false
+sugar,[],false,false,false
+sugar snap pea,[],false,false,false
+suginorishiro,[],false,false,false
+sulfite,[],false,false,false
+sumac,[],false,false,false
+sumac powder,[],false,false,false
+summer squash,[],false,false,false
+sunburst squash,[],false,false,false
+sunchoke,[],false,false,true
+sundried tomato,[],false,false,false
+sundried tomato garlic and pesto sauce,[],__ZMD,false,true
+sundried tomato pesto,[],false,false,__ZMD
+sundried tomato pesto sauce,[],false,false,__ZMD
+sunflower butter,[],false,false,false
+sunflower lecithin,[],false,false,false
+sunflower oil,[],false,false,false
+sunflower seed,[],false,false,false
+sunflower seed butter,[],false,false,false
+sunflower seed oil,[],false,false,false
+sustainably fished tilapia,"[""fish""]",false,false,false
+sweet chili sauce,[],__ZMD,false,__ZMD
+sweet mini pepper,[],false,false,false
+sweet onion,[],false,false,true
+sweet paprika,[],false,false,false
+sweet pepper,[],false,false,false
+sweet pickle relish,[],__ZMD,false,__ZMD
+sweet potato,[],false,false,true
+sweet potato flatbread,[],__ZMD,false,true
+sweet potato fry,[],false,false,true
+sweet potato glass noodle,[],false,false,true
+sweet potato noodle,[],false,false,true
+sweet potato vermicelli,[],__ZMD,false,true
+sweet rice,[],false,false,false
+sweet rice flour,[],false,false,false
+sweet soy sauce,[],true,false,false
+sweet spanish onion,[],false,false,true
+sweetened coconut flake,[],false,false,false
+swiss chard,[],false,false,false
+swiss cheese,"[""dairy""]",false,false,false
+syrup,[],false,false,false
+tabasco sauce,[],false,false,false
+tabouleh salad,[],true,false,__ZMD
+taco seasoning,[],__ZMD,false,__ZMD
+taco shell,[],__ZMD,false,false
+tahini,[],false,false,false
+tahini sauce,[],false,false,__ZMD
+tajin chile seasoning,[],__ZMD,false,__ZMD
+tajin seasoning,[],__ZMD,false,__ZMD
+tamari,[],__ZMD,false,false
+tamari and white miso paste,[],__ZMD,false,false
+tamari soy sauce,[],__ZMD,false,false
+tamarind,[],false,false,false
+tamarind concentrate,[],false,false,false
+tamarind paste,[],false,false,false
+tamarind puree,[],false,false,false
+tamarind sauce,[],__ZMD,false,false
+tampico chili powder,[],false,false,__ZMD
+tangerine,[],false,false,false
+tangerine chili olive,[],false,false,false
+tapioca starch,[],false,false,true
+tapioca syrup,[],false,false,true
+tapioca syrup solid,[],false,false,true
+tara gum,[],false,false,false
+tarragon,[],false,false,false
+tarragon spice,[],__ZMD,false,__ZMD
+tartar sauce,"[""egg""]",false,false,__ZMD
+tasso ham,"[""pork""]",__ZMD,false,__ZMD
+telera bread,[],true,false,false
+telera roll,[],true,false,false
+tempeh,[],false,false,false
+tempura batter,[],true,false,false
+teriyaki chicken,"[""poultry""]",__ZMD,__ZMD,__ZMD
+teriyaki sauce,[],__ZMD,__ZMD,__ZMD
+tetrasodium pyrophosphate,[],false,false,false
+texas toast,[],true,false,false
+textured soy flour,[],false,false,false
+textured soy protein,[],false,false,false
+textured vegetable protein (soy flour),[],false,false,false
+textured wheat protein,[],true,false,false
+thai basil,[],false,false,false
+thai basil chicken,"[""poultry""]",__ZMD,false,__ZMD
+thai chili,[],false,false,false
+thai chili pepper,[],false,false,false
+thai chili powder,[],false,false,__ZMD
+thai eggplant,[],false,false,false
+thai green chile pepper,[],false,false,false
+thai green chili,[],false,false,false
+thai red chili,[],false,false,false
+thai red curry paste,[],__ZMD,false,__ZMD
+thai yellow curry paste,[],__ZMD,false,__ZMD
+thiamin,[],false,false,false
+thiamin mononitrate,[],false,false,false
+thousand island,[],false,false,__ZMD
+thyme,[],false,false,false
+tilapia,"[""fish""]",false,false,false
+titanium dioxide,[],false,false,false
+toasted coconut,[],false,false,false
+toasted focaccia bread,[],true,false,false
+toasted sesame oil,[],false,false,false
+toasted sesame seed,[],false,false,false
+toasted sunflower seed,[],false,false,false
+tocopherol,[],false,false,false
+tofu,[],false,false,false
+tofu fried in canola oil,[],false,false,false
+tomatillo,[],false,false,false
+tomato,[],false,false,false
+tomato basil relish,[],false,false,__ZMD
+tomato concentrate,[],false,false,false
+tomato juice,[],false,false,false
+tomato paste,[],false,false,false
+tomato powder,[],false,false,false
+tomato puree,[],false,false,false
+tomato sauce,[],false,false,__ZMD
+tomato soup,[],__ZMD,false,__ZMD
+tortellini,[],true,false,false
+tortilla,[],__ZMD,false,false
+tortilla chip,[],__ZMD,false,false
+tortilla chip garnish,[],__ZMD,false,false
+torula yeast,[],false,false,false
+tossed sesame seed,[],false,false,false
+tostada,[],__ZMD,false,false
+tostada shell,[],__ZMD,false,false
+transglutaminase,[],false,false,false
+tri-color quinoa,[],false,false,false
+tri-colored carrot,[],false,false,true
+tricalcium phosphate,[],false,false,false
+triglyceride,[],false,false,false
+truffle oil,[],false,false,false
+trumpet mushroom,[],false,false,false
+tsunomataaka,[],false,false,false
+tsunomataao,[],false,false,false
+tuna,"[""fish""]",false,false,false
+turbinado sugar,[],false,false,false
+turkey,"[""poultry""]",false,false,false
+turkey bacon,"[""poultry""]",__ZMD,false,false
+turkey breast,"[""poultry""]",false,false,false
+turkey fat,"[""other_animal""]",false,false,false
+turkey soup base,"[""poultry""]",__ZMD,false,__ZMD
+turkey thigh meat,"[""poultry""]",false,false,false
+turmeric,[],false,false,false
+turmeric color,[],false,false,false
+turmeric extractive,[],false,__ZMD,false
+turmeric oleoresin,[],false,false,false
+turmeric powder,[],false,false,false
+turnip,[],false,false,true
+tzatziki sauce,"[""dairy""]",false,false,__ZMD
+udon noodle,[],true,false,false
+unbleached wheat flour,[],true,false,false
+unripe mango,[],false,false,false
+unsalted butter,"[""dairy""]",false,false,false
+unsweetened coconut milk,[],false,false,false
+unsweetened soy milk,[],false,false,false
+vanilla,[],false,__ZMD,false
+vanilla bean,[],false,false,false
+vanilla bean spice,[],false,false,false
+vanilla extract,[],false,true,false
+vanilla flavoring,[],false,__ZMD,false
+veal bone,"[""beef""]",false,false,false
+veal stock,"[""beef""]",__ZMD,false,__ZMD
+veg base,[],__ZMD,false,__ZMD
+veg broth,[],__ZMD,false,__ZMD
+veg stock,[],__ZMD,false,__ZMD
+vegan butter,[],false,false,false
+vegan butter substitute,[],false,false,false
+vegan cheese,[],__ZMD,false,false
+vegan egg,[],__ZMD,false,false
+vegan fish sauce,[],true,false,false
+vegan mayo sauce,[],false,false,false
+vegan mayonnaise,[],false,false,false
+vegan mozzarella cheese,[],false,false,false
+vegan oyster sauce,[],__ZMD,false,false
+vegan pesto sauce,[],false,false,__ZMD
+vegan puff pastry,[],true,false,false
+vegan yogurt,[],false,false,false
+vegetable,[],false,false,__ZMD
+vegetable acetate,[],false,false,false
+vegetable base,[],__ZMD,false,__ZMD
+vegetable broth,[],__ZMD,false,__ZMD
+vegetable dashi,[],__ZMD,false,__ZMD
+vegetable diglyceride,[],false,false,false
+vegetable extract,[],false,__ZMD,__ZMD
+vegetable filling,[],__ZMD,false,__ZMD
+vegetable glycerine,[],false,false,false
+vegetable juice,[],false,false,__ZMD
+vegetable l-cysteine,[],false,false,false
+vegetable monoglyceride,[],false,false,false
+vegetable oil,[],false,false,false
+vegetable oil (cottonseed or soy),[],false,false,false
+vegetable palm oil,[],false,false,false
+vegetable pho broth,[],__ZMD,false,__ZMD
+vegetable shortening,[],false,false,false
+vegetable soup,[],__ZMD,false,__ZMD
+vegetable soup base,[],__ZMD,false,true
+vegetable stock,[],__ZMD,false,__ZMD
+vegetarian base,[],__ZMD,false,__ZMD
+vegetarian enzyme,[],false,false,false
+vegetarian oyster sauce,[],true,false,false
+vegetarian oyster sauce with soy sauce,[],true,false,false
+vegetarian soup base,[],__ZMD,false,__ZMD
+vegetarian stir fry sauce,[],__ZMD,__ZMD,__ZMD
+veggie soup base,[],__ZMD,false,__ZMD
+vermicelli,[],__ZMD,false,false
+vermicelli green mung bean,[],__ZMD,false,false
+vermicelli noodle,[],__ZMD,false,false
+vermicelli rice noodle,[],false,false,false
+vietnamese rice noodle,[],false,false,false
+vine leaf,[],false,false,false
+vinegar,[],false,false,false
+vital wheat gluten,[],true,false,false
+vitamin c,[],false,false,false
+vitamin e,[],false,false,false
+wakame,[],false,false,false
+wakame seaweed,[],false,false,false
+walnut,[],false,false,false
+wasabi,[],false,false,__ZMD
+water,[],false,false,false
+water chestnut,[],false,false,false
+watercress,[],false,false,false
+watermelon radish,[],false,false,true
+wheat,[],true,false,false
+wheat bran,[],true,false,false
+wheat enzyme,[],true,false,false
+wheat flour,[],true,false,false
+wheat germ,[],true,false,false
+wheat gluten,[],true,false,false
+wheat protein,[],true,false,false
+wheat starch,[],true,false,false
+wheat wrap,[],true,false,false
+whey,"[""dairy""]",false,false,false
+whey powder,"[""dairy""]",false,false,false
+whey protein,"[""dairy""]",false,false,false
+whey protein concentrate,"[""dairy""]",false,false,false
+whipped cream,"[""dairy""]",false,false,false
+white bean,[],false,false,false
+white bread,[],true,false,false
+white cheddar cheese,"[""dairy""]",false,false,false
+white chicken meat,"[""poultry""]",false,false,false
+white chocolate chip,"[""dairy""]",false,false,false
+white corn,[],false,false,false
+white corn flour,[],false,false,false
+white corn tortilla,[],false,false,false
+white corn tostada,[],false,false,false
+white cornmeal,[],false,false,false
+white distilled vinegar,[],false,false,false
+white flour,[],true,false,false
+white miso,[],__ZMD,false,false
+white onion,[],false,false,true
+white or wheat toast,[],true,false,false
+white pepper,[],false,false,false
+white pepper powder,[],false,false,false
+white peppercorn,[],false,false,false
+white powder,[],__ZMD,false,false
+white rice,[],false,false,false
+white rice flour,[],false,false,false
+white rice pilaf,[],__ZMD,false,__ZMD
+white sesame seed,[],false,false,false
+white turkey,"[""poultry""]",false,false,false
+white vinegar,[],false,false,false
+white wine,[],false,true,false
+white wine vinegar,[],false,false,false
+whole black peppercorn,[],false,false,false
+whole cinnamon,[],false,false,false
+whole clove,[],false,false,false
+whole cumin seed,[],false,false,false
+whole egg,"[""egg""]",false,false,false
+whole grain,[],__ZMD,false,false
+whole grain corn,[],false,false,false
+whole grain mustard,[],false,__ZMD,false
+whole grain pasta,[],true,false,false
+whole grain rye flour,[],true,false,false
+whole green cardamom,[],false,false,false
+whole milk,"[""dairy""]",false,false,false
+whole oat flour,[],__ZMD,false,false
+whole peeled garlic,[],false,false,true
+whole star anise,[],false,false,false
+whole wheat bun,[],true,false,false
+whole wheat flour,[],true,false,false
+whole wheat pita bread,[],true,false,false
+wild alaskan pollock,"[""fish""]",false,false,false
+wild caught alaskan pollock,"[""fish""]",false,false,false
+wild caught alaskan salmon,"[""fish""]",false,false,false
+wild mushroom,[],false,false,false
+wild rice,[],false,false,false
+wild rice blend,[],__ZMD,false,false
+wine flavor,[],false,__ZMD,false
+wine flavor and artificial wine flavor,[],false,__ZMD,false
+wine vinegar,[],false,false,false
+winter squash,[],false,false,false
+wood ear,[],false,false,false
+wood ear mushroom mix,[],false,false,false
+worcestershire sauce,"[""fish""]",__ZMD,false,__ZMD
+xanthan gum,[],false,false,false
+yam,[],false,false,true
+yeast,[],false,false,false
+yeast extract,[],__ZMD,false,false
+yeast extract flavor enhancer,[],__ZMD,false,false
+yeast starter,[],__ZMD,false,false
+yellow bean,[],false,false,false
+yellow bell pepper,[],false,false,false
+yellow chili,[],false,false,false
+yellow corn flour,[],false,false,false
+yellow cornmeal,[],false,false,false
+yellow curry paste,[],__ZMD,false,__ZMD
+yellow food coloring,[],false,false,false
+yellow lentil,[],false,false,false
+yellow onion,[],false,false,true
+yellow or red onion,[],false,false,true
+yellow pea protein,[],false,false,false
+yellow squash,[],false,false,false
+yogurt,"[""dairy""]",false,false,false
+yuca,[],false,false,true
+yuca root,[],false,false,true
+yuca/cassava,[],false,false,true
+yuca/cassava starch,[],false,false,true
+yukon gold or russet potato,[],false,false,true
+yukon gold potato,[],false,false,true
+yukon potato,[],false,false,true
+zinc,[],false,false,false
+zucchini,[],false,false,false
+zucchini squash,[],false,false,false

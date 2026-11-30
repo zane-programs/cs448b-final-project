@@ -1,9 +1,4 @@
-// The article's data: every dish listing, read from public/data/all_dishes.csv.gz and given
-// types. The file's reference is docs/all-dishes-csv.md; read it before using a column.
-//
-// The one rule to keep in mind: a cell that says `__ZMD` in the file has NO VALUE. Here it
-// becomes `undefined`. It is not false and not an empty list, so a count of "yes" or of "no"
-// must leave such rows out.
+// a cell that reads __ZMD in the file has no value and becomes undefined here
 
 import * as d3 from "d3";
 import { defineDataset } from "@/notebook/dataset";
@@ -16,7 +11,6 @@ import { defineDataset } from "@/notebook/dataset";
  */
 const MISSING = "__ZMD";
 
-/** The nine dining halls, under the names of tools/pipeline/reference/halls.csv. */
 export const HALLS = [
   "Arrillaga",
   "Branner",
@@ -30,31 +24,24 @@ export const HALLS = [
 ] as const;
 export type Hall = (typeof HALLS)[number];
 
-/** A yes/no cell. `undefined` means no value is available. */
 type Flag = boolean | undefined;
-/** A list cell. `undefined` means no value is available; `[]` means "known, and none". */
 type List = string[] | undefined;
 
-/** One row of all_dishes.csv: one dish, at one hall, at one meal, on one date. */
 export interface Dish {
   date: Date;
   meal: "breakfast" | "brunch" | "lunch" | "dinner";
   dining_hall: Hall;
   dish_name: string;
   ingredients: List;
-  // What the source published.
   labeled_veg: Flag;
   labeled_vgn: Flag;
   labeled_glf: Flag;
   labeled_hal: Flag;
   source: "rde" | "entree-today" | "stanfood";
-  /** Whose scrape of the official site the row came from; "" for the other two sources. */
-  data_via: string;
+    data_via: string;
   recipe_code: string | undefined;
-  /** False when the pipeline doubts the meal was served. Leave such rows out by default. */
-  service_trusted: boolean;
+    service_trusted: boolean;
   labeled_allergens: List;
-  // What this project's models judged from ingredient lists and dish names.
   inferred_veg: Flag;
   inferred_vgn: Flag;
   inferred_glf: Flag;
@@ -73,17 +60,13 @@ const list = (cell: string): List => (cell === MISSING ? undefined : JSON.parse(
 const text = (cell: string) => (cell === MISSING ? undefined : cell);
 const parseDate = d3.utcParse("%Y-%m-%d");
 
-/** Every dish listing. Fetched once, the first time a cell reads it (about 3 MB). */
 export const dishes = defineDataset(async ({ signal }) => {
   const response = await fetch("/data/all_dishes.csv.gz", { signal });
   if (!response.ok) throw new Error(`all_dishes.csv.gz: HTTP ${response.status}`);
   const csv = await unpack(await response.arrayBuffer());
 
   return d3.csvParse(csv, (row): Dish => {
-    // The pipeline's own check guarantees that every row has every column.
     const cell = row as Record<keyof Dish, string>;
-    // A hall missing from HALLS could never be ticked in a filter, so its rows would vanish
-    // from every figure without a word. Stop instead.
     if (!HALLS.includes(cell.dining_hall as Hall)) {
       throw new Error(`all_dishes.csv has a hall that HALLS in data.ts lacks: ${cell.dining_hall}`);
     }
@@ -117,11 +100,8 @@ export const dishes = defineDataset(async ({ signal }) => {
   });
 });
 
-/** Turn the bytes of the .gz file into its text. */
+// some servers unpack a gz file themselves so check the gzip magic bytes first
 async function unpack(bytes: ArrayBuffer): Promise<string> {
-  // A gzip file starts with the bytes 1f 8b. Some web servers unpack a .gz file on the way
-  // out (they send it with "Content-Encoding: gzip"), and then the browser hands over plain
-  // text. Checking the first two bytes makes the page work on either kind of server.
   const [first, second] = new Uint8Array(bytes, 0, 2);
   if (first !== 0x1f || second !== 0x8b) return new TextDecoder().decode(bytes);
 
@@ -129,10 +109,113 @@ async function unpack(bytes: ArrayBuffer): Promise<string> {
   return new Response(unpacked).text();
 }
 
-/**
- * Is this dish vegetarian? The hall's own published label if there is one, and otherwise this
- * project's inferred value. `undefined` when the row has neither: leave it out of any share.
- */
-export function vegetarian(dish: Dish): Flag {
-  return dish.labeled_veg ?? dish.inferred_veg;
+export interface Ingredient {
+  name: string;
+  contains: string[];
+  gluten: Flag;
+  alcohol: Flag;
+  root: Flag;
 }
+
+export const ingredientFacts = defineDataset(async ({ signal }) => {
+  const rows = await d3.csv("/data/ingredients.csv", { signal });
+  return new Map(
+    rows.map((row): [string, Ingredient] => {
+      const cell = row as Record<keyof Ingredient | "ingredient", string>;
+      return [
+        cell.ingredient,
+        {
+          name: cell.ingredient,
+          contains: JSON.parse(cell.contains),
+          gluten: flag(cell.gluten),
+          alcohol: flag(cell.alcohol),
+          root: flag(cell.root),
+        },
+      ];
+    }),
+  );
+});
+
+export interface Credit {
+  file: string;
+  ingredients: string[];
+  shows: string;
+  source: string;
+  title: string;
+  author: string;
+  license: string;
+  url: string;
+}
+
+// ingredient name to the cut-out image that stands for it
+export const ingredientImages = defineDataset(async ({ signal }) => {
+  const response = await fetch("/ingredients/credits.json", { signal });
+  const credits: Credit[] = response.ok ? await response.json() : [];
+  return new Map(
+    credits.flatMap((credit) =>
+      credit.ingredients.map((name): [string, string] => [name, `/ingredients/${credit.file}`]),
+    ),
+  );
+});
+
+const MEAT = new Set([
+  "beef",
+  "pork",
+  "other_red_meat",
+  "meat_unspecified",
+  "poultry",
+  "fish",
+  "shellfish",
+  "other_animal",
+]);
+
+// does this ingredient break the claim
+export function breaks(claim: Diet | "alcohol", ingredient: Ingredient | undefined) {
+  if (!ingredient) return false;
+  const { contains, gluten, alcohol } = ingredient;
+  if (claim === "veg") return contains.some((category) => MEAT.has(category));
+  if (claim === "vgn") return contains.length > 0;
+  if (claim === "glf") return gluten === true;
+  if (claim === "hal") return alcohol === true || contains.includes("pork");
+  return alcohol === true;
+}
+
+export const DIETS = [
+  { key: "veg", name: "Vegetarian", short: "Veg" },
+  { key: "vgn", name: "Vegan", short: "Vegan" },
+  { key: "glf", name: "Gluten-free", short: "GF" },
+  { key: "hal", name: "Halal", short: "Halal" },
+] as const;
+export type Diet = (typeof DIETS)[number]["key"];
+
+export const tagged = (dish: Dish, diet: Diet) => dish[`labeled_${diet}`] === true;
+export const fits = (dish: Dish, diet: Diet) => dish[`inferred_${diet}`] === true;
+
+// published tag first and the inferred value where the tag is missing
+export const vegetarian = (dish: Dish): Flag => dish.labeled_veg ?? dish.inferred_veg;
+
+export interface Claim {
+  key: Diet | "alcohol";
+  name: string;
+  made: (dish: Dish) => boolean;
+  checked: (dish: Dish) => boolean;
+  wrong: (dish: Dish) => boolean;
+}
+
+// a claim is a tag a hall publishes or the blanket statement that no recipe uses alcohol
+export const CLAIMS: Claim[] = [
+  ...DIETS.map((diet) => ({
+    key: diet.key,
+    name: diet.name,
+    made: (dish: Dish) => tagged(dish, diet.key),
+    checked: (dish: Dish) => dish[`inferred_${diet.key}`] !== undefined,
+    wrong: (dish: Dish) => dish[`inferred_${diet.key}`] === false,
+  })),
+  {
+    key: "alcohol",
+    name: "No alcohol",
+    made: () => true,
+    checked: (dish) => dish.inferred_alcohol !== undefined,
+    wrong: (dish) => dish.inferred_alcohol === true,
+  },
+];

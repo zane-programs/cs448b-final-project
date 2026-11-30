@@ -48,7 +48,7 @@ import duckdb
 from pipeline import common
 
 # Files in public/data/ that stage 7 (all_dishes.py) writes and checks; this stage leaves them alone.
-STAGE_7_FILES = {"all_dishes.csv", "all_dishes.csv.gz"}
+STAGE_7_FILES = {"all_dishes.csv", "all_dishes.csv.gz", "ingredients.csv"}
 # Stanfood serves its photos from this host. No exported string may contain it (§8.3).
 PHOTO_HOST = "convex.cloud"
 # One sentence per provenance class, for the site to show (§4.1).

@@ -1,9 +1,10 @@
-/* Styles for the article's own figures and controls. Colours come from the tokens in
- * src/styles/theme.css. The controls themselves are in ./Filters.tsx. */
-
-/* ── The filter pane under a figure: <FilterPane> ──────────────────────────────────────── */
+/* controls under a figure */
+.cell-controls {
+  display: grid;
+  gap: 0.5rem;
+}
 .filter-pane {
-  padding-block: 0.5rem;
+  padding-block: 0.4rem;
   border-block: 1px solid var(--color-rule);
 }
 .filter-pane-bar {
@@ -13,13 +14,13 @@
   justify-content: space-between;
   gap: 0.5rem 1rem;
 }
-/* The "Filters" button: small capitals with a triangle that turns when the pane is open. */
 .filter-pane-toggle {
   min-height: 1.75rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-align: left;
   color: var(--color-ink-soft);
   cursor: pointer;
   transition: color 120ms ease;
@@ -36,6 +37,12 @@
 .filter-pane-toggle[aria-expanded="true"]::before {
   transform: rotate(90deg);
 }
+.filter-pane-summary {
+  margin-left: 0.9em;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink-faint);
+}
 .filter-pane-body:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -44,7 +51,6 @@
   padding-block: 0.75rem 0.25rem;
 }
 
-/* ── A dropdown of checkboxes: <MultiSelect> ───────────────────────────────────────────── */
 .multi-select {
   position: relative;
   display: inline-flex;
@@ -55,7 +61,6 @@
   content: "▾";
   margin-left: 0.6em;
 }
-/* The list opens under the button and lies over whatever follows. */
 .multi-select-list:not([hidden]) {
   position: absolute;
   top: 100%;
@@ -80,7 +85,6 @@
   border-bottom: 1px solid var(--color-rule);
 }
 
-/* ── From and To dates: <DateRange> ────────────────────────────────────────────────────── */
 .date-range {
   display: inline-flex;
   flex-wrap: wrap;
@@ -97,13 +101,74 @@
   color: var(--color-ink);
 }
 
-/* ── Inside the time-series cell ───────────────────────────────────────────────────────── */
-/* The cell's root, so that the button below can be placed over the drawing. */
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+/* a row of radio buttons drawn as one segmented control */
+.choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+.choice-options {
+  display: inline-flex;
+  border: 1px solid var(--color-ink);
+  border-radius: 2px;
+}
+.choice-option {
+  position: relative;
+  cursor: pointer;
+}
+.choice-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice-option span {
+  display: block;
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.3rem;
+  color: var(--color-ink);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+.choice-option + .choice-option span {
+  border-left: 1px solid var(--color-ink);
+}
+.choice-option input:checked + span {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.choice-option input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* shared by every chart */
 .chart {
   position: relative;
 }
-/* "Show whole range", floating in the plot's upper right corner: small, and quiet until the
- * pointer is on it. */
+.chart-note {
+  margin-top: 0.4rem;
+  color: var(--color-ink-faint);
+}
+.chart-empty {
+  display: grid;
+  place-items: center;
+  color: var(--color-ink-soft);
+}
+.chart-brush .selection {
+  fill: var(--color-ink);
+  fill-opacity: 0.12;
+  stroke: var(--color-ink-soft);
+}
 .chart-reset {
   position: absolute;
   padding: 0.1rem 0.45rem;
@@ -123,20 +188,213 @@
   border-color: var(--color-ink);
   color: var(--color-paper);
 }
-/* The line of text under the chart that says what is shown and what was left out. */
-.chart-note {
-  margin-top: 0.5rem;
-  color: var(--color-ink-faint);
+.chart-tip {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.35rem 0.55rem;
+  background: var(--color-ink);
+  border-radius: 2px;
+  color: var(--color-paper);
+  line-height: 1.45;
+  pointer-events: none;
 }
-/* Shown in place of the chart when the filters leave nothing to draw. */
-.chart-empty {
-  display: grid;
-  place-items: center;
+.chart-tip div:first-child {
+  font-weight: 600;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 0.5rem;
   color: var(--color-ink-soft);
 }
-/* The rectangle that follows the pointer while the reader drags across the chart. */
-.chart-brush .selection {
-  fill: var(--color-ink);
-  fill-opacity: 0.12;
-  stroke: var(--color-ink-soft);
+.chart-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.45em;
+  vertical-align: -0.05rem;
+  background: var(--swatch);
+}
+
+/* chart 2: one strip per claim */
+.claim-row {
+  display: grid;
+  grid-template-columns: var(--claim-label) minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  border-top: 1px solid var(--color-rule);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.claim-row:hover {
+  background: var(--color-tint);
+}
+.claim-row[aria-pressed="true"] {
+  background: var(--color-accent-tint);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+.claim-label {
+  display: grid;
+  align-content: center;
+  gap: 0.1rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.7rem;
+}
+.claim-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.claim-total {
+  color: var(--color-ink-soft);
+}
+.claim-dishes {
+  margin-top: 0.75rem;
+}
+.claim-dishes h3 {
+  margin-bottom: 0.35rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.claim-dish {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.15rem;
+}
+.claim-dish-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+.claim-dish-bar {
+  height: 0.55rem;
+  background: var(--color-accent);
+}
+.claim-dish-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* chart 4: piles of ingredients */
+.piles {
+  display: grid;
+  grid-template-columns: repeat(var(--pile-columns), minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+.pile.wide {
+  grid-column: 1 / -1;
+}
+.pile-box {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--color-ink);
+}
+.pile-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+.pile-item:active {
+  cursor: grabbing;
+}
+.pile-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px var(--color-paper)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
+}
+.pile-item.plain {
+  background: var(--color-mark-muted);
+  font-size: 0.5625rem;
+  color: var(--color-paper);
+}
+.pile-box[data-lit] .pile-item:not([data-lit]) {
+  opacity: 0.25;
+}
+.pile-name {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.pile-count {
+  color: var(--color-ink-soft);
+}
+
+/* chart 3: halls by diets */
+.options-table {
+  width: 100%;
+  font-size: 0.8125rem;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.options-table th,
+.options-table td {
+  border: 0;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.options-table th {
+  padding: 0;
+  font-weight: 400;
+  text-align: center;
+}
+.options-table tbody th {
+  text-align: left;
+}
+.options-table button {
+  width: 100%;
+  min-height: 1.9rem;
+  padding: 0.2rem 0.4rem;
+  font: inherit;
+  text-align: inherit;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.options-table button:hover {
+  color: var(--color-accent);
+}
+.options-table thead button[aria-pressed="true"] {
+  font-weight: 600;
+}
+.options-table thead button[aria-pressed="true"]::after {
+  content: " ▾";
+}
+.options-table tbody button[aria-pressed="true"] {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+.options-table td {
+  padding: 0.35rem 0.25rem;
+  text-align: center;
+  transition: opacity 150ms ease;
+}
+.options-table td.total {
+  color: var(--color-ink-soft);
+}
+.options-table tr.dim td {
+  opacity: 0.3;
+}
+.options-table tr.dim button {
+  color: var(--color-ink-faint);
 }

@@ -1,113 +1,86 @@
 ---
-title: "Your Headline Goes Here"
-dek: "A sentence or two under the headline that sets up the piece."
+title: "Stanford's dining halls have a data problem"
+dek: "Placeholder dek. One sentence that sets up the piece."
 author: "Zane St. John"
 date: 2026-12-10
 dropCap: false
 ---
 
 import { defineState } from "@/notebook/state"
-import { dishes, HALLS, vegetarian } from "./data"
-import type { Hall } from "./data"
-import { DateRange, FilterPane, MultiSelect } from "./Filters"
+import { BLUE, RED, bins, brushPeriod, chart, count, day, empty, resetChip, timeAxis, tooltip, view } from "./chart"
+import { CLAIMS, DIETS, HALLS, breaks, dishes, fits, ingredientFacts, ingredientImages, tagged, vegetarian } from "./data"
+import type { Claim, Diet, Dish, Hall } from "./data"
+import { Choice, ControlRow, HallTimeFilters } from "./Filters"
+import { dropPile } from "./piles"
 import type { Period } from "./Filters"
 import "./styles.css"
 
-This is the real article, and it is a stub. Replace this text with your writing. How to
-write, add cells and import components is in `docs/AUTHORING.md`, and a page that uses every
-feature of the template is at [/example/](/example/).
-
 export const halls = defineState<Hall[]>([...HALLS])
 export const period = defineState<Period>({ from: null, to: null })
+export const basis = defineState<"tags" | "ingredients">("tags")
+export const evidence = defineState<"all" | "same-day">("all")
+export const claim = defineState<Claim["key"]>("veg")
+export const meal = defineState<"all" | "breakfast" | "lunch" | "dinner">("all")
+export const sortBy = defineState<Diet | "hall" | "all">("hall")
+
+Placeholder text. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
 
 <D3
-  alt="Test line chart of the share of listed dishes that are vegetarian and the share that are not, over time. With every hall and the whole time range, from May 2022 to November 2026, the vegetarian share runs between about 70 and 80 percent and the meat share between about 20 and 30 percent. A shaded band marks the time in which only Arrillaga has listings. The text under the chart says which halls and dates are shown now; the filters under it change them."
-  caption="Test figure. The share of listed dishes that are vegetarian (blue) and that are not (red). Shaded: the period in which the data shown covers Arrillaga only. Drag across the chart with a mouse to look closer at a stretch of time, or set the dates under Filters."
+  alt="Line chart over time of the share of listed dishes that are vegetarian and the share that are not. A shaded band marks the period when only Arrillaga has listings. A switch changes whether dishes are counted by the halls' published tags or by their ingredient lists."
+  caption="Vegetarian and meat dishes as a share of everything listed. Drag to zoom."
   controls={
-    <FilterPane actions={<Reset of={period} label="Show the whole time range" />}>
-      <MultiSelect of={halls} label="Dining halls" options={HALLS} />
-      <DateRange of={period} />
-    </FilterPane>
+    <>
+      <Choice of={basis} label="Count by" options={[{ value: "tags", label: "published tags" }, { value: "ingredients", label: "ingredients" }]} />
+      <HallTimeFilters halls={halls} period={period} options={HALLS} />
+    </>
   }
-  height={400}
-  watch={[halls, period]}
+  height={380}
+  watch={[halls, period, basis]}
   interactive
   showSource
 >
 {async (d3, { width, height, signal }) => {
-  const BLUE = "#2a6fbb" // vegetarian
-  const RED = "#c8372d" // meat
-  const chartHeight = height - 48 // the text under the chart takes the rest
+  const v = view(await dishes.load(signal), halls.getState(), period.getState())
+  if (!v) return empty("Nothing to show for these filters.", height)
+
+  const isVeg = basis.getState() === "tags" ? vegetarian : (d: Dish) => d.inferred_veg
+  const chartHeight = height - 24
   const margin = { top: 12, right: 84, bottom: 24, left: 40 }
-  const count = d3.format(",")
-  const day = d3.utcFormat("%-d %b %Y")
+  const plotWidth = width - margin.left - margin.right
+  const percent = d3.format(".0%")
 
-  // Shown in place of the chart when the filters leave nothing to draw.
-  const empty = (text: string) =>
-    d3.create("p").attr("class", "chart-empty").style("height", `${height}px`).text(text).node()
-
-  // ── What to show ────────────────────────────────────────────────────────────────────
-  // Listings at the ticked halls, on meals the pipeline trusts were served.
-  const ticked = new Set(halls.getState())
-  const rows = (await dishes.load(signal)).filter(
-    (d) => d.service_trusted && ticked.has(d.dining_hall),
-  )
-  const [firstDay, lastDay] = d3.extent(rows, (d) => d.date)
-  if (!firstDay || !lastDay) return empty("No dining hall is ticked.")
-
-  // The stretch of time: the reader's choice, kept inside the days these halls have data.
-  const { from, to } = period.getState()
-  const start = from && from > firstDay ? from : firstDay
-  const end = to && to < lastDay ? to : lastDay
-  const shown = rows.filter((d) => d.date >= start && d.date <= end)
-  if (shown.length === 0) return empty("These halls have no listings between these dates.")
-
-  // A listing with no vegetarian value (`undefined`, `__ZMD` in the file) is left out of both
-  // shares, never counted as meat.
-  const known = rows.filter((d) => vegetarian(d) !== undefined)
-  const shownKnown = shown.filter((d) => vegetarian(d) !== undefined)
-
-  // ── One point per month, week or day, depending on how long the stretch is ──────────
-  const days = d3.utcDay.count(start, end)
-  const [bin, binName] =
-    days > 540 ? [d3.utcMonth, "month"] : days > 75 ? [d3.utcWeek, "week"] : [d3.utcDay, "day"]
-  const shareByBin = d3.rollup(
-    known,
-    (listings) => d3.mean(listings, (d) => (vegetarian(d) ? 1 : 0)),
+  // one point per bin and rows with no value are left out of both shares
+  const { bin, label } = bins(v.days)
+  const byBin = d3.rollup(
+    v.rows.filter((d) => isVeg(d) !== undefined),
+    (group) => ({ veg: d3.mean(group, (d) => (isVeg(d) ? 1 : 0)) ?? 0, n: group.length }),
     (d) => bin.floor(d.date),
   )
-  // Every bin in view and one more on each side, so that the lines run to the chart's edges.
-  // A bin with no listings has no value, and the lines break there.
-  const points = bin.range(bin.offset(bin.floor(start), -1), bin.offset(end, 2)).map((binStart) => {
-    const veg = shareByBin.get(binStart)
+  const points = bin.range(bin.offset(bin.floor(v.start), -1), bin.offset(v.end, 2)).map((start) => {
+    const at = byBin.get(start)
     return {
-      date: new Date((+binStart + +bin.offset(binStart, 1)) / 2), // the middle of the bin
-      veg,
-      meat: veg === undefined ? undefined : 1 - veg,
+      start,
+      date: new Date((+start + +bin.offset(start, 1)) / 2),
+      veg: at?.veg,
+      meat: at ? 1 - at.veg : undefined,
+      n: at?.n ?? 0,
     }
   })
+  const drawn = points.filter((d) => d.veg !== undefined)
 
-  // ── The Arrillaga-only period, among the halls that are ticked ──────────────────────
-  // It runs from Arrillaga's first listing to the first listing of any other ticked hall,
-  // and only the part of it inside the stretch of time on screen is drawn.
-  const arrillagaFrom = d3.min(rows, (d) => (d.dining_hall === "Arrillaga" ? d.date : undefined))
-  const othersFrom = d3.min(rows, (d) => (d.dining_hall === "Arrillaga" ? undefined : d.date))
-  const bandStart = arrillagaFrom && arrillagaFrom > start ? arrillagaFrom : start
-  const bandEnd = othersFrom && othersFrom < end ? othersFrom : end
-  const hasBand = arrillagaFrom !== undefined && bandStart < bandEnd
+  const arrillagaFrom = d3.min(v.rows, (d) => (d.dining_hall === "Arrillaga" ? d.date : undefined))
+  const othersFrom = d3.min(v.rows, (d) => (d.dining_hall === "Arrillaga" ? undefined : d.date))
+  const bandStart = arrillagaFrom && arrillagaFrom > v.start ? arrillagaFrom : v.start
+  const bandEnd = othersFrom && othersFrom < v.end ? othersFrom : v.end
 
-  // ── Draw ────────────────────────────────────────────────────────────────────────────
-  const x = d3.scaleUtc([start, end], [margin.left, width - margin.right])
+  const x = d3.scaleUtc([v.start, v.end], [margin.left, width - margin.right])
   const y = d3.scaleLinear([0, 1], [chartHeight - margin.bottom, margin.top])
-  const plotWidth = width - margin.left - margin.right
-  // About one time label per 90 pixels, and never finer than a day: the data is daily.
-  const tickCount = Math.max(2, Math.floor(plotWidth / 90))
 
-  const root = d3.create("div").attr("class", "chart")
-  // Hidden from screen readers: the text under the chart says what the drawing shows.
+  const root = chart()
   const svg = root.append("svg").attr("viewBox", [0, 0, width, chartHeight]).attr("aria-hidden", "true")
 
-  if (hasBand) {
+  if (arrillagaFrom && bandStart < bandEnd) {
     const bandWidth = x(bandEnd) - x(bandStart)
     svg.append("rect")
       .attr("class", "arrillaga-only")
@@ -116,8 +89,7 @@ export const period = defineState<Period>({ from: null, to: null })
       .attr("width", bandWidth)
       .attr("height", y(0) - margin.top)
       .attr("fill", "var(--color-tint)")
-    // A dashed line where the period ends, if it ends on screen.
-    if (bandEnd < end) {
+    if (bandEnd < v.end) {
       svg.append("line")
         .attr("x1", x(bandEnd))
         .attr("x2", x(bandEnd))
@@ -126,7 +98,6 @@ export const period = defineState<Period>({ from: null, to: null })
         .attr("stroke", "var(--color-ink-faint)")
         .attr("stroke-dasharray", "3 3")
     }
-    // The label, if the band is wide enough to hold it.
     if (bandWidth > 80) {
       svg.append("text")
         .attr("y", y(0.5))
@@ -141,26 +112,20 @@ export const period = defineState<Period>({ from: null, to: null })
     }
   }
 
-  // Axes: time along the bottom, percent up the side with a faint line at each tick.
-  svg.append("g")
-    .attr("transform", `translate(0,${y(0)})`)
-    .call(d3.axisBottom(x).ticks(days < tickCount ? d3.utcDay : tickCount).tickSizeOuter(0))
+  svg.append("g").attr("transform", `translate(0,${y(0)})`).call(timeAxis(x, v.days, plotWidth))
   svg.append("g")
     .attr("transform", `translate(${margin.left},0)`)
     .call(d3.axisLeft(y).ticks(5, "%").tickSize(-plotWidth))
     .call((axis) => axis.select(".domain").remove())
     .call((axis) => axis.selectAll(".tick line").attr("stroke", "var(--color-rule)"))
 
-  // The two lines, cut off at the edges of the plot, each named at its right-hand end so that
-  // colour is not the only cue.
   svg.append("clipPath")
-    .attr("id", "share-lines-clip")
+    .attr("id", "share-clip")
     .append("rect")
     .attr("x", margin.left)
-    .attr("y", 0)
     .attr("width", plotWidth)
     .attr("height", chartHeight)
-  const last = points.filter((d) => d.veg !== undefined && d.date <= end).pop()
+  const last = drawn.filter((d) => d.date <= v.end).pop()
   const series = [
     { name: "vegetarian", color: BLUE, key: "veg" },
     { name: "meat", color: RED, key: "meat" },
@@ -171,17 +136,17 @@ export const period = defineState<Period>({ from: null, to: null })
       .x((d) => x(d.date))
       .y((d) => y(d[key] ?? 0))
     svg.append("path")
-      .attr("clip-path", "url(#share-lines-clip)")
+      .attr("clip-path", "url(#share-clip)")
       .attr("d", line(points))
       .attr("fill", "none")
       .attr("stroke", color)
       .attr("stroke-width", 2)
       .attr("stroke-linejoin", "round")
     if (last) {
-      // When the two lines end close together, move the names apart so both can be read.
+      // keep the two names apart when the lines end close together
       const other = key === "veg" ? "meat" : "veg"
       const gap = y(last[key] ?? 0) - y(last[other] ?? 0)
-      const nudge = Math.abs(gap) < 14 ? (gap <= 0 ? -1 : 1) * (14 - Math.abs(gap)) / 2 : 0
+      const nudge = Math.abs(gap) < 14 ? ((gap <= 0 ? -1 : 1) * (14 - Math.abs(gap))) / 2 : 0
       svg.append("text")
         .attr("x", width - margin.right + 6)
         .attr("y", y(last[key] ?? 0) + nudge)
@@ -192,61 +157,426 @@ export const period = defineState<Period>({ from: null, to: null })
     }
   }
 
-  // Dragging across the plot picks a stretch of time. Mouse and pen only: on a touch screen
-  // a drag over the chart must keep scrolling the page, and the dates under Filters do the job.
-  svg.append("g")
-    .attr("class", "chart-brush")
-    .call(
-      d3.brushX<undefined>()
-        .extent([[margin.left, margin.top], [width - margin.right, y(0)]])
-        .touchable(false)
-        .on("end", ({ selection }) => {
-          if (!selection) return // a click without a drag
-          const [left, right] = selection as [number, number]
-          const picked = { from: d3.utcDay.round(x.invert(left)), to: d3.utcDay.round(x.invert(right)) }
-          if (picked.from < picked.to) period.setState(picked) // the cell watches it and redraws
-        }),
-    )
+  const marker = svg.append("g").attr("display", "none")
+  marker.append("line").attr("y1", margin.top).attr("y2", y(0)).attr("stroke", "var(--color-ink-soft)")
+  const dots = marker.selectAll("circle").data(series).join("circle").attr("r", 4).attr("fill", (d) => d.color).attr("stroke", "var(--color-paper)").attr("stroke-width", 1.5)
+  const tip = tooltip(root)
 
-  // While a stretch of time is picked, a small button in the plot's upper right corner lets it
-  // go. It is a shortcut for the mouse: the button of the same name under the chart is the
-  // one for keyboards and screen readers, and it keeps its place when the chart redraws.
-  if (from || to) {
-    root.append("button")
-      .attr("type", "button")
-      .attr("class", "chart-reset")
-      .attr("tabindex", -1)
-      .attr("aria-hidden", "true")
-      .style("top", `${margin.top + 6}px`)
-      .style("right", `${margin.right + 6}px`)
-      .text("Show whole range")
-      .on("click", () => period.setState(period.getInitialState()))
+  brushPeriod(svg, x, [[margin.left, margin.top], [width - margin.right, y(0)]], period)
+    .on("pointermove", (event) => {
+      const at = x.invert(d3.pointer(event, svg.node())[0])
+      const point = d3.least(drawn, (d) => Math.abs(+d.date - +at))
+      if (!point || point.veg === undefined || point.meat === undefined) return
+      marker.attr("display", null).attr("transform", `translate(${x(point.date)},0)`)
+      dots.attr("cy", (d) => y(point[d.key] ?? 0))
+      tip.show(
+        [label(point.start), `vegetarian ${percent(point.veg)}`, `meat ${percent(point.meat)}`, `${count(point.n)} dishes`],
+        x(point.date),
+        y(point.veg),
+      )
+    })
+    .on("pointerleave", () => {
+      marker.attr("display", "none")
+      tip.hide()
+    })
+  resetChip(root, period, margin.top + 6, margin.right + 6)
+
+  const leftOut = v.shown.filter((d) => isVeg(d) === undefined).length
+  if (leftOut > 0) {
+    root.append("p")
+      .attr("class", "chart-note")
+      .text(`${d3.format(".1%")(leftOut / v.shown.length)} of dishes have no value here and are left out.`)
+  }
+  return root.node()
+}}
+</D3>
+
+Placeholder text. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+aliquip ex ea commodo consequat.
+
+<D3
+  alt="Five filled time series, one per claim: vegetarian, vegan, gluten-free, halal and no alcohol. Each shows the share of listings carrying the claim whose ingredients contradict it. Selecting a claim lists the dishes behind it. Stretches with no halal tags are marked."
+  caption="How often a tag is contradicted by the dish's ingredients. Select a tag to see the dishes."
+  controls={
+    <>
+      <Choice of={evidence} label="Checked against" options={[{ value: "all", label: "all ingredient lists" }, { value: "same-day", label: "same-day list only" }]} />
+      <HallTimeFilters halls={halls} period={period} options={HALLS} />
+    </>
+  }
+  height={520}
+  watch={[halls, period, evidence]}
+  interactive
+  showSource
+>
+{async (d3, { width, height, signal, invalidation }) => {
+  const v = view(await dishes.load(signal), halls.getState(), period.getState())
+  if (!v) return empty("Nothing to show for these filters.", height)
+
+  const sameDayOnly = evidence.getState() === "same-day"
+  const sameDay = (d: Dish) => d.inference_basis === "own_ingredients"
+  const labelWidth = width < 520 ? 104 : 150
+  const stripWidth = width - labelWidth
+  const stripHeight = 58
+  const rate = d3.format(".2~%")
+  // a bin with fewer checked listings than this has no rate
+  const minChecked = 40
+
+  const { bin, label } = bins(v.days)
+  const starts = bin.range(bin.floor(v.start), bin.offset(v.end, 1))
+  const x = d3.scaleUtc([v.start, v.end], [0, stripWidth - 8])
+
+  const rows = CLAIMS.map((each) => {
+    const made = v.rows.filter(each.made)
+    const checked = made.filter((d) => each.checked(d) && (!sameDayOnly || sameDay(d)))
+    const tally = (list: Dish[]) => d3.rollup(list, (group) => group.length, (d) => +bin.floor(d.date))
+    const madeBy = tally(made)
+    const checkedBy = tally(checked)
+    const ownBy = tally(checked.filter((d) => each.wrong(d) && sameDay(d)))
+    const otherBy = tally(checked.filter((d) => each.wrong(d) && !sameDay(d)))
+    const points = starts.map((start) => {
+      const n = checkedBy.get(+start) ?? 0
+      const own = ownBy.get(+start) ?? 0
+      const other = otherBy.get(+start) ?? 0
+      return {
+        start,
+        end: bin.offset(start, 1),
+        made: madeBy.get(+start) ?? 0,
+        n,
+        own,
+        other,
+        ownRate: n >= minChecked ? own / n : undefined,
+        rate: n >= minChecked ? (own + other) / n : undefined,
+      }
+    })
+    const inView = checked.filter((d) => d.date >= v.start && d.date <= v.end)
+    const wrong = inView.filter(each.wrong)
+    return { ...each, points, checked: inView.length, wrong }
+  })
+  const y = d3.scaleLinear([0, d3.max(rows, (row) => d3.max(row.points, (d) => d.rate)) ?? 0.01], [stripHeight, 6]).nice(2)
+
+  const root = chart()
+  root.append("div")
+    .attr("class", "chart-legend")
+    .selectAll("span")
+    .data(sameDayOnly ? [["same-day ingredient list", 1]] : [["same-day ingredient list", 1], ["lists from other days", 0.35]])
+    .join("span")
+    .style("--swatch", ([, opacity]) => `color-mix(in srgb, var(--color-accent) ${+opacity * 100}%, var(--color-paper))`)
+    .text(([name]) => name)
+  const tip = tooltip(root)
+
+  const buttons = root.selectAll("button.claim-row")
+    .data(rows)
+    .join("button")
+    .attr("type", "button")
+    .attr("class", "claim-row")
+    .style("--claim-label", `${labelWidth}px`)
+    .on("click", (event, row) => claim.setState(row.key))
+  const names = buttons.append("span").attr("class", "claim-label")
+  names.append("span").attr("class", "claim-name").text((row) => row.name)
+  names.append("span")
+    .attr("class", "claim-total")
+    .text((row) => (row.checked ? `${count(row.wrong.length)} of ${count(row.checked)}` : "no tags"))
+
+  const area = (key: "rate" | "ownRate") =>
+    d3.area<(typeof rows)[number]["points"][number]>()
+      .defined((d) => d[key] !== undefined)
+      .curve(d3.curveStepAfter)
+      .x((d) => x(d.start))
+      .y0(y(0))
+      .y1((d) => y(d[key] ?? 0))
+  // step curves need one more point to draw the last bin to its right edge
+  const closed = (points: (typeof rows)[number]["points"]) => {
+    const last = points[points.length - 1]
+    return last ? [...points, { ...last, start: last.end }] : points
   }
 
-  // Say under the chart what is shown, and how many listings were left out for having no value.
-  const which = ticked.size === HALLS.length ? `All ${HALLS.length} halls` : [...ticked].join(", ")
-  const leftOut = shown.length - shownKnown.length
-  root.append("p")
-    .attr("class", "chart-note")
-    .text(
-      `${which}, ${day(start)} to ${day(end)}, one point per ${binName}. ` +
-        (leftOut === 0
-          ? `All ${count(shown.length)} listings have a vegetarian value.`
-          : `${count(shownKnown.length)} of ${count(shown.length)} listings have a vegetarian ` +
-            `value; the other ${count(leftOut)} are left out of both lines.`),
-    )
+  const strips = buttons.append("svg")
+    .attr("viewBox", [0, 0, stripWidth, stripHeight + 1])
+    .attr("aria-hidden", "true")
+  strips.each(function (row) {
+    const strip = d3.select(this)
+    // stretches where the claim is never made
+    const gaps = row.points.filter((d, i, all) => d.made === 0 && (i === 0 || all[i - 1].made > 0))
+    for (const first of gaps) {
+      const from = row.points.indexOf(first)
+      let to = from
+      while (to + 1 < row.points.length && row.points[to + 1].made === 0) to++
+      const left = Math.max(0, x(first.start))
+      const right = Math.min(stripWidth - 8, x(row.points[to].end))
+      strip.append("rect")
+        .attr("x", left)
+        .attr("y", 6)
+        .attr("width", Math.max(0, right - left))
+        .attr("height", stripHeight - 6)
+        .attr("fill", "var(--color-rule)")
+        .attr("fill-opacity", 0.6)
+      if (right - left > 90) {
+        strip.append("text")
+          .attr("x", left + 6)
+          .attr("y", stripHeight / 2 + 6)
+          .attr("font-size", 11)
+          .attr("fill", "var(--color-ink-soft)")
+          .text(`no ${row.name.toLowerCase()} tags`)
+      }
+    }
+    if (!sameDayOnly) {
+      strip.append("path")
+        .attr("d", area("rate")(closed(row.points)))
+        .attr("fill", "var(--color-accent)")
+        .attr("fill-opacity", 0.35)
+    }
+    strip.append("path").attr("d", area("ownRate")(closed(row.points))).attr("fill", "var(--color-accent)")
+    strip.append("line")
+      .attr("x2", stripWidth - 8)
+      .attr("y1", y(0))
+      .attr("y2", y(0))
+      .attr("stroke", "var(--color-ink-faint)")
+    strip.append("text")
+      .attr("x", stripWidth - 10)
+      .attr("y", 14)
+      .attr("text-anchor", "end")
+      .attr("font-size", 10)
+      .attr("fill", "var(--color-ink-faint)")
+      .text(rate(y.domain()[1]))
+  })
+  strips
+    .on("pointermove", function (event, row) {
+      const [px] = d3.pointer(event, this)
+      const at = x.invert(px)
+      const point = row.points.find((d) => d.start <= at && at < d.end)
+      if (!point) return tip.hide()
+      const lines =
+        point.made === 0
+          ? [label(point.start), `no ${row.name.toLowerCase()} tags`]
+          : point.rate === undefined
+            ? [label(point.start), "too few to check"]
+            : [label(point.start), `${point.own + point.other} of ${count(point.n)} contradicted`, rate(point.rate)]
+      const [rx, ry] = d3.pointer(event, root.node())
+      tip.show(lines, rx, ry)
+    })
+    .on("pointerleave", () => tip.hide())
+
+  root.append("svg")
+    .attr("viewBox", [0, 0, width, 22])
+    .attr("aria-hidden", "true")
+    .append("g")
+    .attr("transform", `translate(${labelWidth},0)`)
+    .call(timeAxis(x, v.days, stripWidth))
+
+  // the dishes behind the selected claim are redrawn in place so focus stays on the row
+  const dishList = root.append("div").attr("class", "claim-dishes")
+  function showDishes() {
+    const selected = rows.find((row) => row.key === claim.getState()) ?? rows[0]
+    buttons.attr("aria-pressed", (row) => String(row.key === selected.key))
+    const top = d3.rollups(selected.wrong, (group) => ({ n: group.length, halls: new Set(group.map((d) => d.dining_hall)).size }), (d) => d.dish_name)
+      .sort((a, b) => b[1].n - a[1].n)
+      .slice(0, 6)
+    const widest = top[0]?.[1].n ?? 1
+    dishList.selectAll("*").remove()
+    dishList.append("h3").text(top.length ? `${selected.name}: most frequent dishes` : `${selected.name}: none found`)
+    const items = dishList.selectAll("div").data(top).join("div").attr("class", "claim-dish")
+    items.append("span").attr("class", "claim-dish-name").text(([name]) => name)
+    items.append("span").append("span").attr("class", "claim-dish-bar").style("display", "block").style("width", ([, d]) => `${(d.n / widest) * 100}%`)
+    items.append("span").attr("class", "claim-dish-count").text(([, d]) => `${count(d.n)} × · ${d.halls} ${d.halls === 1 ? "hall" : "halls"}`)
+  }
+  showDishes()
+  invalidation.then(claim.subscribe(showDishes))
 
   return root.node()
 }}
 </D3>
 
-<Note label="Test figure">
-  This is a first test of the path from `all_dishes.csv` to a cell, not a finding. Every dish a
-  hall listed for a meal counts once per day; the file has no field that separates entrées from
-  sides, so all dishes are in. A dish is vegetarian by the hall's published label where there is
-  one, and otherwise by this project's inferred value, which is a model's judgement. "Meat" here
-  means not vegetarian (meat, poultry, fish, shellfish, gelatin), so the two lines always add
-  up to 100%. The step in September 2026 is a change of source and not of menus: the official
-  menu site labels station items such as "Soup of the Day" and "Burger Bar" as not vegetarian,
-  while the source used before it gave them no label, so until then they were left out.
-</Note>
+Placeholder text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+fugiat nulla pariatur.
+
+<D3
+  alt="Five piles of ingredient cut-outs, one per claim: vegetarian, vegan, gluten-free, halal and no alcohol. Each item is one listing whose own ingredient list names something the claim rules out, such as pork chorizo in a dish tagged vegetarian, or mirin in a kitchen that says it cooks without alcohol."
+  caption="Each item is one listing whose own ingredient list breaks its tag. Hover for the dish, drag to play."
+  controls={<HallTimeFilters halls={halls} period={period} options={HALLS} />}
+  watch={[halls, period]}
+  interactive
+  showSource
+>
+{async (d3, { width, signal, invalidation, reducedMotion }) => {
+  const [all, facts, images] = await Promise.all([dishes.load(signal), ingredientFacts.load(signal), ingredientImages.load(signal)])
+  const v = view(all, halls.getState(), period.getState())
+  if (!v) return empty("Nothing to show for these filters.", 320)
+
+  // one item per listing and it shows the first ingredient that breaks the claim
+  const piles = CLAIMS.map((each) => ({
+    ...each,
+    items: v.shown.flatMap((dish) => {
+      if (!dish.ingredients || !each.made(dish) || !each.wrong(dish)) return []
+      const ingredient = dish.ingredients.find((name) => breaks(each.key, facts.get(name)))
+      return ingredient ? [{ dish, ingredient }] : []
+    }),
+  }))
+
+  const columns = width < 520 ? 2 : 4
+  const radius = width < 520 ? 12 : 15
+  const narrow = (width - 16 * (columns - 1)) / columns
+  const boxWidth = (pile: (typeof piles)[number]) => (pile.key === "alcohol" ? width : narrow)
+  const room = (pile: (typeof piles)[number]) => (pile.items.length * Math.PI * radius ** 2) / 0.86 / boxWidth(pile) + radius * 2.5
+  const rowHeight = Math.max(96, d3.max(piles.filter((pile) => pile.key !== "alcohol"), room) ?? 0)
+
+  const root = chart("piles").style("--pile-columns", columns)
+  const tip = tooltip(root)
+  const cells = root.selectAll("div.pile")
+    .data(piles)
+    .join("div")
+    .attr("class", "pile")
+    .classed("wide", (pile) => pile.key === "alcohol")
+
+  cells.each(function (pile) {
+    const cell = d3.select(this)
+    const boxHeight = pile.key === "alcohol" ? Math.max(96, room(pile)) : rowHeight
+    const box = cell.append("div")
+      .attr("class", "pile-box")
+      .attr("aria-hidden", "true")
+      .style("height", `${boxHeight}px`)
+    const items = box.selectAll("div")
+      .data(pile.items)
+      .join("div")
+      .attr("class", "pile-item")
+      .style("width", `${radius * 2}px`)
+      .style("height", `${radius * 2}px`)
+    items.each(function (item) {
+      const image = images.get(item.ingredient)
+      if (image) d3.select(this).append("img").attr("src", image).attr("alt", "").attr("draggable", "false")
+      else d3.select(this).classed("plain", true).text(item.ingredient.slice(0, 3))
+    })
+    items
+      .on("pointerenter pointermove", (event, item) => {
+        box.attr("data-lit", "")
+        items.attr("data-lit", (other) => (other.ingredient === item.ingredient ? "" : null))
+        const [px, py] = d3.pointer(event, root.node())
+        tip.show([item.ingredient, item.dish.dish_name, `${item.dish.dining_hall}, ${day(item.dish.date)}`], px, py)
+      })
+      .on("pointerleave", () => {
+        box.attr("data-lit", null)
+        tip.hide()
+      })
+
+    cell.append("div").attr("class", "pile-name").text(pile.name)
+    cell.append("div")
+      .attr("class", "pile-count")
+      .text(`${count(pile.items.length)} ${pile.items.length === 1 ? "listing" : "listings"}`)
+    const kinds = d3.rollups(pile.items, (group) => group.length, (item) => item.ingredient).sort((a, b) => b[1] - a[1])
+    cell.append("p").attr("class", "sr-only").text(kinds.map(([name, n]) => `${name} ${n}`).join(", "))
+
+    dropPile({ box: box.node() as HTMLElement, nodes: items.nodes() as HTMLElement[], width: boxWidth(pile), height: boxHeight, radius, still: reducedMotion })
+      .then((stop) => invalidation.then(stop))
+  })
+
+  return root.node()
+}}
+</D3>
+
+Placeholder text. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+doloremque laudantium.
+
+<D3
+  alt="Table of the nine dining halls against four diets: vegetarian, vegan, gluten-free and halal. Each cell gives the median number of dishes per meal that fit the diet, shaded darker for more. Selecting a hall filters every chart to it; selecting a column sorts the halls."
+  caption="Median number of dishes per meal that fit each diet. Select a hall to filter every chart."
+  controls={
+    <>
+      <ControlRow>
+        <Choice of={meal} label="Meal" options={[{ value: "all", label: "all" }, { value: "breakfast", label: "breakfast" }, { value: "lunch", label: "lunch" }, { value: "dinner", label: "dinner" }]} />
+        <Choice of={basis} label="Count by" options={[{ value: "tags", label: "published tags" }, { value: "ingredients", label: "ingredients" }]} />
+      </ControlRow>
+      <HallTimeFilters halls={halls} period={period} options={HALLS} />
+    </>
+  }
+  height={360}
+  watch={[period, basis, meal]}
+  interactive
+  showSource
+>
+{async (d3, { width, height, signal, invalidation }) => {
+  const v = view(await dishes.load(signal), HALLS, period.getState())
+  if (!v) return empty("Nothing to show for these dates.", height)
+
+  const byTags = basis.getState() === "tags"
+  const mealNow = meal.getState()
+  const inMeal = (d: Dish) => mealNow === "all" || d.meal === mealNow || (mealNow === "breakfast" && d.meal === "brunch")
+  const columns = [...DIETS, { key: "all", name: "All dishes", short: "All" }] as const
+
+  // count the dishes of each meal service then take the median service per hall
+  const services = d3.rollup(
+    v.shown.filter(inMeal),
+    (group) => ({
+      all: group.length,
+      veg: 0,
+      vgn: 0,
+      glf: 0,
+      hal: 0,
+      ...Object.fromEntries(DIETS.map(({ key }) => [key, group.filter((d) => (byTags ? tagged(d, key) : fits(d, key))).length])),
+    }),
+    (d) => d.dining_hall,
+    (d) => `${+d.date} ${d.meal}`,
+  )
+  const table = HALLS.map((hall, order) => {
+    const meals = [...(services.get(hall)?.values() ?? [])]
+    const median = (key: (typeof columns)[number]["key"]) => d3.median(meals, (d) => d[key])
+    return { hall, order, meals: meals.length, veg: median("veg"), vgn: median("vgn"), glf: median("glf"), hal: median("hal"), all: median("all") }
+  })
+  const most = d3.max(table, (row) => d3.max(DIETS, ({ key }) => row[key])) ?? 1
+  const shade = d3.scaleLinear<string>([0, most], ["#f1f6fc", BLUE])
+
+  const root = chart()
+  const tip = tooltip(root)
+  const grid = root.append("table").attr("class", "options-table")
+  const head = grid.append("thead").append("tr")
+  const sorters = head.selectAll("th")
+    .data([{ key: "hall", name: "Hall", short: "Hall" } as const, ...columns])
+    .join("th")
+    .attr("scope", "col")
+    .append("button")
+    .attr("type", "button")
+    .text((d) => (width < 560 ? d.short : d.name))
+    .on("click", (event, d) => sortBy.setState(d.key))
+
+  const lines = grid.append("tbody").selectAll("tr").data(table).join("tr")
+  const pickers = lines.append("th")
+    .attr("scope", "row")
+    .append("button")
+    .attr("type", "button")
+    .text((row) => row.hall)
+    .on("click", (event, row) => {
+      const only = halls.getState().length === 1 && halls.getState()[0] === row.hall
+      halls.setState(only ? [...HALLS] : [row.hall])
+    })
+  lines.selectAll("td")
+    .data((row) => columns.map((column) => ({ row, column, value: row[column.key] })))
+    .join("td")
+    .attr("class", (d) => (d.column.key === "all" ? "total" : null))
+    .style("background", (d) => (d.column.key === "all" || d.value === undefined ? null : shade(d.value)))
+    .style("color", (d) => (d.column.key !== "all" && d.value !== undefined && d3.lab(shade(d.value)).l < 52 ? "var(--color-paper)" : null))
+    .text((d) => (d.value === undefined ? "–" : d3.format(".3~r")(d.value)))
+    .on("pointermove", (event, d) => {
+      if (d.value === undefined) return
+      const [px, py] = d3.pointer(event, root.node())
+      tip.show([`${d.row.hall}, ${d.column.name.toLowerCase()}`, `median ${d3.format(".3~r")(d.value)} per meal`, `${count(d.row.meals)} meals`], px, py)
+    })
+    .on("pointerleave", () => tip.hide())
+
+  // selection and sorting change in place so the pressed button keeps focus
+  function update() {
+    const ticked = new Set(halls.getState())
+    const focused = ticked.size < HALLS.length
+    const key = sortBy.getState()
+    lines.classed("dim", (row) => !ticked.has(row.hall))
+      .sort((a, b) => (key === "hall" ? a.order - b.order : (b[key] ?? -1) - (a[key] ?? -1)))
+    pickers.attr("aria-pressed", (row) => String(focused && ticked.has(row.hall)))
+    sorters.attr("aria-pressed", (d) => String(d.key === key))
+  }
+  update()
+  invalidation.then(halls.subscribe(update))
+  invalidation.then(sortBy.subscribe(update))
+
+  return root.node()
+}}
+</D3>
+
+Placeholder text. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+deserunt mollit anim id est laborum.

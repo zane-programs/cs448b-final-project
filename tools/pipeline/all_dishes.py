@@ -440,8 +440,41 @@ def write_worklists(con, term_facts: dict, dish_facts: dict) -> tuple[int, int]:
     return len(todo_terms), len(todo_dishes)
 
 
+INGREDIENT_COLUMNS = ["ingredient", "contains", "gluten", "alcohol", "root"]
+
+
+def ingredients_text(term_facts: dict) -> str:
+    """ingredients.csv: one row per name that can appear in the `ingredients` column, with what the
+    term tables say about it. `contains` is the animal-source categories of the diet stage; the
+    other three are true / false, or the missing-data marker where a term says "maybe"."""
+    with open(common.build_dir() / "diet_terms.csv", newline="", encoding="utf-8") as handle:
+        terms = [r for r in csv.DictReader(handle) if r["is_ingredient"] == "true"]
+    by_name: dict[str, dict] = {}
+    for row in terms:
+        fact = term_facts.get(row["term"])
+        if not fact or not fact["canonical"]:
+            continue
+        entry = by_name.setdefault(fact["canonical"], {"contains": set(), **{name: [] for name in FACTS}})
+        entry["contains"] |= {category for category in row["contains"].split(";") if category}
+        for name in FACTS:
+            entry[name].append(fact[name])
+    flag = {"yes": "true", "no": "false", "maybe": MISSING}
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(INGREDIENT_COLUMNS)
+    for name in sorted(by_name):
+        entry = by_name[name]
+        writer.writerow([name, json.dumps(sorted(entry["contains"])),
+                         flag[roll_up(entry["gluten"])], flag[roll_up(entry["alcohol"])], flag[roll_up(entry["root"])]])
+    return buffer.getvalue()
+
+
 def path():
     return common.public_dir() / "all_dishes.csv"
+
+
+def ingredients_path():
+    return common.public_dir() / "ingredients.csv"
 
 
 def compressed(text: str) -> bytes:
@@ -458,6 +491,12 @@ def run(check: bool = False) -> None:
     term_facts, dish_facts = read_table("term_facts"), read_table("dish_facts")
     rows, counts = build_rows(con, term_facts, dish_facts)
     text = csv_text(rows)
+    ingredients = ingredients_text(term_facts)
+    if check and (not ingredients_path().exists() or ingredients_path().read_text(encoding="utf-8") != ingredients):
+        common.fail(f"{ingredients_path()} differs from what the build tables produce; run `just data-build --from 7`")
+    if not check:
+        common.write_text(ingredients_path(), ingredients)
+        print(f"  ingredients.csv           {ingredients.count(chr(10)) - 1:,} rows")
     if export.PHOTO_HOST in text:  # owner's decision: Stanfood's photos never leave the build tables
         common.fail(f"all_dishes.csv would contain the Stanfood photo host ({export.PHOTO_HOST})")
     if check:
