@@ -49,6 +49,10 @@ is the reference for how the pieces behave; read it before changing them.
   it as false, zero, null-meaning-no or an empty list, in the pipeline or in the article's code:
   leave such rows out of both the "yes" and the "no" count, and say so where it shows.
   `labeled_` columns hold only what a source published; `inferred_` columns are model judgements.
+  `public/data/ingredients.csv` says what each ingredient name contains (same reference).
+- `public/ingredients/`: the ingredient pictures the article's charts use. Most are AI-generated
+  illustrations; `credits.json` beside them records each one's source and licence and feeds the
+  site's Acknowledgements.
 
 ## Commands
 
