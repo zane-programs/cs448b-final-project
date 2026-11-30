@@ -30,7 +30,7 @@ export async function dropPile({ box, nodes, width, height, radius, still }: Pil
   };
   const bodies = nodes.map((_, i) => {
     const x = radius + random() * (width - 2 * radius);
-    const body = Bodies.circle(x, -radius - i * radius * 0.8, radius * 0.95, {
+    const body = Bodies.circle(x, -radius - i * radius * 0.8, radius * 0.82, {
       restitution: 0.15,
       friction: 0.6,
       frictionAir: 0.015,
@@ -43,7 +43,8 @@ export async function dropPile({ box, nodes, width, height, radius, still }: Pil
   function draw() {
     bodies.forEach((body, i) => {
       const { x, y } = body.position;
-      nodes[i].style.transform = `translate(${x - radius}px, ${y - radius}px) rotate(${body.angle}rad)`;
+      nodes[i].style.transform =
+        `translate(${x - radius}px, ${y - radius}px) rotate(${body.angle}rad)`;
     });
   }
 

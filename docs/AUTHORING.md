@@ -383,7 +383,9 @@ that says `__ZMD` has no value (it is not false and not an empty list), list col
 text, and the `inferred_` columns are a model's judgement, not something the halls published.
 The article loads the compressed copy, `/data/all_dishes.csv.gz`, because the plain file is too
 large for the host. `content/article/data.ts` does that and exports the typed rows as `dishes`;
-there `__ZMD` has become `undefined`.
+there `__ZMD` has become `undefined`. The same file loads `ingredients.csv` (what each ingredient
+contains) and the ingredient pictures in `public/ingredients/`, whose sources and licences are in
+`public/ingredients/credits.json` and shown in the site's Acknowledgements.
 
 ## React components
 

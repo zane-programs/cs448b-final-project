@@ -151,10 +151,10 @@ beef oxtail,"[""beef""]",false,false,false
 beef patty,"[""beef""]",__ZMD,false,false
 beef patty melt,"[""beef""]",true,false,__ZMD
 beef patty with mushroom,"[""beef""]",__ZMD,false,false
-beef pork andouille sausage,"[""beef"", ""pork""]",__ZMD,false,__ZMD
-beef pork pepperoni,"[""beef"", ""pork""]",__ZMD,false,__ZMD
-beef pork salami,"[""beef"", ""pork""]",__ZMD,false,__ZMD
-beef pork sausage,"[""beef"", ""pork""]",__ZMD,false,__ZMD
+beef pork andouille sausage,"[""beef"",""pork""]",__ZMD,false,__ZMD
+beef pork pepperoni,"[""beef"",""pork""]",__ZMD,false,__ZMD
+beef pork salami,"[""beef"",""pork""]",__ZMD,false,__ZMD
+beef pork sausage,"[""beef"",""pork""]",__ZMD,false,__ZMD
 beef sausage,"[""beef""]",__ZMD,false,__ZMD
 beef shawarma wrap,"[""beef""]",true,false,__ZMD
 beef short rib,"[""beef""]",false,false,false
@@ -243,8 +243,8 @@ breaded artichoke,[],true,false,true
 breaded chicken,"[""poultry""]",__ZMD,false,false
 breaded okra fried in canola oil,[],true,false,false
 brie cheese,"[""dairy""]",false,false,false
-brioche bun,"[""dairy"", ""egg""]",true,false,false
-brioche roll,"[""dairy"", ""egg""]",true,false,false
+brioche bun,"[""dairy"",""egg""]",true,false,false
+brioche roll,"[""dairy"",""egg""]",true,false,false
 broccoli,[],false,false,false
 broccoli decicco,[],false,false,false
 broccoli rabe,[],false,false,false
@@ -280,7 +280,7 @@ butter oil,"[""dairy""]",false,false,false
 butter substitute,[],__ZMD,false,false
 buttermilk,"[""dairy""]",false,false,false
 buttermilk biscuit,"[""dairy""]",true,false,false
-buttermilk chicken,"[""dairy"", ""poultry""]",__ZMD,false,false
+buttermilk chicken,"[""dairy"",""poultry""]",__ZMD,false,false
 buttermilk marinade,"[""dairy""]",false,false,false
 buttermilk mix,"[""dairy""]",__ZMD,false,false
 buttermilk powder,"[""dairy""]",false,false,false
@@ -1004,12 +1004,12 @@ high oleic sunflower oil,[],false,false,false
 hoisin sauce,[],__ZMD,false,__ZMD
 hoja santa leaf,[],false,false,false
 hoki,"[""fish""]",false,false,false
-hollandaise sauce,"[""dairy"", ""egg""]",false,false,false
+hollandaise sauce,"[""dairy"",""egg""]",false,false,false
 homestyle crouton,[],true,false,__ZMD
 hominy,[],false,false,false
 honey,"[""honey""]",false,false,false
 honey clover,[],false,false,false
-honey cured pork bacon,"[""honey"", ""pork""]",false,false,false
+honey cured pork bacon,"[""honey"",""pork""]",false,false,false
 honey pepper,[],__ZMD,false,false
 hong kong noodle,[],__ZMD,false,false
 hops,[],false,false,false
@@ -1454,7 +1454,7 @@ persimmon,[],false,false,false
 pesto,[],false,false,__ZMD
 pesto pasta with kelp powder,[],true,false,__ZMD
 pesto sauce,[],false,false,__ZMD
-philly cheesesteak,"[""beef"", ""dairy""]",true,false,__ZMD
+philly cheesesteak,"[""beef"",""dairy""]",true,false,__ZMD
 phosphonic acid,[],false,false,false
 phosphoric acid,[],false,false,false
 pickle,[],false,false,false
@@ -1697,7 +1697,7 @@ salsa verde con aguacate,[],false,false,__ZMD
 salt,[],false,false,false
 salt and black pepper,[],false,false,false
 salt and pepper,[],false,false,false
-salted caramel pretzel brownie chunk,"[""dairy"", ""egg""]",true,false,false
+salted caramel pretzel brownie chunk,"[""dairy"",""egg""]",true,false,false
 salted chili,[],false,false,false
 salted cucumber,[],false,false,false
 salted garlic,[],false,false,true

@@ -202,6 +202,23 @@ example "Burger Bar"), and `__ZMD` when:
 The other 3,251 distinct lists (43,757 rows) are used. A row whose list failed a check takes its
 inferred values from its dish, like a row with no list.
 
+## `ingredients.csv`: what each ingredient is
+
+`public/data/ingredients.csv` is a small companion file, written by the same stage: one row for
+every name that can appear in the `ingredients` column (2,226 on 2026-11-30). It lets the article
+say which ingredient of a list is the meat, the gluten or the alcohol.
+
+| column | values | what it is |
+|---|---|---|
+| `ingredient` | text | The normalized name, as in the `ingredients` column. |
+| `contains` | JSON array | The animal-source categories the ingredient contains: `beef`, `pork`, `other_red_meat`, `meat_unspecified`, `poultry`, `fish`, `shellfish`, `other_animal` (all of these are meat for a vegetarian), `dairy`, `egg`, `honey`. `[]` = none. |
+| `gluten`, `alcohol`, `root` | `true` `false` `__ZMD` | From `term_facts.v1.csv`. `__ZMD` where the labeller answered "maybe". |
+
+Several published terms can share one name (`dijon mustard` and `dijon mustard (alcohol)`). The row
+joins them: categories are united and a "yes" from any term wins. So a `true` here means "some
+listing of this ingredient has it", and the row's own `inferred_` columns remain the authority on
+a given dish. These are the same model judgements as the `inferred_` columns.
+
 ## How the inferred values are made
 
 Nothing is inferred while the file is built: the build only looks things up in tables that are

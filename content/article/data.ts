@@ -38,9 +38,9 @@ export interface Dish {
   labeled_glf: Flag;
   labeled_hal: Flag;
   source: "rde" | "entree-today" | "stanfood";
-    data_via: string;
+  data_via: string;
   recipe_code: string | undefined;
-    service_trusted: boolean;
+  service_trusted: boolean;
   labeled_allergens: List;
   inferred_veg: Flag;
   inferred_vgn: Flag;

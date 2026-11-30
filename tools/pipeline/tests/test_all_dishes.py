@@ -279,13 +279,44 @@ def test_the_stage_on_the_fixtures(diet_workspace, monkeypatch):  # noqa: F811
         assert {r["inferred_allergens"] for r in rows} == {'["MILK"]'}
         assert not (worklists / "term_facts.todo.jsonl").read_text()
 
+        # ingredients.csv has a row for every name the ingredients column uses
+        with open(diet_workspace.public / "ingredients.csv", newline="") as handle:
+            known = {row["ingredient"] for row in csv.DictReader(handle)}
+        assert {name for r in with_lists for name in json.loads(r["ingredients"])} <= known
+
         all_dishes.run(check=True)
         (diet_workspace.public / "all_dishes.csv").write_text("date\n")
+        with pytest.raises(SystemExit):
+            all_dishes.run(check=True)
+        all_dishes.run()
+        (diet_workspace.public / "ingredients.csv").write_text("ingredient\n")
         with pytest.raises(SystemExit):
             all_dishes.run(check=True)
     finally:  # the workspace is shared with the diet tests
         (folder / all_dishes.TERM_FACTS).unlink()
         (folder / all_dishes.DISH_FACTS).unlink()
+
+
+def test_the_ingredient_table_rolls_terms_up_to_one_name(tmp_path, monkeypatch):
+    monkeypatch.setenv("DINING_BUILD_DIR", str(tmp_path))
+    (tmp_path / "diet_terms.csv").write_text(
+        "term,is_ingredient,contains\n"
+        "dijon mustard,true,\n"
+        "dijon mustard (alcohol),true,\n"
+        "bacon bits,true,pork\n"
+        "bacon,true,pork;other_animal\n"
+        "see packaging,false,\n")
+
+    def fact(name, alcohol="no", gluten="no"):
+        return {"canonical": name, "alcohol": alcohol, "root": "no", "gluten": gluten}
+
+    text = all_dishes.ingredients_text({
+        "dijon mustard": fact("dijon mustard", alcohol="maybe"), "dijon mustard (alcohol)": fact("dijon mustard", alcohol="yes"),
+        "bacon bits": fact("bacon", gluten="maybe"), "bacon": fact("bacon"), "see packaging": fact("")})
+    # one row per name: categories are joined, "yes" wins, and a "maybe" with no "yes" is missing
+    assert text.splitlines() == ["ingredient,contains,gluten,alcohol,root",
+                                 'bacon,"[""other_animal"",""pork""]",__ZMD,false,false',
+                                 "dijon mustard,[],false,true,false"]
 
 
 # ---------------------------------------------------------------- a reviewer's corrections

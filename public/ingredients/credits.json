@@ -1,0 +1,773 @@
+[
+  {
+    "file": "bacon.png",
+    "ingredients": [
+      "bacon",
+      "canadian bacon"
+    ],
+    "shows": "three strips of crispy cooked bacon",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "barley.png",
+    "ingredients": [
+      "malted barley flour"
+    ],
+    "shows": "a heap of pearled barley grains",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "beans.png",
+    "ingredients": [
+      "bean"
+    ],
+    "shows": "a pile of dried pinto beans",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "beef-base.png",
+    "ingredients": [
+      "beef soup base"
+    ],
+    "shows": "dark brown beef bouillon cubes with crumbs",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "beef.png",
+    "ingredients": [
+      "beef"
+    ],
+    "shows": "a raw marbled ribeye beef steak",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "beer.png",
+    "ingredients": [
+      "ale",
+      "lager style beer"
+    ],
+    "shows": "a pint glass of golden lager with a foam head",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "bell-pepper.png",
+    "ingredients": [
+      "bell pepper"
+    ],
+    "shows": "a green bell pepper",
+    "source": "wikimedia",
+    "title": "File:Green-Bell-Pepper.jpg",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Green-Bell-Pepper.jpg"
+  },
+  {
+    "file": "black-pepper.png",
+    "ingredients": [
+      "pepper",
+      "black pepper"
+    ],
+    "shows": "a small pile of black peppercorns",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "bourbon.png",
+    "ingredients": [
+      "bourbon sauce",
+      "alcohol"
+    ],
+    "shows": "a rocks glass with bourbon whiskey",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "bread.png",
+    "ingredients": [
+      "assorted bread"
+    ],
+    "shows": "three slices of white sandwich bread",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "butter.png",
+    "ingredients": [
+      "butter"
+    ],
+    "shows": "a block of butter",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "carrot.png",
+    "ingredients": [
+      "carrot"
+    ],
+    "shows": "a whole carrot with its green top",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "celery.png",
+    "ingredients": [
+      "celery"
+    ],
+    "shows": "three celery stalks with leaves",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "cheddar.png",
+    "ingredients": [
+      "cheddar cheese",
+      "cheese"
+    ],
+    "shows": "a block of orange cheddar with one slice cut",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "chicken-base.png",
+    "ingredients": [
+      "chicken base",
+      "chicken soup base",
+      "chicken stock"
+    ],
+    "shows": "an open tin of golden chicken bouillon granules with one bouillon cube in front",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "chicken.png",
+    "ingredients": [
+      "chicken",
+      "baked chicken",
+      "abf chicken"
+    ],
+    "shows": "a roasted chicken drumstick",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "chorizo.png",
+    "ingredients": [
+      "pork chorizo"
+    ],
+    "shows": "a link of paprika-red pork chorizo with two slices",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "cilantro.png",
+    "ingredients": [
+      "cilantro"
+    ],
+    "shows": "a sprig of cilantro (coriander) leaves",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "clam.png",
+    "ingredients": [
+      "clam juice"
+    ],
+    "shows": "an open hard-shell clam showing the meat inside",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "cream.png",
+    "ingredients": [
+      "cream"
+    ],
+    "shows": "a light-blue ceramic jug full of cream, a drip running from the spout",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "deli-meat.png",
+    "ingredients": [
+      "deli meat"
+    ],
+    "shows": "a stack of sliced pink deli ham, top slice folded",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "dijon-mustard.png",
+    "ingredients": [
+      "dijon mustard"
+    ],
+    "shows": "an open glass jar of Dijon mustard",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "egg.png",
+    "ingredients": [
+      "egg",
+      "whole egg"
+    ],
+    "shows": "a whole brown chicken egg, standing upright",
+    "source": "wikimedia",
+    "title": "File:Egg upright.jpg",
+    "author": "Paolo Neo",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Egg_upright.jpg"
+  },
+  {
+    "file": "fish-sauce.png",
+    "ingredients": [
+      "vegan fish sauce"
+    ],
+    "shows": "an unlabelled glass bottle of amber fish sauce with a red cap",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "flour.png",
+    "ingredients": [
+      "flour"
+    ],
+    "shows": "a brown paper bag of white flour with a wooden scoop of flour",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "garlic.png",
+    "ingredients": [
+      "garlic"
+    ],
+    "shows": "a whole garlic bulb",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "ginger.png",
+    "ingredients": [
+      "ginger"
+    ],
+    "shows": "a piece of ginger root",
+    "source": "wikimedia",
+    "title": "File:Ginger 2.jpg",
+    "author": "Tiia Monto",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ginger_2.jpg"
+  },
+  {
+    "file": "hard-boiled-egg.png",
+    "ingredients": [
+      "hard boiled egg"
+    ],
+    "shows": "a hard-boiled egg cut in half, showing the yolk",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "honey.png",
+    "ingredients": [
+      "honey"
+    ],
+    "shows": "an open glass jar of honey with a wooden honey dipper",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "lemon.png",
+    "ingredients": [
+      "lemon juice"
+    ],
+    "shows": "a whole lemon and a lemon half",
+    "source": "wikimedia",
+    "title": "File:Lemon-Whole-Split.jpg",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Lemon-Whole-Split.jpg"
+  },
+  {
+    "file": "milk-powder.png",
+    "ingredients": [
+      "milk powder",
+      "whey"
+    ],
+    "shows": "a wooden scoop heaped with milk powder",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "milk.png",
+    "ingredients": [
+      "milk",
+      "buttermilk"
+    ],
+    "shows": "a glass filled with milk",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "mirin.png",
+    "ingredients": [
+      "mirin",
+      "rice wine",
+      "salted sake"
+    ],
+    "shows": "an unlabelled slim bottle of pale golden mirin with a white cap",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "mozzarella.png",
+    "ingredients": [
+      "mozzarella cheese"
+    ],
+    "shows": "a ball of fresh mozzarella with a cut slice and a basil leaf on a small wooden board",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "oil.png",
+    "ingredients": [
+      "canola/olive oil blend",
+      "canola oil",
+      "soybean oil",
+      "olive oil"
+    ],
+    "shows": "an unlabelled glass bottle of golden cooking oil",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "onion.png",
+    "ingredients": [
+      "onion"
+    ],
+    "shows": "a whole yellow onion",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "orzo.png",
+    "ingredients": [
+      "orzo"
+    ],
+    "shows": "a heap of uncooked orzo pasta",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "oyster-sauce.png",
+    "ingredients": [
+      "oyster sauce",
+      "vegetarian oyster sauce"
+    ],
+    "shows": "an unlabelled glass bottle of dark oyster sauce with a red cap",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "panko.png",
+    "ingredients": [
+      "panko"
+    ],
+    "shows": "a wooden bowl heaped with panko breadcrumbs",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "paprika.png",
+    "ingredients": [
+      "paprika"
+    ],
+    "shows": "a mound of red paprika powder",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "parmesan.png",
+    "ingredients": [
+      "parmesan cheese"
+    ],
+    "shows": "a wedge of aged parmesan with its rind",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "parsley.png",
+    "ingredients": [
+      "parsley"
+    ],
+    "shows": "a sprig of flat-leaf parsley",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "pasta.png",
+    "ingredients": [
+      "pasta"
+    ],
+    "shows": "a pile of uncooked penne",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "pork.png",
+    "ingredients": [
+      "pork"
+    ],
+    "shows": "a raw bone-in pork chop with a white fat rim",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "potato.png",
+    "ingredients": [
+      "potato"
+    ],
+    "shows": "a whole russet potato",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "red-wine.png",
+    "ingredients": [
+      "red wine"
+    ],
+    "shows": "a stemmed glass of red wine",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "rye.png",
+    "ingredients": [
+      "dark rye flour"
+    ],
+    "shows": "a slice of dark rye bread",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "salami.png",
+    "ingredients": [
+      "beef pork salami"
+    ],
+    "shows": "a piece of salami with three slices fanned in front",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "salmon.png",
+    "ingredients": [
+      "salmon"
+    ],
+    "shows": "a raw salmon fillet",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "salt.png",
+    "ingredients": [
+      "salt"
+    ],
+    "shows": "a small pile of coarse sea salt",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "shaoxing-wine.png",
+    "ingredients": [
+      "shaoxing wine"
+    ],
+    "shows": "an unlabelled bottle of amber Shaoxing cooking wine with a gold cap",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "shrimp.png",
+    "ingredients": [
+      "shrimp"
+    ],
+    "shows": "a cooked curled shrimp with its tail on",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "soy-sauce.png",
+    "ingredients": [
+      "soy sauce"
+    ],
+    "shows": "a tabletop soy sauce dispenser bottle with a red spout cap",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "spinach.png",
+    "ingredients": [
+      "spinach"
+    ],
+    "shows": "a bunch of fresh spinach leaves",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "sugar.png",
+    "ingredients": [
+      "sugar"
+    ],
+    "shows": "a stack of white sugar cubes",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "thyme.png",
+    "ingredients": [
+      "thyme"
+    ],
+    "shows": "a sprig of thyme",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "tofu.png",
+    "ingredients": [
+      "tofu"
+    ],
+    "shows": "a block of firm tofu",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "tomato.png",
+    "ingredients": [
+      "tomato"
+    ],
+    "shows": "a whole red tomato",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "turkey.png",
+    "ingredients": [
+      "turkey"
+    ],
+    "shows": "three slices of roast turkey breast",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "vanilla-extract.png",
+    "ingredients": [
+      "vanilla extract"
+    ],
+    "shows": "a small unlabelled amber bottle of vanilla extract with two vanilla pods",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "wheat.png",
+    "ingredients": [
+      "wheat flour",
+      "enriched wheat flour",
+      "whole wheat flour",
+      "unbleached wheat flour",
+      "wheat bran",
+      "wheat starch",
+      "wheat gluten",
+      "semolina",
+      "malt powder"
+    ],
+    "shows": "a tied bundle of golden wheat ears",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  },
+  {
+    "file": "white-wine.png",
+    "ingredients": [
+      "white wine",
+      "dry white wine"
+    ],
+    "shows": "a stemmed glass of white wine",
+    "source": "generated",
+    "title": "",
+    "author": "Generated with OpenAI Codex",
+    "license": "n/a (generated)",
+    "url": ""
+  }
+]

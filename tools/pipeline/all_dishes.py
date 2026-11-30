@@ -464,7 +464,7 @@ def ingredients_text(term_facts: dict) -> str:
     writer.writerow(INGREDIENT_COLUMNS)
     for name in sorted(by_name):
         entry = by_name[name]
-        writer.writerow([name, json.dumps(sorted(entry["contains"])),
+        writer.writerow([name, json.dumps(sorted(entry["contains"]), separators=(",", ":")),
                          flag[roll_up(entry["gluten"])], flag[roll_up(entry["alcohol"])], flag[roll_up(entry["root"])]])
     return buffer.getvalue()
 

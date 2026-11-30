@@ -52,7 +52,7 @@ Each stage is one file that reads top to bottom and writes named tables. Stages 
 | 5 | `annotations.py` | `data/annotations/`, stages 2 to 4 | `5_annotations.parquet`: the labels of every active annotation variable (none yet). `5_annotation_eval.json`: how much of the menu each variable labels, by which method, and how well against its gold set |
 | 5b | `diet.py` | stages 1, 2, 4 and `data/annotations/diet/` | `5_diet_lists.parquet`, `5_diet_dishes.parquet`, `5_diet_offerings.parquet`: vegetarian and vegan labels with the evidence behind each (see [Diet labels](#diet-labels-stage-5b) below) |
 | 6 | `export.py` | everything above, `tables/*.sql` | the article's files: `public/data/<table>.json`, `public/data/catalog.json` and `src/data/data-types.ts` |
-| 7 | `all_dishes.py` | everything above, `data/annotations/diet/term_facts.v1.csv` and `dish_facts.v1.csv` | `public/data/all_dishes.csv`: every dish listing in one flat file, with published labels and inferred facts (see [Dish facts](#dish-facts-stage-7) below; the file's reference is [`docs/all-dishes-csv.md`](../../docs/all-dishes-csv.md)) |
+| 7 | `all_dishes.py` | everything above, `data/annotations/diet/term_facts.v1.csv` and `dish_facts.v1.csv` | `public/data/all_dishes.csv`: every dish listing in one flat file, with published labels and inferred facts, and `public/data/ingredients.csv`: what each ingredient name contains (see [Dish facts](#dish-facts-stage-7) below; the file's reference is [`docs/all-dishes-csv.md`](../../docs/all-dishes-csv.md)) |
 
 After each stage the written file is compared with `reference/schema.csv`, the one place where every column's name, type, provenance class and description live.
 

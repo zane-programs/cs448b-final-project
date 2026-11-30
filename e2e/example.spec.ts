@@ -63,10 +63,39 @@ test("the example has no accessibility violations", async ({ page }) => {
 });
 
 test("the article itself renders and has no accessibility violations", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") problems.push(message.text());
+  });
+  page.on("pageerror", (error) => problems.push(error.message));
+
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator('.cell[data-status="ready"]')).toHaveCount(1);
+  const cells = page.locator(".cell");
+  const count = await cells.count();
+  expect(count).toBeGreaterThan(0);
+  await expect(page.locator('.cell[data-status="ready"]')).toHaveCount(count, { timeout: 20_000 });
+  expect(problems).toEqual([]);
 
+  // with a filter pane open and a time range picked
+  await page
+    .getByRole("button", { name: /^Filters/ })
+    .first()
+    .click();
+  await page.getByRole("textbox", { name: "From" }).first().fill("2026-09-15");
+  await expect(page.locator('.cell[data-status="ready"]')).toHaveCount(count);
   const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
   expect(results.violations).toEqual([]);
+});
+
+test("picking a hall in one chart of the article filters the others", async ({ page }) => {
+  await page.goto("/");
+  const stern = page.getByRole("button", { name: "Stern", exact: true });
+  await stern.click();
+  await expect(stern).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: /^Filters/ }).first()).toContainText("Stern");
+
+  // the same click again goes back to every hall
+  await stern.click();
+  await expect(page.getByRole("button", { name: /^Filters/ }).first()).toContainText("all halls");
 });
