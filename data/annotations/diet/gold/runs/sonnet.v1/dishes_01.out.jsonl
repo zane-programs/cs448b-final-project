@@ -1,0 +1,20 @@
+{"dish_key": "cheese ravioli with sundried tomatoes", "justification": "Cheese ravioli is vegetarian by name and the EGG and MILK codes fit pasta and cheese, so it is not vegan.", "contains": ["dairy", "egg"], "vegetarian": "yes", "vegan": "no"}
+{"dish_key": "chicken gyro plate", "justification": "Chicken is the named protein.", "contains": ["poultry"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "garlic hong kong noodle", "justification": "A noodle dish with only soy and wheat codes and no milk or egg; nothing animal is named, though the stock or sauce cannot be seen.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "roasted baby carrots", "justification": "Plain roasted vegetable with no allergen codes.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "gyudon beef", "justification": "Gyudon is a beef rice bowl.", "contains": ["beef"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "gochujang roasted zucchini", "justification": "Roasted vegetable in a chili paste, with sesame and wheat codes only.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "kalua pork sliders", "justification": "Kalua pork is the filling and the MILK code suggests cheese or a buttered bun.", "contains": ["pork", "dairy"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "niislel salat", "justification": "Niislel salat is the Mongolian capital salad, a mayonnaise potato salad that is usually made with ham, beef or sausage; the EGG code is the mayonnaise, but whether this version has meat is not settled.", "contains": ["egg"], "vegetarian": "cannot_tell", "vegan": "no"}
+{"dish_key": "gluten-free pepperoni pizza", "justification": "Pepperoni is cured meat and the MILK code is the cheese.", "contains": ["meat_unspecified", "dairy"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "jerk pork belly roti", "justification": "Pork belly is the filling.", "contains": ["pork"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "teriyaki tofu & veggie fried rice", "justification": "Tofu and vegetables with only a soy code, so no egg in the fried rice is recorded.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "turkey pesto & cheese panini", "justification": "Turkey is the meat, with cheese and pesto for the MILK code and EGG likely from the bread or spread.", "contains": ["poultry", "dairy", "egg"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "corned beef", "justification": "Corned beef is cured beef.", "contains": ["beef"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "lemongrass salmon", "justification": "Salmon is fish; FISH, MILK and SHELLFISH codes show a sauce with dairy and a shellfish or fish-sauce component.", "contains": ["fish", "shellfish", "dairy"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "roasted kabocha squash", "justification": "Plain roasted squash with no codes.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "tostada de hongos", "justification": "A mushroom tostada with no codes, so no cheese or crema is recorded.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "linguine & clams", "justification": "Clams are shellfish and the MILK code suggests butter or cream.", "contains": ["shellfish", "dairy"], "vegetarian": "no", "vegan": "no"}
+{"dish_key": "popcorn", "justification": "A plain snack with no codes.", "contains": [], "vegetarian": "yes", "vegan": "yes"}
+{"dish_key": "greens & potato bistek", "justification": "Bistek is a Filipino beef steak dish, but this name shows greens and potato and a coconut code, so it may be a plant version; the name does not settle it.", "contains": [], "vegetarian": "cannot_tell", "vegan": "cannot_tell"}
+{"dish_key": "korean bbq tofu", "justification": "Tofu in a soy and sesame sauce, with no milk or egg code.", "contains": [], "vegetarian": "yes", "vegan": "yes"}

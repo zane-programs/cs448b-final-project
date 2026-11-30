@@ -1,0 +1,268 @@
+gold_id,stratum,source,date,hall,dish_name,dish_key,gold_vegetarian,gold_vegan,rationale
+G001,random_neilmin,neilmin,2026-09-21,Gerhard Casper,Strawberries,strawberries,consistent_yes,consistent_yes,fruit only
+G002,random_neilmin,neilmin,2026-10-04,Ricker,Smoked Tofu & BBQ Eggplant,smoked tofu & bbq eggplant,consistent_yes,consistent_yes,"tofu, eggplant, vegetables; allergy-friendly bbq sauce expanded with plant ingredients only"
+G003,random_neilmin,neilmin,2026-10-08,Arrillaga,Cajun Blackened Tofu,cajun blackened tofu,consistent_yes,consistent_yes,"tofu, spices, vegetables, oil"
+G004,random_neilmin,neilmin,2026-09-30,Stern,Tator Tots,tator tots,consistent_yes,consistent_yes,"potato, oil, dextrose (plant)"
+G005,random_neilmin,neilmin,2026-10-01,Florence Moore,Miso Tofu Stir-Fry,miso tofu stir-fry,consistent_yes,consistent_yes,"tofu + miso sesame dressing, all plant (brown sugar counted vegan by convention)"
+G006,random_neilmin,neilmin,2026-09-30,Arrillaga,Steamed Japanese Rice,steamed japanese rice,consistent_yes,consistent_yes,"rice, water"
+G007,random_neilmin,neilmin,2026-10-03,Ricker,Ham and Egg Torta Ham and Egg Torta with Spicy Ref,ham and egg torta ham and egg torta with spicy ref,no,no,sliced ham; egg; provolone
+G008,random_neilmin,neilmin,2026-09-25,Arrillaga,Pickled Carrot & Daikon,pickled carrot & daikon,consistent_yes,consistent_yes,"vegetables, vinegar, sugar"
+G009,random_neilmin,neilmin,2026-09-17,Arrillaga,Hash Brown Patty,hash brown patty,consistent_yes,consistent_yes,"potato, oil, natural flavor (accepted by convention)"
+G010,random_neilmin,neilmin,2026-10-01,Ricker,Teriyaki Glazed Chicken,teriyaki glazed chicken,no,no,chicken
+G011,random_neilmin,neilmin,2026-09-22,Arrillaga,Gyūdon-Style Mushrooms,gyūdon-style mushrooms,consistent_yes,consistent_yes,"mushrooms, kombu, tamari, sugar"
+G012,random_neilmin,neilmin,2026-09-17,Arrillaga,Cinnamon Citrus Sweet Potatoes,cinnamon citrus sweet potatoes,consistent_yes,consistent_yes,"sweet potato, lime, spices"
+G013,random_neilmin,neilmin,2026-11-01,Ricker,Vegetable Gumbo,vegetable gumbo,consistent_yes,consistent_yes,vegetarian gumbo base expanded with vegetable soup base and plants
+G014,random_neilmin,neilmin,2026-09-16,Lakeside,Fried Rice Bar,fried rice bar,unknown,unknown,'build your own fried rice bar' - no recipe given
+G015,random_neilmin,neilmin,2026-10-08,Arrillaga,Creole Corn Maque Choux,creole corn maque choux,no,no,bacon; heavy cream; butter
+G016,random_neilmin,neilmin,2026-10-14,Arrillaga,Daikon Radish Stew,daikon radish stew,consistent_yes,consistent_yes,"vegetables, tamari, vegetable soup base"
+G017,random_neilmin,neilmin,2026-10-06,Branner,Beyond Bolognese Pasta Bake,beyond bolognese pasta bake,consistent_yes,consistent_yes,Beyond crumble (pea protein) + Daiya 'cheese' (dairy-free)
+G018,random_neilmin,neilmin,2026-10-05,Gerhard Casper,Congee Rice Porridge,congee rice porridge,consistent_yes,consistent_yes,"rice, vegetables, fried shallots (onion, palm oil, flour)"
+G019,random_neilmin,neilmin,2026-09-26,Florence Moore,Vermicelli Noodles,vermicelli noodles,consistent_yes,consistent_yes,"rice noodles, water"
+G020,random_neilmin,neilmin,2026-10-10,Arrillaga,Sesame Cucumber Salad,sesame cucumber salad,consistent_yes,consistent_yes,"cucumber, vinegar, tamari, sesame, chili crisp (chili-oil condiment, plant)"
+G021,random_neilmin,neilmin,2026-10-05,Stern,Sizzlin' Refried Beans,sizzlin' refried beans,consistent_yes,consistent_yes,"pinto beans, vegetables, oil, spices"
+G022,random_neilmin,neilmin,2026-10-14,Ricker,Lemon Thyme Roasted Cauliflower,lemon thyme roasted cauliflower,consistent_yes,consistent_yes,"cauliflower, oil, lemon, thyme"
+G023,random_neilmin,neilmin,2026-10-08,Lakeside,Veggie Dirty Rice,veggie dirty rice,consistent_yes,no,butter
+G024,random_neilmin,neilmin,2026-09-15,Wilbur,Pork Pineapple Fried Rice,pork pineapple fried rice,no,no,pork; egg
+G025,random_neilmin,neilmin,2026-10-19,Branner,Oyster Mushroom & Jackfruit Taquitos,oyster mushroom & jackfruit taquitos,consistent_yes,consistent_yes,oyster mushroom + jackfruit; 'chicken seasoning' is a spice blend (expanded elsewhere as garlic/salt/onion/orange peel/paprika)
+G026,random_neilmin,neilmin,2026-09-18,Branner,Eggplant Schnitzel,eggplant schnitzel,consistent_yes,consistent_yes,"eggplant, chickpea flour, oat milk, panko"
+G027,random_neilmin,neilmin,2026-09-22,Gerhard Casper,Moroccan Lentil Soup,moroccan lentil soup,consistent_yes,consistent_yes,"lentils, vegetables, spices; 'flavoring' accepted by convention"
+G028,random_neilmin,neilmin,2026-10-13,Branner,Chicken Stir-Fry,chicken stir-fry,no,no,chicken; chicken base; honey
+G029,random_neilmin,neilmin,2026-09-20,Ricker,Beef Fajitas,beef fajitas,no,no,beef
+G030,random_neilmin,neilmin,2026-09-25,Gerhard Casper,Meat Lover’s Pizza,meat lover's pizza,no,no,"pepperoni, ham, bacon, pork sausage; cheeses"
+G031,random_neilmin,neilmin,2026-09-22,Gerhard Casper,Kale Caesar Salad,kale caesar salad,no,no,"caesar dressing lists anchovies; parmesan, egg"
+G032,random_neilmin,neilmin,2026-09-16,Lakeside,Chicken Philly Sandwich,chicken philly sandwich,no,no,sliced chicken; cheese
+G033,random_neilmin,neilmin,2026-10-07,Lakeside,Potato Leek Soup,potato leek soup,consistent_yes,no,cream
+G034,random_neilmin,neilmin,2026-10-12,Stern,Spinach Pesto Pasta,spinach pesto pasta,consistent_yes,no,"parmesan cheese, pesto (rennet cheese counted vegetarian by default)"
+G035,random_neilmin,neilmin,2026-11-03,Florence Moore,Vegetales,vegetales,consistent_yes,consistent_yes,"chayote, oil, herbs"
+G036,random_neilmin,neilmin,2026-10-13,Ricker,Chickpea & Spinach Stew,chickpea & spinach stew,consistent_yes,consistent_yes,"chickpeas, spinach, tomato, spices"
+G037,random_neilmin,neilmin,2026-10-10,Florence Moore,Herb Roasted Rotisserie Chicken,herb roasted rotisserie chicken,no,no,chicken
+G038,random_neilmin,neilmin,2026-11-02,Arrillaga,Sweet & Sour Braised Chicken,sweet & sour braised chicken,no,no,chicken
+G039,random_neilmin,neilmin,2026-09-29,Stern,Cheesy Chicken Sausage Scramble,cheesy chicken sausage scramble,no,no,chicken apple sausage; eggs; cheese
+G040,random_neilmin,neilmin,2026-09-23,Lakeside,Jamaican-Style Braised Cabbage & Carrots,jamaican-style braised cabbage & carrots,consistent_yes,consistent_yes,"vegetables, vegetable soup base, spices"
+G041,random_neilmin,neilmin,2026-09-28,Arrillaga,Lemon Herb Rice,lemon herb rice,consistent_yes,consistent_yes,"rice, herbs, oil, lemon"
+G042,random_neilmin,neilmin,2026-09-15,Lakeside,Garlic Parmesan Roasted Broccoli,garlic parmesan roasted broccoli,consistent_yes,no,"butter, parmesan"
+G043,random_neilmin,neilmin,2026-10-07,Branner,Malai Curry Tofu,malai curry tofu,consistent_yes,consistent_yes,"Prime Roots mycoprotein 'tofu' (koji), coconut milk, spices"
+G044,random_neilmin,neilmin,2026-09-24,Gerhard Casper,Hawaiian Roll,hawaiian roll,consistent_yes,no,"butter, eggs, whey, nonfat milk"
+G045,random_neilmin,neilmin,2026-09-15,Arrillaga,Assorted Allergy-Friendly Items,assorted allergy-friendly items,unknown,unknown,placeholder 'refer to packaging' for an assortment of packaged items
+G046,random_neilmin,neilmin,2026-10-09,Gerhard Casper,Angel Hair Pasta with Lemon & Garlic,angel hair pasta with lemon & garlic,consistent_yes,consistent_yes,"pasta, garlic, oil, lemon, herbs"
+G047,random_neilmin,neilmin,2026-10-02,Ricker,Fried Sweet Plantains,fried sweet plantains,consistent_yes,consistent_yes,plantains fried in soybean oil
+G048,random_neilmin,neilmin,2026-10-08,Gerhard Casper,Corn Potato Chowder,corn potato chowder,consistent_yes,no,"butter, cream, milk"
+G049,random_neilmin,neilmin,2026-10-14,Branner,Kahlua Pork,kahlua pork,no,no,pork
+G050,random_neilmin,neilmin,2026-10-16,Ricker,Creamy Coleslaw,creamy coleslaw,consistent_yes,no,"ranch dressing with greek yogurt, buttermilk, mayonnaise"
+G051,random_neilmin,neilmin,2026-09-27,Lakeside,Cheesy Grits,cheesy grits,consistent_yes,no,"cheddar, parmesan, cream, butter"
+G052,random_neilmin,neilmin,2026-09-18,Gerhard Casper,Crunchy Miso Sesame Ginger Salad,crunchy miso sesame ginger salad,consistent_yes,consistent_yes,"vegetables + sesame miso dressing, all plant"
+G053,random_neilmin,neilmin,2026-09-25,Gerhard Casper,Hearty Minestrone,hearty minestrone,no,no,gelatin and beef stock in the soup base
+G054,random_neilmin,neilmin,2026-11-07,Ricker,RSK Macaroni & Cheese,rsk macaroni & cheese,no,no,"worcestershire sauce lists anchovies; cheese, butter, milk"
+G055,random_neilmin,neilmin,2026-09-19,Florence Moore,Beef Bolognese Lasagna,beef bolognese lasagna,no,no,beef bolognese; cheeses; white sauce with cream/butter
+G056,random_entree_today,entree_today,2022-11-24,Arrillaga,Sage Oil,sage oil,consistent_yes,consistent_yes,sage
+G057,random_entree_today,entree_today,2024-04-25,Arrillaga,Harvest Purple Rice,harvest purple rice,consistent_yes,consistent_yes,"rice, quinoa"
+G058,random_entree_today,entree_today,2024-04-16,Arrillaga,Kimchi Tofu,kimchi tofu,unknown,unknown,ingredients list only 'tofu' but the dish is kimchi tofu; kimchi may contain fish sauce/shrimp - list incomplete
+G059,random_entree_today,entree_today,2022-12-14,Arrillaga,Moule Frites,moule frites,no,no,mussels
+G060,random_entree_today,entree_today,2023-12-13,Arrillaga,Roasted Mushroom with Lentils,roasted mushroom with lentils,consistent_yes,consistent_yes,"mushroom, lentil, vegetable soup base, salsa, mango"
+G061,random_entree_today,entree_today,2023-12-05,Arrillaga,Biriyani,biriyani,consistent_yes,consistent_yes,"rice, vegetables, spices, oil"
+G062,random_entree_today,entree_today,2023-08-08,Arrillaga,Mongolian Pork Stir Fry,mongolian pork stir fry,no,no,pork
+G063,random_entree_today,entree_today,2023-06-26,Arrillaga,Fried Catfish with Remoulade,fried catfish with remoulade,no,no,catfish; eggs
+G064,random_entree_today,entree_today,2023-04-20,Arrillaga,Fried Zucchini Pasta,fried zucchini pasta,consistent_yes,no,pesto + asiago cheese (rennet cheese counted vegetarian by default)
+G065,random_entree_today,entree_today,2024-05-01,Arrillaga,Braised Short Ribs *NOT HALAL*,braised short ribs *not halal*,no,no,beef short rib; demi-glace with roasted veal bones; beef soup base
+G066,random_entree_today,entree_today,2024-07-05,Arrillaga,Jasmine Rice,jasmine rice,consistent_yes,consistent_yes,"rice, water"
+G067,random_entree_today,entree_today,2024-04-25,Arrillaga,Roasted Coho Salmon,roasted coho salmon,no,no,coho salmon
+G068,random_entree_today,entree_today,2022-10-28,Arrillaga,Seasoned Black Beans,seasoned black beans,consistent_yes,consistent_yes,"black beans, oil"
+G069,random_entree_today,entree_today,2022-09-10,Arrillaga,Spinach Rice Pilaf,spinach rice pilaf,consistent_yes,consistent_yes,"rice, spinach, garlic, onion, oil"
+G070,random_entree_today,entree_today,2024-02-29,Arrillaga,Pumpkin Curry Soup,pumpkin curry soup,unknown,unknown,unexpanded 'curry paste' (Thai curry pastes often contain shrimp paste); no allergen data
+G071,random_entree_today,entree_today,2023-03-18,Arrillaga,Cacciatore Gluten-Free Pasta,cacciatore gluten-free pasta,consistent_yes,consistent_yes,"lentil pasta, vegetables, cacciatore sauce expanded with plants only"
+G072,random_entree_today,entree_today,2024-02-20,Arrillaga,Creamy Butter Chicken,creamy butter chicken,no,no,chicken; butter; cream
+G073,random_entree_today,entree_today,2024-03-27,Arrillaga,Nasi Goreng (Fried Rice),nasi goreng (fried rice),consistent_yes,no,eggs; no fish/shrimp listed
+G074,random_entree_today,entree_today,2024-01-18,Arrillaga,Cajun Black Eyed Peas,cajun black eyed peas,consistent_yes,consistent_yes,"black-eyed peas, vegetables, spices"
+G075,random_entree_today,entree_today,2024-04-10,Arrillaga,Kalua Pork Station Condiments,kalua pork station condiments,consistent_yes,consistent_yes,condiments for the pork station: chili crisp sauce is all plant (the dish row itself is the condiment)
+G076,random_entree_today,entree_today,2022-10-13,Arrillaga,Sausage Potato & Kale Soup,sausage potato & kale soup,no,no,"pork sausage, bacon, chicken soup base; cream"
+G077,random_entree_today,entree_today,2024-02-28,Arrillaga,Baked Chicken Florentine Pasta,baked chicken florentine pasta,no,no,chicken; cheeses; white sauce
+G078,random_entree_today,entree_today,2023-05-24,Arrillaga,Roasted Turmeric Chicken,roasted turmeric chicken,no,no,chicken
+G079,random_entree_today,entree_today,2024-01-31,Arrillaga,Beef Birria Ramen Noodles,beef birria ramen noodles,no,no,beef; egg
+G080,random_entree_today,entree_today,2022-06-08,Arrillaga,Sautéed Onions,sautéed onions,consistent_yes,consistent_yes,"onions, oil, salt"
+G081,random_entree_today,entree_today,2023-10-11,Arrillaga,Pollo Pibil Chicken,pollo pibil chicken,no,no,chicken
+G082,random_entree_today,entree_today,2022-10-27,Arrillaga,Fresh Homemade Pasta,fresh homemade pasta,consistent_yes,unknown,'fresh homemade pasta' listed only as semolina flour; fresh pasta usually contains egg - vegan undeterminable
+G083,random_entree_today,entree_today,2023-10-12,Arrillaga,Khao Soi Noodle Bowl,khao soi noodle bowl,unknown,unknown,khao soi broth uses unexpanded thai yellow curry paste (may contain shrimp paste); no allergen data
+G084,random_entree_today,entree_today,2024-02-13,Arrillaga,Chicken Apple Sausage,chicken apple sausage,no,no,chicken; cultured whey
+G085,random_entree_today,entree_today,2024-06-14,Arrillaga,BYO Rice Bowl,byo rice bowl,no,no,grilled turmeric lime chicken (bowl bar includes chicken)
+G086,random_entree_today,entree_today,2024-05-03,Arrillaga,Crab & Salmon Sushi Bake,crab & salmon sushi bake,no,no,"crab, salmon; cream cheese, mayo, honey"
+G087,random_entree_today,entree_today,2023-05-05,Arrillaga,Vegetable Keftedes,vegetable keftedes,consistent_yes,consistent_yes,"potatoes, lentils, bulgur, harissa, herbs"
+G088,random_entree_today,entree_today,2022-11-20,Arrillaga,Stir-Fry Char Siu,stir-fry char siu,no,no,pork
+G089,random_entree_today,entree_today,2023-06-29,Arrillaga,"Spicy ""Bolognese"" Pasta Bake","spicy ""bolognese"" pasta bake",consistent_yes,consistent_yes,meatless 'beef' crumbles = pea protein
+G090,random_entree_today,entree_today,2023-04-04,Arrillaga,Dal Tadkha,dal tadkha,consistent_yes,consistent_yes,"lentils, spices"
+G091,random_entree_today,entree_today,2024-06-20,Arrillaga,Kung Pao Chicken,kung pao chicken,no,no,chicken
+G092,random_entree_today,entree_today,2022-12-11,Arrillaga,Garlic Rice,garlic rice,consistent_yes,consistent_yes,"rice, garlic"
+G093,random_entree_today,entree_today,2023-06-26,Arrillaga,Southern Coleslaw,southern coleslaw,consistent_yes,no,mayonnaise
+G094,random_entree_today,entree_today,2022-10-17,Arrillaga,Moroccan Harira and Chicken Soup,moroccan harira and chicken soup,no,no,"chicken, chicken soup base"
+G095,random_entree_today,entree_today,2024-01-29,Arrillaga,Caprese Pizza,caprese pizza,consistent_yes,no,"pesto, mozzarella, parmesan"
+G096,random_entree_today,entree_today,2022-09-21,Arrillaga,Mexican Chicken & Chickpea Soup,mexican chicken & chickpea soup,no,no,chicken
+G097,random_entree_today,entree_today,2023-10-09,Arrillaga,Chicken & Wild Rice Soup,chicken & wild rice soup,no,no,chicken
+G098,random_entree_today,entree_today,2024-03-14,Arrillaga,Kale & Sausage Minestrone Soup,kale & sausage minestrone soup,no,no,pork sausage; chicken soup base
+G099,random_entree_today,entree_today,2024-05-26,Arrillaga,Garlic GaiLan Broccoli,garlic gailan broccoli,consistent_yes,consistent_yes,"broccoli, garlic"
+G100,random_entree_today,entree_today,2024-12-06,Arrillaga,Chili Garlic Tofu & Eggplant,chili garlic tofu & eggplant,consistent_yes,consistent_yes,"tofu, eggplant, chili garlic sauce (plant)"
+G101,random_entree_today,entree_today,2023-05-11,Arrillaga,Dal Makhani,dal makhani,consistent_yes,unknown,"listed ingredients are plant, but 'makhani' is by definition butter/cream - list likely incomplete"
+G102,random_entree_today,entree_today,2022-10-26,Arrillaga,Fregola with Clams,fregola with clams,no,no,clams
+G103,random_entree_today,entree_today,2024-04-14,Arrillaga,Filipino Adobo Chicken,filipino adobo chicken,no,no,chicken
+G104,random_entree_today,entree_today,2024-11-08,Arrillaga,Tri Color Cheese Tortellini,tri color cheese tortellini,consistent_yes,no,"romano, ricotta, parmesan, asiago, fontina; eggs"
+G105,random_entree_today,entree_today,2022-05-12,Arrillaga,Huli Huli Chicken,huli huli chicken,no,no,chicken
+G106,random_entree_today,entree_today,2022-10-13,Arrillaga,Enchilada Cazuela,enchilada cazuela,consistent_yes,consistent_yes,"tortilla, vegetables, chickpea flour, oil"
+G107,random_entree_today,entree_today,2022-11-16,Arrillaga,Barbacoa Tofu,barbacoa tofu,consistent_yes,consistent_yes,tofu with plant barbacoa sauce
+G108,random_entree_today,entree_today,2024-02-22,Arrillaga,Egg Roll,egg roll,consistent_yes,no,eggs in the egg-roll filling/wrapper
+G109,random_entree_today,entree_today,2024-07-04,Arrillaga,Green Curry Tofu,green curry tofu,no,no,"fish sauce (anchovies), shrimp paste; cream"
+G110,random_entree_today,entree_today,2023-06-13,Arrillaga,Extreme Sundae Bar,extreme sundae bar,consistent_yes,no,"ice cream, dulce de leche, waffles, churros - dairy/egg; no meat/gelatin listed"
+G111,random_flammingfrost,flammingfrost,2025-03-19,Gerhard Casper,Blueberry Pancakes,blueberry pancakes,consistent_yes,no,"buttermilk, eggs"
+G112,random_flammingfrost,flammingfrost,2025-03-19,Lakeside,Teriyaki Chicken,teriyaki chicken,no,no,chicken
+G113,random_flammingfrost,flammingfrost,2025-03-24,Arrillaga,Assorted Dinner Rolls with Butter,assorted dinner rolls with butter,consistent_yes,no,"honey, unsalted butter"
+G114,random_flammingfrost,flammingfrost,2025-03-23,Arrillaga,Chimichurri Chicken,chimichurri chicken,no,no,chicken
+G115,random_flammingfrost,flammingfrost,2025-03-17,Arrillaga,Corned Beef *NOT HALAL*,corned beef *not halal*,no,no,beef
+G116,random_flammingfrost,flammingfrost,2025-03-20,Stern,Italian Southwestern Salad,italian southwestern salad,consistent_yes,consistent_yes,"salad + italian dressing, all plant"
+G117,random_flammingfrost,flammingfrost,2025-03-19,Stern,Shoestring Fries,shoestring fries,consistent_yes,consistent_yes,potatoes fried in soybean oil
+G118,random_flammingfrost,flammingfrost,2025-03-17,Lakeside,Homestyle Collard Greens,homestyle collard greens,consistent_yes,consistent_yes,"greens, hot sauce, oil"
+G119,random_flammingfrost,flammingfrost,2025-03-20,Arrillaga,Singaporean Noodles with Vegetables,singaporean noodles with vegetables,consistent_yes,no,eggs
+G120,random_flammingfrost,flammingfrost,2025-03-20,Ricker,Roasted Edamame,roasted edamame,consistent_yes,consistent_yes,edamame
+G121,random_flammingfrost,flammingfrost,2025-03-17,Lakeside,Pickled Vegetables,pickled vegetables,consistent_yes,consistent_yes,pickled vegetables
+G122,random_flammingfrost,flammingfrost,2025-03-19,Gerhard Casper,Mac & Cheese,mac & cheese,consistent_yes,no,"cheeses, milk, butter"
+G123,random_flammingfrost,flammingfrost,2025-03-18,Lakeside,Beef Suqaar,beef suqaar,no,no,beef
+G124,random_flammingfrost,flammingfrost,2025-03-28,Lakeside,Chicken with Creamy Leeks & Mushrooms,chicken with creamy leeks & mushrooms,no,no,"chicken; cream, butter, parmesan"
+G125,random_flammingfrost,flammingfrost,2025-03-20,Arrillaga,Mala Tofu Curry,mala tofu curry,consistent_yes,consistent_yes,tofu + coconut malai curry sauce (plant)
+G126,random_flammingfrost,flammingfrost,2025-03-20,EVGR,Chicken Adobo,chicken adobo,no,no,chicken
+G127,random_flammingfrost,flammingfrost,2025-03-17,Arrillaga,Herb Roasted Chicken Lemon Thyme Butter,herb roasted chicken lemon thyme butter,no,no,chicken; butter
+G128,random_flammingfrost,flammingfrost,2025-03-17,Gerhard Casper,Chicken Caesar Wrap *NOT HALAL*,chicken caesar wrap *not halal*,no,no,chicken; caesar with anchovies
+G129,random_flammingfrost,flammingfrost,2025-03-18,Stern,Mongolian Beef,mongolian beef,no,no,beef (vegetarian oyster sauce does not change that)
+G130,random_flammingfrost,flammingfrost,2025-03-21,Arrillaga,Plant-Forward French Dip Sandwich,plant-forward french dip sandwich,consistent_yes,consistent_yes,soy-protein strip + plant-based cheese (oat cream blend)
+G131,random_flammingfrost,flammingfrost,2025-03-18,Arrillaga,Homemade Pizza,homemade pizza,consistent_yes,no,mozzarella
+G132,random_flammingfrost,flammingfrost,2025-03-22,Arrillaga,Congri (Beans & Rice),congri (beans & rice),consistent_yes,consistent_yes,"rice, beans, vegetables"
+G133,random_flammingfrost,flammingfrost,2025-03-17,Arrillaga,Chicken & Sausage Gumbo,chicken & sausage gumbo,no,no,"chicken, sausage, chicken stock/fat"
+G134,random_flammingfrost,flammingfrost,2025-03-24,Arrillaga,Linguine Vongole,linguine vongole,no,no,clams
+G135,random_flammingfrost,flammingfrost,2025-03-20,Stern,Arroz Mixto Verdura,arroz mixto verdura,consistent_yes,consistent_yes,"rice, vegetables, oil"
+G136,random_kevintran,kevintran,2025-05-14,Arrillaga,Blackened Chicken,blackened chicken,no,no,chicken
+G137,random_kevintran,kevintran,2025-05-15,Florence Moore,Grilled Broccolini,grilled broccolini,consistent_yes,consistent_yes,"broccolini, oil"
+G138,random_kevintran,kevintran,2025-05-29,Lakeside,Creamy Blackened Tofu,creamy blackened tofu,consistent_yes,consistent_yes,"tofu, oat milk; 'chicken flavor seasoning' expanded as garlic/salt/onion/spices/orange peel/paprika"
+G139,random_kevintran,kevintran,2025-05-06,Florence Moore,Paprika Chicken with Pibil Sauce,paprika chicken with pibil sauce,no,no,chicken
+G140,random_kevintran,kevintran,2025-05-11,Ricker,Ginger Garlic Tofu with Mushrooms,ginger garlic tofu with mushrooms,consistent_yes,consistent_yes,"tofu, mushrooms, black bean sauce, tamari"
+G141,random_kevintran,kevintran,2025-05-23,Gerhard Casper,Japanese Stew Nikujaga,japanese stew nikujaga,consistent_yes,consistent_yes,"Gardein chick'n (plant-based), vegetables, vegetable soup base"
+G142,random_kevintran,kevintran,2025-05-11,Arrillaga,Garlic Napa Cabbage,garlic napa cabbage,consistent_yes,consistent_yes,"cabbage, ginger, garlic, oil"
+G143,random_kevintran,kevintran,2025-05-06,Gerhard Casper,Dal Gobi,dal gobi,consistent_yes,consistent_yes,"lentils, cauliflower, spices"
+G144,random_kevintran,kevintran,2025-05-15,Lakeside,Jerk Pork Belly with Roti & Mango Slaw,jerk pork belly with roti & mango slaw,no,no,jerk pork belly
+G145,random_kevintran,kevintran,2025-05-26,Lakeside,Beef Chili *NOT HALAL*,beef chili *not halal*,no,no,beef crumbles; cheddar
+G146,random_kevintran,kevintran,2025-05-20,Stern,Pretzel,pretzel,consistent_yes,no,whey powder (milk)
+G147,random_kevintran,kevintran,2025-05-29,Wilbur,Honey Black Pepper Beef,honey black pepper beef,no,no,beef; demi glace; honey
+G148,random_kevintran,kevintran,2025-05-28,Lakeside,Chimichurri Sauce,chimichurri sauce,consistent_yes,consistent_yes,"herbs, oil, vinegar"
+G149,random_kevintran,kevintran,2025-05-26,Lakeside,Buttermilk Chicken,buttermilk chicken,no,no,chicken; buttermilk
+G150,random_kevintran,kevintran,2025-05-16,Ricker,Lentils & Yams,lentils & yams,consistent_yes,consistent_yes,"lentils, yams, vegetable soup base"
+G151,random_kevintran,kevintran,2025-05-10,Lakeside,Ethiopian Beefless Tib,ethiopian beefless tib,consistent_yes,consistent_yes,plant-forward 'beef' strips + vegan butter
+G152,random_kevintran,kevintran,2025-05-06,Stern,Baked Potato Bar,baked potato bar,unknown,unknown,ingredients 'Not listed' (bar station)
+G153,random_kevintran,kevintran,2025-05-10,Lakeside,Doro Wat Sauce,doro wat sauce,no,no,"chicken stock, chicken fat; cream"
+G154,random_kevintran,kevintran,2025-05-08,Gerhard Casper,Mediterranean Bar,mediterranean bar,unknown,unknown,ingredients 'Not listed' (bar station)
+G155,random_kevintran,kevintran,2025-05-08,Stern,Ceviche de Fish Con Pepino y Piña,ceviche de fish con pepino y piña,no,no,fish
+G156,random_kevintran,kevintran,2025-05-15,Gerhard Casper,Mie Goreng,mie goreng,consistent_yes,consistent_yes,noodles + kecap manis + vegetarian oyster sauce; allergens show no EGG/MILK so the noodles are eggless
+G157,random_kevintran,kevintran,2025-05-16,Gerhard Casper,White Beans with Spicy Broccoli,white beans with spicy broccoli,consistent_yes,consistent_yes,"beans, vegetables, herbs"
+G158,random_kevintran,kevintran,2025-05-08,Gerhard Casper,Chicken Souvlaki *NOT HALAL*,chicken souvlaki *not halal*,no,no,chicken
+G159,random_kevintran,kevintran,2025-05-18,Arrillaga,Mushrooms & Bok Choy Udon Noodles,mushrooms & bok choy udon noodles,consistent_yes,consistent_yes,"udon, vegetables, tamari, vegetarian oyster sauce"
+G160,random_kevintran,kevintran,2025-05-08,Stern,Fresas y Plátanos Con Crema,fresas y plátanos con crema,consistent_yes,no,cream
+G161,random_maleeka_sql,maleeka_sql,2025-11-09,Florence Moore,Paneer Butter Masala,paneer butter masala,consistent_yes,no,"paneer, butter, cream"
+G162,random_maleeka_sql,maleeka_sql,2025-11-12,Arrillaga,Dan Dan Noodles,dan dan noodles,consistent_yes,consistent_yes,chow mein noodles expanded without egg; vegetarian oyster sauce
+G163,random_maleeka_sql,maleeka_sql,2025-11-10,Arrillaga,Garden Fresh Gnocchi,garden fresh gnocchi,consistent_yes,consistent_yes,unexpanded gnocchi but allergens SOY;WHEAT (no EGG/MILK); vegetables; beet sugar
+G164,random_maleeka_sql,maleeka_sql,2025-11-14,Arrillaga,"Plant-Forward Garlic ""Butter"" Tofu","plant-forward garlic ""butter"" tofu",consistent_yes,consistent_yes,tofu + vegan butter
+G165,random_maleeka_sql,maleeka_sql,2025-11-14,Ricker,Meatball Sub Sandwich,meatball sub sandwich,no,no,beef meatballs; eggs; provolone
+G166,random_maleeka_sql,maleeka_sql,2025-11-12,Arrillaga,Fragrant Lime Leaf Rice,fragrant lime leaf rice,consistent_yes,consistent_yes,"rice, lime leaves"
+G167,random_maleeka_sql,maleeka_sql,2025-11-14,Arrillaga,Green Beans with Pearl Onions,green beans with pearl onions,consistent_yes,consistent_yes,"green beans, onions"
+G168,random_maleeka_sql,maleeka_sql,2025-11-13,Florence Moore,Jackfruit Cioppino,jackfruit cioppino,consistent_yes,consistent_yes,jackfruit 'cioppino' with vegetable base - no seafood
+G169,random_maleeka_sql,maleeka_sql,2025-11-10,Arrillaga,Harissa Braised Chicken,harissa braised chicken,no,no,"chicken, chicken broth"
+G170,random_maleeka_sql,maleeka_sql,2025-11-10,Ricker,American Scalloped Potatoes,american scalloped potatoes,consistent_yes,no,"milk, cheese, white sauce"
+G171,random_maleeka_sql,maleeka_sql,2025-11-13,Arrillaga,Muwekma Ohlone Salad,muwekma ohlone salad,consistent_yes,consistent_yes,"greens, berries, nuts, seeds, agave"
+G172,random_maleeka_sql,maleeka_sql,2025-11-11,Florence Moore,Buttermilk Pancakes,buttermilk pancakes,consistent_yes,no,"buttermilk, eggs"
+G173,random_maleeka_sql,maleeka_sql,2025-11-13,Florence Moore,Mustard Braised Collard Greens,mustard braised collard greens,consistent_yes,consistent_yes,"collards, vegetable soup base, sugar, spices"
+G174,random_maleeka_sql,maleeka_sql,2025-11-09,Arrillaga,Macaroni Salad,macaroni salad,consistent_yes,no,mayonnaise
+G175,random_maleeka_sql,maleeka_sql,2025-11-08,Arrillaga,Garlicky Sauteed Broccoli,garlicky sauteed broccoli,consistent_yes,consistent_yes,"broccoli, garlic, onion, oil"
+G176,random_maleeka_sql,maleeka_sql,2025-11-08,Arrillaga,Gluten-Free Waffles,gluten-free waffles,consistent_yes,no,"eggs, milk"
+G177,random_maleeka_sql,maleeka_sql,2025-11-13,Branner,Pork Piccata,pork piccata,no,no,pork; chicken base
+G178,random_maleeka_sql,maleeka_sql,2025-11-09,Ricker,Cardinal Sage Pollo Asado,cardinal sage pollo asado,no,no,chicken
+G179,random_maleeka_sql,maleeka_sql,2025-11-13,Florence Moore,Cioppino,cioppino,no,no,"pollock, clams, mussels, calamari, clam paste"
+G180,random_maleeka_sql,maleeka_sql,2025-11-10,Branner,Cheesy Mushroom & Herb Polenta,cheesy mushroom & herb polenta,consistent_yes,consistent_yes,"polenta, vegan cheese, nutritional yeast, mushrooms"
+G181,random_deanbarrow_savor,deanbarrow_savor,2026-02-15,Wilbur,Grilled Vegan Option,grilled vegan option,unknown,unknown,placeholder 'chef's choice grilled vegan option' - no recipe
+G182,random_deanbarrow_savor,deanbarrow_savor,2026-02-15,Wilbur,Pomme Gratin,pomme gratin,consistent_yes,no,"cream, parmesan, cheddar"
+G183,trap,kevintran,2025-05-19,Stern,Smoked Rotisserie Chicken,smoked rotisserie chicken,no,no,chicken
+G184,trap,neilmin,2026-10-26,Florence Moore,Honey Glazed Carrots,honey glazed carrots,consistent_yes,no,"butter, honey"
+G185,trap,neilmin,2026-10-06,Florence Moore,Crunchy Veggie Lumpia,crunchy veggie lumpia,consistent_yes,consistent_yes,"plant-forward 'beef' crumbles (pea protein), vegetables, rice roll"
+G186,trap,entree_today,2023-06-26,Arrillaga,Red Skillet Kitchen BBQ Chicken,red skillet kitchen bbq chicken,no,no,chicken
+G187,trap,kevintran,2025-05-15,Wilbur,Vegetable Pho Broth,vegetable pho broth,consistent_yes,consistent_yes,"vegetable broth, mushrooms, aromatics"
+G188,trap,entree_today,2023-10-09,Arrillaga,"Chicken Harissa Burger ""NOT HALAL""","chicken harissa burger ""not halal""",no,no,chicken
+G189,trap,neilmin,2026-10-16,Gerhard Casper,Italian Wedding Soup,italian wedding soup,no,no,"chicken broth, beef meatballs; parmesan"
+G190,trap,entree_today,2023-02-17,Arrillaga,Baked Chicken,baked chicken,no,no,chicken
+G191,trap,flammingfrost,2025-03-25,Arrillaga,Grilled Chicken Station,grilled chicken station,no,no,"chicken, bacon; aioli (mayo)"
+G192,trap,neilmin,2026-10-29,Lakeside,Filipino Lumpia,filipino lumpia,no,no,"pork, oyster sauce"
+G193,trap,entree_today,2022-05-30,Arrillaga,Babaganoush,babaganoush,consistent_yes,consistent_yes,"eggplant, tahini, lemon, garlic"
+G194,trap,entree_today,2022-11-30,Arrillaga,Chicken Pasta Bake,chicken pasta bake,no,no,baked chicken component
+G195,trap,neilmin,2026-09-28,Arrillaga,Seafood Jambalaya,seafood jambalaya,no,no,"shrimp, mussels, andouille, chicken base, worcestershire"
+G196,trap,neilmin,2026-11-06,Florence Moore,Eggplant with Black Bean Sauce,eggplant with black bean sauce,consistent_yes,consistent_yes,"eggplant, tamari, sugar, black bean garlic sauce"
+G197,trap,neilmin,2026-09-29,Arrillaga,Warm Garlic Naan,warm garlic naan,consistent_yes,no,"buttermilk, eggs, ghee"
+G198,trap,kevintran,2025-05-07,EVGR,Tandoori Roasted Chicken,tandoori roasted chicken,no,no,chicken
+G199,trap,kevintran,2025-05-11,EVGR,Coconut Curry Chicken,coconut curry chicken,no,no,chicken
+G200,trap,flammingfrost,2025-03-28,Arrillaga,Southern Dirty Rice,southern dirty rice,consistent_yes,consistent_yes,"plant-forward 'beef' crumbles, rice, vegetables, vegetable soup base"
+G201,trap,maleeka_sql,2025-11-14,Branner,Pan Seared King Oyster Mushroom w/ Chimichurri,pan seared king oyster mushroom w/ chimichurri,consistent_yes,consistent_yes,king oyster mushroom; 'grill and steak seasoning' is a spice blend; chimichurri
+G202,trap,neilmin,2026-10-13,Arrillaga,Lemongrass Tofu & Shiitake Mushrooms,lemongrass tofu & shiitake mushrooms,consistent_yes,consistent_yes,"tofu, mushrooms, vegan fish sauce"
+G203,trap,neilmin,2026-10-21,Ricker,Garlic Herb Roasted Chicken,garlic herb roasted chicken,no,no,chicken
+G204,trap,entree_today,2024-07-30,Arrillaga,Gyro Chicken with Pita Bread,gyro chicken with pita bread,no,no,chicken
+G205,trap,neilmin,2026-09-24,Gerhard Casper,Cheesy Vegan Grits,cheesy vegan grits,consistent_yes,consistent_yes,"grits, vegan butter, vegan cheese, nutritional yeast"
+G206,trap,entree_today,2024-04-03,Arrillaga,Korean Chicken Bulgogi Station,korean chicken bulgogi station,no,no,station includes korean chicken bulgogi (plus a meatless option)
+G207,trap,neilmin,2026-10-20,Ricker,"Sizzlin' ""Beef"" Fajita","sizzlin' ""beef"" fajita",consistent_yes,consistent_yes,plant-forward 'beef' strips
+G208,trap,entree_today,2022-07-26,Arrillaga,Seafood Paella,seafood paella,no,no,"mussel, clam, hoki, squid; chicken soup base"
+G209,trap,flammingfrost,2025-03-29,Arrillaga,Plant-Forward Vegetable a la King,plant-forward vegetable a la king,consistent_yes,consistent_yes,"soy-protein strip, coconut milk, vegetables"
+G210,trap,entree_today,2024-06-11,Arrillaga,Grilled New York Steak *NOT HALAL*,grilled new york steak *not halal*,no,no,"beef; demi glace (veal stock, bones, gelatin); cream, butter"
+G211,trap,neilmin,2026-09-18,Branner,Creamy Mashed Potatoes,creamy mashed potatoes,consistent_yes,consistent_yes,"potatoes, oat milk, non-allergen vegan butter"
+G212,trap,neilmin,2026-10-05,Arrillaga,Frutti Di Mare,frutti di mare,no,no,"shrimp, calamari, mussels/clams"
+G213,trap,entree_today,2023-06-26,Arrillaga,Red Velvet Cupcakes,red velvet cupcakes,consistent_yes,no,"milk, eggs, butter, cream cheese, honey"
+G214,trap,neilmin,2026-10-13,Arrillaga,Vietnamese Bún Chả with Lemongrass Pork,vietnamese bún chả with lemongrass pork,no,no,"pork; fish sauce, oyster sauce"
+G215,trap,neilmin,2026-10-20,Gerhard Casper,Tuscan White Bean Pasta,tuscan white bean pasta,consistent_yes,no,"pesto, cream"
+G216,trap,kevintran,2025-05-15,Ricker,Chicken Inasal,chicken inasal,no,no,chicken
+G217,trap,entree_today,2024-03-21,Arrillaga,Shawarma Wrap Station,shawarma wrap station,no,no,station includes beef shawarma wraps; tzatziki
+G218,trap,kevintran,2025-05-08,Stern,Pollo Entomatado,pollo entomatado,no,no,chicken
+G219,trap,entree_today,2024-03-27,Arrillaga,Ramen Bar,ramen bar,no,no,chicken broth with bonito flakes; grilled chicken; egg
+G220,trap,neilmin,2026-09-29,Branner,Butter Chicken,butter chicken,no,no,"chicken (sauce itself is dairy-free: oat milk, coconut yogurt)"
+G221,trap,neilmin,2026-09-26,Wilbur,Roasted Chicken,roasted chicken,no,no,chicken
+G222,trap,neilmin,2026-09-20,Florence Moore,Sunrise Korma,sunrise korma,consistent_yes,consistent_yes,"vegetables, coconut milk, curry sauce (plant)"
+G223,trap,entree_today,2022-11-10,Arrillaga,"White Bean, Kale & Sausage Soup","white bean, kale & sausage soup",no,no,sausage; chicken stock
+G224,trap,maleeka_sql,2025-11-13,Ricker,Chicken Quesadilla,chicken quesadilla,no,no,chicken; cheese
+G225,trap,flammingfrost,2025-03-19,Wilbur,Chili Glazed Cod Fish,chili glazed cod fish,no,no,cod; honey
+G226,trap,neilmin,2026-09-29,Lakeside,Buttermilk Shrimp Po'Boy,buttermilk shrimp po'boy,no,no,"shrimp; buttermilk, provolone, mayo"
+G227,trap,neilmin,2026-09-27,Florence Moore,Tandoori Style Chicken,tandoori style chicken,no,no,chicken; yogurt
+G228,stanfood,stanfood,2026-01-12,Gerhard Casper,Crispy Chili Soy Green Beans,crispy chili soy green beans,consistent_yes,consistent_yes,Stanfood row; donor recipe (NeilMin) all plant; allergens WHEAT only
+G229,stanfood,stanfood,2024-03-31,Florence Moore,Blueberry Compote,blueberry compote,consistent_yes,consistent_yes,"blueberries, sugar"
+G230,stanfood,stanfood,2026-09-24,Florence Moore,Garlic & Herb Roasted Potatoes,garlic & herb roasted potatoes,consistent_yes,consistent_yes,"potatoes, herbs, oil"
+G231,stanfood,stanfood,2024-05-12,Wilbur,Panini Station,panini station,no,no,beef pork salami; cheeses; aioli
+G232,stanfood,stanfood,2024-05-14,Wilbur,Kho Manor Nung To Hu,kho manor nung to hu,unknown,unknown,"Stanfood, no recipe anywhere; Vietnamese braised tofu often uses fish sauce but allergens list only SOY"
+G233,stanfood,stanfood,2025-10-22,Arrillaga,Diced Bacon,diced bacon,no,no,bacon (name)
+G234,stanfood,stanfood,2025-12-06,Arrillaga,Porchetta,porchetta,no,no,porchetta = roast pork (name)
+G235,stanfood,stanfood,2024-04-05,Stern,Ruffled Potato Chips,ruffled potato chips,unknown,unknown,no recipe; plain chips are usually vegan but flavour unknown
+G236,stanfood,stanfood,2024-06-23,Lakeside,Pasta Bolognese,pasta bolognese,no,no,"donor recipe: beef, beef stock"
+G237,stanfood,stanfood,2024-11-15,Ricker,Blackened Basa Fish,blackened basa fish,no,no,basa fish
+G238,stanfood,stanfood,2026-06-06,Stern,Grilled Eggplant Pesto Panini,grilled eggplant pesto panini,unknown,no,no recipe; MILK allergen (cheese/pesto); vegetarian very likely but undocumented
+G239,stanfood,stanfood,2025-10-03,Ricker,Avocado & Bell Pepper Salad,avocado & bell pepper salad,unknown,unknown,no recipe
+G240,stanfood,stanfood,2025-04-29,Ricker,Chickpea & Eggplant Tagine,chickpea & eggplant tagine,unknown,unknown,"no recipe (likely vegan, undocumented)"
+G241,stanfood,stanfood,2025-10-04,Arrillaga,Spaghetti,spaghetti,consistent_yes,consistent_yes,"semolina, water, salt"
+G242,stanfood,stanfood,2025-10-15,Arrillaga,Dal Palak,dal palak,consistent_yes,unknown,'ghee or oil' - vegan depends on which was used
+G243,stanfood,stanfood,2026-02-19,Ricker,Roasted Honey Herb Garlic Gardein,roasted honey herb garlic gardein,unknown,no,Gardein (plant) but 'honey' in the name -> not vegan; no recipe for vegetarian
+G244,stanfood,stanfood,2025-09-24,Arrillaga,Jjajang,jjajang,unknown,unknown,no recipe; jjajang is usually made with pork
+G245,stanfood,stanfood,2024-04-01,Branner,Vietnamese Chicken Drumstick,vietnamese chicken drumstick,no,no,chicken
+G246,stanfood,stanfood,2024-04-13,Branner,Brioche Stuffing,brioche stuffing,consistent_yes,no,brioche (EGG allergen)
+G247,stanfood,stanfood,2026-05-18,Ricker,Cumin Crusted Carrots,cumin crusted carrots,unknown,no,no recipe; MILK allergen
+G248,stanfood,stanfood,2025-01-30,Wilbur,"Greens with Eggplant, Pumpkin & Mushroom","greens with eggplant, pumpkin & mushroom",unknown,unknown,no recipe
+G249,stanfood,stanfood,2026-10-05,Branner,Chickpea & Cauliflower Tagine,chickpea & cauliflower tagine,consistent_yes,consistent_yes,"chickpeas, vegetables, vegetable soup base"
+G250,stanfood,stanfood,2025-02-04,Lakeside,Crawfish & Pork Sausage Gumbo,crawfish & pork sausage gumbo,no,no,"crawfish, pork sausage"
+G251,stanfood,stanfood,2024-04-04,Branner,Jerk Chili & Pineapple Salsa,jerk chili & pineapple salsa,consistent_yes,consistent_yes,"vegetables, quinoa, beans, spices"
+G252,stanfood,stanfood,2024-04-12,Branner,Pumpkin Soup With Leeks & Beans,pumpkin soup with leeks & beans,consistent_yes,consistent_yes,"beans, vegetables, vegetable soup base"
+G253,stanfood,stanfood,2024-04-08,Branner,Jamaican Curry Chicken,jamaican curry chicken,no,no,"chicken, chicken soup base"
+G254,stanfood,stanfood,2024-10-27,Gerhard Casper,Spring Rolls,spring rolls,consistent_yes,no,eggs in the roll
+G255,stanfood,stanfood,2024-04-19,Lakeside,Pork Belly & Bao,pork belly & bao,no,no,pork belly
+G256,stanfood,stanfood,2024-04-10,Stern,Cucumber Chia Agua Fresca,cucumber chia agua fresca,unknown,unknown,no recipe
+G257,stanfood,stanfood,2024-11-21,Lakeside,Chilaquiles with Vegan “Eggs”,"chilaquiles with vegan ""eggs""",consistent_yes,consistent_yes,plant-based mung bean egg substitute
+G258,stanfood,stanfood,2024-10-09,Stern,Sweet & Spicy Chili Glazed Tilapia,sweet & spicy chili glazed tilapia,no,no,tilapia; honey
+G259,stanfood,stanfood,2024-04-09,Stern,Horchata de Avena Con Fresas,horchata de avena con fresas,unknown,no,no recipe; MILK allergen
+G260,stanfood,stanfood,2025-10-01,Gerhard Casper,Teriyaki Glaze,teriyaki glaze,unknown,unknown,no recipe (teriyaki glaze is usually vegan but some contain honey)
+G261,stanfood,stanfood,2024-04-10,Lakeside,Garlicky Roasted Sweet Potatoes,garlicky roasted sweet potatoes,unknown,unknown,no recipe
+G262,stanfood,stanfood,2024-11-15,Stern,Chef's Salad,chef's salad,no,no,"ham, bacon, turkey; eggs, cheese, ranch"
+G263,stanfood,stanfood,2024-04-10,Branner,Cajun Chick'n,cajun chick'n,consistent_yes,consistent_yes,plant based chick'n (soy protein)
+G264,stanfood,stanfood,2026-06-23,Florence Moore,Sorrel Punch,sorrel punch,unknown,unknown,no recipe
+G265,stanfood,stanfood,2025-07-12,Wilbur,Veggie Shepherd's Pie,veggie shepherd's pie,consistent_yes,consistent_yes,vegetables + vegan butter substitute; puff pastry unexpanded but allergens SOY;WHEAT (no MILK/EGG)
+G266,stanfood,stanfood,2024-10-28,Gerhard Casper,Roasted Plantains,roasted plantains,consistent_yes,consistent_yes,"plantains, oil"
+G267,stanfood,stanfood,2024-04-21,Stern,Avo Breakfast Sandwich,avo breakfast sandwich,consistent_yes,no,"eggs, cheddar"

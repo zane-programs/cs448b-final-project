@@ -1,0 +1,50 @@
+{"term": "\"milk\" substitute", "justification": "Quotation marks around a dairy word and the word substitute mean the milk is absent, so this is a plant milk substitute with nothing animal.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "(non-halal) beef pork andouille sausage", "justification": "Beef and pork are named directly as the sausage's meats, so the term settles both.", "is_ingredient": true, "contains": ["beef", "pork"], "may_contain": [], "policy_class": null}
+{"term": "(non-halal) italian pork sausage", "justification": "Italian pork sausage is a pork sausage, so pork is settled.", "is_ingredient": true, "contains": ["pork"], "may_contain": [], "policy_class": null}
+{"term": "(non-halal) pork belly", "justification": "Pork belly is a cut of pork.", "is_ingredient": true, "contains": ["pork"], "may_contain": [], "policy_class": null}
+{"term": "[ halal ] chicken tenderloins", "justification": "Chicken tenderloins are chicken, so poultry is contained; the halal marker does not remove it.", "is_ingredient": true, "contains": ["poultry"], "may_contain": [], "policy_class": null}
+{"term": "[ non-halal ] shortening", "justification": "Shortening is usually vegetable fat, but the non-halal marker suggests animal fat such as lard, which the term does not state.", "is_ingredient": true, "contains": [], "may_contain": ["pork"], "policy_class": null}
+{"term": "[non-halal] pinto beans", "justification": "Pinto beans are legumes, but the non-halal marker suggests animal fat such as lard was used in cooking.", "is_ingredient": true, "contains": [], "may_contain": ["pork"], "policy_class": null}
+{"term": "adobo chipotle peppers", "justification": "Canned chipotle peppers in adobo are chiles in a vinegar and tomato sauce, with no animal ingredient named.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "aji panka paste", "justification": "Aji panca paste is a Peruvian chile paste made from plant ingredients.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "aji paste", "justification": "Aji paste is a chile paste, typically plant-based, and the term names no animal ingredient.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "akanori", "justification": "Akanori is a seaweed (Ulva) used as a garnish, which is a plant food.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "alaska cod", "justification": "Alaska cod is a finfish, so fish is contained.", "is_ingredient": true, "contains": ["fish"], "may_contain": [], "policy_class": null}
+{"term": "alegria", "justification": "Alegria is a proprietary product name with no food category in the term, so the term alone does not tell.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "all beef hot dog sausage", "justification": "All beef hot dog sausage is beef sausage.", "is_ingredient": true, "contains": ["beef"], "may_contain": [], "policy_class": null}
+{"term": "all-purpose flour ( wheat )", "justification": "All-purpose wheat flour is plant-based.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "allergen free bun", "justification": "The allergen-free label suggests no milk or egg, but bread recipes vary, so dairy and egg are possible.", "is_ingredient": true, "contains": [], "may_contain": ["dairy", "egg"], "policy_class": null}
+{"term": "amino acids", "justification": "Amino acids may be made from animal, plant or microbial sources, and the term alone does not say which.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": "other_additive"}
+{"term": "amomum", "justification": "Amomum is a cardamom-type spice seed, a plant.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "anardana powder", "justification": "Anardana powder is powdered pomegranate seed, a plant spice.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "ancho chile", "justification": "Ancho chile is a dried poblano pepper, a plant.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "anchovy extract", "justification": "Anchovy extract is a fish product, so fish is contained.", "is_ingredient": true, "contains": ["fish"], "may_contain": [], "policy_class": null}
+{"term": "and olive oil", "justification": "This is a fragment of an oil blend list, not a food ingredient on its own.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "and paprika", "justification": "This is a fragment of a seasoning list, not a food ingredient on its own.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "and sour cream", "justification": "This is a sentence fragment from a list, not a food ingredient on its own.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "and/or corn oil", "justification": "This is a fragment of an oil list, not a food ingredient on its own.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "and/or soybean oil", "justification": "This is a fragment of an oil list, not a food ingredient on its own.", "is_ingredient": false, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "anise seeds", "justification": "Anise seeds are a spice seed, a plant.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "anise star", "justification": "Star anise is a plant spice.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "annatto extract (color)", "justification": "Annatto is a seed-derived plant colorant.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "annatto food coloring", "justification": "Annatto is a seed-derived plant colorant.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "apple juice solids", "justification": "Apple juice solids are plant-derived.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "arrots", "justification": "Arrots is a misspelling of carrots, a plant vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "artificial butter flavor", "justification": "Artificial butter flavor is a synthetic flavoring, so the term does not indicate dairy.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "artificial crab flavors", "justification": "Artificial crab flavors are synthetic, so the crab word does not mean shellfish is present.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "asfetida", "justification": "Asafoetida is a plant resin spice.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "baby summer squash", "justification": "Baby summer squash is a vegetable.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "beef crumbles [not halal]", "justification": "Beef crumbles are beef.", "is_ingredient": true, "contains": ["beef"], "may_contain": [], "policy_class": null}
+{"term": "beef patty", "justification": "A beef patty is beef.", "is_ingredient": true, "contains": ["beef"], "may_contain": [], "policy_class": null}
+{"term": "beef patty melt", "justification": "A beef patty melt is a prepared item named for beef, and a melt typically includes cheese.", "is_ingredient": true, "contains": ["beef"], "may_contain": ["dairy"], "policy_class": null}
+{"term": "beef patty with mushroom", "justification": "A beef patty with mushroom is a beef dish.", "is_ingredient": true, "contains": ["beef"], "may_contain": [], "policy_class": null}
+{"term": "beef shawarma wrap", "justification": "A beef shawarma wrap is a beef dish, and shawarma sauces are often yogurt-based.", "is_ingredient": true, "contains": ["beef"], "may_contain": ["dairy"], "policy_class": null}
+{"term": "beef short rib (not halal)", "justification": "Beef short rib is beef.", "is_ingredient": true, "contains": ["beef"], "may_contain": [], "policy_class": null}
+{"term": "beef strips", "justification": "Beef strips are beef.", "is_ingredient": true, "contains": ["beef"], "may_contain": [], "policy_class": null}
+{"term": "beet red", "justification": "Beet red is a beet-derived plant colorant.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "berbere seasoning", "justification": "Berbere seasoning is a spice blend with no animal ingredient named.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "beyond ground \"beef\"", "justification": "Quotation marks around beef mean a plant-based beef substitute, so nothing animal is present.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "black bean garlic sauce", "justification": "Black bean garlic sauce is a plant-based sauce, but sauces can include fish or shellfish products such as fish sauce or oyster sauce depending on recipe.", "is_ingredient": true, "contains": [], "may_contain": ["fish", "shellfish"], "policy_class": null}
+{"term": "black bean paste", "justification": "Black bean paste is fermented beans, but recipes can add fish or shellfish products.", "is_ingredient": true, "contains": [], "may_contain": ["fish", "shellfish"], "policy_class": null}
+{"term": "black eye peas", "justification": "Black eye peas are beans.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}
+{"term": "black mustard", "justification": "Black mustard is a seed spice.", "is_ingredient": true, "contains": [], "may_contain": [], "policy_class": null}

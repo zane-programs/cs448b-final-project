@@ -1,0 +1,13 @@
+{
+  "pass": "ingredient",
+  "version": "v1",
+  "run": 1,
+  "model": "claude-haiku-5-5",
+  "prompt": "diet/prompts/ingredient.v1.md",
+  "prompt_sha256": "79c60662e404cfdf637435d209d7ed9a4c645487fb0ff6b6242ca54970013080",
+  "repeat_of_run": null,
+  "items": 1860,
+  "batch_size": 50,
+  "batches": 38,
+  "made_on": "2026-11-10"
+}

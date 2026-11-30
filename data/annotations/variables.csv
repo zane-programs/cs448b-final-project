@@ -1,0 +1,2 @@
+variable,key_type,active_version,status,labels_sha256,description
+diet,dish_key,v1,active,,"Vegetarian and vegan labels per offering. Its files have shapes of their own and are read by stage 5b (pipeline/diet.py, docs/data-pipeline.md §6), not by stage 5"
