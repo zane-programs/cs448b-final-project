@@ -1,5 +1,3 @@
-// drops round items into a box with real physics and lets a mouse drag them around
-
 export interface PileOptions {
   box: HTMLElement;
   nodes: HTMLElement[];
@@ -95,7 +93,6 @@ export async function dropPile({ box, nodes, width, height, radius, still }: Pil
     node.addEventListener("pointercancel", release);
   });
 
-  // the drop starts when the pile scrolls into view
   let observer: IntersectionObserver | undefined;
   if (still) {
     for (let step = 0; step < 1500; step++) Engine.update(engine, 1000 / 60);

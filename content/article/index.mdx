@@ -113,7 +113,6 @@ incididunt ut labore et dolore magna aliqua.
     }
   }
 
-  // a strip along the top names the source most of each bin comes from
   const sourceNames = { "entree-today": "menu archive", stanfood: "Stanfood app", rde: "official site" }
   const sourceBy = d3.rollup(
     v.rows,
@@ -178,7 +177,6 @@ incididunt ut labore et dolore magna aliqua.
       .attr("stroke-width", 2)
       .attr("stroke-linejoin", "round")
     if (last) {
-      // keep the two names apart when the lines end close together
       const other = key === "veg" ? "meat" : "veg"
       const gap = y(last[key] ?? 0) - y(last[other] ?? 0)
       const nudge = Math.abs(gap) < 14 ? ((gap <= 0 ? -1 : 1) * (14 - Math.abs(gap))) / 2 : 0
@@ -299,7 +297,6 @@ aliquip ex ea commodo consequat.
   })
   lines.append("span").attr("class", "rank-name").text((row) => row.name)
   const sparks = lines.append("svg").attr("viewBox", [0, 0, sparkWidth, sparkHeight + 1]).attr("aria-hidden", "true")
-  // grey where too few dishes publish a list to give a share
   sparks.each(function (row) {
     let from: Date | undefined
     for (const [i, point] of row.points.entries()) {
@@ -318,7 +315,6 @@ aliquip ex ea commodo consequat.
       }
     }
   })
-  // one bar per bin so a lone bin with data still shows
   sparks.append("g")
     .attr("fill", "var(--color-mark)")
     .attr("shape-rendering", "crispEdges")
@@ -422,7 +418,6 @@ quia consequuntur magni dolores.
   type Row = (typeof rows)[number]
   type Point = Row["points"][number]
 
-  // stretches of bins in which the claim is never made
   const gaps = (row: Row) => {
     const runs: [Date, Date][] = []
     for (const point of row.points) {
@@ -443,7 +438,6 @@ quia consequuntur magni dolores.
         .attr("fill", "var(--color-rule)")
         .attr("fill-opacity", 0.55)
     }
-    // one bar per bin that had enough to check and a baseline under those bins only
     const checkedBins = row.points.filter((d) => d.rate !== undefined)
     const bars = (key: "rate" | "ownRate", opacity: number) =>
       svg.append("g")
@@ -520,7 +514,6 @@ quia consequuntur magni dolores.
       .call((axis) => axis.selectAll(".tick line").attr("stroke", "var(--color-rule)"))
     drawAreas(detail, selected, y)
     for (const [from, to] of gaps(selected)) {
-      // a narrow stretch at the right edge is named by the last day that had a tag
       const recent = to - from < 110 && to >= width - right - 1 && selected.lastMade
       if (to - from < 110 && !recent) continue
       detail.append("text")
@@ -577,7 +570,7 @@ fugiat nulla pariatur.
 
 <D3
   alt="Five piles of ingredient cut-outs, one per claim: vegetarian, vegan, gluten-free, halal and no alcohol. Each item is one listing whose own ingredient list names something the claim rules out, such as pork chorizo in a dish tagged vegetarian, or mirin in a kitchen that says it cooks without alcohol."
-  caption="Each item is one listing whose own ingredient list breaks its tag. Hover for the dish, drag to play."
+  caption="Each item is one listing whose own ingredient list breaks the claim. Hover for the dish, drag to play."
   controls={<HallTimeFilters halls={halls} period={period} options={HALLS} />}
   width="wide"
   watch={[halls, period]}
@@ -599,7 +592,6 @@ fugiat nulla pariatur.
     }),
   }))
 
-  // on a wide screen the piles share one width so their heights can be compared
   const even = width >= 560
   const columns = even ? piles.length : 2
   const radius = width >= 800 ? 14 : 12
@@ -646,7 +638,11 @@ fugiat nulla pariatur.
         tip.hide()
       })
 
-    cell.append("div").attr("class", "pile-name").text(pile.name)
+    cell.append("button")
+      .attr("type", "button")
+      .attr("class", "pile-name")
+      .text(pile.name)
+      .on("click", () => claim.setState(pile.key))
     cell.append("div")
       .attr("class", "pile-count")
       .text(`${count(pile.items.length)} ${pile.items.length === 1 ? "listing" : "listings"}`)
@@ -657,6 +653,11 @@ fugiat nulla pariatur.
     dropPile({ box: box.node() as HTMLElement, nodes: items.nodes() as HTMLElement[], width: boxWidth(pile), height: boxHeight, radius, still: reducedMotion })
       .then((stop) => invalidation.then(stop))
   })
+
+  const names = root.selectAll<HTMLButtonElement, (typeof piles)[number]>("button.pile-name")
+  const mark = () => names.attr("aria-pressed", (pile) => String(pile.key === claim.getState()))
+  mark()
+  invalidation.then(claim.subscribe(mark))
 
   return root.node()
 }}
@@ -691,11 +692,10 @@ doloremque laudantium.
   const inMeal = (d: Dish) => mealNow === "all" || d.meal === mealNow || (mealNow === "breakfast" && d.meal === "brunch")
   const columns = [...DIETS, { key: "all", name: "All dishes", short: "All" }] as const
 
-  // count the dishes of each meal service then take the median service per hall
   const services = d3.rollup(
     v.shown.filter(inMeal),
     (group) => {
-      // a meal where nothing carries a value for a diet has no count for it, not a zero
+      // a meal where nothing carries a value for a diet has no count for it
       const known = (key: Diet) => group.some((d) => (byTags ? d[`labeled_${key}`] : d[`inferred_${key}`]) !== undefined)
       const fitting = (key: Diet) => (known(key) ? group.filter((d) => (byTags ? tagged(d, key) : fits(d, key))).length : undefined)
       return { all: group.length, veg: fitting("veg"), vgn: fitting("vgn"), glf: fitting("glf"), hal: fitting("hal") }
@@ -709,7 +709,7 @@ doloremque laudantium.
     return { hall, order, meals: meals.length, veg: median("veg"), vgn: median("vgn"), glf: median("glf"), hal: median("hal"), all: median("all") }
   })
   const most = d3.max(table, (row) => d3.max(DIETS, ({ key }) => row[key])) ?? 1
-  const shade = d3.scaleLinear<string>([0, most], ["#f3f2ef", "#3f3b36"])
+  const shade = d3.scaleLinear<string>([0, most], ["#f6f5f2", "#9d9993"])
 
   const root = chart()
   const tip = tooltip(root)
@@ -739,7 +739,7 @@ doloremque laudantium.
     .join("td")
     .attr("class", (d) => (d.column.key === "all" ? "total" : null))
     .style("background", (d) => (d.column.key === "all" || d.value === undefined ? null : shade(d.value)))
-    .style("color", (d) => (d.column.key === "all" || d.value === undefined ? null : d3.lab(shade(d.value)).l < 50 ? "var(--color-paper)" : "var(--color-ink)"))
+    .style("color", (d) => (d.column.key === "all" || d.value === undefined ? null : "var(--color-ink)"))
     .text((d) => (d.value === undefined ? "–" : d3.format(".3~r")(d.value)))
     .on("pointermove", (event, d) => {
       if (d.value === undefined) return

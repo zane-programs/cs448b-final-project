@@ -57,10 +57,7 @@ export function readLibraries(): AcknowledgementEntry[] {
   });
 }
 
-/**
- * The ingredient pictures in public/ingredients/, from the credits file beside them.
- * Photographs are listed one by one; the generated pictures share one entry.
- */
+// photographs are listed one by one and the generated pictures share one entry
 export function readImages(): AcknowledgementEntry[] {
   const file = path.join(process.cwd(), "public/ingredients/credits.json");
   let credits: { source: string; title: string; author: string; license: string; url: string }[];

@@ -147,7 +147,6 @@ export interface Credit {
   url: string;
 }
 
-// ingredient name to the cut-out image that stands for it
 export const ingredientImages = defineDataset(async ({ signal }) => {
   const response = await fetch("/ingredients/credits.json", { signal });
   const credits: Credit[] = response.ok ? await response.json() : [];
@@ -169,7 +168,6 @@ const MEAT = new Set([
   "other_animal",
 ]);
 
-// does this ingredient break the claim
 export function breaks(claim: Diet | "alcohol", ingredient: Ingredient | undefined) {
   if (!ingredient) return false;
   const { contains, gluten, alcohol } = ingredient;

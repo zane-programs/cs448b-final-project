@@ -29,9 +29,12 @@
   color: var(--color-accent);
 }
 .filter-pane-toggle::before {
-  content: "▸";
+  content: "";
   display: inline-block;
-  margin-right: 0.5em;
+  margin-right: 0.6em;
+  border: solid transparent;
+  border-width: 0.3em 0 0.3em 0.45em;
+  border-left-color: currentColor;
   transition: transform 120ms ease;
 }
 .filter-pane-toggle[aria-expanded="true"]::before {
@@ -58,8 +61,13 @@
   gap: 0.6em;
 }
 .multi-select-button::after {
-  content: "▾";
+  content: "";
+  display: inline-block;
   margin-left: 0.6em;
+  border: solid transparent;
+  border-width: 0.4em 0.28em 0;
+  border-top-color: currentColor;
+  vertical-align: 0.1em;
 }
 .multi-select-list:not([hidden]) {
   position: absolute;
@@ -220,7 +228,7 @@
   background: var(--swatch);
 }
 
-/* chart 2: a detail chart and one selector row per claim */
+/* wrong labels chart */
 .claim-heading {
   margin-bottom: 0.3rem;
   font-size: 0.8125rem;
@@ -288,7 +296,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* chart 4: piles of ingredients */
+/* ingredient piles */
 .piles {
   display: grid;
   grid-template-columns: repeat(var(--pile-columns), minmax(0, 1fr));
@@ -333,10 +341,21 @@
   opacity: 0.25;
 }
 .pile-name {
+  display: block;
   margin-top: 0.35rem;
+  font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--color-ink);
+  cursor: pointer;
+}
+.pile-name:hover,
+.pile-name[aria-pressed="true"] {
+  color: var(--color-accent);
+}
+.pile-name[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .pile-count {
   color: var(--color-ink-soft);
@@ -345,7 +364,7 @@
   color: var(--color-ink-faint);
 }
 
-/* chart 3: halls by diets */
+/* diet options table */
 .options-table {
   width: 100%;
   font-size: 0.8125rem;
@@ -384,7 +403,13 @@
   font-weight: 600;
 }
 .options-table thead button[aria-pressed="true"]::after {
-  content: " ▾";
+  content: "";
+  display: inline-block;
+  margin-left: 0.4em;
+  border: solid transparent;
+  border-width: 0.4em 0.28em 0;
+  border-top-color: currentColor;
+  vertical-align: 0.1em;
 }
 .options-table tbody button[aria-pressed="true"] {
   font-weight: 600;
@@ -405,7 +430,7 @@
   color: var(--color-ink-faint);
 }
 
-/* chart 5: ranked ingredients */
+/* ranked ingredients */
 .rank {
   display: grid;
   grid-template-columns: 28px var(--rank-name) minmax(0, 1fr) 48px;

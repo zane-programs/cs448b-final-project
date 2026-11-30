@@ -77,7 +77,7 @@ test("the article itself renders and has no accessibility violations", async ({ 
   await expect(page.locator('.cell[data-status="ready"]')).toHaveCount(count, { timeout: 20_000 });
   expect(problems).toEqual([]);
 
-  // with a filter pane open and a time range picked
+  // checked again with a filter pane open and a time range picked
   await page
     .getByRole("button", { name: /^Filters/ })
     .first()

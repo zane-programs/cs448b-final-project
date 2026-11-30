@@ -279,7 +279,7 @@ def test_the_stage_on_the_fixtures(diet_workspace, monkeypatch):  # noqa: F811
         assert {r["inferred_allergens"] for r in rows} == {'["MILK"]'}
         assert not (worklists / "term_facts.todo.jsonl").read_text()
 
-        # ingredients.csv has a row for every name the ingredients column uses
+        # every name in the ingredients column has a row in ingredients.csv
         with open(diet_workspace.public / "ingredients.csv", newline="") as handle:
             known = {row["ingredient"] for row in csv.DictReader(handle)}
         assert {name for r in with_lists for name in json.loads(r["ingredients"])} <= known
@@ -313,7 +313,7 @@ def test_the_ingredient_table_rolls_terms_up_to_one_name(tmp_path, monkeypatch):
     text = all_dishes.ingredients_text({
         "dijon mustard": fact("dijon mustard", alcohol="maybe"), "dijon mustard (alcohol)": fact("dijon mustard", alcohol="yes"),
         "bacon bits": fact("bacon", gluten="maybe"), "bacon": fact("bacon"), "see packaging": fact("")})
-    # one row per name: categories are joined, "yes" wins, and a "maybe" with no "yes" is missing
+    # categories are joined and yes wins and a maybe with no yes is missing
     assert text.splitlines() == ["ingredient,contains,gluten,alcohol,root",
                                  'bacon,"[""other_animal"",""pork""]",__ZMD,false,false',
                                  "dijon mustard,[],false,true,false"]

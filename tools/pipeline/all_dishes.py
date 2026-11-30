@@ -444,9 +444,7 @@ INGREDIENT_COLUMNS = ["ingredient", "contains", "gluten", "alcohol", "root"]
 
 
 def ingredients_text(term_facts: dict) -> str:
-    """ingredients.csv: one row per name that can appear in the `ingredients` column, with what the
-    term tables say about it. `contains` is the animal-source categories of the diet stage; the
-    other three are true / false, or the missing-data marker where a term says "maybe"."""
+    # one row per ingredient name and a maybe from the term tables becomes the missing marker
     with open(common.build_dir() / "diet_terms.csv", newline="", encoding="utf-8") as handle:
         terms = [r for r in csv.DictReader(handle) if r["is_ingredient"] == "true"]
     by_name: dict[str, dict] = {}
