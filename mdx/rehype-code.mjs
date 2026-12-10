@@ -1,6 +1,18 @@
 import rehypeShiki from '@shikijs/rehype'
 import { transformerMetaHighlight } from '@shikijs/transformers'
+import { hastToHtml } from 'shiki'
 import theme from './shiki-theme.mjs'
+
+// Shiki keys this cache by language, fence options and source text. Most blocks are
+// identical across saves. Bound it so a long writing session can discard old edits.
+const recentBlocks = new Map()
+const highlightCache = {
+  get: (key) => recentBlocks.get(key),
+  set(key, block) {
+    if (recentBlocks.size >= 32) recentBlocks.delete(recentBlocks.keys().next().value)
+    recentBlocks.set(key, block)
+  },
+}
 
 /**
  * Highlight fenced code blocks at build time with Shiki. No highlighting code reaches the browser.
@@ -14,6 +26,7 @@ import theme from './shiki-theme.mjs'
 export default function rehypeCode() {
   return rehypeShiki.call(this, {
     theme,
+    cache: highlightCache,
     // Only these grammars are loaded. Add a language here before using it in a fence.
     langs: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx', 'json', 'css', 'html', 'bash', 'python', 'sql', 'r', 'yaml', 'diff'],
     defaultLanguage: 'text',
@@ -31,6 +44,10 @@ export default function rehypeCode() {
 const fenceOptions = {
   name: 'fence-options',
   pre(node) {
+    // A long cell has thousands of static token spans. Emit one escaped HTML string
+    // so Next needn't compile a separate React element for every token on every save.
+    node.properties['data-code-html'] = hastToHtml({ type: 'root', children: node.children })
+    node.children = []
     const meta = this.options.meta?.__raw ?? ''
     const title = meta.match(/title="([^"]*)"/)?.[1]
     if (title) node.properties['data-title'] = title

@@ -6,7 +6,15 @@
 // pass between components that are both on the client. Importing the MDX files from this
 // "use client" file puts them there. The pages are still rendered to static HTML at build time.
 
-import ArticleContent from "../../content/article/index.mdx";
-import ExampleContent from "../../content/example/index.mdx";
+import ArticleBody from "../../content/article/index.mdx";
+import ExampleBody from "../../content/example/index.mdx";
 
-export { ArticleContent, ExampleContent };
+// MDX also exports notebook stores and helpers. Give Fast Refresh a component-only
+// parent where it can accept those modules' updates when the author saves.
+export function ArticleContent() {
+  return <ArticleBody />;
+}
+
+export function ExampleContent() {
+  return <ExampleBody />;
+}

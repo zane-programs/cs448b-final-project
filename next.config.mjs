@@ -17,7 +17,7 @@ const withMDX = createMDX({
       local('remark-images.mjs'),
       local('remark-cell-source.mjs'),
     ],
-    rehypePlugins: ['rehype-katex', local('rehype-code.mjs'), 'rehype-slug'],
+    rehypePlugins: ['rehype-katex', local('rehype-code.mjs'), 'rehype-slug', local('rehype-link-defaults.mjs')],
   },
 })
 

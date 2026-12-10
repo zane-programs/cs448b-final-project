@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
 import Article from "@/components/Article";
-import { readFrontmatter } from "@/lib/frontmatter";
+import articleFrontmatter from "../../content/article/index.mdx?frontmatter" with {
+  turbopackAs: "*.js",
+  turbopackLoader: "../../mdx/frontmatter-loader.mjs",
+};
+import exampleFrontmatter from "../../content/example/index.mdx?frontmatter" with {
+  turbopackAs: "*.js",
+  turbopackLoader: "../../mdx/frontmatter-loader.mjs",
+};
 import site from "../../site.config";
 import { ArticleContent, ExampleContent } from "./articles";
 
 // The site has one article, at /. The engine's demo article is at /example/ while
-// `includeExample` is on in site.config.ts. Each entry: URL path → folder in content/.
+// `includeExample` is on in site.config.ts. Each entry: URL path, frontmatter and body.
 const pages = [
-  { path: "", folder: "article", Content: ArticleContent },
-  ...(site.includeExample ? [{ path: "example", folder: "example", Content: ExampleContent }] : []),
+  { path: "", frontmatter: articleFrontmatter, Content: ArticleContent },
+  ...(site.includeExample
+    ? [{ path: "example", frontmatter: exampleFrontmatter, Content: ExampleContent }]
+    : []),
 ];
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -27,15 +36,16 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { folder } = await findPage(props);
-  const { title, dek, description } = readFrontmatter(folder);
+  const {
+    frontmatter: { title, dek, description },
+  } = await findPage(props);
   return { title, description: description ?? dek };
 }
 
 export default async function Page(props: Props) {
-  const { folder, Content } = await findPage(props);
+  const { frontmatter, Content } = await findPage(props);
   return (
-    <Article frontmatter={readFrontmatter(folder)}>
+    <Article frontmatter={frontmatter}>
       <Content />
     </Article>
   );
