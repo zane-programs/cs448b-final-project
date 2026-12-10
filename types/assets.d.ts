@@ -5,3 +5,8 @@ declare module "*.csv" {
   const rows: Record<string, string>[];
   export default rows;
 }
+
+declare module "*.mdx?frontmatter" {
+  const frontmatter: import("@/lib/frontmatter").Frontmatter;
+  export default frontmatter;
+}

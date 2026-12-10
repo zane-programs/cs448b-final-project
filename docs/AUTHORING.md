@@ -25,8 +25,11 @@ just install     # once
 just dev         # http://localhost:3000 is the article, /example/ is the demo
 ```
 
-Saving a file updates the page. `just` lists every command; each one is a line or two in the
-`justfile`, so you can also run the underlying `pnpm` commands directly.
+Saving prose or a cell in MDX updates the open page with Fast Refresh. Cells redraw, and
+top-level declarations in the edited module run again, including `defineState` initializers.
+Editing the frontmatter updates the masthead and browser tab title on save as well.
+
+`just` lists every command; each one is a line or two in the `justfile`, so you can also run the underlying `pnpm` commands directly.
 
 Where things are:
 
@@ -111,13 +114,16 @@ file is visible to everything below it.
 
 To start writing, edit `content/article/index.mdx`. To drop the demo from the published site,
 set `includeExample: false` in `site.config.ts`; `/example/` is then not built. To remove it
-for good, delete `content/example/`, `public/example/` (its data file), and its two lines in
+for good, delete `content/example/`, `public/example/` (its data file), and its imports, wrapper and route entry in
 `app/[[...slug]]/articles.tsx` and `page.tsx`.
 
 ## Prose
 
 Markdown, with GitHub's extensions (tables, footnotes, task lists, ~~strikethrough~~). Straight
 quotes, `--` and `...` are turned into typographic quotes, dashes and ellipses.
+
+Links open in a new tab by default with `rel="noopener noreferrer"`. This includes footnote
+links. An explicit MDX `<a>` can override the defaults.
 
 **Math** is KaTeX: `$x^2$` inside a line, `$$ … $$` on its own lines for a display formula.
 
