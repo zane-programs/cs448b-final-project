@@ -3,29 +3,307 @@ title: "Stanford's dining halls have a data problem"
 dek: "Placeholder dek. One sentence that sets up the piece."
 author: "Zane St. John"
 date: 2026-12-10
-dropCap: false
+dropCap: true
 ---
 
 import { defineState } from "@/notebook/state"
-import { BLUE, RED, bins, brushPeriod, chart, count, day, empty, resetChip, timeAxis, tooltip, view } from "./chart"
-import { CLAIMS, DIETS, HALLS, breaks, dishes, fits, ingredientFacts, ingredientImages, tagged, vegetarian } from "./data"
-import type { Claim, Diet, Dish, Hall } from "./data"
+import { BLUE, RED, binned, bins, brushPeriod, chart, count, countBy, day, empty, filters, resetChip, timeAxis, tooltip, view } from "./chart"
+import { CLAIMS, DIETS, FISH, HALLS, breaks, dishes, fishDishes, ingredientFacts, ingredientImages, services, servingDays, vegetarian } from "./data"
+import type { Claim, Diet, Dish, Fish, Hall, Service } from "./data"
 import { Choice, ControlRow, HallTimeFilters } from "./Filters"
 import { dropPile } from "./piles"
-import type { Period } from "./Filters"
 import "./styles.css"
 
-export const halls = defineState<Hall[]>([...HALLS])
-export const period = defineState<Period>({ from: null, to: null })
+export const fishFilters = filters()
+export const shareFilters = filters()
+export const rankFilters = filters()
+export const claimFilters = filters()
+export const pileFilters = filters()
+export const tableFilters = filters()
 export const basis = defineState<"tags" | "ingredients">("tags")
 export const evidence = defineState<"all" | "same-day">("all")
 export const claim = defineState<Claim["key"]>("veg")
 export const meal = defineState<"all" | "breakfast" | "lunch" | "dinner">("all")
 export const sortBy = defineState<Diet | "hall" | "all">("hall")
 export const kind = defineState<"all" | "meat" | "dairy" | "gluten">("all")
+export const fishMeasure = defineState<"share" | "amount">("share")
 
-Placeholder text. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua.
+Since my freshman year, I've been fascinated with the inner workings of Stanford's [Residential & Dining Enterprises](https://rde.stanford.edu/) (R&DE). Operating at [a $411.2-million budget](https://drive.google.com/file/d/10DYQ7mqKLAP7Mg2JIPTo8exaf38Jp4Ef/view), R&DE operates student residences, dining halls, and restaurants across campus.
+
+R&DE is no stranger to controversy. Just this year, the department [made national news](https://www.nbcnews.com/news/us-news/stanford-apologizes-saying-ai-altered-pic-changed-students-gender-race-rcna599691) for altering students' likenesses with AI. The next week, they 
+
+Equally controversial, arguably, is the food itself. Student-favorite social app [Fizz](https://fizz.social/) is rife with posts deriding the dining halls. And yet, every now and then, the occasional post.
+
+To be fair, R&DE has been listening: they've recently [revamped menus](https://stanforddaily.com/2026/06/01/contract-negotiations-new-policies/) to feature flour imported from Italy and salmon smoked in Scotland. Perhaps encouragingly, the article announcing these changes suggests that the powers that be are monitoring Fizz.
+
+In any case, if you're an undergraduate, you likely [have no choice](https://rde.stanford.edu/dining-hospitality/dining-hall-meal-plans) but to eat the food. Stanford has ensured that even those with highly restrictive lifestyles, such as [members of the Jain faith](https://stanforddaily.com/2026/04/06/jain-friendly-options-dining-halls/), must eat in the dining hall, too (more on that later).
+
+Needless to say, they make it hard.
+
+If you have dietary restrictions, you're at the whims of R&DE's dizzying array of labels, cards, and menus — which are, at times, inconsistent and incorrect.
+
+***[TODO: Extemporate more later]***
+
+## That's fishy
+
+***[TODO: Article text here]***
+
+<D3
+  alt="Stacked area chart over time of fish dishes split by species: salmon, pollock, tilapia, basa, cod, catfish, other fish, and dishes that say only fish. Each band is that species' share of all fish dishes. A switch redraws the bands as one line per species, showing how many times a week an average hall served it."
+  caption="Which fish the fish dishes are. Drag to zoom."
+  controls={
+    <>
+      <Choice of={fishMeasure} label="Show" options={[{ value: "share", label: "share of fish dishes" }, { value: "amount", label: "times a week" }]} />
+      <HallTimeFilters {...fishFilters} options={HALLS} />
+    </>
+  }
+  height={440}
+  watch={[fishFilters.halls, fishFilters.period]}
+  interactive
+  showSource
+>
+{async (d3, { width, height, signal, invalidation, reducedMotion }) => {
+  const { halls, period } = fishFilters
+  const [all, kinds, served] = await Promise.all([dishes.load(signal), fishDishes.load(signal), servingDays.load(signal)])
+  const v = view(all, halls.getState(), period.getState())
+  const shown = v?.shown.filter((d) => kinds.has(d)) ?? []
+  if (!v || shown.length === 0) return empty("No fish dishes for these filters.", height)
+
+  // the menus repeat every four weeks so any bin finer than a month mostly shows that cycle
+  const { bin, label, key } = binned(d3.utcMonth, "month", "%b %Y")
+  const fish = FISH.filter((f) => shown.some((d) => kinds.get(d) === f.key))
+  const keys = fish.map((f) => f.key)
+
+  const ticked = new Set(halls.getState())
+  const counts = d3.rollup(v.rows.filter((d) => kinds.has(d)), (group) => group.length, (d) => key(d.date), (d) => kinds.get(d))
+  const hallDays = d3.rollup(served.filter((d) => ticked.has(d.dining_hall)), (group) => group.length, (d) => key(d.date))
+  const points = bin.range(bin.offset(bin.floor(v.start), -1), bin.offset(v.end, 2)).map((start) => {
+    const at = counts.get(+start)
+    const days = hallDays.get(+start) ?? 0
+    return {
+      start,
+      date: new Date((+start + +bin.offset(start, 1)) / 2),
+      n: d3.sum(at?.values() ?? []),
+      days,
+      count: (key: Fish) => at?.get(key) ?? 0,
+      // times a week at one hall
+      rate: (key: Fish) => (days ? ((at?.get(key) ?? 0) * 7) / days : 0),
+    }
+  })
+  type Point = (typeof points)[number]
+  const shares = d3.stack<Point, Fish>().keys(keys).value((p, key) => p.count(key)).offset(d3.stackOffsetExpand)(points)
+  const stacked = d3.stack<Point, Fish>().keys(keys).value((p, key) => p.rate(key))(points)
+
+  const chartHeight = height - 100
+  const margin = { top: 30, right: 12, bottom: 24, left: 40 }
+  const bottom = chartHeight - margin.bottom
+  const plotWidth = width - margin.left - margin.right
+  const x = d3.scaleUtc([v.start, v.end], [margin.left, width - margin.right])
+  const yShare = d3.scaleLinear([0, 1], [bottom, margin.top])
+  const yRate = d3.scaleLinear([0, d3.max(points, (p) => d3.sum(keys, p.rate)) || 1], [bottom, margin.top]).nice(4)
+
+  const root = chart("Fish dishes by species")
+  root.append("div")
+    .attr("class", "chart-legend")
+    .selectAll("span")
+    .data(fish)
+    .join("span")
+    .style("--swatch", (f) => f.color)
+    .text((f) => f.name)
+  const plot = root.append("div").attr("class", "chart")
+  const svg = plot.append("svg").attr("viewBox", [0, 0, width, chartHeight]).attr("aria-hidden", "true")
+
+  const yAxis = (scale: d3.ScaleLinear<number, number>, format: string) =>
+    svg.append("g")
+      .attr("transform", `translate(${margin.left},0)`)
+      .call(d3.axisLeft(scale).ticks(5, format).tickSize(-plotWidth))
+      .call((axis) => axis.select(".domain").remove())
+      .call((axis) => axis.selectAll(".tick line").attr("stroke", "var(--color-rule)"))
+  const shareAxis = yAxis(yShare, "%")
+  const rateAxis = yAxis(yRate, "~g")
+  rateAxis.append("text")
+    .attr("x", 6)
+    .attr("y", margin.top + 14)
+    .attr("text-anchor", "start")
+    .attr("font-size", 11)
+    .attr("fill", "var(--color-ink-soft)")
+    .attr("stroke", "var(--color-paper)")
+    .attr("stroke-width", 3)
+    .attr("paint-order", "stroke")
+    .text("times a week at one hall")
+  svg.append("g").attr("transform", `translate(0,${bottom})`).call(timeAxis(x, v.days, plotWidth))
+
+  svg.append("clipPath")
+    .attr("id", "fish-clip")
+    .append("rect")
+    .attr("x", margin.left)
+    .attr("y", margin.top - 1)
+    .attr("width", plotWidth)
+    .attr("height", bottom - margin.top + 2)
+  const marks = svg.append("g").attr("clip-path", "url(#fish-clip)")
+  const bands = marks.append("g")
+    .selectAll("path")
+    .data(fish)
+    .join("path")
+    .attr("fill", (f) => f.color)
+    .attr("stroke", "var(--color-paper)")
+  const lines = marks.append("g")
+    .selectAll("path")
+    .data(fish)
+    .join("path")
+    .attr("fill", "none")
+    .attr("stroke", (f) => f.color)
+    .attr("stroke-width", 2)
+    .attr("stroke-linejoin", "round")
+  const grid = svg.append("g")
+    .selectAll("line")
+    .data([0.25, 0.5, 0.75])
+    .join("line")
+    .attr("x1", margin.left)
+    .attr("x2", width - margin.right)
+    .attr("y1", (d) => yShare(d))
+    .attr("y2", (d) => yShare(d))
+    .attr("stroke", "var(--color-paper)")
+
+  // a band is named where a strip as wide as its name fits inside it and is tallest
+  const names = svg.append("g").attr("font-size", 12).attr("text-anchor", "middle")
+  const spacing = x(points[1].date) - x(points[0].date)
+  fish.forEach((f, i) => {
+    const wide = f.name.length * 6.5 + 12
+    const near = (j: number) => d3.range(points.length).filter((k) => Math.abs(x(points[k].date) - x(points[j].date)) <= wide / 2 + spacing)
+    const top = (j: number) => d3.max(near(j), (k) => yShare(shares[i][k][1])) ?? 0
+    const base = (j: number) => d3.min(near(j), (k) => (points[k].n > 0 ? yShare(shares[i][k][0]) : 0)) ?? 0
+    const room = (j: number) => base(j) - top(j)
+    const fits = d3.range(points.length).filter((j) => x(points[j].date) - wide / 2 >= margin.left && x(points[j].date) + wide / 2 <= width - margin.right)
+    const best = d3.greatest(fits, room)
+    if (best === undefined || room(best) < 18) return
+    names.append("text")
+      .attr("x", x(points[best].date))
+      .attr("y", (base(best) + top(best)) / 2)
+      .attr("dy", "0.32em")
+      .attr("fill", d3.lab(f.color).l < 52 ? "var(--color-paper)" : "var(--color-ink)")
+      .text(f.name)
+  })
+
+  const arrillagaFrom = v.rows.find((d) => d.dining_hall === "Arrillaga")?.date
+  const othersFrom = v.rows.find((d) => d.dining_hall !== "Arrillaga")?.date
+  const soloStart = arrillagaFrom && arrillagaFrom > v.start ? arrillagaFrom : v.start
+  const soloEnd = othersFrom && othersFrom < v.end ? othersFrom : v.end
+  if (arrillagaFrom && soloStart < soloEnd) {
+    svg.append("line")
+      .attr("x1", x(soloStart) + 1)
+      .attr("x2", x(soloEnd) - 1)
+      .attr("y1", margin.top - 8)
+      .attr("y2", margin.top - 8)
+      .attr("stroke", "var(--color-ink-faint)")
+      .attr("stroke-width", 2)
+    if (x(soloEnd) - x(soloStart) > 80) {
+      svg.append("text")
+        .attr("x", x(soloStart))
+        .attr("y", margin.top - 14)
+        .attr("font-size", 10)
+        .attr("fill", "var(--color-ink-faint)")
+        .text("Arrillaga only")
+    }
+    if (soloEnd < v.end) {
+      svg.append("line")
+        .attr("x1", x(soloEnd))
+        .attr("x2", x(soloEnd))
+        .attr("y1", margin.top - 8)
+        .attr("y2", bottom)
+        .attr("stroke", "var(--color-ink)")
+        .attr("stroke-dasharray", "3 3")
+    }
+  }
+
+  // amount goes from the 100% stack to the stack of real heights and lines then drops each band to zero
+  const step = { amount: 0, lines: 0 }
+  const mix = (from: number, to: number, t: number) => from + (to - from) * t
+  function edge(i: number, j: number, side: 0 | 1) {
+    const share = yShare(shares[i][j][side])
+    const stack = yRate(stacked[i][j][side])
+    const line = yRate(side === 0 ? 0 : points[j].rate(keys[i]))
+    return step.lines === 0 ? mix(share, stack, step.amount) : mix(stack, line, step.lines)
+  }
+  function draw() {
+    // a bin with no fish dishes has no shares but it does have an amount of zero
+    const defined = (p: Point) => (step.amount < 1 ? p.n > 0 : p.days > 0)
+    bands
+      .attr("d", (f, i) => d3.area<Point>().defined(defined).x((p) => x(p.date)).y0((p, j) => edge(i, j, 0)).y1((p, j) => edge(i, j, 1))(points))
+      .attr("fill-opacity", 1 - step.lines)
+      .attr("stroke-opacity", 1 - step.lines)
+    lines
+      .attr("d", (f, i) => d3.line<Point>().defined(defined).x((p) => x(p.date)).y((p, j) => edge(i, j, 1))(points))
+      .attr("stroke-opacity", step.lines)
+    shareAxis.attr("opacity", 1 - step.amount)
+    rateAxis.attr("opacity", step.amount)
+    grid.attr("stroke-opacity", 0.45 * (1 - step.amount))
+    names.attr("opacity", 1 - step.amount)
+  }
+  function show(animate: boolean) {
+    const amount = fishMeasure.getState() === "amount"
+    const to = amount ? 1 : 0
+    if (!animate || reducedMotion) {
+      svg.interrupt("measure")
+      step.amount = step.lines = to
+      return draw()
+    }
+    const tween = (stage: "amount" | "lines") => () => {
+      const at = d3.interpolateNumber(step[stage], to)
+      return (t: number) => {
+        step[stage] = at(t)
+        draw()
+      }
+    }
+    svg.transition("measure")
+      .duration(650)
+      .tween("stage", tween(amount ? "amount" : "lines"))
+      .transition()
+      .delay(250)
+      .duration(650)
+      .tween("stage", tween(amount ? "lines" : "amount"))
+  }
+  show(false)
+  const stop = fishMeasure.subscribe(() => show(true))
+  invalidation.then(() => {
+    stop()
+    svg.interrupt("measure")
+  })
+
+  const marker = svg.append("line").attr("y1", margin.top).attr("y2", bottom).attr("stroke", "var(--color-ink)").attr("display", "none")
+  const tip = tooltip(plot)
+  const percent = d3.format(".0%")
+  const perWeek = d3.format(".1f")
+  brushPeriod(svg, x, [[margin.left, margin.top], [width - margin.right, bottom]], period)
+    .on("pointermove", (event) => {
+      const [left, top] = d3.pointer(event, svg.node())
+      const point = d3.least(points.filter((p) => p.days > 0), (p) => Math.abs(x(p.date) - left))
+      if (!point) return
+      const amount = fishMeasure.getState() === "amount"
+      const served = fish.filter((f) => point.count(f.key) > 0).reverse()
+      marker.attr("display", null).attr("x1", x(point.date)).attr("x2", x(point.date))
+      tip.show(
+        [
+          label(point.start),
+          ...served.map((f) => (amount ? `${f.name} ${perWeek(point.rate(f.key))} a week` : `${f.name} ${percent(point.count(f.key) / point.n)}`)),
+          point.n === 1 ? "1 fish dish" : `${count(point.n)} fish dishes`,
+        ],
+        x(point.date),
+        top,
+      )
+    })
+    .on("pointerleave", () => {
+      marker.attr("display", "none")
+      tip.hide()
+    })
+  resetChip(plot, period, 0, margin.right)
+
+  root.append("p").attr("class", "chart-note").text("Fish as the dish only. Fish sauce, anchovy and mixed seafood are not counted.")
+  return root.node()
+}}
+</D3>
+
+---
 
 <D3
   alt="Line chart over time of the share of listed dishes that are vegetarian and the share that are not. A shaded band marks the period when only Arrillaga has listings. A switch changes whether dishes are counted by the halls' published tags or by their ingredient lists."
@@ -33,15 +311,16 @@ incididunt ut labore et dolore magna aliqua.
   controls={
     <>
       <Choice of={basis} label="Count by" options={[{ value: "tags", label: "tags first" }, { value: "ingredients", label: "ingredients only" }]} />
-      <HallTimeFilters halls={halls} period={period} options={HALLS} />
+      <HallTimeFilters {...shareFilters} options={HALLS} />
     </>
   }
   height={400}
-  watch={[halls, period, basis]}
+  watch={[shareFilters.halls, shareFilters.period, basis]}
   interactive
   showSource
 >
 {async (d3, { width, height, signal }) => {
+  const { halls, period } = shareFilters
   const v = view(await dishes.load(signal), halls.getState(), period.getState())
   if (!v) return empty("Nothing to show for these filters.", height)
 
@@ -52,14 +331,14 @@ incididunt ut labore et dolore magna aliqua.
   const percent = d3.format(".0%")
 
   // one point per bin and rows with no value are left out of both shares
-  const { bin, label } = bins(v.days)
+  const { bin, label, key } = bins(v.days)
   const byBin = d3.rollup(
     v.rows.filter((d) => isVeg(d) !== undefined),
     (group) => ({ veg: d3.mean(group, (d) => (isVeg(d) ? 1 : 0)) ?? 0, n: group.length }),
-    (d) => bin.floor(d.date),
+    (d) => key(d.date),
   )
   const points = bin.range(bin.offset(bin.floor(v.start), -1), bin.offset(v.end, 2)).map((start) => {
-    const at = byBin.get(start)
+    const at = byBin.get(+start)
     return {
       start,
       date: new Date((+start + +bin.offset(start, 1)) / 2),
@@ -70,8 +349,8 @@ incididunt ut labore et dolore magna aliqua.
   })
   const drawn = points.filter((d) => d.veg !== undefined)
 
-  const arrillagaFrom = d3.min(v.rows, (d) => (d.dining_hall === "Arrillaga" ? d.date : undefined))
-  const othersFrom = d3.min(v.rows, (d) => (d.dining_hall === "Arrillaga" ? undefined : d.date))
+  const arrillagaFrom = v.rows.find((d) => d.dining_hall === "Arrillaga")?.date
+  const othersFrom = v.rows.find((d) => d.dining_hall !== "Arrillaga")?.date
   const bandStart = arrillagaFrom && arrillagaFrom > v.start ? arrillagaFrom : v.start
   const bandEnd = othersFrom && othersFrom < v.end ? othersFrom : v.end
 
@@ -115,11 +394,8 @@ incididunt ut labore et dolore magna aliqua.
   }
 
   const sourceNames = { "entree-today": "menu archive", stanfood: "Stanfood app", rde: "official site" }
-  const sourceBy = d3.rollup(
-    v.rows,
-    (group) => d3.greatest(d3.rollups(group, (g) => g.length, (d) => d.source), (d) => d[1])?.[0],
-    (d) => +bin.floor(d.date),
-  )
+  const sources = d3.rollup(v.rows, (group) => group.length, (d) => key(d.date), (d) => d.source)
+  const sourceBy = new Map([...sources].map(([start, counts]) => [start, d3.greatest(counts, (d) => d[1])?.[0]]))
   const runs: { source: Dish["source"]; from: Date; to: Date }[] = []
   for (const start of bin.range(bin.floor(v.start), bin.offset(bin.floor(v.end), 1))) {
     const source = sourceBy.get(+start)
@@ -234,15 +510,16 @@ aliquip ex ea commodo consequat.
   controls={
     <>
       <Choice of={kind} label="Show" options={[{ value: "all", label: "all" }, { value: "meat", label: "meat" }, { value: "dairy", label: "dairy, egg" }, { value: "gluten", label: "gluten" }]} />
-      <HallTimeFilters halls={halls} period={period} options={HALLS} />
+      <HallTimeFilters {...rankFilters} options={HALLS} />
     </>
   }
   height={400}
-  watch={[halls, period, kind]}
+  watch={[rankFilters.halls, rankFilters.period, kind]}
   interactive
   showSource
 >
 {async (d3, { width, height, signal }) => {
+  const { halls, period } = rankFilters
   const [all, facts, images] = await Promise.all([dishes.load(signal), ingredientFacts.load(signal), ingredientImages.load(signal)])
   const v = view(all, halls.getState(), period.getState())
   const listed = v?.shown.filter((d) => d.ingredients?.length) ?? []
@@ -256,23 +533,23 @@ aliquip ex ea commodo consequat.
     (kindNow === "dairy" && animal(name).length > 0 && !breaks("veg", facts.get(name))) ||
     (kindNow === "gluten" && breaks("glf", facts.get(name)))
 
-  const { bin, label } = bins(v.days)
+  const { bin, label, key } = bins(v.days)
   const starts = bin.range(bin.floor(v.start), bin.offset(bin.floor(v.end), 1))
-  const listedBy = d3.rollup(listed, (group) => group.length, (d) => +bin.floor(d.date))
+  const listedBy = countBy(listed, (d) => key(d.date))
+  // a list never repeats a name so every name in it counts once for the dish
   const tally = new Map<string, { n: number; by: Map<number, number> }>()
   for (const dish of listed) {
-    const at = +bin.floor(dish.date)
-    for (const name of new Set(dish.ingredients)) {
-      if (!inKind(name)) continue
-      const entry = tally.get(name) ?? { n: 0, by: new Map() }
+    const at = key(dish.date)
+    for (const name of dish.ingredients ?? []) {
+      let entry = tally.get(name)
+      if (!entry) tally.set(name, (entry = { n: 0, by: new Map() }))
       entry.n++
       entry.by.set(at, (entry.by.get(at) ?? 0) + 1)
-      tally.set(name, entry)
     }
   }
   // a bin with fewer listed dishes than this has no share
   const minListed = 30
-  const rows = [...tally].sort((a, b) => b[1].n - a[1].n).slice(0, 10).map(([name, entry]) => ({
+  const rows = [...tally].filter(([name]) => inKind(name)).sort((a, b) => b[1].n - a[1].n).slice(0, 10).map(([name, entry]) => ({
     name,
     n: entry.n,
     points: starts.map((start) => {
@@ -363,15 +640,16 @@ quia consequuntur magni dolores.
   controls={
     <>
       <Choice of={evidence} label="Checked against" options={[{ value: "all", label: "all ingredient lists" }, { value: "same-day", label: "same-day list only" }]} />
-      <HallTimeFilters halls={halls} period={period} options={HALLS} />
+      <HallTimeFilters {...claimFilters} options={HALLS} />
     </>
   }
   height={560}
-  watch={[halls, period, evidence]}
+  watch={[claimFilters.halls, claimFilters.period, evidence]}
   interactive
   showSource
 >
 {async (d3, { width, height, signal, invalidation }) => {
+  const { halls, period } = claimFilters
   const v = view(await dishes.load(signal), halls.getState(), period.getState())
   if (!v) return empty("Nothing to show for these filters.", height)
 
@@ -386,36 +664,58 @@ quia consequuntur magni dolores.
   const minChecked = 40
 
   const days = v.days
-  const { bin, label } = bins(days)
+  const { bin, label, key } = bins(days)
   const starts = bin.range(bin.floor(v.start), bin.offset(bin.floor(v.end), 1))
   const x = d3.scaleUtc([v.start, v.end], [left, width - right]).clamp(true)
 
-  const rows = CLAIMS.map((each) => {
-    const made = v.shown.filter(each.made)
+  // one pass over the listings fills the counts of every claim
+  const counts = CLAIMS.map((claimed) => ({
+    key: claimed.key,
+    name: claimed.name,
+    claimed,
+    madeBy: new Map<number, number>(),
+    checkedBy: new Map<number, number>(),
+    ownBy: new Map<number, number>(),
+    otherBy: new Map<number, number>(),
+    checked: 0,
+    wrong: [] as Dish[],
+    lastMade: undefined as Date | undefined,
+  }))
+  const add = (by: Map<number, number>, at: number) => by.set(at, (by.get(at) ?? 0) + 1)
+  for (const dish of v.shown) {
+    const at = key(dish.date)
+    const own = sameDay(dish)
     // only listings judged from a published ingredient list count as checked
-    const fromLists = (d: Dish) => sameDay(d) || (!sameDayOnly && d.inference_basis === "dish_ingredients")
-    const checked = made.filter((d) => each.checked(d) && fromLists(d))
-    const tally = (list: Dish[]) => d3.rollup(list, (group) => group.length, (d) => +bin.floor(d.date))
-    const madeBy = tally(made)
-    const checkedBy = tally(checked)
-    const ownBy = tally(checked.filter((d) => each.wrong(d) && sameDay(d)))
-    const otherBy = tally(checked.filter((d) => each.wrong(d) && !sameDay(d)))
-    const points = starts.map((start) => {
-      const n = checkedBy.get(+start) ?? 0
-      const own = ownBy.get(+start) ?? 0
-      const other = otherBy.get(+start) ?? 0
+    const fromLists = own || (!sameDayOnly && dish.inference_basis === "dish_ingredients")
+    for (const row of counts) {
+      if (!row.claimed.made(dish)) continue
+      add(row.madeBy, at)
+      row.lastMade = dish.date
+      if (!fromLists || !row.claimed.checked(dish)) continue
+      add(row.checkedBy, at)
+      row.checked++
+      if (!row.claimed.wrong(dish)) continue
+      add(own ? row.ownBy : row.otherBy, at)
+      row.wrong.push(dish)
+    }
+  }
+  const rows = counts.map((row) => ({
+    ...row,
+    points: starts.map((start) => {
+      const n = row.checkedBy.get(+start) ?? 0
+      const own = row.ownBy.get(+start) ?? 0
+      const other = row.otherBy.get(+start) ?? 0
       return {
         start,
         end: bin.offset(start, 1),
-        made: madeBy.get(+start) ?? 0,
+        made: row.madeBy.get(+start) ?? 0,
         n,
         wrong: own + other,
         ownRate: n >= minChecked ? own / n : undefined,
         rate: n >= minChecked ? (own + other) / n : undefined,
       }
-    })
-    return { ...each, points, checked: checked.length, wrong: checked.filter(each.wrong), lastMade: d3.max(made, (d) => d.date) }
-  })
+    }),
+  }))
   type Row = (typeof rows)[number]
   type Point = Row["points"][number]
 
@@ -573,13 +873,14 @@ fugiat nulla pariatur.
 <D3
   alt="Five piles of ingredient cut-outs, one per claim: vegetarian, vegan, gluten-free, halal and no alcohol. Each item is one listing whose own ingredient list names something the claim rules out, such as pork chorizo in a dish tagged vegetarian, or mirin in a kitchen that says it cooks without alcohol."
   caption="Each item is one listing whose own ingredient list breaks the claim. Hover for the dish, drag to play."
-  controls={<HallTimeFilters halls={halls} period={period} options={HALLS} />}
+  controls={<HallTimeFilters {...pileFilters} options={HALLS} />}
   width="wide"
-  watch={[halls, period]}
+  watch={[pileFilters.halls, pileFilters.period]}
   interactive
   showSource
 >
 {async (d3, { width, signal, invalidation, reducedMotion }) => {
+  const { halls, period } = pileFilters
   const [all, facts, images] = await Promise.all([dishes.load(signal), ingredientFacts.load(signal), ingredientImages.load(signal)])
   const v = view(all, halls.getState(), period.getState())
   if (!v) return empty("Nothing to show for these filters.", 320)
@@ -669,46 +970,37 @@ Placeholder text. Sed ut perspiciatis unde omnis iste natus error sit voluptatem
 doloremque laudantium.
 
 <D3
-  alt="Table of the nine dining halls against four diets: vegetarian, vegan, gluten-free and halal. Each cell gives the median number of dishes per meal that fit the diet, shaded darker for more. Selecting a hall filters every chart to it; selecting a column sorts the halls."
-  caption="Median dishes per meal that fit each diet. Select a hall to filter every chart."
+  alt="Table of the nine dining halls against four diets: vegetarian, vegan, gluten-free and halal. Each cell gives the median number of dishes per meal that fit the diet, shaded darker for more. Selecting a hall picks it out from the rest; selecting a column sorts the halls."
+  caption="Median dishes per meal that fit each diet. Select a hall to pick it out."
   controls={
     <>
       <ControlRow>
         <Choice of={meal} label="Meal" options={[{ value: "all", label: "all" }, { value: "breakfast", label: "breakfast" }, { value: "lunch", label: "lunch" }, { value: "dinner", label: "dinner" }]} />
         <Choice of={basis} label="Count by" options={[{ value: "tags", label: "tags" }, { value: "ingredients", label: "ingredients only" }]} />
       </ControlRow>
-      <HallTimeFilters halls={halls} period={period} options={HALLS} />
+      <HallTimeFilters {...tableFilters} options={HALLS} />
     </>
   }
   height={310}
-  watch={[period, basis, meal]}
+  watch={[tableFilters.period, basis, meal]}
   interactive
   showSource
 >
 {async (d3, { width, height, signal, invalidation }) => {
-  const v = view(await dishes.load(signal), HALLS, period.getState())
-  if (!v) return empty("Nothing to show for these dates.", height)
-
+  const { halls, period } = tableFilters
+  const { from, to } = period.getState()
   const byTags = basis.getState() === "tags"
   const mealNow = meal.getState()
-  const inMeal = (d: Dish) => mealNow === "all" || d.meal === mealNow || (mealNow === "breakfast" && d.meal === "brunch")
+  const inMeal = (d: Service) => mealNow === "all" || d.meal === mealNow || (mealNow === "breakfast" && d.meal === "brunch")
+  const shown = (await services.load(signal)).filter((d) => inMeal(d) && (!from || d.date >= from) && (!to || d.date <= to))
+  if (shown.length === 0) return empty("Nothing to show for these dates.", height)
   const columns = [...DIETS, { key: "all", name: "All dishes", short: "All" }] as const
 
-  const services = d3.rollup(
-    v.shown.filter(inMeal),
-    (group) => {
-      // a meal where nothing carries a value for a diet has no count for it
-      const known = (key: Diet) => group.some((d) => (byTags ? d[`labeled_${key}`] : d[`inferred_${key}`]) !== undefined)
-      const fitting = (key: Diet) => (known(key) ? group.filter((d) => (byTags ? tagged(d, key) : fits(d, key))).length : undefined)
-      return { all: group.length, veg: fitting("veg"), vgn: fitting("vgn"), glf: fitting("glf"), hal: fitting("hal") }
-    },
-    (d) => d.dining_hall,
-    (d) => `${+d.date} ${d.meal}`,
-  )
+  const byHall = d3.group(shown, (d) => d.hall)
   const table = HALLS.map((hall, order) => {
-    const meals = [...(services.get(hall)?.values() ?? [])]
-    const median = (key: (typeof columns)[number]["key"]) => d3.median(meals, (d) => d[key])
-    return { hall, order, meals: meals.length, veg: median("veg"), vgn: median("vgn"), glf: median("glf"), hal: median("hal"), all: median("all") }
+    const meals = byHall.get(hall) ?? []
+    const median = (key: Diet) => d3.median(meals, (d) => (byTags ? d.tagged : d.fitting)[key])
+    return { hall, order, meals: meals.length, veg: median("veg"), vgn: median("vgn"), glf: median("glf"), hal: median("hal"), all: d3.median(meals, (d) => d.all) }
   })
   const most = d3.max(table, (row) => d3.max(DIETS, ({ key }) => row[key])) ?? 1
   const shade = d3.scaleLinear<string>([0, most], ["#f6f5f2", "#9d9993"])
