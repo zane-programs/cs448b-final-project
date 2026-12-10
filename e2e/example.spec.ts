@@ -88,14 +88,18 @@ test("the article itself renders and has no accessibility violations", async ({ 
   expect(results.violations).toEqual([]);
 });
 
-test("picking a hall in one chart of the article filters the others", async ({ page }) => {
+test("picking a hall in one chart of the article leaves the other charts alone", async ({
+  page,
+}) => {
   await page.goto("/");
   const stern = page.getByRole("button", { name: "Stern", exact: true });
+  const filters = page.getByRole("button", { name: /^Filters/ });
   await stern.click();
   await expect(stern).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("button", { name: /^Filters/ }).first()).toContainText("Stern");
+  await expect(filters.last()).toContainText("Stern");
+  await expect(filters.first()).toContainText("all halls");
 
   // the same click again goes back to every hall
   await stern.click();
-  await expect(page.getByRole("button", { name: /^Filters/ }).first()).toContainText("all halls");
+  await expect(filters.last()).toContainText("all halls");
 });

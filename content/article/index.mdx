@@ -8,7 +8,7 @@ dropCap: true
 
 import { defineState } from "@/notebook/state"
 import { BLUE, RED, binned, bins, brushPeriod, chart, count, countBy, day, empty, filters, resetChip, timeAxis, tooltip, view } from "./chart"
-import { CLAIMS, DIETS, FISH, HALLS, breaks, dishes, fishDishes, ingredientFacts, ingredientImages, services, servingDays, vegetarian } from "./data"
+import { CLAIMS, DIETS, FISH, HALLS, breaks, claimDays, dishes, fishDishes, ingredientFacts, ingredientImages, services, servingDays, vegetarian } from "./data"
 import type { Claim, Diet, Dish, Fish, Hall, Service } from "./data"
 import { Choice, ControlRow, HallTimeFilters } from "./Filters"
 import { dropPile } from "./piles"
@@ -332,18 +332,25 @@ If you have dietary restrictions, you're at the whims of R&DE's dizzying array o
 
   // one point per bin and rows with no value are left out of both shares
   const { bin, label, key } = bins(v.days)
-  const byBin = d3.rollup(
-    v.rows.filter((d) => isVeg(d) !== undefined),
-    (group) => ({ veg: d3.mean(group, (d) => (isVeg(d) ? 1 : 0)) ?? 0, n: group.length }),
-    (d) => key(d.date),
-  )
+  // a plain loop because two d3.rollup calls over every row took most of the redraw
+  const tallies = new Map<number, { veg: number; n: number; sources: Map<Dish["source"], number> }>()
+  for (const d of v.rows) {
+    let tally = tallies.get(key(d.date))
+    if (!tally) tallies.set(key(d.date), (tally = { veg: 0, n: 0, sources: new Map() }))
+    tally.sources.set(d.source, (tally.sources.get(d.source) ?? 0) + 1)
+    const veg = isVeg(d)
+    if (veg === undefined) continue
+    tally.n++
+    if (veg) tally.veg++
+  }
   const points = bin.range(bin.offset(bin.floor(v.start), -1), bin.offset(v.end, 2)).map((start) => {
-    const at = byBin.get(+start)
+    const at = tallies.get(+start)
+    const veg = at && at.n > 0 ? at.veg / at.n : undefined
     return {
       start,
       date: new Date((+start + +bin.offset(start, 1)) / 2),
-      veg: at?.veg,
-      meat: at ? 1 - at.veg : undefined,
+      veg,
+      meat: veg === undefined ? undefined : 1 - veg,
       n: at?.n ?? 0,
     }
   })
@@ -394,11 +401,9 @@ If you have dietary restrictions, you're at the whims of R&DE's dizzying array o
   }
 
   const sourceNames = { "entree-today": "menu archive", stanfood: "Stanfood app", rde: "official site" }
-  const sources = d3.rollup(v.rows, (group) => group.length, (d) => key(d.date), (d) => d.source)
-  const sourceBy = new Map([...sources].map(([start, counts]) => [start, d3.greatest(counts, (d) => d[1])?.[0]]))
   const runs: { source: Dish["source"]; from: Date; to: Date }[] = []
   for (const start of bin.range(bin.floor(v.start), bin.offset(bin.floor(v.end), 1))) {
-    const source = sourceBy.get(+start)
+    const source = d3.greatest(tallies.get(+start)?.sources ?? [], (d) => d[1])?.[0]
     if (!source) continue
     const open = runs[runs.length - 1]
     if (open && open.source === source) open.to = bin.offset(start, 1)
@@ -650,11 +655,12 @@ quia consequuntur magni dolores.
 >
 {async (d3, { width, height, signal, invalidation }) => {
   const { halls, period } = claimFilters
-  const v = view(await dishes.load(signal), halls.getState(), period.getState())
+  // one listing per hall and day is enough to find the dates in view
+  const [served, perDay] = await Promise.all([servingDays.load(signal), claimDays.load(signal)])
+  const v = view(served, halls.getState(), period.getState())
   if (!v) return empty("Nothing to show for these filters.", height)
 
   const sameDayOnly = evidence.getState() === "same-day"
-  const sameDay = (d: Dish) => d.inference_basis === "own_ingredients"
   const left = width < 520 ? 108 : 156
   const right = 8
   const detailHeight = 210
@@ -668,47 +674,50 @@ quia consequuntur magni dolores.
   const starts = bin.range(bin.floor(v.start), bin.offset(bin.floor(v.end), 1))
   const x = d3.scaleUtc([v.start, v.end], [left, width - right]).clamp(true)
 
-  // one pass over the listings fills the counts of every claim
+  // the counts are arrays with one slot per bin and they are summed from the per-day table
+  const slots = new Map(starts.map((start, i) => [+start, i]))
+  const zeros = () => starts.map(() => 0)
   const counts = CLAIMS.map((claimed) => ({
     key: claimed.key,
     name: claimed.name,
-    claimed,
-    madeBy: new Map<number, number>(),
-    checkedBy: new Map<number, number>(),
-    ownBy: new Map<number, number>(),
-    otherBy: new Map<number, number>(),
+    madeIn: zeros(),
+    checkedIn: zeros(),
+    ownIn: zeros(),
+    otherIn: zeros(),
     checked: 0,
     wrong: [] as Dish[],
     lastMade: undefined as Date | undefined,
   }))
-  const add = (by: Map<number, number>, at: number) => by.set(at, (by.get(at) ?? 0) + 1)
-  for (const dish of v.shown) {
-    const at = key(dish.date)
-    const own = sameDay(dish)
-    // only listings judged from a published ingredient list count as checked
-    const fromLists = own || (!sameDayOnly && dish.inference_basis === "dish_ingredients")
-    for (const row of counts) {
-      if (!row.claimed.made(dish)) continue
-      add(row.madeBy, at)
-      row.lastMade = dish.date
-      if (!fromLists || !row.claimed.checked(dish)) continue
-      add(row.checkedBy, at)
-      row.checked++
-      if (!row.claimed.wrong(dish)) continue
-      add(own ? row.ownBy : row.otherBy, at)
-      row.wrong.push(dish)
-    }
+  const ticked = new Set(halls.getState())
+  for (const each of perDay) {
+    if (!ticked.has(each.hall) || each.date < v.start || each.date > v.end) continue
+    const at = slots.get(key(each.date)) as number
+    each.claims.forEach((claimed, i) => {
+      if (claimed.made === 0) return
+      const row = counts[i]
+      // only listings judged from a published ingredient list count as checked
+      const checked = claimed.checkedOwn + (sameDayOnly ? 0 : claimed.checkedOther)
+      row.madeIn[at] += claimed.made
+      row.lastMade = each.date
+      row.checkedIn[at] += checked
+      row.checked += checked
+      row.ownIn[at] += claimed.wrongOwn.length
+      row.wrong.push(...claimed.wrongOwn)
+      if (sameDayOnly) return
+      row.otherIn[at] += claimed.wrongOther.length
+      row.wrong.push(...claimed.wrongOther)
+    })
   }
   const rows = counts.map((row) => ({
     ...row,
-    points: starts.map((start) => {
-      const n = row.checkedBy.get(+start) ?? 0
-      const own = row.ownBy.get(+start) ?? 0
-      const other = row.otherBy.get(+start) ?? 0
+    points: starts.map((start, i) => {
+      const n = row.checkedIn[i]
+      const own = row.ownIn[i]
+      const other = row.otherIn[i]
       return {
         start,
         end: bin.offset(start, 1),
-        made: row.madeBy.get(+start) ?? 0,
+        made: row.madeIn[i],
         n,
         wrong: own + other,
         ownRate: n >= minChecked ? own / n : undefined,
