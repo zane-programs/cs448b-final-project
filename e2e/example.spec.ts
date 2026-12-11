@@ -84,8 +84,17 @@ test("the article itself renders and has no accessibility violations", async ({ 
     .click();
   await page.getByRole("textbox", { name: "From" }).first().fill("2026-09-15");
   await expect(page.locator('.cell[data-status="ready"]')).toHaveCount(count);
-  const results = await new AxeBuilder({ page }).withTags(wcag).analyze();
+  // a cut-out in the piles has the area of its count and lies against its neighbours
+  // so the smallest cannot have 24px to themselves: their size is the data (WCAG 2.5.8, essential)
+  // every other rule still checks them
+  const results = await new AxeBuilder({ page }).withTags(wcag).exclude(".heap-item").analyze();
   expect(results.violations).toEqual([]);
+  const cutOuts = await new AxeBuilder({ page })
+    .withTags(wcag)
+    .include(".heap-item")
+    .disableRules(["target-size"])
+    .analyze();
+  expect(cutOuts.violations).toEqual([]);
 });
 
 test("picking a hall in one chart of the article leaves the other charts alone", async ({

@@ -11,7 +11,9 @@ import { BLUE, RED, binned, bins, brushPeriod, chart, count, countBy, day, empty
 import { CLAIMS, DIETS, FISH, HALLS, breaks, claimDays, dishes, fishDishes, ingredientFacts, ingredientImages, services, servingDays, vegetarian } from "./data"
 import type { Claim, Diet, Dish, Fish, Hall, Service } from "./data"
 import { Choice, ControlRow, HallTimeFilters } from "./Filters"
-import { dropPile } from "./piles"
+import { pileWorld, STRETCH } from "./drop"
+import { beside, choose, depth, dishBars, label, light, listings, most, offences, PANE, picture, pilesOf, place, served, tip } from "./piles"
+import type { Kind, Placed } from "./piles"
 import "./styles.css"
 
 export const fishFilters = filters()
@@ -23,6 +25,9 @@ export const tableFilters = filters()
 export const basis = defineState<"tags" | "ingredients">("tags")
 export const evidence = defineState<"all" | "same-day">("all")
 export const claim = defineState<Claim["key"]>("veg")
+export const pickedIngredient = defineState<string | null>(null)
+export const pileInView = defineState<Claim["key"]>("veg")
+export const dragPiles = defineState(false)
 export const meal = defineState<"all" | "breakfast" | "lunch" | "dinner">("all")
 export const sortBy = defineState<Diet | "hall" | "all">("hall")
 export const kind = defineState<"all" | "meat" | "dairy" | "gluten">("all")
@@ -880,94 +885,139 @@ Placeholder text. Duis aute irure dolor in reprehenderit in voluptate velit esse
 fugiat nulla pariatur.
 
 <D3
-  alt="Five piles of ingredient cut-outs, one per claim: vegetarian, vegan, gluten-free, halal and no alcohol. Each item is one listing whose own ingredient list names something the claim rules out, such as pork chorizo in a dish tagged vegetarian, or mirin in a kitchen that says it cooks without alcohol."
-  caption="Each item is one listing whose own ingredient list breaks the claim. Hover for the dish, drag to play."
+  alt="Five piles of ingredient cut-outs, one per claim: vegetarian, vegan, gluten-free, halal and no alcohol. Each cut-out is one ingredient that breaks the claim, sized by the number of listings it appears in. Selecting one lists every dish it was found in as a bar chart."
+  caption="One cut-out per ingredient, its area the number of listings. Select one for its dishes, drag to play."
   controls={<HallTimeFilters {...pileFilters} options={HALLS} />}
-  width="wide"
-  watch={[pileFilters.halls, pileFilters.period]}
+  width="page"
   interactive
   showSource
 >
 {async (d3, { width, signal, invalidation, reducedMotion }) => {
   const { halls, period } = pileFilters
-  const [all, facts, images] = await Promise.all([dishes.load(signal), ingredientFacts.load(signal), ingredientImages.load(signal)])
-  const v = view(all, halls.getState(), period.getState())
-  if (!v) return empty("Nothing to show for these filters.", 320)
+  const data = await offences.load(signal)
 
-  // one item per listing and it shows the first ingredient that breaks the claim
-  const piles = CLAIMS.map((each) => ({
-    ...each,
-    items: v.shown.flatMap((dish) => {
-      if (!dish.ingredients || !each.made(dish) || !each.wrong(dish)) return []
-      const ingredient = dish.ingredients.find((name) => breaks(each.key, facts.get(name)))
-      return ingredient ? [{ dish, ingredient }] : []
-    }),
-  }))
+  // the full list goes beside the piles where there is room and under them where there is not
+  // and a narrow figure shows one pile at a time
+  const side = width >= 1100
+  const one = width < 560
+  const room = side ? width - PANE - 16 : width
 
-  const even = width >= 560
-  const columns = even ? piles.length : 2
-  const radius = width >= 800 ? 14 : 12
-  const narrow = (width - 16 * (columns - 1)) / columns
-  const boxWidth = (pile: (typeof piles)[number]) => (!even && pile.key === "alcohol" ? width : narrow)
-  const room = (pile: (typeof piles)[number]) => (pile.items.length * Math.PI * (radius * 0.82) ** 2) / 0.84 / boxWidth(pile) + radius * 3
-  const rowHeight = Math.max(96, d3.max(even ? piles : piles.filter((pile) => pile.key !== "alcohol"), room) ?? 0)
+  const root = chart("What hides under each label", "heaps split").classed("side", side).classed("one", one).style("--pane", `${PANE}px`)
+  // the card repeats the name the cut-out already has for a screen reader
+  const card = root.append("div").attr("class", "dish-tip").attr("aria-hidden", "true").attr("hidden", "")
+  // the buttons lie over the empty top of the piles and come before the cut-outs in the tab order
+  const bar = root.append("div").attr("class", "heap-bar")
+  const cells = root.selectAll("div.heap").data(CLAIMS).join("div").attr("class", "heap")
+  const boxes = cells.append("div").attr("class", "heap-box")
+  const names = cells.append("button")
+    .attr("type", "button")
+    .attr("class", "heap-name")
+    .text((each) => each.name)
+    .on("click", (event, each) => claim.setState(each.key))
+  const totals = cells.append("div").attr("class", "heap-count")
+  // a finger only moves a cut-out once the reader turns that on so a swipe over a pile still scrolls the page
+  const grip = bar.append("button").attr("type", "button").attr("class", "heap-drag")
+    .on("click", () => dragPiles.setState(!dragPiles.getState()))
+  // what the button says lies in one stack so it is as wide as the longest and never changes size
+  const words = grip.selectAll("span").data(["Tap here to play around", "Drag them around. Have fun!", "Done dragging"]).join("span")
+    .text((text) => text)
+  const say = (now: number) => {
+    words.attr("aria-hidden", (text, i) => (i === now ? null : "true"))
+    grip.attr("data-done", now === 2 ? "" : null)
+  }
+  // the button stays dark while it says what to do and steps back once that has been read
+  let later = 0
+  const gripped = () => {
+    root.attr("data-drag", dragPiles.getState() ? "" : null)
+    clearTimeout(later)
+    say(dragPiles.getState() ? 1 : 0)
+    if (dragPiles.getState()) later = window.setTimeout(() => say(2), 3000)
+  }
+  root.attr("data-drag", dragPiles.getState() ? "" : null)
+  say(dragPiles.getState() ? 2 : 0)
+  invalidation.then(dragPiles.subscribe(gripped))
+  invalidation.then(() => clearTimeout(later))
+  const pane = root.append("div").attr("class", "dish-panel").attr("role", "status")
+  const none = root.append("p").attr("class", "heap-none").text("Nothing to show for these filters.")
+  // the boxes are as tall as the whole record needs so a filter never moves the page
+  // beside the piles they are also about as tall as the longest list so a click does not either
+  const whole = place(data, pilesOf(data, HALLS, period.getInitialState()), room, one)
+  const height = (pile: Placed) => Math.max(96, depth(pile) + 28) + STRETCH
+  const longest = d3.max(whole.placed, (pile) => d3.max(pile.kinds, (kind) => kind.dishes.length)) ?? 0
+  const rowHeight = Math.max(d3.max(whole.placed, (pile) => (pile.wide ? 0 : height(pile))) ?? 96, side ? longest * 20 + 40 : 0)
+  const tall = whole.placed.map((pile) => (pile.wide ? height(pile) : rowHeight))
+  root.style("--heap-columns", whole.columns)
+  cells.data(whole.placed)
+    .classed("wide", (pile) => pile.wide)
+    .style("grid-column", (pile, i) => (side ? i + 1 : null))
+  boxes.style("height", (each, i) => `${tall[i]}px`)
+  const worlds = await Promise.all(boxes.nodes().map((box, i) => pileWorld(box, whole.placed[i].width, tall[i], reducedMotion)))
+  invalidation.then(() => worlds.forEach((world) => world.stop()))
+  let stop = () => {}
 
-  const root = chart("What hides under each label", "piles").style("--pile-columns", columns)
-  const tip = tooltip(root)
-  const cells = root.selectAll("div.pile")
-    .data(piles)
-    .join("div")
-    .attr("class", "pile")
-    .classed("wide", (pile) => !even && pile.key === "alcohol")
-
-  cells.each(function (pile) {
-    const cell = d3.select(this)
-    const boxHeight = !even && pile.key === "alcohol" ? Math.max(96, room(pile)) : rowHeight
-    const box = cell.append("div")
-      .attr("class", "pile-box")
-      .attr("aria-hidden", "true")
-      .style("height", `${boxHeight}px`)
-    const items = box.selectAll("div")
-      .data(pile.items)
-      .join("div")
-      .attr("class", "pile-item")
-      .style("width", `${radius * 2}px`)
-      .style("height", `${radius * 2}px`)
-    items.each(function (item) {
-      const image = images.get(item.ingredient)
-      if (image) d3.select(this).append("img").attr("src", image).attr("alt", "").attr("draggable", "false")
-      else d3.select(this).classed("plain", true).text(item.ingredient.slice(0, 3))
-    })
-    items
-      .on("pointerenter pointermove", (event, item) => {
-        box.attr("data-lit", "")
-        items.attr("data-lit", (other) => (other.ingredient === item.ingredient ? "" : null))
-        const [px, py] = d3.pointer(event, root.node())
-        tip.show([item.ingredient, item.dish.dish_name, `${item.dish.dining_hall}, ${day(item.dish.date)}`], px, py)
-      })
-      .on("pointerleave", () => {
-        box.attr("data-lit", null)
-        tip.hide()
-      })
-
-    cell.append("button")
+  // an arrow on each side moves to the pile before or after and the pile in view outlives a resize
+  if (one) {
+    const here = () => CLAIMS.findIndex((each) => each.key === pileInView.getState())
+    const next = (by: number) => CLAIMS[(here() + by + CLAIMS.length) % CLAIMS.length]
+    const arrows = bar.selectAll("button.heap-arrow").data([-1, 1]).join("button")
       .attr("type", "button")
-      .attr("class", "pile-name")
-      .text(pile.name)
-      .on("click", () => claim.setState(pile.key))
-    cell.append("div")
-      .attr("class", "pile-count")
-      .text(`${count(pile.items.length)} ${pile.items.length === 1 ? "listing" : "listings"}`)
-    const kinds = d3.rollups(pile.items, (group) => group.length, (item) => item.ingredient).sort((a, b) => b[1] - a[1])
-    cell.append("div").attr("class", "pile-kinds").text(kinds.slice(0, 3).map(([name, n]) => `${name} ${n}`).join(", "))
-    cell.append("p").attr("class", "sr-only").text(kinds.slice(3).map(([name, n]) => `${name} ${n}`).join(", "))
+      .attr("class", "heap-arrow")
+      .on("click", (event, by) => pileInView.setState(next(by).key))
+    arrows.append("svg").attr("viewBox", "0 0 16 16").attr("aria-hidden", "true")
+      .append("path").attr("d", (by) => (by < 0 ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5"))
+    // the arrow back goes first so the tab order runs left to right
+    arrows.filter((by) => by < 0).lower()
+    const current = () => {
+      cells.attr("hidden", (pile, i) => (i === here() ? null : ""))
+      arrows.attr("aria-label", (by) => `${by < 0 ? "Previous" : "Next"} pile, ${next(by).name}`)
+    }
+    current()
+    invalidation.then(pileInView.subscribe(current))
+  }
 
-    dropPile({ box: box.node() as HTMLElement, nodes: items.nodes() as HTMLElement[], width: boxWidth(pile), height: boxHeight, radius, still: reducedMotion })
-      .then((stop) => invalidation.then(stop))
-  })
+  // runs on every filter change and the cut-outs that stay grow or shrink where they lie
+  function draw() {
+    const piles = pilesOf(data, halls.getState(), period.getState())
+    const { placed } = place(data, piles, room, one)
+    const widest = most(piles)
 
-  const names = root.selectAll<HTMLButtonElement, (typeof piles)[number]>("button.pile-name")
-  const mark = () => names.attr("aria-pressed", (pile) => String(pile.key === claim.getState()))
+    none.attr("hidden", served(data, halls.getState(), period.getState()) ? "" : null)
+    totals.data(placed).text((pile) => listings(pile.total))
+    boxes.data(placed).each(function (pile, i) {
+      const items = d3.select(this).selectAll<HTMLButtonElement, Kind>("button")
+        .data(pile.kinds, (kind) => kind.ingredient)
+        .join((enter) => enter.append("button").attr("type", "button").attr("class", "heap-item").call(picture))
+        .attr("aria-label", label)
+        .style("--w", (kind) => kind.outline.w)
+        .style("--h", (kind) => kind.outline.h)
+      worlds[i].set(items.nodes(), pile.radii, pile.kinds.map((kind) => kind.outline), pile.spots)
+    })
+
+    // a preview only fills the card and the kept ingredient fills the pane with every dish
+    const items = root.selectAll<HTMLButtonElement, Kind>("button.heap-item")
+    let listed: Kind | null | undefined = null
+    stop()
+    stop = choose(root, items, pickedIngredient, (kind, preview) => {
+      const peek = preview && kind?.key !== pickedIngredient.getState() ? kind : undefined
+      card.attr("hidden", peek ? null : "")
+      if (peek) {
+        tip(card, peek, `Click to chart every dish ${side ? "→" : "↓"}`)
+        beside(card.node() as HTMLElement, items.filter((other) => other === peek).node() as HTMLElement, root.node() as HTMLElement)
+      }
+      if (preview || kind === listed) return
+      listed = kind
+      light(root, items, kind)
+      if (kind) dishBars(pane, kind, widest)
+      else pane.html("").append("p").attr("class", "dish-hint").text("Select an ingredient to list every dish.")
+    })
+    items.on("pointerdown", () => card.attr("hidden", ""))
+  }
+  draw()
+  invalidation.then(halls.subscribe(draw))
+  invalidation.then(period.subscribe(draw))
+  invalidation.then(() => stop())
+
+  const mark = () => names.attr("aria-pressed", (each) => String(each.key === claim.getState()))
   mark()
   invalidation.then(claim.subscribe(mark))
 
