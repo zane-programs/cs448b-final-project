@@ -81,9 +81,10 @@ export async function pileWorld(box: HTMLElement, width: number, height: number,
       }
       // a fast cut-out is turned around here because it would be deep in a wall before the engine noticed
       const v = Body.getVelocity(body);
-      const side = (past > 0 && v.x < -2) || (past < 0 && v.x > 2);
-      const up = min.y < top && v.y < -2;
-      if (!loose && (side || up)) {
+      const side = !loose && ((past > 0 && v.x < -2) || (past < 0 && v.x > 2));
+      // the ceiling also turns one the walls let through or a hard throw would leave the box
+      const up = !held && min.y < top && v.y < -2;
+      if (side || up) {
         Body.setVelocity(body, { x: side ? -v.x * BOUNCE : v.x, y: up ? -v.y * BOUNCE : v.y });
       }
     }

@@ -381,8 +381,13 @@
 .heaps[data-lit] .heap-item:not([data-lit], [data-over], :focus-visible) {
   opacity: 0.28;
 }
+/* lies over the empty piles, under the buttons, so the figure keeps its height */
 .heap-none {
+  position: absolute;
+  top: 3.5rem;
+  grid-row: 2;
   grid-column: 1 / -1;
+  margin: 0;
   color: var(--color-ink-faint);
 }
 .heap-name {

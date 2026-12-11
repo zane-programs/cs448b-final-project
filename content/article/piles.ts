@@ -356,8 +356,11 @@ export function choose(
     if ((event.target as Element).classList.contains("heap-box")) picked.setState(null);
   });
   // on the document because a cut-out picked with the mouse does not hold the focus
+  // not from a control of another figure where escape closes a menu of its own
   const onKey = (event: KeyboardEvent) => {
-    if (event.key === "Escape") picked.setState(null);
+    const from = event.target as Node;
+    const here = from === document.body || root.node()?.contains(from);
+    if (event.key === "Escape" && here) picked.setState(null);
   };
   document.addEventListener("keydown", onKey);
   rest();
