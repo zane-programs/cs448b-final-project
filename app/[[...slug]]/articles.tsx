@@ -8,6 +8,7 @@
 
 import ArticleBody from "../../content/article/index.mdx";
 import ExampleBody from "../../content/example/index.mdx";
+import PileLabBody from "../../content/pile-lab/index.mdx";
 
 // MDX also exports notebook stores and helpers. Give Fast Refresh a component-only
 // parent where it can accept those modules' updates when the author saves.
@@ -17,4 +18,8 @@ export function ArticleContent() {
 
 export function ExampleContent() {
   return <ExampleBody />;
+}
+
+export function PileLabContent() {
+  return <PileLabBody />;
 }

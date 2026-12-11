@@ -1,0 +1,475 @@
+/* sized ingredient piles */
+/* cut off a gutter outside its edges so a cut-out pulled out there never makes the page scroll sideways */
+.heaps {
+  display: grid;
+  grid-template-columns: repeat(var(--heap-columns), minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: clip;
+}
+.heap.wide {
+  grid-column: 1 / -1;
+}
+/* a cut-out can be pulled out past the sides of its box but is never seen above or below it */
+.heap-box {
+  position: relative;
+  margin-bottom: 2px;
+  clip-path: inset(0 -8rem -2px -8rem);
+}
+.heap-box::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px 0;
+  z-index: 1;
+  height: 2px;
+  background: var(--color-ink);
+}
+/* --side is the side of the picture and --w and --h the share of it the subject fills */
+/* the transform puts the centre of the button, counted from the bottom left of the box */
+.heap-item {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: max(1.5rem, calc(var(--side) * var(--w, 1)));
+  height: max(1.5rem, calc(var(--side) * var(--h, 1)));
+  translate: -50% 50%;
+  padding: 0;
+  border-radius: 15%;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  will-change: transform;
+  transition: opacity 0.15s;
+}
+.heap-item img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--side);
+  max-width: none;
+  height: var(--side);
+  translate: -50% -50%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px var(--color-paper)) drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28));
+  transition: scale 0.15s;
+}
+/* the cut-out under the pointer lifts a little */
+/* the pile marks it with data-over because :hover only changes when the mouse moves */
+.heap-item[data-over],
+.heap-item:focus-visible {
+  z-index: 1;
+}
+.heap-item[data-over] img,
+.heap-item:focus-visible img,
+.heap-item.plate:hover::before,
+.heap-item.plate:focus-visible::before {
+  scale: 1.08;
+}
+.heap-item.plain {
+  background: var(--color-mark-muted);
+  font-size: 0.5625rem;
+  color: var(--color-paper);
+}
+/* with one ingredient kept the others fade until the pointer is on them */
+.heaps[data-lit] .heap-item:not([data-lit], [data-over], :focus-visible) {
+  opacity: 0.28;
+}
+/* the chosen cut-out gets an outline that follows its shape, like a sticker */
+/* not in the split figure where everything else fades instead */
+.heaps:not(.split) .heap-item[aria-pressed="true"] img,
+.heap-item[data-on] img {
+  filter: drop-shadow(1.5px 0 0 var(--color-paper)) drop-shadow(-1.5px 0 0 var(--color-paper))
+    drop-shadow(0 1.5px 0 var(--color-paper)) drop-shadow(0 -1.5px 0 var(--color-paper))
+    drop-shadow(1px 0 0 var(--color-ink)) drop-shadow(-1px 0 0 var(--color-ink))
+    drop-shadow(0 1px 0 var(--color-ink)) drop-shadow(0 -1px 0 var(--color-ink));
+}
+
+/* no physics: each cut-out glides to its new place and size when the data changes */
+.heap-item.still {
+  border-radius: 50%;
+  transition:
+    opacity 0.15s,
+    transform 0.45s,
+    width 0.45s,
+    height 0.45s;
+  animation: heap-in 0.3s;
+}
+.heap-item.still img {
+  transition:
+    width 0.45s,
+    height 0.45s,
+    scale 0.15s;
+}
+@keyframes heap-in {
+  from {
+    opacity: 0;
+  }
+}
+.heap-none {
+  grid-column: 1 / -1;
+  color: var(--color-ink-faint);
+}
+
+/* an ingredient on a disc whose area is the count */
+.heap-item.plate::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--side);
+  height: var(--side);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--color-tint);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  transition:
+    width 0.45s,
+    height 0.45s,
+    scale 0.15s;
+}
+.heap-item.plate img,
+.heap-item.plate[aria-pressed="true"] img,
+.heap-item.plate[data-on] img {
+  width: calc(var(--side) * 0.76);
+  height: calc(var(--side) * 0.76);
+  filter: none;
+}
+.heap-item.plate[aria-pressed="true"]::before,
+.heap-item.plate[data-on]::before {
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+.heap-name {
+  display: block;
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.heap-name:hover,
+.heap-name[aria-pressed="true"] {
+  color: var(--color-accent);
+}
+.heap-name[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.heap-count {
+  color: var(--color-ink-soft);
+}
+/* a pile alone has the whole width for its label */
+.one .heap-name {
+  font-size: 1.125rem;
+}
+.one .heap-count {
+  font-size: 0.9375rem;
+}
+.heap-kinds {
+  color: var(--color-ink-faint);
+}
+
+/* the dishes behind one ingredient */
+.dish-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-ink-soft);
+}
+.dish-head img {
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
+}
+.dish-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.dish-bars {
+  display: grid;
+  grid-template-columns: fit-content(60%) minmax(4rem, 1fr);
+  gap: 0.2rem 0.6rem;
+  align-items: center;
+}
+.dish-row {
+  display: contents;
+}
+.dish-name {
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+/* the number sits at the tip of its bar, in room kept free on the right */
+.dish-track {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-right: 1.6rem;
+}
+.dish-bar {
+  flex: none;
+  height: 0.55rem;
+  min-width: 2px;
+  background: var(--color-accent);
+}
+.dish-n {
+  font-variant-numeric: tabular-nums;
+}
+.dish-rest {
+  margin-top: 0.3rem;
+  color: var(--color-ink-faint);
+}
+
+/* the bars as a card beside the ingredient */
+.dish-card {
+  position: absolute;
+  z-index: 5;
+  width: 21rem;
+  max-width: 100%;
+  padding: 0.7rem 0.8rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 3px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+  pointer-events: none;
+}
+
+/* a few words about the cut-out under the pointer */
+.dish-tip {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 3px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--color-ink);
+  pointer-events: none;
+}
+.tip-title {
+  margin-bottom: 0.3rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.tip-counts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.45rem;
+}
+.tip-n {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.tip-hint {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: 0.8125rem;
+  color: var(--color-ink-soft);
+}
+
+/* the bars in the open space over the first three piles */
+.heaps.open .heap {
+  grid-row: 2;
+}
+.heaps.open .dish-panel {
+  grid-row: 2;
+  grid-column: 1 / span 3;
+  align-self: start;
+  pointer-events: none;
+}
+.dish-panel {
+  grid-column: 1 / -1;
+}
+
+/* shelves: the browser lays the cut-outs out in rows from the floor up, biggest first */
+/* each pile is two rows of the figure's grid so every floor and every label lines up */
+.shelves .heap {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 0;
+}
+.shelves .heap-box {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: flex-start;
+  align-content: flex-start;
+  min-height: 6rem;
+  clip-path: none;
+}
+.shelves .heap-item {
+  position: relative;
+  translate: none;
+  flex: none;
+  box-sizing: content-box;
+  padding: 0 0.3rem;
+  border-radius: 0;
+  box-shadow: 0 1px 0 var(--color-rule);
+  margin-top: 0.75rem;
+  transition:
+    opacity 0.15s,
+    width 0.45s,
+    height 0.45s;
+  animation: heap-in 0.3s;
+}
+.shelves .heap-item img {
+  transition:
+    width 0.45s,
+    height 0.45s,
+    scale 0.15s;
+}
+
+/* every dish of the kept ingredient, under the piles or in a column of its own beside them */
+.split .dish-panel {
+  max-width: 30rem;
+}
+.dish-hint {
+  margin: 0;
+  color: var(--color-ink-faint);
+}
+.split.side {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) var(--pane);
+}
+.split.side .heap {
+  grid-row: 2;
+}
+.split.side .dish-panel {
+  grid-row: 2;
+  grid-column: 6;
+  align-self: start;
+  padding-left: 1rem;
+  border-left: 1px solid var(--color-rule);
+}
+.split.side .dish-bars {
+  grid-template-columns: fit-content(68%) minmax(3.5rem, 1fr);
+}
+
+/* one pile at a time on a narrow figure with an arrow on each side to the pile before and after */
+.heap[hidden] {
+  display: none;
+}
+/* the buttons over the top of the piles: arrows at the sides and the drag switch in the middle */
+/* an absolute child of a grid takes the area of its grid lines so the row of the piles holds it and it takes no room */
+.heap-bar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.split.side .heap-bar {
+  grid-column: 1 / 6;
+}
+.heap-bar button {
+  pointer-events: auto;
+}
+.heap-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.heap-arrow:last-child {
+  grid-column: 3;
+  justify-self: end;
+}
+.heap-arrow svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+/* only a screen without a mouse needs to be told when a finger may move a cut-out */
+.heap-drag {
+  display: none;
+  grid-column: 2;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  border-radius: 1.25rem;
+  font: inherit;
+  line-height: 1.2;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: background-color 0.6s;
+}
+@media (hover: none) {
+  .heap-drag {
+    display: grid;
+  }
+}
+/* all it can say lies in one cell so the longest sets its size and one fades into the next */
+.heap-drag span {
+  grid-area: 1 / 1;
+  align-self: center;
+  color: var(--color-paper);
+  transition: opacity 0.3s;
+}
+.heap-drag span:last-child {
+  color: var(--color-ink);
+}
+.heap-drag span[aria-hidden] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heap-drag,
+  .heap-drag span {
+    transition: none;
+  }
+}
+/* a cut-out can be dragged behind these and the white tint alone keeps the ink at 4.5:1 over black */
+.heap-arrow,
+.heap-drag[data-done] {
+  background: rgb(255 255 255 / 0.85);
+}
+/* the blur stays on the drag switch while it is dark so only its colours have to fade */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .heap-arrow,
+  .heap-drag {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .heap-arrow,
+  .heap-drag[data-done] {
+    background: rgb(255 255 255 / 0.6);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .heap-arrow,
+  .heap-drag {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .heap-arrow,
+  .heap-drag[data-done] {
+    background: var(--color-paper);
+  }
+}
+/* a finger that starts on a cut-out then moves it and one that starts beside it still scrolls */
+.heaps[data-drag] .heap-item {
+  touch-action: pinch-zoom;
+}

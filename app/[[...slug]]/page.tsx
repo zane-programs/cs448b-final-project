@@ -8,8 +8,12 @@ import exampleFrontmatter from "../../content/example/index.mdx?frontmatter" wit
   turbopackAs: "*.js",
   turbopackLoader: "../../mdx/frontmatter-loader.mjs",
 };
+import pileLabFrontmatter from "../../content/pile-lab/index.mdx?frontmatter" with {
+  turbopackAs: "*.js",
+  turbopackLoader: "../../mdx/frontmatter-loader.mjs",
+};
 import site from "../../site.config";
-import { ArticleContent, ExampleContent } from "./articles";
+import { ArticleContent, ExampleContent, PileLabContent } from "./articles";
 
 // The site has one article, at /. The engine's demo article is at /example/ while
 // `includeExample` is on in site.config.ts. Each entry: URL path, frontmatter and body.
@@ -17,6 +21,10 @@ const pages = [
   { path: "", frontmatter: articleFrontmatter, Content: ArticleContent },
   ...(site.includeExample
     ? [{ path: "example", frontmatter: exampleFrontmatter, Content: ExampleContent }]
+    : []),
+  // the pile chart experiments at /pile-lab/ exist on the dev server only
+  ...(process.env.NODE_ENV === "development"
+    ? [{ path: "pile-lab", frontmatter: pileLabFrontmatter, Content: PileLabContent }]
     : []),
 ];
 
