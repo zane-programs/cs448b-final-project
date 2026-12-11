@@ -1,11 +1,17 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import dataSources from "./data-sources.json";
 
 export interface AcknowledgementEntry {
   name: string;
-  content: string;
+  /** The licence or permission. Left out where the source states none. */
+  content?: string;
   url: string;
   note?: string;
+  /** A line about what it is and what it was used for. */
+  detail?: string;
+  /** Links the licence text, for licences that ask for a link. */
+  contentUrl?: string;
 }
 
 export interface AcknowledgementGroup {
@@ -87,7 +93,22 @@ export function readImages(): AcknowledgementEntry[] {
   ];
 }
 
+// the menus and other data behind the article, from src/lib/data-sources.json
+export const dataCredits: AcknowledgementEntry[] = dataSources.map((source) => ({
+  name: source.name,
+  content: "license" in source ? source.license : undefined,
+  contentUrl: "licenseUrl" in source ? source.licenseUrl : undefined,
+  url: source.url,
+  note: source.author,
+  detail: source.what,
+}));
+
 const ACKNOWLEDGEMENTS = {
+  data: {
+    name: "Data",
+    description: "The menus and other data behind the article, and who made them.",
+    acknowledgements: dataCredits,
+  },
   images: {
     name: "Images",
     description:
@@ -105,7 +126,7 @@ const ACKNOWLEDGEMENTS = {
 /** Groups to show first, in this order. The rest follow in the order they are written above. */
 const ACKNOWLEDGEMENTS_ORDER_OVERRIDE = [] satisfies (keyof typeof ACKNOWLEDGEMENTS)[];
 
-/** The groups in the order the dialog shows them. Runs at build time only. */
+/** The groups in the order the acknowledgements show them. Runs at build time only. */
 export const acknowledgementGroups: AcknowledgementGroup[] = [
   ...new Set([...ACKNOWLEDGEMENTS_ORDER_OVERRIDE, ...Object.keys(ACKNOWLEDGEMENTS)]),
 ].map((key) => ACKNOWLEDGEMENTS[key as keyof typeof ACKNOWLEDGEMENTS]);

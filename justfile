@@ -62,6 +62,14 @@ clean:
 deploy: build
     pnpm exec wrangler deploy
 
+# Shrink a recording into public/video/demo.mp4 (and a poster) for the masthead's demo button
+video file:
+    mkdir -p public/video
+    {{quiet}} ffmpeg -y -i "{{file}}" -c:v libx264 -preset medium -crf 28 -vf "scale='min(1920,iw)':-2" -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart public/video/demo.mp4
+    ffmpeg -y -loglevel error -ss 3 -i public/video/demo.mp4 -frames:v 1 public/video/demo.jpg
+    @ls -lh public/video/demo.mp4
+    @test $(wc -c < public/video/demo.mp4) -le 26214400 || { echo "demo.mp4 is over Cloudflare's 25 MiB limit: raise -crf (e.g. 32) in the Justfile and run again"; exit 1; }
+
 # Install this repo's VS Code extension for MDX. Changes your editor; run it yourself, once.
 install-mdx-editor:
     node tools/install-mdx-editor.mjs

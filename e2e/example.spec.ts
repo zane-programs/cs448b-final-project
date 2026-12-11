@@ -50,16 +50,14 @@ test("the example has no accessibility violations", async ({ page }) => {
   const article = await new AxeBuilder({ page }).withTags(wcag).analyze();
   expect(article.violations).toEqual([]);
 
-  // A modal dialog hides the rest of the page from assistive technology, so check it too.
-  await page.getByRole("button", { name: "Acknowledgements" }).click();
-  const acknowledgements = page.getByRole("dialog", { name: "Acknowledgements" });
-  await expect(acknowledgements).toBeVisible();
-  // The dialog fades in. Its colours are only final once that animation has finished.
-  await acknowledgements.evaluate((element) =>
-    Promise.all(element.getAnimations().map((animation) => animation.finished)),
-  );
-  const dialog = await new AxeBuilder({ page }).withTags(wcag).analyze();
-  expect(dialog.violations).toEqual([]);
+  // the acknowledgements are closed at first, so open them from the keyboard and check again
+  const summary = page.locator(".acknowledgements summary");
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".acknowledgements")).toHaveAttribute("open", "");
+  await expect(page.getByRole("heading", { name: "Data", level: 3 })).toBeVisible();
+  const opened = await new AxeBuilder({ page }).withTags(wcag).analyze();
+  expect(opened.violations).toEqual([]);
 });
 
 test("the article itself renders and has no accessibility violations", async ({ page }) => {
@@ -101,14 +99,18 @@ test("picking a hall in one chart of the article leaves the other charts alone",
   page,
 }) => {
   await page.goto("/");
-  const stern = page.getByRole("button", { name: "Stern", exact: true });
   const filters = page.getByRole("button", { name: /^Filters/ });
-  await stern.click();
-  await expect(stern).toHaveAttribute("aria-pressed", "true");
-  await expect(filters.last()).toContainText("Stern");
+  await filters.last().click();
+  await page
+    .getByRole("button", { name: /^Dining halls/ })
+    .last()
+    .click();
+  const stern = page.getByRole("checkbox", { name: "Stern", exact: true }).last();
+  await stern.uncheck();
+  await expect(filters.last()).not.toContainText("all halls");
   await expect(filters.first()).toContainText("all halls");
 
-  // the same click again goes back to every hall
-  await stern.click();
+  // ticking it again goes back to every hall
+  await stern.check();
   await expect(filters.last()).toContainText("all halls");
 });

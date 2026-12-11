@@ -1,0 +1,143 @@
+/* the carousel takes any slides and its own width decides how many show */
+.carousel {
+  --gap: 16px;
+  /* one slide fills a narrow carousel */
+  --fit: 1;
+  position: relative;
+  margin-block: 1.5rem;
+  container-type: inline-size;
+}
+
+.carousel-view {
+  --arrow: 2rem;
+  position: relative;
+}
+
+.carousel-strip {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 4px 0 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+.carousel-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* whole slides only so nothing is ever cut off and a swipe moves one slide */
+.carousel-slide {
+  --shown: min(var(--slides), var(--fit));
+  flex: 0 0 calc((100% - (var(--shown) - 1) * var(--gap)) / var(--shown));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.carousel-slide > * {
+  margin-block: 0;
+}
+.carousel-slide > img,
+.carousel-slide > video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@container (min-width: 36rem) {
+  .carousel-view {
+    --arrow: 2.5rem;
+  }
+  .carousel-slide {
+    --fit: 2;
+  }
+}
+
+/* a carousel with room to spare lets the next slide peek in and scrolls freely */
+@container (min-width: 56rem) {
+  .carousel-strip {
+    scroll-padding-inline: 4px;
+    padding-inline: 4px;
+  }
+  .carousel-slide {
+    flex-basis: min(85%, 24rem);
+    scroll-snap-stop: normal;
+  }
+  .carousel-strip::after {
+    content: "";
+    flex: 0 0 calc(100% - min(85%, 24rem) - var(--gap));
+  }
+}
+
+.carousel-count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* same round arrows as the piles figure laid over the slides at mid height */
+.carousel-arrow {
+  position: absolute;
+  top: calc(50% - 4px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--arrow);
+  height: var(--arrow);
+  padding: 0;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--color-ink);
+  cursor: pointer;
+  translate: 0 -50%;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+/* half of each arrow hangs off the edge so it covers the padding of a slide and not its words */
+.carousel-arrow[data-side="left"] {
+  left: calc(var(--arrow) / -2);
+}
+.carousel-arrow[data-side="right"] {
+  right: calc(var(--arrow) / -2);
+}
+.carousel-arrow svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.carousel-arrow[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* with a mouse the arrows stay back until they are pointed at */
+@media (hover: hover) {
+  .carousel-arrow {
+    opacity: 0.6;
+  }
+  .carousel-arrow:hover,
+  .carousel-arrow:focus-visible {
+    opacity: 1;
+  }
+  .carousel-arrow[aria-disabled="true"],
+  .carousel-arrow[aria-disabled="true"]:hover {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-arrow {
+    transition: none;
+  }
+}

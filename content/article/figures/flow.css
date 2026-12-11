@@ -1,0 +1,107 @@
+.flow {
+  display: block;
+  overflow: visible;
+}
+.flow-node rect {
+  stroke-width: 1.25;
+}
+.flow-node.source rect {
+  fill: var(--color-tint);
+  stroke: var(--color-mark-muted);
+}
+.flow-node.code rect {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+}
+.flow-node.model rect {
+  fill: var(--color-accent-tint);
+  stroke: var(--color-accent);
+}
+.flow-node.person rect {
+  fill: var(--color-ink);
+  stroke: var(--color-ink);
+}
+.flow-title {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: var(--color-ink);
+}
+.flow-line {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--color-ink-soft);
+}
+.flow-node.person .flow-title,
+.flow-node.person .flow-line {
+  fill: var(--color-paper);
+}
+.flow-node.code .flow-title {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.flow-mark {
+  fill: var(--color-accent);
+}
+.flow-edge {
+  fill: none;
+  stroke: var(--color-ink-soft);
+  stroke-width: 1.25;
+}
+.flow-edge.fan {
+  stroke-width: 1;
+}
+.flow-edge.loop {
+  stroke: var(--color-accent);
+  stroke-width: 1.75;
+}
+.flow-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--color-accent);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 4px;
+}
+.flow-note {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--color-accent);
+}
+.flow-legend span.source::before {
+  background: var(--color-tint);
+  box-shadow: inset 0 0 0 1px var(--color-mark-muted);
+}
+.flow-legend span.code::before {
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+.flow-legend span.model::before {
+  background: var(--color-accent-tint);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+.flow-legend span.person::before {
+  background: var(--color-ink);
+}
+/* a shade lighter than the menu boxes so the old work reads as set apart and not as a kind */
+.flow-earlier rect {
+  fill: color-mix(in srgb, var(--color-tint) 45%, var(--color-paper));
+  stroke: var(--color-ink-soft);
+  stroke-width: 1.25;
+}
+.flow-earlier rect.hatched {
+  fill: url("#flow-hatch");
+}
+.flow-hatch {
+  stroke: var(--color-rule);
+  stroke-width: 1.5;
+}
+.flow-legend span.earlier::before {
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--color-tint) 45%, var(--color-paper)) 0 3px,
+    var(--color-rule) 3px 4.5px
+  );
+  box-shadow: inset 0 0 0 1px var(--color-ink-soft);
+}

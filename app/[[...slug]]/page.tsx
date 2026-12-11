@@ -1,5 +1,8 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Article from "@/components/Article";
+import type { DemoVideoFiles } from "@/components/DemoVideo";
 import articleFrontmatter from "../../content/article/index.mdx?frontmatter" with {
   turbopackAs: "*.js",
   turbopackLoader: "../../mdx/frontmatter-loader.mjs",
@@ -42,10 +45,21 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return { title, description: description ?? dek };
 }
 
+/** The demo video in public/video/, if there is one: drop in demo.mp4 and the button appears. */
+function findDemoVideo(): DemoVideoFiles | undefined {
+  const has = (name: string) => existsSync(join(process.cwd(), "public/video", name));
+  if (!has("demo.mp4")) return undefined;
+  return {
+    src: "/video/demo.mp4",
+    poster: has("demo.jpg") ? "/video/demo.jpg" : undefined,
+    captions: has("demo.vtt") ? "/video/demo.vtt" : undefined,
+  };
+}
+
 export default async function Page(props: Props) {
-  const { frontmatter, Content } = await findPage(props);
+  const { path, frontmatter, Content } = await findPage(props);
   return (
-    <Article frontmatter={frontmatter}>
+    <Article frontmatter={frontmatter} demoVideo={path === "" ? findDemoVideo() : undefined}>
       <Content />
     </Article>
   );

@@ -1,4 +1,4 @@
-/* Page layout: the article's column grid, the masthead, the footer and the licences dialog. */
+/* Page layout: the article's column grid, the masthead, the footer and the acknowledgements. */
 
 /* ── The article grid ──────────────────────────────────────────────────────────────────────
  * Every direct child of the article sits in the centred text column. A child with a
@@ -81,80 +81,146 @@
   color: var(--color-ink-faint);
 }
 
-/* ── Footer ────────────────────────────────────────────────────────────────────────────── */
+.masthead-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+.masthead-repo:hover {
+  color: var(--color-ink);
+}
+
+/* ── Demo video (src/components/DemoVideo.tsx) ───────────────────────────────────────── */
+.demo-video-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.demo-video-button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+/* the same triangle as the acknowledgements marker */
+.demo-video-play {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-block: 0.4rem solid transparent;
+  border-inline-start: 0.6rem solid currentColor;
+}
+
+.demo-video-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.demo-video-dialog::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+.demo-video-dialog video {
+  display: block;
+  width: min(1100px, 100vw - 2rem);
+  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - 6rem);
+  background: #000;
+}
+.demo-video-close {
+  display: block;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin: 0 0 0.5rem auto;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.demo-video-close:focus-visible {
+  outline-color: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-video-dialog[open],
+  .demo-video-dialog[open]::backdrop {
+    animation: demo-video-fade 150ms ease-out;
+  }
+}
+@keyframes demo-video-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Footer and acknowledgements ──────────────────────────────────────────────────────── */
 .site-footer {
   width: min(var(--measure-text), 100% - 2 * var(--gutter));
   margin-inline: auto;
   padding-block: 1.5rem 3rem;
   border-top: 1px solid var(--color-rule);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
 }
 
-.footer-button {
-  min-height: 1.75rem;
-  padding: 0.2rem 0;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-faint);
-  text-decoration: underline;
-  text-decoration-color: var(--color-rule);
-  text-underline-offset: 0.3em;
-  cursor: pointer;
-  transition: color 120ms ease;
-}
-.footer-button:hover {
-  color: var(--color-accent);
-  text-decoration-color: currentColor;
-}
-
-/* ── Acknowledgements dialog ───────────────────────────────────────────────────────────── */
 .acknowledgements {
-  width: min(34rem, 100vw - 2rem);
-  max-height: min(40rem, 100dvh - 2rem);
-  margin: auto;
-  padding: 0;
-  overflow: auto;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  border: 1px solid var(--color-ink);
-  box-shadow: 0 1.5rem 4rem rgb(28 27 26 / 0.18);
   font-family: var(--font-body);
   font-size: 1.125rem;
   line-height: 1.45;
 }
-.acknowledgements::backdrop {
-  background: rgb(28 27 26 / 0.4);
-}
-.acknowledgements[open] {
-  animation: acknowledgements-in 160ms ease-out;
-}
-@keyframes acknowledgements-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-}
 
-.acknowledgements-panel {
-  padding: 1.5rem 1.75rem 1.75rem;
-}
-.acknowledgements-head {
+/* the summary is the control, drawn as a heading with its own open and closed marker */
+.acknowledgements summary {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  list-style: none;
+  cursor: pointer;
+}
+.acknowledgements summary::-webkit-details-marker {
+  display: none;
+}
+.acknowledgements summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border-block: 0.4rem solid transparent;
+  border-inline-start: 0.6rem solid currentColor;
+}
+.acknowledgements[open] summary::before {
+  rotate: 90deg;
+}
+.acknowledgements summary:hover {
+  color: var(--color-accent);
 }
 .acknowledgements h2 {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 1.6rem;
+  line-height: 1.15;
   letter-spacing: -0.01em;
 }
-.acknowledgements .footer-button {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+
+.acknowledgements-panel {
+  padding-top: 0.5rem;
 }
 .acknowledgements p {
   color: var(--color-ink-soft);
@@ -175,6 +241,13 @@
 .acknowledgements li {
   padding-block: 0.5rem;
   border-bottom: 1px solid var(--color-rule);
+  overflow-wrap: anywhere;
+}
+.acknowledgements li > * + * {
+  margin-top: 0.25rem;
+}
+.acknowledgements li p {
+  font-size: 1rem;
 }
 .acknowledgements li span {
   display: block;

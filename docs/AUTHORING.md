@@ -122,8 +122,12 @@ for good, delete `content/example/`, `public/example/` (its data file), and its 
 Markdown, with GitHub's extensions (tables, footnotes, task lists, ~~strikethrough~~). Straight
 quotes, `--` and `...` are turned into typographic quotes, dashes and ellipses.
 
-Links open in a new tab by default with `rel="noopener noreferrer"`. This includes footnote
-links. An explicit MDX `<a>` can override the defaults.
+Links open in a new tab by default with `rel="noopener noreferrer"`. Links to a place on the same
+page (`#…`), which includes a footnote's number and its way back, stay in the tab. An explicit MDX
+`<a>` can override the defaults.
+
+A footnote is `some claim.[^note]` in the text and `[^note]: The qualification.` on its own line
+anywhere in the file. They are numbered in the order they appear and collect at the end.
 
 **Math** is KaTeX: `$x^2$` inside a line, `$$ … $$` on its own lines for a display formula.
 
@@ -239,6 +243,31 @@ Each run starts from nothing and replaces the previous output, so write the cell
 top-to-bottom script. The old output stays on screen until the new one is ready.
 
 If a cell throws, the message is shown in place of the figure and logged to the console.
+
+### A cell in its own file
+
+A long cell can live in a `.ts` file beside the article, such as `figures/bars.ts`, and be passed
+in by name. The states that figure owns live in the same file, and the article imports what its
+`controls` and `watch` props need:
+
+```ts
+// figures/bars.ts
+import type { D3Props } from "@/notebook/D3"
+export const year = defineState(2020)
+export const bars: D3Props["children"] = (d3, { width, height }) => { … }
+```
+
+```mdx
+import { bars, year } from "./figures/bars"
+
+<D3 alt="…" watch={year}>
+{bars}
+</D3>
+```
+
+`showSource` only shows code written inline, so leave it off a cell that lives in a file. Biome
+does not reformat files in `content/article/figures/`, so code moved there from a cell keeps its
+shape.
 
 ## Shared state
 
@@ -391,7 +420,9 @@ The article loads the compressed copy, `/data/all_dishes.csv.gz`, because the pl
 large for the host. `content/article/data.ts` does that and exports the typed rows as `dishes`;
 there `__ZMD` has become `undefined`. The same file loads `ingredients.csv` (what each ingredient
 contains) and the ingredient pictures in `public/ingredients/`, whose sources and licences are in
-`public/ingredients/credits.json` and shown in the site's Acknowledgements.
+`public/ingredients/credits.json` and shown in the site's Acknowledgements. The data sources
+the Acknowledgements list (name, what it is, who made it, link, licence or permission) are in
+`src/lib/data-sources.json`.
 
 ## React components
 
@@ -482,7 +513,8 @@ The text column, the breakout widths and the body size are variables at the top 
 ## Accessibility
 
 The template aims at WCAG 2.2 AA. The engine handles focus styles, contrast of its own
-colours, keyboard operation of its controls, reduced motion in CSS, and the acknowledgements dialog.
+colours, keyboard operation of its controls, reduced motion in CSS, and the collapsible
+acknowledgements at the foot of the page.
 What is left to you in each figure:
 
 - **`alt`**: say what the figure shows and, if it makes a point, the point. It is required.
@@ -515,6 +547,12 @@ The site is static files in `out/`. `site.config.ts` has `noindex: true`, which 
 engines not to list it; set it to `false` when the article is ready.
 
 `just deploy` needs a Cloudflare login on this machine: `pnpm exec wrangler login`, once.
+
+**Demo video.** Run `just video path/to/recording.mov`: it re-encodes the recording with ffmpeg
+into `public/video/demo.mp4` (plus a poster, `demo.jpg`) and fails if the file is over
+Cloudflare's 25 MiB per-file limit. When `public/video/demo.mp4` exists at build time, a "Play
+demo video" button appears under the dek and opens the video in a dialog; delete the file and
+it goes away. Captions are optional: put them beside it as `public/video/demo.vtt`.
 
 ## Things that will trip you up
 

@@ -1,47 +1,23 @@
-"use client";
-
-import { useRef } from "react";
 import type { AcknowledgementGroup } from "@/lib/acknowledgements";
 
 /**
- * The "Acknowledgements" button in the footer and the dialog it opens.
+ * The acknowledgements at the foot of the page, closed until the reader opens them.
  *
- * It is a native <dialog> opened with showModal(), so the browser handles what a modal needs:
- * focus moves in and returns to the button on close, Tab stays inside, and Escape closes it.
+ * A native <details>: the browser makes the summary a button that Enter and Space toggle,
+ * and tells screen readers whether it is open.
  */
 export default function Acknowledgements({ groups }: { groups: AcknowledgementGroup[] }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-
   return (
-    <>
-      <button type="button" className="footer-button" onClick={() => dialog.current?.showModal()}>
-        Acknowledgements
-      </button>
-
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: the click only closes the dialog from its
-          backdrop; the keyboard closes it with Escape, which the browser handles. */}
-      <dialog
-        ref={dialog}
-        className="acknowledgements"
-        aria-labelledby="acknowledgements-title"
-        // A click on the dimmed backdrop lands on the <dialog> element itself.
-        onClick={(event) => {
-          if (event.target === dialog.current) dialog.current.close();
-        }}
-      >
-        <div className="acknowledgements-panel">
-          <div className="acknowledgements-head">
-            <h2 id="acknowledgements-title">Acknowledgements</h2>
-            <button type="button" className="footer-button" onClick={() => dialog.current?.close()}>
-              Close
-            </button>
-          </div>
-          {groups.map((group) => (
-            <AcknowledgementList key={group.name} group={group} />
-          ))}
-        </div>
-      </dialog>
-    </>
+    <details className="acknowledgements">
+      <summary>
+        <h2>Acknowledgements</h2>
+      </summary>
+      <div className="acknowledgements-panel">
+        {groups.map((group) => (
+          <AcknowledgementList key={group.name} group={group} />
+        ))}
+      </div>
+    </details>
   );
 }
 
@@ -54,9 +30,11 @@ function AcknowledgementList({ group }: { group: AcknowledgementGroup }) {
         {group.acknowledgements.map((entry) => (
           <li key={entry.name}>
             <a href={entry.url}>{entry.name}</a>
+            {entry.detail && <p>{entry.detail}</p>}
             <span>
-              {entry.content}
-              {entry.note && ` · ${entry.note}`}
+              {entry.contentUrl ? <a href={entry.contentUrl}>{entry.content}</a> : entry.content}
+              {entry.content && entry.note && " · "}
+              {entry.note}
             </span>
           </li>
         ))}

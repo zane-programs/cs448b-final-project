@@ -1,0 +1,60 @@
+[
+  {
+    "name": "Stanford dining hall menus",
+    "what": "The official menu site of Stanford Residential & Dining Enterprises: dishes, ingredients, allergens and diet labels for every hall. This project collected it daily from 2026-11-01.",
+    "author": "Stanford Residential & Dining Enterprises",
+    "url": "https://rdeapps.stanford.edu/dininghallmenu/"
+  },
+  {
+    "name": "better-stanford-dining-menu",
+    "what": "A daily scrape of the official menu site, from 2026-09-15. Used for days this project had not captured.",
+    "author": "NeilMin",
+    "url": "https://github.com/NeilMin/better-stanford-dining-menu"
+  },
+  {
+    "name": "Dining-Hall-Explorer",
+    "what": "A scrape of the official menu site: 13 days in March 2025, all halls.",
+    "author": "FlammingFrost",
+    "url": "https://github.com/FlammingFrost/Dining-Hall-Explorer"
+  },
+  {
+    "name": "stanford_food",
+    "what": "A scrape of the official menu site: days in May 2025, all halls.",
+    "author": "Kevin Tran (kevintran-git)",
+    "url": "https://github.com/kevintran-git/stanford_food"
+  },
+  {
+    "name": "savor",
+    "what": "A scrape of one service from the official menu site, 2026-02-15.",
+    "author": "Deanbarrow10",
+    "url": "https://github.com/Deanbarrow10/savor"
+  },
+  {
+    "name": "entree.today",
+    "what": "An archive of Arrillaga's official menus, 2022-05-11 to 2024-12-12, with ingredients and diet labels.",
+    "author": "code by brandonlieu2001 and noah-schechter on GitHub",
+    "url": "https://entree.today"
+  },
+  {
+    "name": "Stanfood",
+    "what": "A student menu app. Its history of dish names and allergens for every hall, 2024-03-27 to 2026-11-11. Its photos are not shown.",
+    "author": "Alexander Yue",
+    "url": "https://stanfood.live",
+    "license": "used with Alexander Yue's permission"
+  },
+  {
+    "name": "Open Food Facts ingredient taxonomy",
+    "what": "Which ingredients are vegetarian or vegan and what they belong to, used to label ingredient names. Ingredient taxonomy © Open Food Facts contributors.",
+    "author": "Open Food Facts contributors",
+    "url": "https://github.com/openfoodfacts/openfoodfacts-server",
+    "license": "Open Database License 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  {
+    "name": "Fizz",
+    "what": "The posts shown in the article, captured from web.fizz.social on 2026-12-10. Each one links to the original.",
+    "author": "anonymous Fizz users",
+    "url": "https://web.fizz.social",
+    "license": "the posts belong to their authors"
+  }
+]

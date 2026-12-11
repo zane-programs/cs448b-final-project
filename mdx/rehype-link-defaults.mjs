@@ -2,6 +2,10 @@
 // keeps its JSX attributes, including spreads, which can override these defaults.
 export default function rehypeLinkDefaults() {
   return function visit(node) {
+    // a link to somewhere on this page such as a footnote stays in this tab
+    if (node.type === 'element' && node.tagName === 'a' && String(node.properties.href ?? '').startsWith('#')) {
+      return
+    }
     if (node.type === 'element' && node.tagName === 'a') {
       node.properties.target ??= '_blank'
       node.properties.rel ??= ['noopener', 'noreferrer']

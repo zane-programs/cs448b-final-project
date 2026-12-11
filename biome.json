@@ -49,6 +49,23 @@
   },
   "overrides": [
     {
+      "includes": ["content/article/figures/**/*.ts"],
+      "formatter": { "enabled": false },
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off",
+            "noUnusedFunctionParameters": "off"
+          },
+          "suspicious": {
+            "noExplicitAny": "off",
+            "noAssignInExpressions": "off",
+            "useIterableCallbackReturn": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["**/*.mjs"],
       "javascript": {
         "formatter": {

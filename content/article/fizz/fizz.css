@@ -1,0 +1,277 @@
+/* tokens measured from web.fizz.social on 2026-12-10 */
+.fizz-card {
+  --fizz-content1: #1a1a1a;
+  --fizz-content2: #525252;
+  --fizz-content3: #737373;
+  --fizz-background3: #ebebeb;
+  --fizz-border: #0003;
+  --fizz-chevron: #808080;
+  --fizz-identity: #7f00ff;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 16px 16px 4px;
+  background: #fff;
+  color: var(--fizz-content1);
+  border: 1px solid #0000000d;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px -4px #0000001a;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Noto Sans",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fizz-top {
+  display: flex;
+  gap: 8px;
+}
+
+.fizz-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.fizz-byline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fizz-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(#8000ff, #e000ff);
+}
+
+.fizz-card[style] .fizz-avatar {
+  background: linear-gradient(#fff0, #fff3), var(--fizz-identity);
+}
+
+.fizz-avatar svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 103%;
+  transform: translate(-50%, -50%);
+}
+
+.fizz-name {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fizz-name time {
+  white-space: nowrap;
+  color: var(--fizz-content3);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.fizz-flair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  min-width: 60px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--fizz-background3);
+  color: var(--fizz-content2);
+  font-family: Nunito, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* fizz's flair colours with the ink darkened to reach 4.5:1 */
+.fizz-flair-poll {
+  background: rgb(0 201 80 / 0.2);
+  color: rgb(0 112 41);
+}
+
+.fizz-flair-question {
+  background: rgb(44 127 255 / 0.3);
+  color: #1350d8;
+}
+
+.fizz-flair-confession {
+  background: rgb(255 105 0 / 0.2);
+  color: #ba3700;
+}
+
+.fizz-flair-psa {
+  background: rgb(186 62 255 / 0.3);
+  color: #7c33b8;
+}
+
+.fizz-text {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.fizz-score {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  width: 48px;
+  color: var(--fizz-identity);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.fizz-score svg {
+  margin-block: 8px;
+  fill: none;
+  stroke: var(--fizz-chevron);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fizz-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 24rem;
+  background: var(--fizz-background3);
+  border: 1px solid #0000001a;
+  border-radius: 16px;
+}
+
+.fizz-poll ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fizz-poll li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  overflow: hidden;
+  border: 1px solid var(--fizz-border);
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fizz-bar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  background: var(--fizz-background3);
+}
+
+.fizz-leader .fizz-bar {
+  background: color-mix(in srgb, var(--fizz-identity) 35%, #fff);
+}
+
+/* margin 0 undoes the prose rule that spaces the children of every li */
+.fizz-option,
+.fizz-percent {
+  position: relative;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.fizz-option {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.fizz-percent {
+  flex-shrink: 0;
+}
+
+.fizz-total {
+  margin: 8px 0 0;
+  color: var(--fizz-content3);
+  font-size: 13px;
+}
+
+.fizz-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: auto -4px 0;
+  color: var(--fizz-content2);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fizz-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 6px;
+}
+
+.fizz-action svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fizz-open {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  background: #7f00ff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* the whole card opens the post, as it does on fizz */
+.fizz-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.fizz-card:hover .fizz-open {
+  background: #6a00d6;
+}

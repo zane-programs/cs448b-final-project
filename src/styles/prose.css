@@ -181,6 +181,33 @@
   color: var(--color-ink-faint);
 }
 
+/* a footnote's number is its link back up so the arrow GFM adds is clipped away */
+.article .footnotes ol {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: footnote;
+}
+.article .footnotes li {
+  position: relative;
+  padding-left: 2.2em;
+  counter-increment: footnote;
+}
+.article .footnotes .data-footnote-backref {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-decoration: none;
+  color: transparent;
+}
+.article .footnotes .data-footnote-backref::before {
+  content: counter(footnote) ".";
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
+
 /* ── Figures and captions ──────────────────────────────────────────────────────────────── */
 /* A figure-like block gets more room than a paragraph. Margins between grid items do not
  * collapse, so the room is one margin above the block and one above whatever follows it. */
